@@ -157,9 +157,36 @@
   function seg(name, items, cur) {
     return '<div class="lt-seg" role="group" aria-label="' + name + '">' + items.map(function (x) { return '<button type="button" data-lt="' + x[0] + '" data-v="' + x[1] + '" aria-pressed="' + (cur === x[1]) + '">' + (x[3] || "") + "<span>" + x[2] + "</span></button>"; }).join("") + "</div>";
   }
+  // lang-fix-p23b: the panel is drawn in parts that are only written again when their words change: the controls (Worldwide, the
+  // times, By, With a photo) are drawn once and then only their pressed / selected state is set; the list and the status line are
+  // rewritten when they change; the details of one observation go in their own box (the list stays underneath, hidden). It used
+  // to rewrite everything on every change (Loading -> the list), so in another language the whole panel came back in English
+  // each time and waited for Google Translate's next pass. In English nothing looks different.
+  var ctlKey = null;
+  function parts() {
+    if (body.querySelector(":scope > .lt-listv")) return;
+    body.innerHTML = '<div class="lt-listv"><div class="lt-ctlw"></div><p class="lt-count sji-count" aria-live="polite"></p><div class="lt-dyn"></div>' +
+      '<p class="lt-attr">Observations from <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist.org</a> (public records; SnakeList is not an iNaturalist product). Hidden or obscured locations stay approximate. SnakeList members\' sightings aren\'t shown here: they are private unless shared, and there is no public SnakeList feed yet.</p></div>' +
+      '<div class="lt-detv" hidden></div>';
+    ctlKey = null;
+  }
+  function put(el, h) { if (el._slH !== h) { el._slH = h; el.innerHTML = h; } }
+  function ctlState(box) {
+    var where = S.mode === "place" ? "" : S.mode;
+    [].forEach.call(box.querySelectorAll('button[data-lt="where"], button[data-lt="time"]'), function (b) {
+      var on = String(b.getAttribute("data-lt") === "where" ? where === b.getAttribute("data-v") : S.time === b.getAttribute("data-v"));
+      if (b.getAttribute("aria-pressed") !== on) b.setAttribute("aria-pressed", on);
+    });
+    var sel = box.querySelector('select[data-lt="by"]'); if (sel && sel.value !== S.by) sel.value = S.by;
+    var ph = box.querySelector('input[data-lt="photos"]'); if (ph && ph.checked !== !!S.photos) ph.checked = !!S.photos;
+    [["from", S.from], ["to", S.to]].forEach(function (x) { var i = box.querySelector('input[data-lt="' + x[0] + '"]'); if (i && i.value !== x[1] && D.activeElement !== i) i.value = x[1]; });
+  }
   function paint() {
     if (!P || P.hidden) return;
-    if (S.view === "detail") { var o = X && W.SL_SJI.obs(S.sel); if (o) { detail(o); return; } S.view = "list"; }
+    parts();
+    var listv = body.querySelector(".lt-listv"), detv = body.querySelector(".lt-detv");
+    if (S.view === "detail") { var o = X && W.SL_SJI.obs(S.sel); if (o) { listv.hidden = true; detv.hidden = false; detail(o); return; } S.view = "list"; }
+    listv.hidden = false; detv.hidden = true; if (detv.firstChild) { detv.innerHTML = ""; detv._slH = ""; }
     var r = range(), h = "";
     h += '<div class="lt-ctl">' +
       seg("Where", [["where", "world", "Worldwide", IC.globe], ["where", "near", "Near me", IC.near]], S.mode === "place" ? "" : S.mode) +
@@ -170,14 +197,16 @@
       '<label class="lt-ph sji-check"><input type="checkbox" data-lt="photos"' + (S.photos ? " checked" : "") + "> With a photo SnakeList can show</label></div>" +
       (r.custom ? '<div class="lt-dates"><label>From <input type="date" data-lt="from" value="' + esc(S.from) + '" max="' + ymd(new Date()) + '"></label><label>To <input type="date" data-lt="to" value="' + esc(S.to) + '" max="' + ymd(new Date()) + '"></label></div>' : "") +
       "</div>";
-    h += '<p class="lt-count sji-count" aria-live="polite">' + status() + "</p>";
+    var ctlw = listv.querySelector(".lt-ctlw"), key = [S.mode === "place" && S.place ? S.place.id : "", !!r.custom].join("|");
+    if (key !== ctlKey) { ctlKey = key; ctlw.innerHTML = h; } else ctlState(ctlw);
+    put(listv.querySelector(".lt-count"), status());
+    h = "";
     var L = S.only ? S.list.filter(function (o) { return S.only[o.id]; }) : S.list;
     if (S.only) h += '<p class="lt-only">' + L.length + ' sightings at this spot on the map <button type="button" class="lt-link" data-lt="all">Show all ' + S.list.length + "</button></p>";
     if (S.state === "loading" && !S.list.length) h += '<ol class="lt-list">' + new Array(5).join(".").split(".").map(function () { return '<li class="lt-skel" aria-hidden="true"><span></span><span><i></i><i></i><i></i></span></li>'; }).join("") + "</ol>";
     else if (L.length) h += '<ol class="lt-list">' + L.map(row).join("") + "</ol>";
     if (S.more && !S.only) h += '<button type="button" class="lt-btn lt-more" data-lt="more"' + (S.state === "more" ? " disabled" : "") + ">" + (S.state === "more" ? '<span class="sji-spin" aria-hidden="true"></span>Loading…' : "Load more") + "</button>";
-    h += '<p class="lt-attr">Observations from <a href="https://www.inaturalist.org" target="_blank" rel="noopener">iNaturalist.org</a> (public records; SnakeList is not an iNaturalist product). Hidden or obscured locations stay approximate. SnakeList members\' sightings aren\'t shown here: they are private unless shared, and there is no public SnakeList feed yet.</p>';
-    body.innerHTML = h;
+    put(listv.querySelector(".lt-dyn"), h);
     if (sheet && sheet.refresh) sheet.refresh();
   }
   function status() {
@@ -202,21 +231,27 @@
     return Math.round(hh / 24) + " days ago";
   }
   function name(o) { return X.title(o); }
+  // (lang-fix-p23b: with no common name the title is the scientific name - kept out of translation, like the line under it)
+  function nameHtml(o) {
+    var t = name(o), sci = o.sci ? String(o.sci) : "";
+    if (o.common || !sci || t.slice(-sci.length) !== sci) return esc(t);
+    return esc(t.slice(0, t.length - sci.length)) + '<span translate="no">' + esc(sci) + "</span>";
+  }
   function row(o) {
     var on = S.sel === o.id;
     return '<li><button type="button" class="lt-row' + (on ? " on" : "") + '" data-lt="open" data-id="' + o.id + '" aria-current="' + on + '">' +
       '<span class="lt-th"' + (o.photo ? ' style="background-image:url(\'' + esc(X.size(o.photo, "square")) + '\')"' : "") + ">" + (o.photo ? "" : I.photo.replace(/width="28" height="28"/, 'width="20" height="20"')) + "</span>" +
-      '<span class="lt-rt"><b>' + esc(name(o)) + "</b>" + (o.sci && o.common ? '<i translate="no">' + esc(o.sci) + "</i>" : "") +
+      '<span class="lt-rt"><b>' + nameHtml(o) + "</b>" + (o.sci && o.common ? '<i translate="no">' + esc(o.sci) + "</i>" : "") +
       "<small>" + esc(S.by === "created" && o.created ? "uploaded " + ago(o.created) : X.dateText(o.date)) + " · " + esc(o.user || "observer") + "</small>" +
       "<small>" + esc(o.place || "Place not given") + (o.approx ? " · approximate" : "") + "</small></span>" +
       '<span class="lt-g ' + (o.grade === "research" ? "rg" : o.grade === "needs_id" ? "ni" : "ca") + '">' + esc(o.grade === "research" ? "Research" : o.grade === "needs_id" ? "Needs ID" : "Casual") + (o.spl ? "" : "<em>" + esc(o.rank || "group") + "</em>") + "</span></button></li>";
   }
   function detail(o) {
-    var url = spUrl(o.slid);
-    body.innerHTML = '<button type="button" class="lt-back" data-lt="back">' + IC.back + "All latest sightings</button>" +
+    var url = spUrl(o.slid), detv = body.querySelector(".lt-detv");
+    put(detv, '<button type="button" class="lt-back" data-lt="back">' + IC.back + "All latest sightings</button>" +
       '<article class="lt-det" aria-label="Observation ' + o.id + '">' +
       (o.photo ? '<figure class="lt-fig"><img src="' + esc(X.size(o.photo, "medium")) + '" alt="' + esc(name(o)) + '" decoding="async"><span class="sji-badge in">iNaturalist</span></figure>' : '<div class="lt-fig lt-nofig">' + X.phPlaceholder(o) + '<span class="sji-badge in">iNaturalist</span></div>') +
-      '<h3 class="sji-name lt-name">' + esc(name(o)) + "</h3>" + X.sciLine(o).replace(/<i /, '<i translate="no" ').replace(/<i>/g, '<i translate="no">') +
+      '<h3 class="sji-name lt-name">' + nameHtml(o) + "</h3>" + X.sciLine(o).replace(/<i /, '<i translate="no" ').replace(/<i>/g, '<i translate="no">') +
       '<div class="sji-chips">' + X.gradeChip(o) + "</div>" +
       (o.spl ? "" : '<p class="lt-note">Identified only to ' + esc(o.rank || "group") + " level - the species isn't confirmed.</p>") +
       '<ul class="sji-meta"><li>' + I.user + "<span>Observed by " + esc(o.userName || o.user || "an iNaturalist user") + (o.userName && o.user ? " (@" + esc(o.user) + ")" : "") + "</span></li>" +
@@ -227,10 +262,10 @@
       (o.lat != null ? '<button type="button" class="lt-btn" data-lt="zoom" data-id="' + o.id + '">' + IC.zoom + "Zoom the map here</button>" : "") +
       '<a class="lt-btn" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + I.ext + "Original observation</a></div>" +
       (url ? "" : '<p class="lt-note">' + (o.spl ? "This species isn't in SnakeList's checklist under this name, so there's no SnakeList page for it." : "") + "</p>") +
-      "</article>";
+      "</article>");
     if (sheet && sheet.refresh) sheet.refresh();
     // "Explore in 3D" only where SnakeList has a model for this species (SL_3D_FOR answers the model id or null)
-    var b3 = body.querySelector(".lt-3d");
+    var b3 = detv.querySelector(".lt-3d");
     if (b3) try { W.SL_3D_FOR(o.sci).then(function (mid) { if (mid && b3.isConnected) { b3.setAttribute("data-m", mid); b3.hidden = false; } }, function () {}); } catch (e) {}
   }
   function openObs(id, fromMap) {
@@ -239,7 +274,21 @@
     body.scrollTop = 0;
     if (sheet && sheet.state && sheet.state() === "collapsed") sheet.set("half");
     if (!fromMap && o.lat != null) showOnMap(o, false);
-    var h = P.querySelector(".lt-name"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} }
+    focusHead(P.querySelector(".lt-detv .lt-name"));
+  }
+  // (lang-fix-p23b: a heading is focused so a screen reader starts there; after a tap or a click it shows no focus box - the big green
+  // rectangle round the title on phones - and after a key press it shows the usual ring: data-kb, sightings/latest.css)
+  var kb = null; // (null: no key or pointer seen yet)
+  D.addEventListener("keydown", function (e) { if (!e.ctrlKey && !e.metaKey && !e.altKey) kb = true; }, true);
+  D.addEventListener("pointerdown", function () { kb = false; }, true);
+  function focusHead(h) {
+    if (!h) return;
+    // (this file loads on the first open, after that key press or tap: then the button that opened it tells - it shows the
+    // browser's keyboard focus ring only when it was reached with the keyboard)
+    var a = D.activeElement, fv = false;
+    if (kb === null) try { fv = !!(a && a !== D.body && a.matches(":focus-visible")); } catch (e) {}
+    h.setAttribute("tabindex", "-1"); if (kb || fv) h.setAttribute("data-kb", ""); else h.removeAttribute("data-kb");
+    try { h.focus({ preventScroll: true }); } catch (e) {}
   }
   function back() { S.view = "list"; paint(); var r = P.querySelector('.lt-row[data-id="' + S.sel + '"]'); if (r) { try { r.focus({ preventScroll: true }); r.scrollIntoView({ block: "nearest" }); } catch (e) {} } }
   function showOnMap(o, zoom) {
@@ -362,7 +411,7 @@
     paint();
     if (S.mode === "near" && !S.near) locate(); else load(false);
     pins();
-    var h = P.querySelector(".lt-h"); if (h) { h.setAttribute("tabindex", "-1"); try { h.focus({ preventScroll: true }); } catch (e) {} }
+    focusHead(P.querySelector(".lt-h"));
   }
   function close() {
     if (!P || P.hidden) return;

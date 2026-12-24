@@ -127,7 +127,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"f06d0666a5",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"be091b052e",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -20350,13 +20350,12 @@ html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
   function sightIcon() { return '<svg class="snake-s" viewBox="-23.5 2 156 145.5" width="15" height="15" aria-hidden="true"><use href="#mark-snake"></use></svg>'; }
   function refreshCounts() {
     const seen = cards.filter((c) => c.classList.contains("done")).length;
-    const sn = document.getElementById("sl-seen-n"); if (sn) sn.textContent = seen.toLocaleString();
-    const t = document.getElementById("tab-sightings");
-    if (t) t.innerHTML = sightIcon() + " Sightings" + tabN(seen);
-    const w = document.getElementById("tab-wish");
-    if (w) w.innerHTML = TAB_STAR + " Want to see" + tabN(wishCount());
-    const fl = document.getElementById("tab-follow");
-    if (fl) fl.innerHTML = BELL_ICON + " Following" + tabN(followCount());
+    const sn = document.getElementById("sl-seen-n"), snT = seen.toLocaleString(); if (sn && sn.textContent !== snT) sn.textContent = snT;
+    // (lang-fix-p23b: tab names only written when they change - see refresh())
+    const put = (el, h) => { if (el && el._slH !== h) { el._slH = h; el.innerHTML = h; } };
+    put(document.getElementById("tab-sightings"), sightIcon() + " Sightings" + tabN(seen));
+    put(document.getElementById("tab-wish"), TAB_STAR + " Want to see" + tabN(wishCount()));
+    put(document.getElementById("tab-follow"), BELL_ICON + " Following" + tabN(followCount()));
     if ((tab === "sightings" || tab === "wish" || tab === "follow") && !(window.SL_SEEN_UI && window.SL_SEEN_UI.busy())) refresh(); // (Mark Seen smooth: a just-clicked card leaves once its animation has finished)
     else if (tab === "guide") { if ((mineSeen || mineNotSeen || mineWish || mineFollow) && !(window.SL_SEEN_UI && window.SL_SEEN_UI.busy())) refresh(true); else paintMine(); }
   }
@@ -20881,14 +20880,18 @@ html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
 
     const seen = cards.filter((c) => c.classList.contains("done")).length;
 
-    document.getElementById("tab-guide").innerHTML = ICON.book + " Species Checklist";
-    document.getElementById("tab-sightings").innerHTML = sightIcon() + " Sightings" + tabN(seen);
+    // lang-fix-p23b: the tab names are written only when they change (a new count). Writing the same English words again on every
+    // refresh (each letter typed in the search) threw away Google Translate's translation of them, so in Portuguese "Species
+    // Checklist", "Sightings", "Want to see" and "Following" went back to English while the tabs next to them stayed translated.
+    const setTab = (id, h) => { const el = document.getElementById(id); if (el && el._slH !== h) { el._slH = h; el.innerHTML = h; } };
+    setTab("tab-guide", ICON.book + " Species Checklist");
+    setTab("tab-sightings", sightIcon() + " Sightings" + tabN(seen));
     document.getElementById("tab-guide").classList.toggle("active", tab === "guide");
     document.getElementById("tab-sightings").classList.toggle("active", tab === "sightings");
     document.documentElement.classList.toggle("sl-in-sightings", tab === "sightings"); // (v6.43: the journal look of My Sightings)
-    document.getElementById("tab-wish").innerHTML = TAB_STAR + " Want to see" + tabN(wishCount());
+    setTab("tab-wish", TAB_STAR + " Want to see" + tabN(wishCount()));
     document.getElementById("tab-wish").classList.toggle("active", tab === "wish");
-    document.getElementById("tab-follow").innerHTML = BELL_ICON + " Following" + tabN(followCount());
+    setTab("tab-follow", BELL_ICON + " Following" + tabN(followCount()));
     document.getElementById("tab-follow").classList.toggle("active", tab === "follow");
     document.getElementById("follow-feed").hidden = tab !== "follow";
     document.body.classList.toggle("tab-follow", tab === "follow");
@@ -20925,12 +20928,15 @@ html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
       if (!showAllRun) { allBtn.disabled = false; allBtn.textContent = "Show all"; }
     }
 
-    document.getElementById("result-count").textContent =
+    // (lang-fix-p23b: written only when the words change - the same line written again was English again until Google Translate's
+    // next pass; a new line is a new text node, which Google translates within a second or two)
+    const rcEl = document.getElementById("result-count"), rcT =
       tab === "map" || tab === "ach" || tab === "quiz" || tab === "cam" ? ""
         : tab === "guide" ? p17CountLine(shown, drawn) /* v7.06 ux-fixes #5; P17-COUNT */
         : tab === "wish" ? shown + " snake" + (shown === 1 ? "" : "s") + " you want to see"
         : tab === "follow" ? "Your following list · " + shown + " snake" + (shown === 1 ? "" : "s")
         : shown + " species seen" + (encN ? " · " + encN.toLocaleString() + " encounter" + (encN === 1 ? "" : "s") + " logged" : "");
+    if (rcEl._slT !== rcT || rcEl.textContent === "") { rcEl._slT = rcT; rcEl.textContent = rcT; }
 
     const empty = document.getElementById("empty");
     // HS7 (8 Dec 2026, Eduardo: "the search bar shouldn't auto do something for you only if you clicked to make it do that"):
@@ -30690,7 +30696,7 @@ window.SL_LIC = (function () {
       if (c.closest("#country-chips, #place-chips, #city-chips")) return;
       if (c.matches("#type-chips .chip") && /^All\b/.test(c.textContent.trim())) return;
       if (c.matches("#habitat-chips .hab-chip") && c.dataset.subs && d.querySelector('#habitat-chips .hab-chip.active[data-of="' + c.dataset.habitat + '"]')) return; // shown via its habitat
-      out.push({ el: c, label: c.textContent.replace(/\s*[\d,]+\s*$/, "").trim() });
+      out.push({ el: c, label: c.textContent.replace(/\s*[\d][\d,.\u00a0\u202f]*\s*$/, "").trim() }); // (lang-fix-p23b: "1.234" too)
     });
     [].slice.call(d.querySelectorAll("#country-chips .chip, #place-chips .chip, #city-chips .chip")).forEach(function (c) {
       var t = c.textContent.replace(/[×✕✖]/g, "").trim(); if (t) out.push({ el: c, label: t, rm: true });
@@ -30709,7 +30715,7 @@ window.SL_LIC = (function () {
       var nt = a.length + " selected";
       if (n.hidden !== !a.length) n.hidden = !a.length;
       if (n.getAttribute("data-n") !== String(a.length)) n.setAttribute("data-n", a.length); // FC18: the number alone, for the desktop badge
-      if (n.textContent !== nt) n.textContent = nt;
+      if (n._slT !== nt) { n._slT = nt; n.textContent = nt; } // (lang-fix-p23b: once translated, textContent never equals the English)
       all = all.concat(a);
     });
     // home-p23 (D23B-SEARCHCHIP): the search is one of the active filters - "Search: Bothrops" in its own chip before them
@@ -30717,9 +30723,17 @@ window.SL_LIC = (function () {
     var sq = document.getElementById("search"), qv = sq ? sq.value.trim() : "", on = all.length > 0 || !!qv;
     if (bar.classList.contains("on") !== on) bar.classList.toggle("on", on);
     if (!qBox) { qBox = document.createElement("span"); qBox.id = "fbar-q"; qBox.className = "fbar-q"; bar.insertBefore(qBox, pills); }
-    var qh = qv ? '<button type="button" class="fbar-pill fbar-qpill" data-q="1" aria-label="Clear the search ' + qv.replace(/[<>"&]/g, "") + '"><span class="fbar-k">Search:</span> <span class="fbar-qv" translate="no">' + qv.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span> <i>&times;</i></button>" : "";
-    if (qh !== qHtml) { qHtml = qh; qBox.innerHTML = qh; qBox.hidden = !qv; }
-    var ph = all.map(function (x, i) { return '<button type="button" class="fbar-pill" data-i="' + i + '"' + (x.k ? ' data-k="' + x.k + '"' : "") + ' aria-label="Remove ' + x.label.replace(/"/g, "") + '">' + x.label.replace(/</g, "&lt;") + " <i>&times;</i></button>"; }).join("");
+    // lang-fix-p23b: the chip is drawn once and only its search words change - redrawn for every letter typed, its "Search:" was new
+    // English text each time and stayed English until Google Translate's next pass
+    if (!qv && qBox.firstChild) qBox.innerHTML = "";
+    if (qv && !qBox.firstChild) qBox.innerHTML = '<button type="button" class="fbar-pill fbar-qpill" data-q="1"><span class="fbar-k">Search:</span> <span class="fbar-qv notranslate" translate="no"></span> <i>&times;</i></button>';
+    if (qv !== qHtml) {
+      qHtml = qv; qBox.hidden = !qv;
+      var qb = qBox.firstChild; if (qb) { qb.setAttribute("aria-label", "Clear the search " + qv.replace(/[<>"&]/g, "")); qb.querySelector(".fbar-qv").textContent = qv; }
+    }
+    // (lang-fix-p23b: a filter's name in its chip is the words on the filter's own button as they are on screen - already translated
+    // when Google has done that button, otherwise Google translates the chip itself; the chips are only written when they change)
+    var ph = all.map(function (x, i) { return '<button type="button" class="fbar-pill" data-i="' + i + '"' + (x.k ? ' data-k="' + x.k + '"' : "") + ' aria-label="Remove ' + x.label.replace(/"/g, "") + '"><span class="fbar-pv">' + x.label.replace(/&/g, "&amp;").replace(/</g, "&lt;") + "</span> <i>&times;</i></button>"; }).join("");
     if (ph !== pillsHtml) { pillsHtml = ph; pills.innerHTML = ph; }
   }
   var qBox = null, qHtml = null;
@@ -34395,7 +34409,7 @@ window.SL_LIC = (function () {
 <script id="sl-map-p23">
 (function () {
   "use strict";
-  var D = document, W = window, V = "p23";
+  var D = document, W = window, V = "p23b"; // (lang-fix-p23b: latest.js / latest.css changed)
   // ---------------------------------------------------------------- the phones' bottom sheet
   var Q = W.matchMedia ? W.matchMedia("(max-width: 767px) and (orientation: portrait)") : null;
   var cur = null, stack = []; // (one sheet shows at a time: one opened over another hides it until it closes)
@@ -37371,16 +37385,27 @@ window.SL_welcome = function (u, back) {
   var keepTpl = document.createElement("template");
   function keyOf(el) { return (el.className || "").split(" ")[0] + "|" + (el.getAttribute("data-id") || el.getAttribute("data-pin") || ""); }
   function bare(h) { return h.replace(/ (style|data-pop)="[^"]*"/g, ""); }
+  var GT_ATTR = { "aria-label": 1, title: 1, alt: 1, placeholder: 1 }; // (the attributes Google Translate translates)
   function keep(html) {
     keepTpl.innerHTML = html;
     var neu = [].slice.call(keepTpl.content.children), old = {}, prev = null;
     [].forEach.call(layer.children, function (el) { old[keyOf(el)] = el; });
+    // lang-fix-p23b: an element is compared with the markup it was made from (_slSrc), and Google Translate's attributes (aria-label,
+    // title...) with the value last written (_slTA) - once a page is translated the live innerHTML / aria-label never match the English,
+    // so every badge and heart of the cards was replaced by an English copy on every repaint, Google translated it again, and so on
+    // (on a translated page this kept Google busy for 10-30 s after each search, and other new text waited behind it)
     neu.forEach(function (n) {
-      var k = keyOf(n), o = old[k], use = n;
-      if (o && bare(o.innerHTML) === bare(n.innerHTML)) {
+      var k = keyOf(n), o = old[k], use = n, src = bare(n.innerHTML);
+      if (o && (o._slSrc != null ? o._slSrc : bare(o.innerHTML)) === src) {
         delete old[k]; use = o;
-        [].forEach.call(n.attributes, function (a) { if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value); });
-        [].slice.call(o.attributes).forEach(function (a) { if (a.name !== "data-pop" && !n.hasAttribute(a.name)) o.removeAttribute(a.name); });
+        var ta = o._slTA || (o._slTA = {});
+        [].forEach.call(n.attributes, function (a) {
+          if (GT_ATTR[a.name]) { if (ta[a.name] !== a.value) { ta[a.name] = a.value; o.setAttribute(a.name, a.value); } }
+          else if (o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+        });
+        [].slice.call(o.attributes).forEach(function (a) { if (a.name !== "data-pop" && !n.hasAttribute(a.name)) { o.removeAttribute(a.name); delete ta[a.name]; } });
+      } else {
+        n._slSrc = src; n._slTA = {}; for (var an in GT_ATTR) if (n.hasAttribute(an)) n._slTA[an] = n.getAttribute(an);
       }
       var at = prev ? prev.nextSibling : layer.firstChild;
       if (use !== at) layer.insertBefore(use, at);
@@ -41237,7 +41262,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     var u = user(), yes = on(), k = (u ? who(u) : "") + "|" + yes;
     if (btn) { btn.hidden = false; if (!yes && dotOn) { dotOn = false; setOn(false); } } // v6.20: for everyone (it asks first)
     if (!acct) return; // (the map button can be made before the account row below exists)
-    acct.hidden = !u;
+    if (acct.hidden !== !u) acct.hidden = !u; // (lang-fix-p23b: no rewrite of the same value - see the countdown's setDigits)
     if (k === last) return; last = k;
     acct.querySelector("span").textContent = yes ? "See near me: on. The map shows snakes near you (your location stays on this device)." : "See near me: off. Let SnakeList show the snakes that live near you on the map.";
     acct.querySelector("button").textContent = yes ? "Turn off location" : "Use my location";
@@ -45226,8 +45251,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     }
     var i = info(), a = i.active, h = ic("crown", 15) + (a ? '<span class="slp-l">You have Plus</span><span class="slp-s">Plus</span>'
       : '<span class="slp-l">SnakeList Plus</span><span class="slp-s">Plus</span>' + (i.soon ? '<span class="slp-cs">Soon</span>' : ""));
-    if (b.innerHTML !== h) b.innerHTML = h;
-    b.setAttribute("aria-label", a ? "SnakeList Plus - you have Plus. See your membership and benefits" : i.soon ? "SnakeList Plus - coming soon. See what it will add" : "SnakeList Plus - see what it adds");
+    if (b._slH !== h) { b._slH = h; b.innerHTML = h; } // (lang-fix-p23b: compared with what was written, not innerHTML - see paintAll)
+    var al = a ? "SnakeList Plus - you have Plus. See your membership and benefits" : i.soon ? "SnakeList Plus - coming soon. See what it will add" : "SnakeList Plus - see what it adds";
+    if (b._slA !== al) { b._slA = al; b.setAttribute("aria-label", al); } // (lang-fix-p23b: Google Translate translates aria-labels too)
     b.classList.toggle("is-member", a);
   }
   function billed() { var c = cfg(); return esc(money(c.price)) + " / " + esc(per()) + ", billed " + (c.interval === "month" && !(c.intervalCount > 1) ? "monthly" : c.intervalCount > 1 ? "every " + esc(per()) : "yearly"); }
@@ -45255,7 +45281,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     }
     var i = info(), off = ls(CARD_OFF);
     // "Not now" keeps it closed for 60 days (members: until their status changes)
-    c.hidden = !!(off && ((off.m ? 1 : 0) === (i.active ? 1 : 0)) && Date.now() - off.at < 60 * 864e5);
+    var hid = !!(off && ((off.m ? 1 : 0) === (i.active ? 1 : 0)) && Date.now() - off.at < 60 * 864e5);
+    if (c.hidden !== hid) c.hidden = hid;
     var h = i.active
       ? '<span class="slp-cic">' + ic("crown", 20) + '</span><div class="slp-ctx"><b>You have SnakeList Plus</b>' + (i.test && !i.real ? ' <span class="slp-badge test">Test mode</span>' : "") + "<small>" +
         (i.real && i.periodEnd ? (i.cancelAtPeriodEnd ? "Ends on " : "Renews on ") + esc(day(i.periodEnd)) + ". " : "") + "Thank you for supporting SnakeList!</small></div>" +
@@ -45263,7 +45290,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       : '<span class="slp-cic">' + ic("crown", 20) + '</span><div class="slp-ctx"><b>SnakeList Plus</b> ' + (i.soon ? '<span class="slp-badge">Coming soon</span>' : "&middot; " + billed()) +
         "<small>Any snake as your cursor, extra seasonal rewards and early access to events" + (i.soon ? " &mdash; " + billed() + ", once it opens." : ".") + " Everything else stays free.</small></div>" +
         '<div class="slp-cbtns"><button type="button" class="slp-btn" data-slp="open">' + (i.soon ? "Learn more" : "See Plus") + '</button><button type="button" class="slp-x" data-slp="hide">Not now</button></div>';
-    if (c.innerHTML !== h) c.innerHTML = h;
+    if (c._slH !== h) { c._slH = h; c.innerHTML = h; }
   }
   // the account menu (the sign-in page, where the account switcher is): a labelled entry under the accounts
   function paintAcct() {
@@ -45283,7 +45310,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (inA && acc) { if (acc.nextSibling !== a) wrap.insertBefore(a, acc.nextSibling); }
     else if (wrap.lastElementChild !== a) wrap.appendChild(a);
     var i = info(), t = line(i), h = '<span class="slp-ai">' + ic("crown", 16) + '</span><span class="slp-at"><b>SnakeList Plus</b><small>' + t + "</small></span>" + ic("next", 16);
-    if (a.innerHTML !== h) a.innerHTML = h;
+    if (a._slH !== h) { a._slH = h; a.innerHTML = h; }
   }
   // Settings > Account: a "SnakeList Plus" section (the Settings dialog is built once when SnakeList starts)
   function paintSettings() {
@@ -45296,9 +45323,12 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       sec.querySelector("#slp-set-b").addEventListener("click", function () { var dl = D.getElementById("sl-settings"), x = dl && dl.querySelector(".sl-aclose"); if (dl && !dl.hidden && x) x.click(); setTimeout(open, 80); });
     }
     var i = info(), s = D.getElementById("slp-set-s"), t = line(i), bt = D.getElementById("slp-set-b"), bl = i.real ? "Your membership" : "About Plus";
-    if (s.innerHTML !== t) s.innerHTML = t;
-    if (bt.textContent !== bl) bt.textContent = bl;
+    if (s._slH !== t) { s._slH = t; s.innerHTML = t; }
+    if (bt._slH !== bl) { bt._slH = bl; bt.textContent = bl; }
   }
+  // lang-fix-p23b: each part is compared with the words last written, never with innerHTML/textContent - once Google Translate has
+  // translated them those never match, so they were written again in English every 5 seconds (the Plus card stayed English)
+  // and each rewrite restarted Google's whole-page pass, which held up the translation of everything else drawn later
   function paintAll() { paintChip(); paintCard(); paintAcct(); paintSettings(); }
 
   /* ---------------- the Plus page ---------------- */
@@ -45846,7 +45876,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     headN.textContent = n ? "· " + n + " on" : "";
     var m = rc ? (rc.textContent || "").match(/^([\d,.\s]+)/) : null;
     var t = m ? "Show " + m[1].trim() + " species" : "Show results";
-    if (done.textContent !== t) done.textContent = t;
+    if (done._slT !== t) { done._slT = t; done.textContent = t; } // (lang-fix-p23b: compared with what was written - translated words never match)
   }
   var ct = 0; function soon() { clearTimeout(ct); ct = setTimeout(function () { count(); zero(); }, 60); }
   new MutationObserver(soon).observe(D.getElementById("fbar-pills"), { childList: true, subtree: true });
@@ -46598,12 +46628,12 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   }
   function place(svg) {
     var pm = pomInMark(), c = svg.querySelector(":scope > circle.sl-cv-hit");
-    if (!pm || !hatShown(svg) || !svg.getClientRects().length) { if (c) c.setAttribute("display", "none"); return null; }
+    if (!pm || !hatShown(svg) || !svg.getClientRects().length) { if (c && c.getAttribute("display") !== "none") c.setAttribute("display", "none"); return null; }
     if (!c) {
       c = D.createElementNS(NS, "circle"); c.setAttribute("class", "sl-cv-hit" + (DEBUG ? " sl-cv-dbg" : "")); svg.appendChild(c);
       if (getComputedStyle(svg).overflow !== "visible") svg.style.overflow = "visible";
     }
-    c.removeAttribute("display");
+    if (c.hasAttribute("display")) c.removeAttribute("display");
     var u = svg.querySelector("use"), um = u && mtx(u), ctr = new DOMPoint(pm.x, pm.y); if (um) ctr = ctr.matrixTransform(um);
     var ctm = svg.getScreenCTM(), k = ctm ? Math.hypot(ctm.a, ctm.b) : 1; if (!k) k = 1; // screen pixels per unit
     var pr = pm.r * k, big = !!(coarse && coarse.matches), keep = pm.keep.map(function (q) { return um ? q.matrixTransform(um) : q; });
@@ -46616,7 +46646,10 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       var clear = keep.every(function (q) { return Math.hypot(q.x - cx, q.y - cy) * k > r + 1.5; });
       if (clear || r <= pr + 1.5) break;
     }
-    c.setAttribute("cx", cx.toFixed(2)); c.setAttribute("cy", cy.toFixed(2)); c.setAttribute("r", (r / k).toFixed(2));
+    // (lang-fix-p23b: only written when they change - this runs about once a second, and on a translated page every DOM change makes
+    // Google Translate start its whole-page pass again)
+    var av = [["cx", cx.toFixed(2)], ["cy", cy.toFixed(2)], ["r", (r / k).toFixed(2)]];
+    av.forEach(function (x) { if (c.getAttribute(x[0]) !== x[1]) c.setAttribute(x[0], x[1]); });
     return c;
   }
   var keys = [];
@@ -46639,8 +46672,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (!W.__introDone) return;
     [].forEach.call(D.querySelectorAll(HOSTS), function (svg) {
       if (svg.closest("#intro")) return;
-      var c = place(svg), b = keyFor(svg);
-      b.hidden = !c || c.getAttribute("display") === "none";
+      var c = place(svg), b = keyFor(svg), hid = !c || c.getAttribute("display") === "none";
+      if (b.hidden !== hid) b.hidden = hid; // (lang-fix-p23b: no rewrite of the same value)
     });
     keys = keys.filter(function (b) { return b.isConnected; });
     if (D.activeElement && D.activeElement.classList && D.activeElement.classList.contains("sl-cv-key")) ring(D.activeElement);
@@ -47259,9 +47292,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function ghostSync() { if (W.SL_FGHOST_SYNC) try { W.SL_FGHOST_SYNC(); } catch (x) {} }
   function count() {
     if (!foot) return;
-    var rc = D.getElementById("result-count"), m = rc && /^([\d,]+)/.exec(rc.textContent.trim());
-    var b = foot.querySelector("b"), t = m ? m[1] + " species" : "";
-    if (b.textContent !== t) b.textContent = t;
+    var rc = D.getElementById("result-count"), m = rc && /^(\d[\d,.\u00a0\u202f]*)/.exec(rc.textContent.trim()); // (lang-fix-p23b: "4.591" in Portuguese)
+    var b = foot.querySelector("b"), t = m ? m[1].replace(/[.,\u00a0\u202f]$/, "") + " species" : "";
+    if (b._slT !== t) { b._slT = t; b.textContent = t; }
   }
   function syncFoot() {
     var open = secs().filter(function (o) { return o.open; });
@@ -47411,6 +47444,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     ["Bookmarks", "#mx-bar #globe-bm::after"], ["Full screen", "#mx-bar #globe-full::after"], ["Exit", ".globe-stage.full #mx-bar #globe-full::after"],
     ["Layers", "#mx-bar .layers-btn:not([data-mx-style])::after"], ["My lists", "#mx-bar .mx-mine::after"], ["Near me", "#mx-bar #nm-toggle::after"],
     ["Active filters:", ".fbar::before"], ["This snake", ".cmp-col.main::before"], ["No photo", ".sl-noimg::after"]];
+  // lang-fix-p23b: the kind of filter in an active-filter chip ("Family: Viper", "Place: Brazil" - home-p23 draws the word with
+  // .fbar-pill[data-k]::before { content: attr(data-k) ":" }), with its colon, so a language's own spacing comes with it ("Famille :")
+  ["Family", "Place", "Habitat", "Looks", "Venom", "Danger", "Young", "Other", "Status", "My lists"].forEach(function (k) { PSEUDO.push([k + ":", '.fbar-pill[data-k="' + k + '"]::before']); });
   function on() { return /\btranslated-(ltr|rtl)\b/.test(D.documentElement.className); }
   function q(x) { return '"' + String(x).replace(/["\\]/g, "\\$&").replace(/[\n\r]+/g, " ") + '"'; }
   function paint() {

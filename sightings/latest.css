@@ -12,6 +12,11 @@
 .lt-x { display: grid; place-items: center; width: 36px; height: 36px; flex: none; border: 0; border-radius: 10px; background: none; color: var(--text-muted); cursor: pointer; }
 .lt-x:hover { background: var(--sl-primary-tint, rgba(63,125,67,.10)); color: var(--text); }
 .lt-x:focus-visible, .lt button:focus-visible, .lt a:focus-visible, .lt select:focus-visible, .lt input:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a); outline-offset: 2px; }
+/* lang-fix-p23b: the title (and an observation's name) is focused by the script when the panel opens, for screen readers: no focus box
+   after a tap or a click (the app's [tabindex]:focus-visible ring drew a big green rectangle round it on phones); opened from the
+   keyboard (data-kb), the usual ring */
+.lt .lt-h[tabindex="-1"]:focus-visible, .lt .lt-name[tabindex="-1"]:focus-visible { outline: none !important; }
+.lt .lt-h[tabindex="-1"][data-kb]:focus-visible, .lt .lt-name[tabindex="-1"][data-kb]:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a) !important; outline-offset: 3px; border-radius: 6px; }
 .lt-body { flex: 1; min-height: 0; overflow: auto; overscroll-behavior: contain; padding: 12px 14px 16px; -webkit-overflow-scrolling: touch; }
 .lt-ctl { display: flex; flex-direction: column; gap: 9px; margin-bottom: 10px; }
 .lt-seg { display: flex; gap: 2px; padding: 3px; border-radius: 11px; border: 1px solid var(--border); background: var(--bg-soft, rgba(63,125,67,.04)); }
@@ -21,9 +26,13 @@
 .lt-seg button[aria-pressed="true"] { background: rgba(63,125,67,.13); color: var(--sl-primary-ink, #2f6b33); }
 .lt .lt-ac { max-width: none; flex: none; }
 .lt-when { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
-.lt-time { flex: 1 1 220px; min-width: 0; }
+/* lang-fix-p23b: the times keep their natural width, so "By [Observed date]" goes onto its own line when the two don't fit side by
+   side (on a 412 px phone "Custom" ran into "By"); in a long language the four times wrap inside their box instead of running out */
+.lt-time { flex: 1 1 auto; min-width: 0; max-width: 100%; }
+.lt-seg-t { flex-wrap: wrap; }
 .lt-seg-t button { padding: 4px 6px; font-size: 12.5px; }
-.lt-by { display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px 'Inter', sans-serif; color: var(--text-muted); }
+.lt-by { flex: none; max-width: 100%; display: inline-flex; align-items: center; gap: 6px; font: 600 12.5px 'Inter', sans-serif; color: var(--text-muted); }
+.lt-by select { min-width: 0; max-width: 100%; }
 .lt-by select, .lt-dates input { min-height: 36px; padding: 0 8px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font: 500 13px 'Inter', sans-serif; }
 .lt-ph { align-items: center; font-size: 12.5px; }
 .lt-ph input { margin: 0; }

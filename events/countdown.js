@@ -89,16 +89,19 @@
     // visually hidden line next to them that changes only once a minute (srLine / setSr below)
     return '<div class="sl-ev-clock ' + (cls || "") + '" aria-hidden="true">' + UNITS.map(function (u) {
       return '<div class="sl-ev-g" data-u="' + u[0] + '"><div class="sl-ev-num">' + v[u[0]].split("").map(function (c) {
-        return '<span class="sl-ev-dg" data-v="' + c + '"><i>' + c + "</i></span>"; }).join("") + "</div><small>" + u[1] + "</small></div>";
+        return '<span class="sl-ev-dg notranslate" data-v="' + c + '"><i>' + c + "</i></span>"; }).join("") + "</div><small>" + u[1] + "</small></div>";
     }).join("") + "</div>";
   }
   // only the digits that change move: the old one slides up and out, the new one slides in from below
+  // (lang-fix-p23b: each digit cell is "notranslate" - digits need no translation, and Google Translate's website widget
+  // ignores DOM changes on elements whose class says so. Without it, every tick of this clock made Google start its whole-page
+  // pass again, so text drawn later - search results, the map's Latest panel... - stayed in English for a minute or more.)
   function setDigits(root, left) {
     var v = vals(left), rm = EV.reducedMotion();
     root.querySelectorAll(".sl-ev-g[data-u]").forEach(function (g) {
       var s = v[g.getAttribute("data-u")], cells = g.querySelectorAll(".sl-ev-dg");
       if (cells.length !== s.length) {   // a digit more or fewer (100 days -> 99): redraw this group
-        g.querySelector(".sl-ev-num").innerHTML = s.split("").map(function (c) { return '<span class="sl-ev-dg" data-v="' + c + '"><i>' + c + "</i></span>"; }).join("");
+        g.querySelector(".sl-ev-num").innerHTML = s.split("").map(function (c) { return '<span class="sl-ev-dg notranslate" data-v="' + c + '"><i>' + c + "</i></span>"; }).join("");
         return;
       }
       for (var k = 0; k < s.length; k++) {
@@ -107,8 +110,8 @@
         cell.setAttribute("data-v", c);
         if (rm) { cell.innerHTML = "<i>" + c + "</i>"; continue; }
         [].forEach.call(cell.querySelectorAll("i.out"), function (o) { o.remove(); });
-        var old = cell.querySelector("i"); if (old) { old.className = "out"; setTimeout(function (o) { o.remove(); }.bind(null, old), 240); }
-        var n = D.createElement("i"); n.className = "in"; n.textContent = c; cell.appendChild(n);
+        var old = cell.querySelector("i"); if (old) { old.className = "out notranslate"; setTimeout(function (o) { o.remove(); }.bind(null, old), 240); }
+        var n = D.createElement("i"); n.className = "in notranslate"; n.textContent = c; cell.appendChild(n);
       }
     });
   }
@@ -333,6 +336,7 @@
     for (i = 0; i < ls.length; i++) if (ls[i].sheet) return (cssOk = true);
     return false;
   }
+  function setCls(el, c) { if (el.getAttribute("class") !== c) el.className = c; }
   function banner() {
     var tabs = D.querySelector(".tabs"); if (!tabs) return;
     if (!B && !cssReady()) return;
@@ -345,8 +349,10 @@
     if (PUB) { if (pubWrap(tabs, st)) return; }
     else if (!B.isConnected) tabs.parentNode.insertBefore(B, tabs);
     var dn = dense();
-    B.className = "sl-ev-banner sl-ev-t-" + st.ev.theme + (st.open ? " sl-ev-is-open" : "") + heat(st.left) + (dn ? " sl-ev-dense" : "");
-    if (W) W.classList.toggle("sl-ev-dense", dn);
+    // (lang-fix-p23b: class names are only written when they change - this runs 4 times a second, and every DOM change makes a
+    // translated page's Google Translate start its whole-page pass again)
+    setCls(B, "sl-ev-banner sl-ev-t-" + st.ev.theme + (st.open ? " sl-ev-is-open" : "") + heat(st.left) + (dn ? " sl-ev-dense" : ""));
+    if (W) setCls(W, "sl-ev-pubwrap sl-ev-t-" + st.ev.theme + (dn ? " sl-ev-dense" : ""));
     var key = st.ev.id + "|" + st.phase + "|" + st.kind + "|" + st.label + "|" + st.door + "|" + !!st.go + "|" + (st.greeting || "") + "|" + (st.open && PUB && !st.go ? comingText(st) : "");
     if (key !== lastKey) { var keep = B.querySelector(".sl-ev-burst"); B.innerHTML = bannerHtml(st); if (keep) B.appendChild(keep); lastKey = key; }
     else {
@@ -409,8 +415,8 @@
     }
     if (!W.isConnected || !aboveTabs(W, tabs)) tabs.parentNode.insertBefore(W, tabs);
     var min = false;
-    W.className = "sl-ev-pubwrap sl-ev-t-" + st.ev.theme;
-    B.hidden = false;
+    setCls(W, "sl-ev-pubwrap sl-ev-t-" + st.ev.theme + (W.classList.contains("sl-ev-dense") ? " sl-ev-dense" : ""));
+    if (B.hidden) B.hidden = false;
     xnav(st);
     if (!min) return false;
     var t = st.ev.short + " · " + (st.open && !st.go ? (st.now < EV.evMs(st.ev, "start") + DAY ? "coming today" : "coming soon") : compact(st.left));
