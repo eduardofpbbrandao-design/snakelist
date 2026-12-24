@@ -13,7 +13,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="apple-touch-icon" href="/app/apple-touch-icon-b.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>try{var t=localStorage.getItem('sl-theme');if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
+<script>try{var t=(function(){var o=localStorage.getItem('sl-open-theme');return o==='light'||o==='dark'?o:o==='device'?null:(localStorage.getItem('snakelist.theme')||localStorage.getItem('sl-theme'))})();if(t==='dark'||t==='light')document.documentElement.setAttribute('data-theme',t)}catch(e){}</script>
 <style>
 :root { --bg:#f1f7ee; --card:#fbfdf8; --text:#1d4a2c; --head:#1d6b33; --muted:#4c6f55; --line:#cfe1c7; --accent:#58b351; --accent-ink:#ffffff; --link:#2f7a37; --chip:#eef7ea; --chip-line:#c3dcb8; --field:#ffffff; --shadow:0 10px 30px rgba(23,48,31,.08); }
 @media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) { --bg:#10231a; --card:#173126; --text:#dcefd6; --head:#bfeab0; --muted:#a3c4a2; --line:#2c4a39; --accent:#58b351; --accent-ink:#0d1a12; --link:#9be07c; --chip:#1d3a2c; --chip-line:#335a45; --field:#122a1f; --shadow:0 10px 30px rgba(0,0,0,.35); } }
