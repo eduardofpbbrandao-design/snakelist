@@ -1480,3 +1480,11 @@ Cause found by the lead: Eduardo's 404 URL `species/jararaca-do-cerrado-paulensi
 | D23B-QUALITY | Keep improving navigation/layout/colours/type/icons/buttons/popups/panels/animation/mobile/tablet/loading/accessibility/errors; preserve good designs; no neon; same SnakeList brand | ONGOING | |
 | D23B-TESTS | Regression tests: language, panels, search+filters, routing, map, photos (as listed in the brief) | IN PROGRESS (all helpers) | |
 | D23B-VERIFY | Real browser scenario (Portuguese -> species page -> refresh -> still Portuguese -> map -> back -> Viperidae + Bothrops -> photo -> See More Info -> home -> Christmas panels prompt -> country panel placed) on desktop + mobile; screenshots of everything in section 17; deploy + verify live; report unfinished parts honestly | MOSTLY DONE - LIVE (v7.18) | LIVE v7.18 scenario desktop 1366 + Pixel 7 (scen718.js/scen718b.js): pt pick -> species (correct page) -> refresh pt -> map Latest -> back -> Viper+Bothrops 69 -> photo -> See more info -> back keeps search/filters -> panels -> country line; 0 page errors. Remaining: English leftovers + Custom/By overlap. Evidence docs/evidence/v718-live/ |
+
+### 24 Dec requests (Eduardo, verbatim: "Make snakelist use AI in the camera tab to identify snakes. In snakelist buttons should never go in top of eachother." / "Also: snakes pages of states countries whatver should always have a photo of the place. Do not forget anything im telling you")
+
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| D24-CAMAI | Camera tab uses AI to identify snakes (photo -> species, honest confidence, retry) | IN PROGRESS | Found: the camera tab already loads an on-device model (data/camid2, TensorFlow.js, 3,007 species). Helper measuring real accuracy on licensed photos and improving it. |
+| D24-NOOVERLAP | Buttons never on top of each other, anywhere, any screen size or language | IN PROGRESS | Helper: site-wide automated overlap audit + fixes |
+| D24-PLACEPHOTO | Every place page (country / state / region) always has a photo of that place (correct place, properly licensed, credited) | IN PROGRESS | 2,348 place pages in sitemap-places.xml; helper sourcing licensed photos |
