@@ -778,11 +778,27 @@ def city_page(city, r, L, P, ctx):
                        site_head=B.site_header("../../", "species"), site_foot=B.site_footer("../../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it."), author=B.AUTHOR)
 
 
-# ---- (p24) a real photo of the place at the top of every country, region and city page ------------------
+# ---- (p24/p25) a real photo of the place at the top of every country, region and city page -------------
 # data/place-photos.json (tools/place_photos.py): Wikidata's own image of the place, on Wikimedia Commons, freely
 # licensed (public domain, CC0, CC BY, CC BY-SA), with its author, licence and source for the credit line. A place
 # with no suitable photo of its own shows the photo of the place it is in, labelled so ("Photo: Portugal").
+# (p25) The photo is hot-linked from Wikimedia's own thumbnail CDN (upload.wikimedia.org), not stored in this repository:
+# self-hosting even one optimised size of the 2,299 photos would add well over 60 MB (docs/quality/place-photos-plan-p25.md).
+# Only Wikimedia's standard thumbnail widths (500/960/1280) are requested (https://w.wiki/GHai; other widths are refused). The box has a
+# fixed 5:2 shape (width/height + CSS aspect-ratio), so nothing moves when it loads; if Wikimedia cannot be reached the
+# figure is removed (onerror) and the page looks as it did before.
 PLACE_PHOTOS = [None]
+PL_STEPS = (500, 960, 1280)  # 1920 left out: a 2x desktop gets 1280 (a banner photo; saves ~half the bytes)
+
+
+def pl_thumb(e, w):
+    if w >= e["ow"]: return e["src"]
+    if e.get("thumb"):  # the URL the Commons API gave for 960 px (long file names end in "960px-thumbnail.jpg")
+        base, last = e["thumb"].rsplit("/", 1)
+        return base + "/" + last.replace("960px-", "%dpx-" % w, 1)
+    a, b, name = e["src"].split("/")[-3:]
+    # the thumbnail host the Commons API itself returns for iiurlwidth (thumbinfo "thumburl")
+    return "https://thumb.wikimedia.org/wikipedia/commons/thumb/%s/%s/%s/%dpx-%s" % (a, b, name, w, name)
 
 
 def place_hero(kind, slug, where, rel="../../"):
@@ -790,10 +806,7 @@ def place_hero(kind, slug, where, rel="../../"):
         p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "place-photos.json")
         PLACE_PHOTOS[0] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
     e = PLACE_PHOTOS[0].get("%s/%s" % (kind, slug))
-    here = os.path.dirname(os.path.abspath(__file__))
-    # only once the photo files are in species-photos/place (tools/place_photos.py images): never a broken image
-    if not e or not all(os.path.exists(os.path.join(here, "species-photos", e["file"] + x)) for x in (".webp", "-m.webp")): return ""
-    src = rel + "species-photos/" + e["file"]
+    if not e or not e.get("src"): return ""
     if e["own"] and e.get("shows"):  # a park, mountain or the capital of the place
         alt = "A view of %s (photo from Wikimedia Commons)" % e["shows"]
         label = "Photo: %s" % e["shows"]
@@ -804,10 +817,12 @@ def place_hero(kind, slug, where, rel="../../"):
         alt = "A view of %s (photo from Wikimedia Commons; no photo of %s itself was found)" % (e.get("shows") or e["of"], where.split(",")[0])
         label = "Photo: %s" % (e.get("shows") or e["of"])
     lic = ('<a href="%s" rel="license noopener" target="_blank">%s</a>' % (esc(e["licence_url"]), esc(e["licence"]))) if e.get("licence_url") else esc(e["licence"])
-    return ('<figure class="pl-hero%s"><picture><source media="(max-width:700px)" srcset="%s-m.webp" width="640" height="256">'
-            '<img src="%s.webp" width="%d" height="%d" alt="%s" decoding="async" fetchpriority="high"></picture>'
+    steps = [w for w in PL_STEPS if w < e["ow"]] or [e["ow"]]
+    srcset = ", ".join("%s %dw" % (esc(pl_thumb(e, w)), w) for w in steps)
+    return ('<figure class="pl-hero%s"><img src="%s" srcset="%s" sizes="(max-width:1120px) calc(100vw - 32px), 1088px" width="1200" height="480" '
+            'alt="%s" loading="lazy" decoding="async" onerror="var f=this.closest(\'.pl-hero\');if(f)f.remove()">'
             '<figcaption><span class="pl-what">%s</span> &middot; %s &middot; %s &middot; <a href="%s" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>\n') % (
-        "" if e["own"] else " pl-fb", src, src, e["w"], e["h"], esc(alt), esc(label), esc(e["author"]), lic, esc(e["source"]))
+        "" if e["own"] else " pl-fb", esc(pl_thumb(e, 960 if e["ow"] > 960 else e["ow"])), srcset, esc(alt), esc(label), esc(e["author"]), lic, esc(e["source"]))
 
 
 def og_img(L):
@@ -878,7 +893,8 @@ PAGE = """<!doctype html>
 """
 
 REGION_CSS = """.pl-hero{margin:0 0 12px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
-.pl-hero picture,.pl-hero img{display:block;width:100%}.pl-hero img{height:auto;aspect-ratio:5/2;max-height:340px;object-fit:cover}
+.pl-hero img{display:block;width:100%;height:auto;aspect-ratio:5/2;max-height:340px;object-fit:cover;background:linear-gradient(135deg,var(--tag,#e7eee3),var(--card))}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .pl-hero img{filter:brightness(.9)}}html:is([data-sl-theme=dark],[data-theme=dark]) .pl-hero img{filter:brightness(.9)}
 .pl-hero figcaption{padding:6px 12px 7px;font-size:12.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
 .pl-hero figcaption a{color:inherit}.pl-what{font-weight:600;color:var(--text)}
 .rg-sub{margin:4px 0 0;color:var(--muted);font-size:15px}

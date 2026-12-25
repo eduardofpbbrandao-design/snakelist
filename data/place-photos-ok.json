@@ -1,0 +1,137 @@
+{
+ "note": "(p25) Files that failed an automatic check (tools/place_photos.py suspect) but were confirmed by reading their Commons title/categories or by looking at them; they are used.",
+ "files": {
+  "Wien - Wienerberg City (a).JPG": {
+   "page": "city/at-favoriten",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Wienerberg City is in Favoriten (Vienna 10th district)"
+  },
+  "Lenkoran center.jpg": {
+   "page": "city/az-lankaran",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: category \"Views of Lənkəran\""
+  },
+  "Tongi Railway Station, Bangladesh.JPG": {
+   "page": "city/bd-tungi",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Tongi Junction railway station"
+  },
+  "City of Antwerp.jpg": {
+   "page": "city/be-antwerpen",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: categories \"Views of Antwerp\", Antwerp cathedral"
+  },
+  "Sultan Omar Ali Saifuddin Mosque 02.jpg": {
+   "page": "city/bn-bandar-seri-begawan",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Omar Ali Saifuddien Mosque, in Bandar Seri Begawan"
+  },
+  "Igreja Nossa Senhora dos Prazeres.jpg": {
+   "page": "city/br-jaboatao",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: church on Montes Guararapes, Jaboatao dos Guararapes"
+  },
+  "五华区与盘龙区天际线 - 航拍 - 2025-05-16 03.jpg": {
+   "page": "city/cn-kunming",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: skyline of Wuhua and Panlong districts of Kunming"
+  },
+  "20200127 泰安山脚下.jpg": {
+   "page": "city/cn-tai-an",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: category Tai'an"
+  },
+  "西安钟楼2020 (1).jpg": {
+   "page": "city/cn-xi-an",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Xi'an Bell Tower"
+  },
+  "Nuremberg, view from Sinwell Tower 2012.06.16 - panoramio.jpg": {
+   "page": "city/de-nurnberg",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Views of Nuremberg"
+  },
+  "Qena 3269.jpg": {
+   "page": "city/eg-qina",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: category Qena"
+  },
+  "Torres Europa - 20240511 205259.jpg": {
+   "page": "city/es-l-hospitalet-de-llobregat",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Torres Europa, Plaza Europa, L'Hospitalet"
+  },
+  "Plaza Virgen de los Reyes, Seville, Spain - Sep 2009.jpg": {
+   "page": "city/es-sevilla",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Plaza Virgen de los Reyes, Seville"
+  },
+  "Vue sur la ville depuis la Tour du Miguelete (8277318710).jpg": {
+   "page": "city/es-valencia",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Views from the Micalet (Valencia Cathedral tower)"
+  },
+  "PikiWiki Israel 68164 port of jaffa.jpg": {
+   "page": "city/il-tel-aviv",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Port of Jaffa (Tel Aviv-Yafo)"
+  },
+  "San Giovanni in Laterano 2021.jpg": {
+   "page": "city/it-rome",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Archbasilica of St John Lateran, Rome"
+  },
+  "Daisenryo Kofun zenkei-2.jpg": {
+   "page": "city/jp-sakai",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Daisenryo Kofun, in Sakai"
+  },
+  "Gimhae west.jpg": {
+   "page": "city/kr-kimhae",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: category Gimhae"
+  },
+  "13 Вид на Алма-Ату с горы Кок Тюбе.jpg": {
+   "page": "city/kz-almaty",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: view of Alma-Ata from Kok Tobe"
+  },
+  "Панорама города Усть-Каменогорск.jpg": {
+   "page": "city/kz-ust-kamenogorsk",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: panorama of Ust-Kamenogorsk (title in Russian)"
+  },
+  "Tour de Hassan (6145492518).jpg": {
+   "page": "city/ma-rabat",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Hassan Tower, Rabat"
+  },
+  "20200206 133639 Downtown Mawlamyaing anagoria.jpg": {
+   "page": "city/mm-mawlamyine",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Downtown Mawlamyaing"
+  },
+  "Naypyidaw -- Water Fountain Garden.JPG": {
+   "page": "city/mm-nay-pyi-taw",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Naypyidaw Water Fountain Garden"
+  },
+  "UB downtown.jpg": {
+   "page": "city/mn-ulan-bator",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: category Ulaanbaatar"
+  },
+  "Ulica Wołoska w Warszawie 2019.jpg": {
+   "page": "city/pl-mokotow",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Woloska Street, in Mokotow (Warsaw)"
+  },
+  "BucharestBRDTower.jpg": {
+   "page": "city/ro-sector-1",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: BRD Tower, Piata Victoriei (Sector 1, Bucharest)"
+  },
+  "Beogradska nadbiskupija.jpg": {
+   "page": "city/rs-belgrade",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Archdiocese building, Belgrade"
+  },
+  "Madeena masjid nabavi 12122008230.jpg": {
+   "page": "city/sa-medina",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Prophet's Mosque, Medina"
+  },
+  "Kaleiçi görünümü.JPG": {
+   "page": "city/tr-muratpasa",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Old Town (Kaleici) of Antalya, in Muratpasa"
+  },
+  "Lenina 59.jpg": {
+   "page": "city/ua-makiyivka",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: 59 Lenina Street, Makiivka"
+  },
+  "Будинок штабу флоту 1796 року 4.jpg": {
+   "page": "city/ua-mykolayiv",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Views of Mykolaiv"
+  },
+  "Над проспектом Металургів.jpg": {
+   "page": "city/ua-zaporizhia",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Metalurhiv Avenue, Zaporizhzhia"
+  },
+  "Tháp Rùa - NKS.jpg": {
+   "page": "city/vn-hanoi",
+   "why": "name check failed only on spelling or landmark name; categories place it in the city: Turtle Tower, Hoan Kiem Lake, Hanoi"
+  }
+ }
+}

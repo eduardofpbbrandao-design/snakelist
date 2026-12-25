@@ -1,0 +1,465 @@
+{
+"note": "Files left out automatically as uncertain (tools/place_photos.py suspect); listing one in data/place-photos-ok.json after looking at it brings it back.",
+"skipped": {
+"a sign may be the subject": [
+[
+"country/kosovo",
+"Gebäude der UNMIK NEW BORN SIGN PRISTINA KOSOVO Giv Owned Image 23 August 2008.jpg"
+],
+[
+"country/uzbekistan",
+"Zaamin National Park Entrance, Uzbekistan.jpg"
+],
+[
+"region/gd-saint-patrick",
+"\"Welcome to Sauteurs\" sign.jpg"
+],
+[
+"region/us-minnesota",
+"Minnesota Welcomes You sign.jpg"
+]
+],
+"an animal may be the subject": [
+[
+"country/burkina-faso",
+"Troupeau d'éléphants.jpg"
+],
+[
+"country/burundi",
+"Rusizi NP hippopotamus.jpg"
+],
+[
+"country/chad",
+"Tragelaphus strepsiceros cottoni, Reserve de Faune de Siniaka Minia, Chad.jpg"
+],
+[
+"country/mongolia",
+"Parc Hustai - cavall de Przewalski.jpg"
+],
+[
+"region/bw-kgalagadi",
+"Giraffes (Giraffa camelopardalis) (6516556673).jpg"
+],
+[
+"region/dz-illizi",
+"Elephant, Illizi, Algeria.jpg"
+],
+[
+"region/gm-north-bank",
+"Yellow-billed stork.jpg"
+],
+[
+"region/il-southern",
+"Goats in Southern Israel.jpg"
+],
+[
+"region/kg-issyk-kul",
+"Bringing the sheep home, on the southern shore of Issyk-Kul (3968109583).jpg"
+],
+[
+"region/ng-bauchi-state",
+"Water buck (Kobus ellipsiprymnus) -Yankari game reserve, Bauchi State (1).jpg"
+],
+[
+"region/ss-central-equatoria",
+"Sudan Juba cattle on street.jpg"
+],
+[
+"region/tz-kilimanjaro",
+"Elephant and Kilimanjaro.jpg"
+]
+],
+"an animal or plant may be the subject": [
+[
+"country/chad",
+"Antilope Bubale.jpg"
+],
+[
+"region/ir-ilam",
+"Ilam Province of Persia 2014.JPG"
+],
+[
+"region/jp-mie-prefecture",
+"140405 Tsu Castle Tsu MIe pref Japan01s.jpg"
+],
+[
+"region/mx-baja-california",
+"Baja California Desert.jpg"
+],
+[
+"region/mx-zacatecas",
+"Yucca decipiens 3.jpg"
+],
+[
+"region/ug-eastern",
+"Irimbi Hill 02.jpg"
+],
+[
+"region/uz-surxondaryo",
+"Boysun Surkhandarya.JPG"
+]
+],
+"people or an event may be the main subject": [
+[
+"city/bd-sylhet",
+"Kanaighat Vegetable Market.jpg"
+],
+[
+"city/cm-yaounde",
+"Yaoundé view from central market (2014).JPG"
+],
+[
+"city/gm-serekunda",
+"Serrakunda-mercat.jpg"
+],
+[
+"city/ht-port-au-prince",
+"US Navy 100221-N-5787K-002 An aerial view of the logistical area near the port in Port-au-Prince (cropped).jpg"
+],
+[
+"city/il-petah-tiqwa",
+"Market Towers Petah Tikva 01.jpg"
+],
+[
+"city/in-nagpur",
+"Sitabuldi Market.JPG"
+],
+[
+"city/ir-khorramabad",
+"Khorramabad2014.jpg"
+],
+[
+"city/ir-zahedan",
+"22 Bahman rally in Zahedan (13961122000703636539522749653719 54271).jpg"
+],
+[
+"city/mz-beira",
+"Beira center 2000.jpg"
+],
+[
+"city/pl-katowice",
+"Katowice Rynek.jpg"
+],
+[
+"city/pl-poznan",
+"Stare Miasto w Poznaniu.jpg"
+],
+[
+"city/pl-warsaw",
+"Castle Square (22346p).jpg"
+],
+[
+"city/sd-omdurman",
+"Omdurman Market.JPG"
+],
+[
+"city/tr-karabaglar",
+"Izmir atatürk eğitim ve araştırma hastanesi - panoramio.jpg"
+],
+[
+"country/comoros",
+"Fish Harvest.jpg"
+],
+[
+"country/gaza-strip",
+"Forced Displacement of Gaza Strip Residents During the Gaza-Israel War 23-25.jpg"
+],
+[
+"country/gaza-strip",
+"Forced Displacement of Gaza Strip Residents During the Gaza-Israel War 23-25.jpg"
+],
+[
+"country/gaza-strip",
+"Forced Displacement of Gaza Strip Residents During the Gaza-Israel War 23-25.jpg"
+],
+[
+"country/gaza-strip",
+"Forced Displacement of Gaza Strip Residents During the Gaza-Israel War 23-25.jpg"
+],
+[
+"country/gaza-strip",
+"Forced Displacement of Gaza Strip Residents During the Gaza-Israel War 23-25.jpg"
+],
+[
+"country/kuwait",
+"US Navy 021231-A-3447F-001 Seabees make their way up Mutla Ridge during a 7-mile march on New Year's Eve, 2002.jpg"
+],
+[
+"country/kuwait",
+"US Navy 021231-A-3447F-001 Seabees make their way up Mutla Ridge during a 7-mile march on New Year's Eve, 2002.jpg"
+],
+[
+"country/peru",
+"Cuarentena Lima (19 de marzo 2).jpg"
+],
+[
+"country/philippines",
+"Manila Bay, Roxas Boulevard buildings with navy fleet (Ermita and Malate, Manila)(2017-12-31).jpg"
+],
+[
+"country/poland",
+"Warsaw Old Town Market Square 10.JPG"
+],
+[
+"region/bj-atlantique",
+"Africa Endeavor is empowering African Partner nations to enhance their C4 (command, control, communications and computer systems) and cyber defense capabilities in Cotonou, Benin in July 2025 - 94.jpg"
+],
+[
+"region/bo-oruro",
+"Carnavales Oruro dia II (68).JPG"
+],
+[
+"region/cf-haute-kotto-prefecture",
+"Refugees camp in PK3, Bria, Central African Republic, 12 June 2018.jpg"
+],
+[
+"region/cf-mbomou-prefecture",
+"Mercado Central Bangassou.JPG"
+],
+[
+"region/do-independencia",
+"Enriquillo-IMG184.JPG"
+],
+[
+"region/es-gipuzkoa",
+"Algorri punta.jpg"
+],
+[
+"region/gt-quetzaltenango",
+"Xela to Lake Atitlan Trek (Guatemala, February 2020) - 8 (49991937477).jpg"
+],
+[
+"region/gw-tombali",
+"Catió market.jpg"
+],
+[
+"region/iq-basra",
+"Courthouse in Iraq.jpg"
+],
+[
+"region/ir-sistan-and-baluchestan",
+"Darak Beach 1.jpg"
+],
+[
+"region/lr-gbarpolu",
+"By chance, FEST engineer ‘comes across’ cousin in Liberia (15766600347).jpg"
+],
+[
+"region/na-oshana",
+"Oshakati street market.JPG"
+],
+[
+"region/pl-greater-poland-voivodeship",
+"Stare Miasto w Poznaniu.jpg"
+],
+[
+"region/pw-ngatpang",
+"Radio tower of Japanese army - panoramio.jpg"
+],
+[
+"region/se-stockholm",
+"Vaxholmsleden February 2013 02 (crop).jpg"
+],
+[
+"region/td-salamat",
+"Marche du dimanche à AM-TIMAN.jpg"
+],
+[
+"region/th-kalasin",
+"Food Vendor Motorbike with Sidecar - Temple on the Mountain Kalasin Thailand.jpg"
+],
+[
+"region/th-phra-nakhon-si-ayutthaya",
+"Mercado flotante, Ayutthaya, Tailandia, 2013-08-23, DD 03.jpg"
+],
+[
+"region/tl-baucau",
+"Mercado Baucau 2014.jpg"
+],
+[
+"region/ve-aragua",
+"Cuartel Mariano Montilla.jpg"
+],
+[
+"region/vn-ak-lak",
+"Buôn Ma Thuột city square.jpg"
+],
+[
+"region/vn-khanh-hoa",
+"Ninh Hòa salt production - alt.JPG"
+]
+],
+"photo from space, not a view of the place": [
+[
+"country/dominica",
+"Dominica from ISS.jpg"
+],
+[
+"country/french-guiana",
+"ISS009-E-21542 - View of French Guiana.jpg"
+],
+[
+"country/gambia",
+"ISS023-E-38961 - View of The Gambia.jpg"
+],
+[
+"country/gambia",
+"ISS023-E-38961 - View of The Gambia.jpg"
+],
+[
+"country/haiti",
+"ISS020-E-43300 - View of Haiti.jpg"
+],
+[
+"country/sao-tome-and-principe",
+"Otok sv. Tome -E-8383.JPG"
+],
+[
+"country/sao-tome-and-principe",
+"Otok sv. Tome -E-8383.JPG"
+],
+[
+"region/au-new-south-wales",
+"ISS037-E-21113 - View of New South Wales.jpg"
+],
+[
+"region/au-victoria",
+"ISS012-E-13309 - View of Victoria, Australia.jpg"
+],
+[
+"region/bd-chattogram",
+"ISS052-E-573 - View of Bangladesh.jpg"
+],
+[
+"region/bd-khulna",
+"ISS012-E-20600 - View of Bangladesh.jpg"
+],
+[
+"region/bd-rajshahi",
+"ISS016-E-35045 - View of Bangladesh.jpg"
+],
+[
+"region/bd-rangpur",
+"ISS022-E-89326 - View of Bangladesh.jpg"
+],
+[
+"region/bs-cat-island",
+"Cat Island, Bahamas.JPG"
+],
+[
+"region/cl-santiago",
+"ISS038-E-8226 - View of Chile.jpg"
+],
+[
+"region/cn-shaanxi",
+"ISS016-E-9096 - View of China.jpg"
+],
+[
+"region/in-assam",
+"ISS052-E-609 - View of India.jpg"
+],
+[
+"region/in-bihar",
+"ISS012-E-21740 - View of India.jpg"
+],
+[
+"region/in-haryana",
+"ISS009-E-11292 - View of India.jpg"
+],
+[
+"region/in-jharkhand",
+"ISS012-E-10332 - View of India.jpg"
+],
+[
+"region/in-punjab",
+"ISS030-E-16834 - View of India.jpg"
+],
+[
+"region/kr-gyeonggi",
+"ISS039-E-18134 - View of South Korea.jpg"
+],
+[
+"region/mx-veracruz",
+"ISS030-E-7742 - View of Mexico.jpg"
+],
+[
+"region/ne-agadez",
+"ISS023-E-5085 - View of Niger.jpg"
+],
+[
+"region/pe-lima",
+"ISS023-E-27953 - View of Peru.jpg"
+],
+[
+"region/pk-balochistan",
+"ISS006-E-16682 - View of Pakistan.jpg"
+],
+[
+"region/pk-punjab",
+"ISS006-E-12100 - View of Pakistan.jpg"
+],
+[
+"region/sa-al-jowf",
+"ISS-64 Sakakah oasis city, Saudi Arabia.jpg"
+]
+],
+"the file does not name the city (title, categories, description)": [
+[
+"city/bd-dinajpur",
+"কান্তনগর মন্দির.jpg"
+],
+[
+"city/br-osasco",
+"Alphaville Barueri SP.jpg"
+],
+[
+"city/co-bucaramanga",
+"Floridablanca, Sder-Colombia enr 2022.jpg"
+],
+[
+"city/es-bilbao",
+"Serantes tontorra 2.jpg"
+],
+[
+"city/gb-preston",
+"Beacon Fell 235-35.jpg"
+],
+[
+"city/id-tangerang",
+"CBD Alam Sutera.jpg"
+],
+[
+"city/ma-marrakesh",
+"Djemaa el Fna, evening.JPG"
+],
+[
+"city/ma-meknes",
+"Moulay Idriss 2.jpg"
+],
+[
+"city/ro-sector-2",
+"PiataRosettimare.JPG"
+],
+[
+"city/ro-sector-3",
+"Liscani Street 3.jpg"
+],
+[
+"city/ro-sector-4",
+"Parcul Tineretului1.JPG"
+],
+[
+"city/sa-al-mubarraz",
+"Qasr Meherus.jpg"
+],
+[
+"city/th-chon-buri",
+"Town of Amphoe Ko Sichang.jpg"
+],
+[
+"city/tr-cankaya",
+"Ankara (16290014657).jpg"
+]
+]
+}
+}
