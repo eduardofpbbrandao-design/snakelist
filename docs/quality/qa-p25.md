@@ -63,6 +63,6 @@ Checked and **fine** (no change needed): no sideways scrolling anywhere (app hom
 `tests/qa-p25.js` (A-J, see its header). It **fails on the live build** and **passes on this branch**:
 
 - Live (https://snakelist.com, v7.19): A 1 fail (words over the photos), B 6 fails (de/fr/ar labels cut 7-46 px), C 1 fail ("Liste de contrôle" 88 px in 66), D 1 fail, E 13 fails (figure -24..414 of 390, buttons 80 px high, "Compare" 8 px outside its button), F 9 fails (strip #173D2C / #1F5A3A whatever the theme).
-- This branch: see the run log in the checklist row D25-QA-TEST.
+- This branch: 129 passed, 0 failed (A-I 99, J 30).
 
-Re-run suites (this branch): see `SNAKELIST_IMPROVEMENT_MASTER_CHECKLIST.md` row D25-QA-TEST for the numbers.
+Re-run suites (this branch, local server): no-overlap-p24 300/0 (5 sizes; the old 844x390 'Compare' failure gone), buttons-p18 264/0, mobile-p18 221/0 (re-run; first run 2 timing failures under load), home-p23 94/0, shell-v698 173/0, neon-p23 63/0, logo-theme-p24 1762/0, ui-approved-p25 165/0, gallery-p24 76/0, quiz-p17 130/0, about-snakes 90/0, seo-p19 53/0, lang-fix-p23b 47/0, lang-cards-p23c 20/0, lang-p23 43/10 (D1/D2 updated for QA-02; the 10 = A4/C need clean URLs + the 404 fallback the local server lacks), install-v705 61/8 (same 8 on the base page: pre-existing).
