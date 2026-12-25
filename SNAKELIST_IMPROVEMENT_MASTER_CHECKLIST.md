@@ -1,5 +1,7 @@
 # SnakeList — Improvement Master Checklist
 
+> **The master A-U checklist (honest statuses, priorities, progress summary, Top 10 unresolved) lives in `SNAKELIST_MASTER_CHECKLIST.md`** (generated from `data/master-checklist.json` by `python3 tools/build_master_checklist.py`). This file keeps the full request history and its row ids; both are kept up to date.
+
 **The one list of everything Eduardo asked for. Every session reads it first and keeps it up to date.**
 (Replaces `docs/CHECKLIST.md`. Older history: `docs/REQUESTS.md`.)
 
@@ -1502,5 +1504,5 @@ Cause found by the lead: Eduardo's 404 URL `species/jararaca-do-cerrado-paulensi
 | D24-PHOTOS | Massive photo search for species without photos; replace poor photos; coverage report with exact names | NOT STARTED | Brief 05. Queued after the gallery helper (same photo data). |
 | D24-LIGHTS | Professional Christmas lights everywhere (opening trees, Cabin, garlands, windows) with before/after | NOT STARTED | Brief 06. Queued. |
 | D24-SEOPAGES | Dedicated pages: filter categories, families, genera, regions, recently described, guides, breadcrumbs, sitemap index | NOT STARTED | Brief 07. Queued with D24-SEO. |
-| D24-MASTER | Master checklist Parts A-U with honest statuses, priorities, evidence, progress summary, Top 10 unresolved | IN PROGRESS | Brief 08. Helper reconciling every earlier request with code + live site. |
+| D24-MASTER | Master checklist Parts A-U with honest statuses, priorities, evidence, progress summary, Top 10 unresolved | IMPLEMENTED, NOT VERIFIED (checklist saved 25 Dec; Eduardo to review) | `SNAKELIST_MASTER_CHECKLIST.md` + `data/master-checklist.json` + `tools/build_master_checklist.py`: 248 items in Parts A-U (+ V accessibility, W testing) linked to the old row ids; 17 VERIFIED COMPLETE only where a live check (snakelist.com, 24-25 Dec) or tool run was done in this audit; 453 old rows that still read as not done listed in an appendix. New findings: 162 species titles without the scientific name (e.g. Bothrops pauloensis), 1,897 noindex species pages, sitemap lastmod stuck at 19 Dec, filter hover card covers the second filter row, Install mockup shows v7.04, live Community Sightings DO load real iNaturalist observations (so the D24-SIGHTINGS failure is on another screen). Brief 08. |
 | D24-SIGHTINGS | P0: Sightings must show real iNaturalist observations on the live site + feed, grid, accounts, map | IN PROGRESS | Brief 09. Helper diagnosing the real data pipeline first. |
