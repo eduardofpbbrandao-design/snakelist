@@ -1,4 +1,4 @@
-/* v7.06 pages2: Fraunces, self-hosted (SIL OFL 1.1, fonts/OFL.txt), with metric-matched fallbacks */
+/*sl-theme-css*//* v7.06 pages2: Fraunces, self-hosted (SIL OFL 1.1, fonts/OFL.txt), with metric-matched fallbacks */
 @font-face{font-family:Fraunces;font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 @font-face{font-family:Fraunces;font-style:normal;font-weight:500 700;font-display:swap;src:url(fonts/fraunces-latin-ext.woff2) format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+0304,U+0308,U+0329,U+1D00-1DBF,U+1E00-1E9F,U+1EF2-1EFF,U+2020,U+20A0-20AB,U+20AD-20C4,U+2113,U+2C60-2C7F,U+A720-A7FF}
 @font-face{font-family:Fraunces;font-style:italic;font-weight:400;font-display:optional;src:url(fonts/fraunces-italic-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
@@ -17,7 +17,7 @@
 .sp-mapbar{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px}.sp-mapbar .sp-legend{margin-right:auto}.sp-mapbar .sp-legend,.sp-mapbar .sp-all{margin-top:8px}
 .sp-states{margin-top:12px}.sp-n{color:var(--muted);font-size:.85em}.sp-shade{display:inline-flex;align-items:center;gap:6px}.sp-ramp{display:inline-block;width:46px!important;height:12px;border-radius:4px;background:linear-gradient(90deg,#b8e2aa,#1f5c28)}.sp-cities{margin-top:12px}.js .sp-cities:not(.sp-open){display:none}.sp-cities h3{font:700 16px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;margin:0 0 4px}.sp-cities .sp-where{margin:0}.sp-cities small{color:var(--muted)}
 .sp-map circle.ct{fill:#1b5e30;stroke:#fff;stroke-width:1.2px;vector-effect:non-scaling-stroke;cursor:pointer}.sp-map circle.ct.on{fill:#0f3d1e}.sp-map text.ctl{font-family:Inter,system-ui,sans-serif;font-weight:700;fill:#0f2a17;paint-order:stroke;stroke:#fff;stroke-linejoin:round;pointer-events:none}.sp-states h3{font:700 16px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;margin:0 0 4px}.sp-states .sp-where{margin:0;columns:1}
-.sp-az .v{font-size:11px;font-weight:700;color:#b5452a;margin-left:4px}@media (prefers-color-scheme:dark){.sp-az .v{color:#f0a04b}}
+.sp-az .v{font-size:11px;font-weight:700;color:#b5452a;margin-left:4px}@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sp-az .v{color:#f0a04b}}:where(:root[data-theme=dark]) .sp-az .v{color:#f0a04b}
 .sx-tools{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin:14px 0}.sx-box{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px}
 .sx-box label{display:block;font-weight:600;font-size:14px;margin:0 0 6px}.sx-box input{width:100%;min-width:0;font:inherit;padding:8px 12px;border-radius:10px;border:1px solid var(--line);background:var(--bg);color:var(--text)}
 .sx-row{display:flex;gap:8px}.sx-box button{font:600 14px Inter,system-ui,sans-serif;padding:8px 14px;border-radius:10px;border:0;background:var(--g);color:#102A20;cursor:pointer}.sx-box .sp-note{margin:6px 0 0;min-height:1em}
@@ -26,7 +26,7 @@
 .sx-searching #by-country,.sx-searching #by-family,.sx-searching .sx-chips{display:none}.sx-searching .sp-clip>.sp-x:not([hidden]){display:list-item}.sx-searching .sx-more{display:none!important}.sx-fam .sx-more{margin:2px 0 0}.sx-fam{scroll-margin-top:12px}.sx-fam h2 a{color:inherit}
 .sp-hubs{columns:3 200px;column-gap:24px;padding:0;list-style:none}.sp-hubs li{break-inside:avoid;margin:2px 0}
 :root{--bg:#f1f6ee;--card:#fbfdf9;--text:#1d6b33;--muted:#4b7a55;--line:#d5e4cf;--g:#58b351;--land:#d7dccb;--on:#58b351;--in:#e07a1f;--sea:#e3ecef;--tag:#e3f0dc;--tagline:#a9cf9c;--link:#2a7a2f;--link-hover:#24321f}
-@media (prefers-color-scheme:dark){:root{--bg:#22623f;--card:#256846;--text:#dff5d6;--muted:#bfe3c6;--line:#37855f;--g:#58b351;--land:#3a7c5a;--on:#58b351;--in:#f0a04b;--sea:#1b5034;--tag:#2c7a57;--tagline:#4a9a6c;--link:#dcf7d0;--link-hover:#9be07c}}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){--bg:#22623f;--card:#256846;--text:#dff5d6;--muted:#bfe3c6;--line:#37855f;--g:#58b351;--land:#3a7c5a;--on:#58b351;--in:#f0a04b;--sea:#1b5034;--tag:#2c7a57;--tagline:#4a9a6c;--link:#dcf7d0;--link-hover:#9be07c}}:root:where([data-theme=dark]){--bg:#22623f;--card:#256846;--text:#dff5d6;--muted:#bfe3c6;--line:#37855f;--g:#58b351;--land:#3a7c5a;--on:#58b351;--in:#f0a04b;--sea:#1b5034;--tag:#2c7a57;--tagline:#4a9a6c;--link:#dcf7d0;--link-hover:#9be07c}
 *{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
 a{color:var(--link)}a:where(:hover){color:var(--link-hover)}
 /* v5.78: nothing is ever underlined, on hover or not - a link changes colour instead (like About creator in the app);
@@ -42,7 +42,7 @@ a{color:var(--link)}a:where(:hover){color:var(--link-hover)}
 h1{font:700 clamp(30px,5vw,44px)/1.1 Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;margin:0}.sp-sci{font-style:italic;color:var(--muted);margin:4px 0 10px;font-size:18px}
 /* every page's main heading in the species pages' green, and the line under it in the lighter green */
 h1,.sp-title h1,.cy-head h1{color:#1f7a3a}.sp-title .sp-sci,.cy-htext .cy-lead,.cy-htext .rg-sub,h1+.sp-muted,h1+p{color:#2e7d4f}
-@media (prefers-color-scheme:dark){h1,.sp-title h1,.cy-head h1{color:#a8ef94}.sp-title .sp-sci,.cy-htext .cy-lead,.cy-htext .rg-sub,h1+.sp-muted,h1+p{color:#8fd98a}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) h1,:where(:root:not([data-theme=light])) .sp-title h1,:where(:root:not([data-theme=light])) .cy-head h1{color:#a8ef94}:where(:root:not([data-theme=light])) .sp-title .sp-sci,:where(:root:not([data-theme=light])) .cy-htext .cy-lead,:where(:root:not([data-theme=light])) .cy-htext .rg-sub,:where(:root:not([data-theme=light])) h1+.sp-muted,:where(:root:not([data-theme=light])) h1+p{color:#8fd98a}}:where(:root[data-theme=dark]) h1,:where(:root[data-theme=dark]) .sp-title h1,:where(:root[data-theme=dark]) .cy-head h1{color:#a8ef94}:where(:root[data-theme=dark]) .sp-title .sp-sci,:where(:root[data-theme=dark]) .cy-htext .cy-lead,:where(:root[data-theme=dark]) .cy-htext .rg-sub,:where(:root[data-theme=dark]) h1+.sp-muted,:where(:root[data-theme=dark]) h1+p{color:#8fd98a}
 .sp-badge{display:none}.sp-facts{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(140px,100%),1fr));gap:8px;margin:18px 0 12px}.sp-facts dd{overflow-wrap:anywhere}
 .sp-facts div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 12px}.sp-facts dt{font-size:11px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted)}.sp-facts dd{margin:0;font-weight:600}
 .sp-btn{display:inline-block;background:var(--g);color:#102A20;text-decoration:none;font-weight:600;padding:11px 18px;border-radius:12px}
@@ -69,7 +69,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:18px;p
 #sp-wiki p{margin:10px 0 0}#sp-wiki .src{font-size:12px;color:var(--muted)}.sp-foot{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 34px;border-top:1px solid var(--line)}
 .sl-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;max-width:1120px;margin:0 auto;padding:14px 16px}
 .sl-brand{display:inline-flex;align-items:center;gap:9px;font:700 24px/1 Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,'Times New Roman',serif;color:#58b351;text-decoration:none}
-.sl-brand img{width:32px;height:32px;border-radius:8px;display:block}
+
 .sl-top nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px}.sl-top nav a{color:var(--muted);text-decoration:none;padding:6px 0}
 .sl-top nav a:hover,.sl-top nav a[aria-current]{color:var(--link)}.sl-top nav a[aria-current]{font-weight:600}
 .sl-foot{margin-top:30px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:20px 16px 30px}
@@ -153,7 +153,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-person img{flex:none;width:64px;height:80px;object-fit:cover;border-radius:10px;background:var(--line)}.sp-person-t{min-width:0}.sp-person p{margin:0 0 2px}
 .sp-person-n{font-weight:700}.sp-person-d{font-size:14px}.sp-person-m{font-size:13.5px;color:var(--muted)}
 .sp-rel li{break-inside:avoid}
-@media (prefers-color-scheme:dark){.sp-fossil-flag,.sp-ext{background:#d8c3a5;color:#2b2016}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sp-fossil-flag,:where(:root:not([data-theme=light])) .sp-ext{background:#d8c3a5;color:#2b2016}}:where(:root[data-theme=dark]) .sp-fossil-flag,:where(:root[data-theme=dark]) .sp-ext{background:#d8c3a5;color:#2b2016}
 /* v4.81: the snake pills pop out a little under a real mouse, like the app's cards */
 @media (hover:hover) and (pointer:fine){.sp-tags a{transition:background .15s,border-color .15s,color .15s,transform .18s ease-out,box-shadow .18s ease-out}.sp-tags a:hover{transform:translateY(-1px) scale(1.04);box-shadow:0 4px 10px rgba(20,60,30,.16)}}
 @media (prefers-reduced-motion:reduce){.sp-tags a:hover{transform:none}}
@@ -170,8 +170,8 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-rl-tab{font:600 14.5px Inter,system-ui,sans-serif;padding:8px 14px;border:0;border-bottom:3px solid transparent;background:none;color:var(--muted);cursor:pointer;margin-bottom:-1px}
 .sp-rl-tab[aria-selected=true]{color:#1f7a3a;border-bottom-color:var(--g);background:var(--tag);border-radius:10px 10px 0 0}
 .sp-rl-tab:focus-visible{outline:3px solid var(--g);outline-offset:-3px;border-radius:10px 10px 0 0}
-@media (prefers-color-scheme:dark){.sp-rl-tab[aria-selected=true]{color:#a8ef94}}
-.sp-rl-sci{font:italic 400 16px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;color:#2e7d4f;white-space:nowrap}@media (prefers-color-scheme:dark){.sp-rl-sci{color:#8fd98a}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sp-rl-tab[aria-selected=true]{color:#a8ef94}}:where(:root[data-theme=dark]) .sp-rl-tab[aria-selected=true]{color:#a8ef94}
+.sp-rl-sci{font:italic 400 16px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;color:#2e7d4f;white-space:nowrap}@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sp-rl-sci{color:#8fd98a}}:where(:root[data-theme=dark]) .sp-rl-sci{color:#8fd98a}
 .sp-rl-st{margin:10px 0 10px;color:var(--muted);font-size:14.5px}
 .sp-rl-own{margin:0 0 4px}.sp-rl-own img{display:block;width:100%;max-width:540px;height:auto;aspect-ratio:3/2;object-fit:cover;border-radius:12px;background:var(--line)}.sp-rl-own figcaption{font-size:12.5px;color:var(--muted);margin-top:4px}.sp-rl-own figcaption a{color:inherit}
 .sp-rl-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(200px,100%),1fr));gap:10px}@media (max-width:560px){.sp-rl-grid{grid-template-columns:1fr 1fr;gap:8px}}
@@ -196,7 +196,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-rl-mb::after{content:"+";flex:none;width:28px;height:28px;border-radius:50%;border:1px solid var(--line);color:#1f7a3a;font:600 19px/26px Inter,system-ui,sans-serif;text-align:center}
 .sp-rl-mb[aria-expanded=true]::after{content:"\2212";background:var(--tag);border-color:var(--tagline)}.sp-rl-mb:hover::after{border-color:var(--g)}.sp-rl-mb:focus-visible{outline:3px solid var(--g);outline-offset:2px;border-radius:8px}
 .sp-rl-mbody{padding:0 2px 14px;font-size:15.5px;line-height:1.6;max-width:72ch}.sp-rl-mbody p{margin:0 0 9px}.sp-rl-mbody .sp-rl-src{margin-top:4px}
-@media (prefers-color-scheme:dark){.sp-rl-fun b,.sp-rl-rec li b,.sp-rl-mbody b,.sp-rl-rec h3,.sp-rl-mb::after{color:#a8ef94}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sp-rl-fun b,:where(:root:not([data-theme=light])) .sp-rl-rec li b,:where(:root:not([data-theme=light])) .sp-rl-mbody b,:where(:root:not([data-theme=light])) .sp-rl-rec h3,:where(:root:not([data-theme=light])) .sp-rl-mb::after{color:#a8ef94}}:where(:root[data-theme=dark]) .sp-rl-fun b,:where(:root[data-theme=dark]) .sp-rl-rec li b,:where(:root[data-theme=dark]) .sp-rl-mbody b,:where(:root[data-theme=dark]) .sp-rl-rec h3,:where(:root[data-theme=dark]) .sp-rl-mb::after{color:#a8ef94}
 .sp-rl-fullrow{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:22px 0 0}.sp-rl-fullrow .sp-note{margin:0}
 .sp-rl-full{border:0;font:600 15px Inter,system-ui,sans-serif;cursor:pointer}
 @media (max-width:720px){.sp-rl-top{grid-template-columns:minmax(0,1fr);grid-template-areas:'ph' 'sum' 'rec';grid-template-rows:auto;gap:12px 0}.sp-rl-rec{margin-top:12px}.sp-rl-own img{aspect-ratio:16/9;max-height:24vh;max-width:none}.sp-rl-desc{font-size:15.5px;margin-bottom:10px}}
@@ -240,7 +240,7 @@ dialog.sp-rl{overscroll-behavior:contain}
 
 /* v4.80: the scientific name and the text about the snake in green, like the name */
 .sp-sci{color:#2e7d4f}.sp-intro,.sp-intro2,#sp-wiki p:not(.src){color:var(--text)}
-@media (prefers-color-scheme:dark){.sp-sci{color:#8fd98a}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sp-sci{color:#8fd98a}}:where(:root[data-theme=dark]) .sp-sci{color:#8fd98a}
 /* v4.80: fold-out parts (Source, References, States...) open with a See more button, not a triangle */
 details>summary{list-style:none;display:inline-flex;align-items:center;gap:8px;flex-wrap:wrap}
 details>summary::-webkit-details-marker{display:none}
@@ -248,13 +248,13 @@ details>summary::marker{content:""}
 details>summary::after{content:"See more";display:inline-block;padding:3px 12px;border:1px solid var(--line,#cfd8cf);border-radius:999px;font:600 13px/1.4 Inter,system-ui,sans-serif;color:var(--g,#2e7d4f);background:transparent}
 details[open]>summary::after{content:"See less"}
 details>summary:hover::after{border-color:var(--g,#2e7d4f)}
-.sp-rl-hd h2,.sp-rl-hd h2 .sp-rl-nm{color:#1f7a3a}@media (prefers-color-scheme:dark){.sp-rl-hd h2,.sp-rl-hd h2 .sp-rl-nm{color:#a8ef94}}
+.sp-rl-hd h2,.sp-rl-hd h2 .sp-rl-nm{color:#1f7a3a}@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sp-rl-hd h2,:where(:root:not([data-theme=light])) .sp-rl-hd h2 .sp-rl-nm{color:#a8ef94}}:where(:root[data-theme=dark]) .sp-rl-hd h2,:where(:root[data-theme=dark]) .sp-rl-hd h2 .sp-rl-nm{color:#a8ef94}
 
 :where(p,li,dd,td,th,nav,small,figcaption,h2,h3,.sl-flinks,.sp-crumbs,.cy-crumbs) a:not([class]):not(.sp-tags *):not(.sp-pills *):not(.sx-chips *):hover{color:var(--link-hover)}
 html.sl-pv-design .sp-cities h3{font:700 16px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;margin:0 0 4px}
 html.sl-pv-design .sp-states h3{font:700 16px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;margin:0 0 4px}
 html.sl-pv-design{--bg:#f1f6ee;--card:#fbfdf9;--text:#1d6b33;--muted:#3e6b48;--line:#d5e4cf;--g:#58b351;--land:#d7dccb;--on:#58b351;--in:#e07a1f;--sea:#e3ecef;--tag:#e3f0dc;--tagline:#a9cf9c;--link:#2a7a2f;--link-hover:#24321f}
-@media (prefers-color-scheme:dark){html.sl-pv-design{--bg:#123526;--card:#1a4d37;--text:#dff5d6;--muted:#c6dfcf;--line:#2f6d50;--g:#58b351;--land:#3a7c5a;--on:#58b351;--in:#f0a04b;--sea:#1b5034;--tag:#215c42;--tagline:#4a9a6c;--link:#dcf7d0;--link-hover:#9be07c}}
+@media (prefers-color-scheme:dark){html:where(:not([data-theme=light])).sl-pv-design{--bg:#123526;--card:#1a4d37;--text:#dff5d6;--muted:#c6dfcf;--line:#2f6d50;--g:#58b351;--land:#3a7c5a;--on:#58b351;--in:#f0a04b;--sea:#1b5034;--tag:#215c42;--tagline:#4a9a6c;--link:#dcf7d0;--link-hover:#9be07c}}html:where([data-theme=dark]).sl-pv-design{--bg:#123526;--card:#1a4d37;--text:#dff5d6;--muted:#c6dfcf;--line:#2f6d50;--g:#58b351;--land:#3a7c5a;--on:#58b351;--in:#f0a04b;--sea:#1b5034;--tag:#215c42;--tagline:#4a9a6c;--link:#dcf7d0;--link-hover:#9be07c}
 html.sl-pv-design .sp-logo{font:700 26px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;color:var(--g);text-decoration:none}
 html.sl-pv-design h1{font:700 clamp(30px,5vw,44px)/1.1 Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;margin:0}
 html.sl-pv-design h2{font:700 22px Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif;margin:0 0 8px}
@@ -280,7 +280,7 @@ html.sl-pv-design .sp-rl-mb{display:flex;width:100%;align-items:center;justify-c
    scrollbar-color/width (set on everything, so a panel's own setting can't fall back to the default); Safari and older Chrome
    use the ::-webkit-scrollbar parts. Things that hide their scrollbar (scrollbar-width: none) still hide it. */
 :root { --sl-sb: rgba(63,143,58,.6); --sl-sb-hover: #3f8f3a; }
-[data-sl-theme="dark"], [data-sl-theme="dark"] * { --sl-sb: rgba(163,212,176,.72); --sl-sb-hover: #b9e0c5; }
+:is([data-sl-theme=dark],[data-theme=dark]), :is([data-sl-theme=dark],[data-theme=dark]) * { --sl-sb: rgba(163,212,176,.72); --sl-sb-hover: #b9e0c5; }
 *, *::before, *::after { scrollbar-width: thin; scrollbar-color: var(--sl-sb) transparent !important; }
 ::-webkit-scrollbar { width: 10px; height: 10px; background: transparent; }
 ::-webkit-scrollbar-track, ::-webkit-scrollbar-corner { background: transparent; }
@@ -290,14 +290,16 @@ html.sl-pv-design .sp-rl-mb{display:flex;width:100%;align-items:center;justify-c
 html .sp-fmore,html .sp-all,html .sl-more-btn,details>summary::after{display:inline-flex;align-items:center;gap:0;min-height:0;margin:8px 0 0;font:500 12px/1.35 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:4px 11px;border-radius:999px;border:1px solid #c8d6bc;background:#f6faf1;color:#55614f;box-shadow:none;cursor:pointer;transition:border-color .15s ease,color .15s ease}
 html .sp-fmore,details>summary::after{margin:0}html .sp-fmore::after{display:none}html:not(.js) .sp-all{display:none}html .sp-all[hidden],html .sl-more-btn[hidden],html .sp-fmore[hidden]{display:none}
 html .sp-fmore:hover,html .sp-all:hover,html .sl-more-btn:hover,details>summary:hover::after{border-color:#8fbf8f;color:#24321f}
-@media (prefers-color-scheme:dark){:root{--sl-sb:rgba(155,224,124,.72);--sl-sb-hover:#b8f09f}}
-@media (prefers-color-scheme:dark){html .sp-fmore,html .sp-all,html .sl-more-btn,details>summary::after{border-color:#37855f;background:#24684a;color:#a8c9b4}html .sp-fmore:hover,html .sp-all:hover,html .sl-more-btn:hover,details>summary:hover::after{border-color:#6fbf8a;color:#dff5d6}}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){--sl-sb:rgba(155,224,124,.72);--sl-sb-hover:#b8f09f}}:root:where([data-theme=dark]){--sl-sb:rgba(155,224,124,.72);--sl-sb-hover:#b8f09f}
+@media (prefers-color-scheme:dark){html:where(:not([data-theme=light])) .sp-fmore,html:where(:not([data-theme=light])) .sp-all,html:where(:not([data-theme=light])) .sl-more-btn,:where(:root:not([data-theme=light])) details>summary::after{border-color:#37855f;background:#24684a;color:#a8c9b4}html:where(:not([data-theme=light])) .sp-fmore:hover,html:where(:not([data-theme=light])) .sp-all:hover,html:where(:not([data-theme=light])) .sl-more-btn:hover,:where(:root:not([data-theme=light])) details>summary:hover::after{border-color:#6fbf8a;color:#dff5d6}}html:where([data-theme=dark]) .sp-fmore,html:where([data-theme=dark]) .sp-all,html:where([data-theme=dark]) .sl-more-btn,:where(:root[data-theme=dark]) details>summary::after{border-color:#37855f;background:#24684a;color:#a8c9b4}html:where([data-theme=dark]) .sp-fmore:hover,html:where([data-theme=dark]) .sp-all:hover,html:where([data-theme=dark]) .sl-more-btn:hover,:where(:root[data-theme=dark]) details>summary:hover::after{border-color:#6fbf8a;color:#dff5d6}
 .sl-report{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-left:6px;flex:none;align-self:center;border-radius:10px;border:1px solid var(--line,#d5e4cf);background:var(--card,#fbfdf9);color:var(--text,#1d6b33);cursor:pointer;padding:0}.sl-report svg{width:16px;height:16px}.sl-report:focus-visible{outline:2px solid #58b351;outline-offset:2px}
 @media (max-width:640px){header.sl-top,header.site-top .site-wrap{position:relative}.sl-report{position:absolute;top:12px;right:12px;margin:0}}
 .sl-rep-sheet{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,20,12,.55)}.sl-rep-sheet.open{display:flex}.sl-rep-card{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;border-radius:16px;padding:20px 20px 18px;background:var(--card,#fbfdf9);color:var(--text,#1d6b33);border:1px solid var(--line,#d5e4cf);box-shadow:0 18px 50px rgba(0,0,0,.35);font:400 14px/1.5 Inter,system-ui,sans-serif;text-align:left}.sl-rep-card h2{margin:0 0 6px;font-size:20px;line-height:1.25}.sl-rep-card p{margin:0 0 12px;color:var(--muted,#4b7a55)}.sl-rep-kinds{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}.sl-rep-kinds button,.sl-rep-acts button{font:600 13px Inter,system-ui,sans-serif;padding:7px 12px;border-radius:999px;border:1px solid var(--line,#d5e4cf);background:transparent;color:var(--text,#1d6b33);cursor:pointer}.sl-rep-kinds button.on{background:#3f8f3a;border-color:#3f8f3a;color:#fff}.sl-rep-card textarea{box-sizing:border-box;width:100%;min-height:110px;padding:10px 12px;border-radius:10px;border:1px solid var(--line,#d5e4cf);background:var(--bg,#f1f6ee);color:var(--text,#1d6b33);font:inherit;resize:vertical}.sl-rep-acts{display:flex;justify-content:flex-end;gap:8px;margin-top:10px}.sl-rep-acts button{border-radius:10px}.sl-rep-acts .go{background:#3f8f3a;border-color:#3f8f3a;color:#fff}.sl-rep-note{min-height:1em;margin:8px 0 0!important;font-size:13px}.sl-rep-note a{color:var(--link,#2a7a2f)}
+/* D24-LOGO: the header wordmark */
+img.sl-wm{display:block;height:44px;width:auto;max-width:min(190px,46vw);object-fit:contain;object-position:left center;border-radius:0;margin:-6px 0 -4px -4px}img.sl-wm-d{display:none}:root[data-theme=dark] img.sl-wm-l{display:none}:root[data-theme=dark] img.sl-wm-d{display:block}@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])):not([data-theme=light]) img.sl-wm-l{display:none}:root:where(:not([data-theme=light])):not([data-theme=light]) img.sl-wm-d{display:block}}:root:where([data-theme=dark]):not([data-theme=light]) img.sl-wm-l{display:none}:root:where([data-theme=dark]):not([data-theme=light]) img.sl-wm-d{display:block}@media (max-width:560px){img.sl-wm{height:38px}}
 .ds-n{display:none}html.sl-pv-design .ds-n{display:inline}html.sl-pv-design .ds-o{display:none}
 html.sl-pv-design .sp-fmore,html.sl-pv-design .sp-all,html.sl-pv-design .sl-more-btn,html.sl-pv-design details>summary::after{display:inline-flex;align-items:center;gap:0;min-height:0;margin:8px 0 0;font:600 13.5px/1.35 Inter,system-ui,-apple-system,Segoe UI,sans-serif;padding:7px 14px;border-radius:999px;border:1px solid #c8d6bc;background:#f6faf1;color:#55614f;box-shadow:none;cursor:pointer;transition:border-color .15s ease,color .15s ease}
-@media (prefers-color-scheme:dark){html.sl-pv-design .sp-fmore,html.sl-pv-design .sp-all,html.sl-pv-design .sl-more-btn,html.sl-pv-design details>summary::after{border-color:#2f6d50;background:#1a4d37;color:#d2e6d8}}
+@media (prefers-color-scheme:dark){html:where(:not([data-theme=light])).sl-pv-design .sp-fmore,html:where(:not([data-theme=light])).sl-pv-design .sp-all,html:where(:not([data-theme=light])).sl-pv-design .sl-more-btn,html:where(:not([data-theme=light])).sl-pv-design details>summary::after{border-color:#2f6d50;background:#1a4d37;color:#d2e6d8}}html:where([data-theme=dark]).sl-pv-design .sp-fmore,html:where([data-theme=dark]).sl-pv-design .sp-all,html:where([data-theme=dark]).sl-pv-design .sl-more-btn,html:where([data-theme=dark]).sl-pv-design details>summary::after{border-color:#2f6d50;background:#1a4d37;color:#d2e6d8}
 /* sl-ds (copied from the app by build_species.py) - only with the design preview */
 html.sl-pv-design{--ds-primary: #2e7d32; --ds-primary-hover: #276d2c; --ds-primary-press: #1f5c23; --ds-on-primary: #ffffff;
   --ds-focus: #1f6f2a; --ds-danger: #a33a24; --ds-danger-hover: #8a2f1c; --ds-on-danger: #ffffff;
@@ -306,7 +308,7 @@ html.sl-pv-design{--ds-primary: #2e7d32; --ds-primary-hover: #276d2c; --ds-prima
   --ds-font: 'Inter', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
   --ds-display: 'Fraunces', Georgia, serif;
   --ds-tap: 44px;}
-html.sl-pv-design[data-sl-theme="dark"]{--ds-primary: #93cfa5; --ds-primary-hover: #a7d9b6; --ds-primary-press: #80bf94; --ds-on-primary: #0e2f1e;
+html.sl-pv-design:is([data-sl-theme=dark],[data-theme=dark]){--ds-primary: #93cfa5; --ds-primary-hover: #a7d9b6; --ds-primary-press: #80bf94; --ds-on-primary: #0e2f1e;
   --ds-focus: #b9e0c5; --ds-danger: #f0a58a; --ds-danger-hover: #f6bba5; --ds-on-danger: #2a0e06;}
 html.sl-pv-design :where(a, button, [role="button"], [role="tab"], [role="link"], summary, input, select, textarea, [tabindex]):focus-visible{outline: 3px solid var(--ds-focus); outline-offset: 2px;}
 html.sl-pv-design :where(p, li, dd, td, figcaption, .sp-note, .sl-sub) a:not([class]){font-weight: 600;}
@@ -335,7 +337,7 @@ html.sl-pv-design .sl-notice{display: flex; gap: 10px; align-items: flex-start; 
 html.sl-pv-design .sp-actions a.sp-btn:not(.sp-btn2),html.sl-pv-design .cy-cta a.cy-btn,html.sl-pv-design .center a.btn,html.sl-pv-design a.btn.btn-primary,html.sl-pv-design .btn-primary,html.sl-pv-design .sl-ev-btn.pri{background: var(--ds-primary) !important; border-color: var(--ds-primary) !important; color: var(--ds-on-primary) !important;}
 html.sl-pv-design .sp-actions a.sp-btn:not(.sp-btn2):hover,html.sl-pv-design .cy-cta a.cy-btn:hover,html.sl-pv-design .center a.btn:hover,html.sl-pv-design .btn-primary:hover{background: var(--ds-primary-hover) !important; border-color: var(--ds-primary-hover) !important;}
 html.sl-pv-design .sp-actions a.sp-btn:active,html.sl-pv-design .cy-cta a.cy-btn:active,html.sl-pv-design .center a.btn:active{transform: translateY(1px);}
-@media (prefers-color-scheme:dark){html.sl-pv-design{--ds-primary:#8fd46c;--ds-primary-hover:#a5e486;--ds-primary-press:#7cc35a;--ds-on-primary:#0e2f1e;--ds-focus:#b8f09f}}
+@media (prefers-color-scheme:dark){html:where(:not([data-theme=light])).sl-pv-design{--ds-primary:#8fd46c;--ds-primary-hover:#a5e486;--ds-primary-press:#7cc35a;--ds-on-primary:#0e2f1e;--ds-focus:#b8f09f}}html:where([data-theme=dark]).sl-pv-design{--ds-primary:#8fd46c;--ds-primary-hover:#a5e486;--ds-primary-press:#7cc35a;--ds-on-primary:#0e2f1e;--ds-focus:#b8f09f}
 /* v7.04 ui (copied from the app by build_species.py) */
 html, html * { -webkit-tap-highlight-color: transparent; }
 /* 2. a click or tap never leaves a focus outline: the ring is for the keyboard only (:focus-visible keeps its own rules) */
@@ -345,7 +347,7 @@ html :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"],
 :root { --cb-text: #24321f; --cb-line: #c8d6bc; --cb-line-hover: #8fbf8f; --cb-fill: #58b351; --cb-on-fill: #ffffff;
   --cb-more: #4fa64a; --cb-more-hover: #356b39; --cb-wish: rgba(10,22,14,0.62); --cb-wish-hover: rgba(10,22,14,0.8);
   --cb-wish-line: rgba(255,255,255,0.35); --cb-wish-on: #f2b33d; --cb-wish-on-text: #3a2a05; }
-@media (prefers-color-scheme:dark){:root{--cb-text: #eef6ee; --cb-line: #3f9168; --cb-line-hover: #6fbf8a;}}
+@media (prefers-color-scheme:dark){:root:where(:not([data-theme=light])){--cb-text: #eef6ee; --cb-line: #3f9168; --cb-line-hover: #6fbf8a;}}:root:where([data-theme=dark]){--cb-text: #eef6ee; --cb-line: #3f9168; --cb-line-hover: #6fbf8a;}
 .sl-cb, :is(.sp-actions, .cy-cta) .sl-cb { display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box;
   min-height: 0; margin: 0; padding: 7px 12px; border-radius: 8px; border: 1px solid var(--cb-line); background: transparent; background-image: none;
   color: var(--cb-text); font: 500 12.5px/normal 'Inter', system-ui, sans-serif; letter-spacing: normal; text-decoration: none; white-space: nowrap;
@@ -371,7 +373,7 @@ html :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"],
 .sl-cb.sl-cb-want.is-on, :is(.sp-actions, .cy-cta) .sl-cb.sl-cb-want.is-on { background: var(--cb-wish-on); border-color: var(--cb-wish-on); color: var(--cb-wish-on-text); }
 /* ---- field-guide species pages (H23): everything below only applies to a species page (body.sp-fg) ---- */
 body.sp-fg{--fg-deep:#1f5a3a;--fg-ink:#183020;--fg-shadow:0 22px 46px -24px rgba(16,42,32,.42);--fg-ic:#2e7d4f}
-@media (prefers-color-scheme:dark){body.sp-fg{--fg-ink:#e3eedf;--fg-shadow:0 22px 46px -24px rgba(0,0,0,.6);--fg-ic:#a8ef94}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) body.sp-fg{--fg-ink:#e3eedf;--fg-shadow:0 22px 46px -24px rgba(0,0,0,.6);--fg-ic:#a8ef94}}:where(:root[data-theme=dark]) body.sp-fg{--fg-ink:#e3eedf;--fg-shadow:0 22px 46px -24px rgba(0,0,0,.6);--fg-ic:#a8ef94}
 body.sp-fg .sp-main{max-width:1120px}
 body.sp-fg .sp-crumbs{margin:2px 0 12px}
 /* hero */
@@ -396,7 +398,7 @@ body.sp-fg .fg-badges{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 10px}
 body.sp-fg .fg-b{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font:700 12px/1.4 Inter,system-ui,sans-serif;letter-spacing:.02em;background:var(--tag);color:var(--fg-ink);border:1px solid var(--tagline)}
 body.sp-fg .fg-b-danger{background:#fde4dc;color:#8f2a12;border-color:#f0b4a2}body.sp-fg .fg-b-mild{background:#fff0d2;color:#7a4f00;border-color:#efcf8e}body.sp-fg .fg-b-safe{background:#e1f3da;color:#1d5e2c;border-color:#a9cf9c}
 body.sp-fg .fg-b-iucn{background:var(--card)}
-@media (prefers-color-scheme:dark){body.sp-fg .fg-b-danger{background:#5a2318;color:#ffd5c8;border-color:#8a3a28}body.sp-fg .fg-b-mild{background:#4d3a12;color:#ffe2a6;border-color:#80642a}body.sp-fg .fg-b-safe{background:#1f4d30;color:#c9f2bb;border-color:#3f7f52}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) body.sp-fg .fg-b-danger{background:#5a2318;color:#ffd5c8;border-color:#8a3a28}:where(:root:not([data-theme=light])) body.sp-fg .fg-b-mild{background:#4d3a12;color:#ffe2a6;border-color:#80642a}:where(:root:not([data-theme=light])) body.sp-fg .fg-b-safe{background:#1f4d30;color:#c9f2bb;border-color:#3f7f52}}:where(:root[data-theme=dark]) body.sp-fg .fg-b-danger{background:#5a2318;color:#ffd5c8;border-color:#8a3a28}:where(:root[data-theme=dark]) body.sp-fg .fg-b-mild{background:#4d3a12;color:#ffe2a6;border-color:#80642a}:where(:root[data-theme=dark]) body.sp-fg .fg-b-safe{background:#1f4d30;color:#c9f2bb;border-color:#3f7f52}
 body.sp-fg .fg-card h1{font:700 clamp(32px,4.6vw,54px)/1.04 Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,'Times New Roman',serif;letter-spacing:-.015em;margin:0;overflow-wrap:break-word}
 body.sp-fg .fg-card .sp-sci{font-size:19px;margin:8px 0 6px}body.sp-fg .fg-card .sp-sci i{font-family:Fraunces,"Fraunces Fallback","Fraunces Fallback T",Georgia,serif}
 body.sp-fg .fg-fam{margin:0 0 14px;font-size:14px;color:var(--muted)}body.sp-fg .fg-fam a{color:var(--link);font-weight:600}body.sp-fg .fg-fam small{font-size:13px}
@@ -527,7 +529,7 @@ body.sp-fg .sp-sec p,body.sp-fg .sp-sec .sp-rcg,body.sp-fg .sp-sec .sp-sim,body.
 .sp-istat{list-style:none;margin:6px 0 8px;padding:0;display:grid;gap:8px}.sp-istat li{border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:var(--card);overflow-wrap:anywhere}.sp-istat .sp-ip{font-weight:700}.sp-istat .sp-iw{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 2px}.sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}.sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}
 /* ---- v7.04 pages: species actions, hero facts, video ---- */
 body.sp-fg{--sx-amber:#9a6408;--sx-amber-bg:rgba(242,179,61,.16);--sx-amber-line:rgba(201,138,18,.55)}
-@media (prefers-color-scheme:dark){body.sp-fg{--sx-amber:#ffcf6e;--sx-amber-bg:rgba(242,179,61,.18);--sx-amber-line:rgba(242,179,61,.55)}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) body.sp-fg{--sx-amber:#ffcf6e;--sx-amber-bg:rgba(242,179,61,.18);--sx-amber-line:rgba(242,179,61,.55)}}:where(:root[data-theme=dark]) body.sp-fg{--sx-amber:#ffcf6e;--sx-amber-bg:rgba(242,179,61,.18);--sx-amber-line:rgba(242,179,61,.55)}
 .sx-acts{margin:0}
 .sx-acts-main,.sx-acts-sub{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .sx-acts-sub{margin-top:10px;padding-top:10px;border-top:1px solid var(--line)}

@@ -54,6 +54,11 @@ SEEMORE_CSS = (
 # DS_OVR_*: only the rules the overhaul changed in CSS / REAL_CSS / SEEMORE_CSS / COUNTRY_CSS, made by tools/ds_scope.diff.
 # (No braces and no percent signs in DS_HEAD: the page templates are filled with .format() and with %.)
 from ds_scope import DS_HEAD  # (in tools/ds_scope.py: build_regions.py uses it too)
+# D24-DARKPAGES: the species / country / family / genus / region / city pages follow the theme picked in the app (Settings >
+# Appearance), not only the device: its saved choice on <html data-theme> before the first paint, and every night-only CSS
+# rule answering to it (tools/theme_css.py)
+from theme_css import theme_css, THEME_HEAD
+DS_HEAD = DS_HEAD + THEME_HEAD
 # the words that change with the preview: both are in the page, one is shown (.ds-o = today's, .ds-n = the new one)
 DS_WORDS_CSS = ".ds-n{display:none}html.sl-pv-design .ds-n{display:inline}html.sl-pv-design .ds-o{display:none}\n"
 
@@ -237,11 +242,19 @@ var body=m+'\n\n---\nType: '+kind+'\nPage: '+location.href+'\nScreen: '+innerWid
 var mail='mailto:'+INBOX+'?subject='+encodeURIComponent(subj)+'&body='+encodeURIComponent(body);try{window.open(mail,'_blank')}catch(e){}
 n.innerHTML='Your email app should open with it ready to send. If it didn’t, <a href="'+mail+'" target="_blank" rel="noopener">tap here to send it</a>.'})})();
 """
+def logo_imgs(rel):
+    """D24-LOGO (24 Dec 2026, Eduardo: "the logo is wrong for snakelist in lots of pages with letters instead of the logo fix this"):
+    every page header shows the real SnakeList wordmark - the snake S, "nake", "List" and the tick, exactly as the app's -
+    from two small shared files (species/logo-light.svg / logo-dark.svg, the brand logo without its background), not the
+    square icon and the word typed in a font. Only the one for the page's theme is shown, and (lazy + display:none) only that
+    one is downloaded. In the Christmas season christmas/xmas.js swaps both for the seasonal ones (xmas-logo-*.svg)."""
+    return ('<img class="sl-wm sl-wm-l" src="%sspecies/logo-light.svg" width="553" height="136" alt="SnakeList" loading="lazy" decoding="async">'
+            '<img class="sl-wm sl-wm-d" src="%sspecies/logo-dark.svg" width="553" height="136" alt="SnakeList" loading="lazy" decoding="async">') % (rel, rel)
 def site_header(rel, here=""):
     def a(href, label, key):
         return '<a href="%s"%s>%s</a>' % (href, ' aria-current="page"' if key == here else "", label)
-    return ('<header class="sl-top"><a class="sl-brand" href="%s"><img src="%sapp/icon-light-s.svg" width="32" height="32" alt="" aria-hidden="true">SnakeList</a>'
-            '<nav aria-label="Site">%s%s%s%s</nav></header>') % (rel, rel, a(rel, "Open SnakeList", "app"), a(rel + "species/", "Species", "species"),
+    return ('<header class="sl-top"><a class="sl-brand" href="%s">%s</a>'
+            '<nav aria-label="Site">%s%s%s%s</nav></header>') % (rel, logo_imgs(rel), a(rel, "Open SnakeList", "app"), a(rel + "species/", "Species", "species"),
                                                                  a(rel + "install.html", "Install", "install"), a(rel + "about-snakelist.html", "About", "about"))
 def site_footer(rel, note=""):
     return ('<footer class="sl-foot"><p><a class="sl-flogo" href="%s">SnakeList</a> &middot; made by <a href="%sabout.html">Eduardo Brandao</a></p>'
@@ -619,6 +632,13 @@ def build(app):
     # v5.93: the Report button on every page (sp.js, country.js and sl-fx.js all carry FX_JS), sending to the app's own inbox
     _inbox = re.search(r'var INBOX = "([^"]+)";', app)
     FX_CSS += SEEMORE_CSS + PAGE_REPORT_CSS
+    # D24-LOGO: the header's real SnakeList wordmark (logo_imgs above): the light or the dark drawing for the page's theme (the app's
+    # saved choice on <html data-theme>, else the device), the same size as the Christmas wordmark so nothing moves when it is dressed
+    FX_CSS += ("/* D24-LOGO: the header wordmark */\n"
+               "img.sl-wm{display:block;height:44px;width:auto;max-width:min(190px,46vw);object-fit:contain;object-position:left center;border-radius:0;margin:-6px 0 -4px -4px}"
+               "img.sl-wm-d{display:none}:root[data-theme=dark] img.sl-wm-l{display:none}:root[data-theme=dark] img.sl-wm-d{display:block}"
+               "@media (prefers-color-scheme:dark){:root:not([data-theme=light]) img.sl-wm-l{display:none}:root:not([data-theme=light]) img.sl-wm-d{display:block}}"
+               "@media (max-width:560px){img.sl-wm{height:38px}}\n")
     FX_JS += PAGE_REPORT_JS.replace("__INBOX__", _inbox.group(1) if _inbox else "")
     # the Christmas preview switch (tools/xmas_loader.js), on every page that loads sp.js, country.js or sl-fx.js
     # (all of them live in species/, so the site root is one folder up from the script)
@@ -655,7 +675,7 @@ def build(app):
     if len(_ui) >= 2:
         FX_CSS += "/* v7.04 ui (copied from the app by build_species.py) */\n" + _ui[0].strip() + "\n"
         FX_JS += "// v7.04 ui (copied from the app by build_species.py)\n" + _ui[1].strip() + "\n"
-    open(OUT + "/sl-fx.css", "w", encoding="utf-8").write(FX_CSS)
+    open(OUT + "/sl-fx.css", "w", encoding="utf-8").write(theme_css(FX_CSS))
     open(OUT + "/sl-fx.js", "w", encoding="utf-8").write(FX_JS)
     # every plain text link (in a sentence, a list, a table, the breadcrumbs, the footer) changes colour when pointed at
     LINK_HOVER = (":where(p,li,dd,td,th,nav,small,figcaption,h2,h3,.sl-flinks,.sp-crumbs,.cy-crumbs) a:not([class]):not(.sp-tags *):not(.sp-pills *):not(.sx-chips *):hover"
@@ -687,14 +707,17 @@ def build(app):
                ".sp-istat .sp-ip{font-weight:700}.sp-istat .sp-iw{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 2px}"
                ".sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}"
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
-    open(OUT + "/sp.css", "w").write(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS))  # v7.06 pages2: + Fraunces
+    open(OUT + "/sp.css", "w").write(theme_css(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS)))  # v7.06 pages2: + Fraunces
     # P17 (17 Dec 2026, rehearsal): in the app's Presentation mode (localStorage "sl-present", Settings > Presentation mode)
     # the cookie bar stays away on species pages too, so it never covers buttons in front of a class. No answer is stored:
     # without one, sl-consent.js keeps everything at its "denied" default.
     PRESENT_SP_JS = ('\n(function () { try { if (localStorage.getItem("sl-present") === "1") { var s = document.createElement("style");'
                      ' s.textContent = "#slc-bar{display:none!important}"; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();\n')
     open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS)  # v7.04 pages: the list buttons + video
-    open(OUT + "/sv.css", "w").write(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS + P18_CSS))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
+    open(OUT + "/sv.css", "w").write(theme_css(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS + P18_CSS)))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
+    if os.path.isfile(OUT + "/pro.css"):  # (the hand-made new-design species pages' styles: the same theme rules, rewritten in place once)
+        _pc = open(OUT + "/pro.css", encoding="utf-8").read(); _pc2 = theme_css(_pc)
+        if _pc2 != _pc: open(OUT + "/pro.css", "w", encoding="utf-8").write(_pc2)
     open(OUT + "/sv.js", "w").write(SV_JS + SX_SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
     os.makedirs(OUT + "/3d", exist_ok=True)
@@ -2911,7 +2934,7 @@ def hubs(cards, esc, img_of, invasive=None):
     for kind, G in groups.items():
         os.makedirs(OUT + "/" + kind, exist_ok=True)
         if kind == "country":  # the redesigned country pages (country_page below) and the country picker's list
-            open(OUT + "/country.css", "w", encoding="utf-8").write(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS))
+            open(OUT + "/country.css", "w", encoding="utf-8").write(theme_css(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)))
             open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
             with open(OUT + "/countries.json", "w", encoding="utf-8") as fh:
                 json.dump({n: slugify(n) for n in sorted(G) if slugify(n)}, fh, ensure_ascii=False, separators=(",", ":"))
@@ -2931,7 +2954,7 @@ def hubs(cards, esc, img_of, invasive=None):
                 if m: open("%s/country/%s" % (OUT, f), "w", encoding="utf-8").write(
                     country_page(H.unescape(m.group(1).strip()), [], {"_cards": cards}, invasive or {}, esc, f[:-5]))
             continue
-        open(OUT + "/country.css", "w", encoding="utf-8").write(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS))
+        open(OUT + "/country.css", "w", encoding="utf-8").write(theme_css(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)))
         open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
         for name, L in G.items():
             slug = slugify(name)
@@ -3541,7 +3564,7 @@ section{background:var(--card);border:1px solid var(--line);border-radius:18px;p
 #sp-wiki p{margin:10px 0 0}#sp-wiki .src{font-size:12px;color:var(--muted)}.sp-foot{text-align:center;color:var(--muted);font-size:13px;padding:20px 16px 34px;border-top:1px solid var(--line)}
 .sl-top{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px 16px;max-width:1120px;margin:0 auto;padding:14px 16px}
 .sl-brand{display:inline-flex;align-items:center;gap:9px;font:700 24px/1 Fraunces,Georgia,'Times New Roman',serif;color:#58b351;text-decoration:none}
-.sl-brand img{width:32px;height:32px;border-radius:8px;display:block}
+
 .sl-top nav{display:flex;flex-wrap:wrap;gap:4px 16px;font-size:14.5px}.sl-top nav a{color:var(--muted);text-decoration:none;padding:6px 0}
 .sl-top nav a:hover,.sl-top nav a[aria-current]{color:var(--link)}.sl-top nav a[aria-current]{font-weight:600}
 .sl-foot{margin-top:30px;border-top:1px solid var(--line);text-align:center;color:var(--muted);font-size:13.5px;padding:20px 16px 30px}

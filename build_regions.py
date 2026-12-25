@@ -21,7 +21,7 @@ What the data can and cannot say, and how the pages word it:
 - Who described a snake: the reviewed account's authority where there is one; otherwise the page
   asks Wikidata in the visitor's browser (wd.js) and says where the answer came from.
 """
-import os as _os_ds, sys as _sys_ds; _sys_ds.path.insert(0, _os_ds.path.join(_os_ds.path.dirname(_os_ds.path.abspath(__file__)), "tools")); from ds_scope import DS_HEAD  # the design preview's head line
+import os as _os_ds, sys as _sys_ds; _sys_ds.path.insert(0, _os_ds.path.join(_os_ds.path.dirname(_os_ds.path.abspath(__file__)), "tools")); from ds_scope import DS_HEAD; from theme_css import THEME_HEAD as _TH; DS_HEAD = DS_HEAD + _TH  # the design preview's head line (+ D24-DARKPAGES: the app's saved theme, tools/theme_css.py)
 import json, re, os, math, unicodedata, html as H
 from urllib.parse import quote
 import build_species as B
@@ -987,7 +987,7 @@ var st=document.createElement('style');st.textContent=
 '.sl-dd-list li::before{content:"";flex:none;width:14px;text-align:center;font-weight:700;color:#3f9a45}'+
 '.sl-dd-list li[aria-selected=true]{font-weight:650;color:#2e7d4f}.sl-dd-list li[aria-selected=true]::before{content:"\\2713"}'+
 '.sl-dd-list li.act{background:rgba(88,179,81,.18)}.sl-dd-list li[aria-disabled=true]{opacity:.45;cursor:default}'+
-'[data-sl-theme=dark] .sl-dd-list li[aria-selected=true]{color:#9be07c}@media (prefers-color-scheme:dark){:root:not([data-sl-theme=light]) .sl-dd-list li[aria-selected=true]{color:#9be07c}}';
+':is([data-sl-theme=dark],[data-theme=dark]) .sl-dd-list li[aria-selected=true]{color:#9be07c}@media (prefers-color-scheme:dark){:root:not([data-sl-theme=light]):not([data-theme=light]) .sl-dd-list li[aria-selected=true]{color:#9be07c}}';
 document.head.appendChild(st);
 var n=0;
 function enhance(sel){

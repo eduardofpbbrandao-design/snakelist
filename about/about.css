@@ -193,6 +193,25 @@ html.ab-js:not(.sl-calm) .ab-reveal.ab-in { opacity: 1; transform: none; }
 .ab-stat small { display: block; font-size: 13.5px; color: rgba(243, 251, 239, .66); }
 .ab-numbers-note { margin-top: 26px !important; font-size: 13.5px; color: rgba(243, 251, 239, .6); }
 
+/* D24-DARKPAGES (24 Dec 2026, Eduardo: "Light Mode -> every page/component light"): the numbers band and the season card
+   were dark green in Light mode too; now light in Light mode (Dark mode unchanged) */
+:root[data-theme="light"] .ab-numbers,:root[data-theme="light"] .ab-season { background: #e3ede0; color: #14281d; }
+:root[data-theme="light"] .ab-numbers,:root[data-theme="light"] .ab-season { --ab-goldl: #8a6414; }
+:root[data-theme="light"] .ab .ab-numbers h2,:root[data-theme="light"] .ab .ab-season h3,:root[data-theme="light"] .ab-season-list b { color: #14281d; }
+:root[data-theme="light"] .ab-stats,:root[data-theme="light"] .ab-stat { border-color: rgba(20, 40, 29, .14) !important; }
+:root[data-theme="light"] .ab-stat dt { color: #23402f; }
+:root[data-theme="light"] .ab-n { color: #2f7d3f; }
+:root[data-theme="light"] .ab-stat small,:root[data-theme="light"] .ab-numbers-note,:root[data-theme="light"] .ab-season-list span:not(.ab-status) { color: #46604f; }
+@media (prefers-color-scheme: light) {
+:root:not([data-theme="dark"]) .ab-numbers,:root:not([data-theme="dark"]) .ab-season { background: #e3ede0; color: #14281d; }
+:root:not([data-theme="dark"]) .ab-numbers,:root:not([data-theme="dark"]) .ab-season { --ab-goldl: #8a6414; }
+:root:not([data-theme="dark"]) .ab .ab-numbers h2,:root:not([data-theme="dark"]) .ab .ab-season h3,:root:not([data-theme="dark"]) .ab-season-list b { color: #14281d; }
+:root:not([data-theme="dark"]) .ab-stats,:root:not([data-theme="dark"]) .ab-stat { border-color: rgba(20, 40, 29, .14) !important; }
+:root:not([data-theme="dark"]) .ab-stat dt { color: #23402f; }
+:root:not([data-theme="dark"]) .ab-n { color: #2f7d3f; }
+:root:not([data-theme="dark"]) .ab-stat small,:root:not([data-theme="dark"]) .ab-numbers-note,:root:not([data-theme="dark"]) .ab-season-list span:not(.ab-status) { color: #46604f; }
+}
+
 /* ---------- behind the scenes ---------- */
 .ab-steps { list-style: none; margin: 0 0 clamp(44px, 6vw, 72px); padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 28px; position: relative; }
 .ab-steps::before { content: ""; position: absolute; top: 21px; left: 22px; right: 22px; height: 2px; background: var(--line); }
