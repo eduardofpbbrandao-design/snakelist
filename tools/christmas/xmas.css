@@ -266,3 +266,7 @@ html.xm .empty-state .sl-empty-s svg { width: 100%; height: 100%; display: block
 .xm-wm-on.xm-wm-sm > img.xm-wm { display: inline-block; height: 32px; max-width: none; margin: -10px 0 -6px; vertical-align: middle; }
 /* v6.99: decorations off screen hold their animations still (xmas.js offPause) */
 html.xm .xm-off, html.xm .xm-off * { animation-play-state: paused !important; }
+
+/* seasonal-mobile-p25 (25 Dec 2026): lighter effects on a weak device (html.sl-fx-lite, christmas/xmas.js SL_FX_LITE) - the
+   lights stay lit, each at its own brightness, but stop twinkling */
+html.sl-fx-lite.xm .xm-bulb, html.sl-fx-lite.xm .xm-bulb * { animation-play-state: paused !important; }

@@ -1768,7 +1768,7 @@
   function openCabin(push) {
     // SnakeList under the opening photo is drawn only a few seconds after the photo comes to rest (content-visibility:
     // hidden until then); a Cabin opened before that (?tab=cabin, the tutorial) could not be seen, focused or pressed
-    var draw = function () { if (window.__introUnhide && D.querySelector(".sl-root.intro-on") && C.root && !C.root.hidden) try { window.__introUnhide(); } catch (e) {} };
+    var draw = function () { if (window.__introUnhide && (window.SL_INTRO_ON ? window.SL_INTRO_ON() : D.querySelector(".sl-root.intro-on")) && C.root && !C.root.hidden) try { window.__introUnhide(); } catch (e) {} };
     var fresh = !C.root || C.root.hidden || !C.root.isConnected;
     var r = build();
     if (window.__introDone) setTimeout(draw, 0); else D.addEventListener("sl-intro-done", draw, { once: true });

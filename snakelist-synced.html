@@ -3414,6 +3414,9 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
   </script>
 
   <script>
+      // perf-p25 (25 Dec 2026): "is the opening still on?" without searching the whole page (~12,000 elements) each time - several
+      // loops ask it a few times a second; the one .sl-root is found once and remembered
+      window.SL_INTRO_ON = function () { var f = window.SL_INTRO_ON, r = f.r; if (!r || !r.isConnected) r = f.r = document.querySelector(".sl-root"); return !!(r && r.classList.contains("intro-on")); };
     // Wired here, immediately after the intro markup, rather than at the end of the
     // page: the species list below is megabytes, and a handler registered after it
     // would leave the intro un-skippable while the rest of the document streams in.
@@ -3436,7 +3439,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
       window.SL_LIST_IN = function () { return !!window.SL_LIST_READY || document.readyState !== "loading"; };
       window.SL_WHEN_LIST = function (fn) { if (window.SL_LIST_IN()) { fn(); return; } var once = function () { if (once.d) return; once.d = true; fn(); };
         document.addEventListener("sl-list-ready", once, { once: true }); document.addEventListener("DOMContentLoaded", once, { once: true }); };
-      window.SL_WHEN_DRAWN = function (fn) { if (unhidden || !document.querySelector(".sl-root.intro-on")) { fn(); return; } if (drawnQ.indexOf(fn) < 0) drawnQ.push(fn); };
+      window.SL_WHEN_DRAWN = function (fn) { if (unhidden || !window.SL_INTRO_ON()) { fn(); return; } if (drawnQ.indexOf(fn) < 0) drawnQ.push(fn); };
       var flushDrawn = function () { while (drawnQ.length) { var f = drawnQ.shift(); try { f(); } catch (e) {} } };
       var slRoot = intro.closest(".sl-root"), unhidden = false, unhide = window.__introUnhide = function () { if (unhidden) return; unhidden = true; if (!slRoot) { flushDrawn(); return; }
         // drawn with every colour already final (html.sl-restyle: no transitions, every card styled once) - see the CSS above
@@ -4180,7 +4183,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
       entered = true; gliding = true;
       // v5.73: SnakeList under the photo is drawn now, if it wasn't yet - and all of it before the glide starts (laid out here,
       // at once), so the glide's frames never have to wait for it (half-way through the glide it looked as if SnakeList reloaded)
-      var drawNow = !!(window.__introUnhide && document.querySelector(".sl-root.intro-on"));
+      var drawNow = !!(window.__introUnhide && window.SL_INTRO_ON());
       if (drawNow) { window.__introUnhide(); void document.documentElement.offsetHeight; }
       // (no made-up "resize" any more when the photo goes: it re-measured the tabs, the filter rows and every pop-up while the
       // list was coming on screen; the few things placed in page coordinates follow sl-hero-entered instead)
@@ -4560,7 +4563,7 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
       var de = document.documentElement, intro = document.getElementById("intro");
       if (!window.__introDone || de.classList.contains("sl-intro-lock")) return false;
       if (intro && !intro.hidden && !intro.classList.contains("intro-gone")) return false;
-      if (document.querySelector(".sl-root.intro-on")) return false;
+      if (window.SL_INTRO_ON()) return false;
       return heroDone();
     }
     function vis(el) {
@@ -10367,7 +10370,7 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
     // time, the page frozen), and behind the opening (drawn only at its end) the measuring even laid out the hidden page;
     // there they wait until the page is drawn. (The first 60 above are whole at once, as before - they fill 5+ screens.)
     var nf = function () { if (lazyIds === ids) nearFull(ids, 5); };
-    if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) window.SL_WHEN_DRAWN(nf); else requestAnimationFrame(nf);
+    if (window.SL_WHEN_DRAWN && window.SL_INTRO_ON()) window.SL_WHEN_DRAWN(nf); else requestAnimationFrame(nf);
     for (i = 0; i < ids.length; i++) { c = cardById(ids[i]); if (c && light.has(c)) farWatch(c); }
   }
   // (v6.28: once per frame at most - a finger scroll on an iPad sends several scroll events per frame, each measuring cards)
@@ -15968,7 +15971,7 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
 
   // sits directly under the "Other" chip, wherever the Type row's wrapping puts it
   function placeFamilyToggle() {
-    if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) { window.SL_WHEN_DRAWN(placeFamilyToggle); return; } // v6.11: not during the opening
+    if (window.SL_WHEN_DRAWN && window.SL_INTRO_ON()) { window.SL_WHEN_DRAWN(placeFamilyToggle); return; } // v6.11: not during the opening
     const btn = document.getElementById("family-toggle");
     const other = document.querySelector('#type-chips .chip[data-type="Other"]');
     if (!other) return;
@@ -22756,7 +22759,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   var deoRaf = 0;
   function deoverlapNow() {
     deoRaf = 0;
-    if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) { window.SL_WHEN_DRAWN(deoverlapNow); return; } // v6.11: not during the opening
+    if (window.SL_WHEN_DRAWN && window.SL_INTRO_ON()) { window.SL_WHEN_DRAWN(deoverlapNow); return; } // v6.11: not during the opening
     var sr = stage.getBoundingClientRect(); if (!sr.width) return;
     var placed = [];
     var vis = function (el) { return el && !el.hidden && el.offsetParent !== null && getComputedStyle(el).visibility !== "hidden"; };
@@ -25777,9 +25780,16 @@ window.SL_LIC = (function () {
     }).join("");
   }
   applyX();
-  var applyT = null, refreshT = null;
-  function found() {
-    clearTimeout(applyT); applyT = setTimeout(applyX, 400);
+  // perf-p25 (25 Dec 2026): a photo found later in the visit goes on its card(s) by itself (a custom property on the card, drawn
+  // by the one rule below) - rewriting the whole style sheet above for every photo found (every 2-4 s while the background
+  // look-up runs, up to 500 times) made the browser restyle every card each time: 0.3-1.5 s of a slow phone's time per photo
+  xs.textContent += '.card[data-xp]::before{content:"";cursor:zoom-in;background-image:var(--xp);background-size:cover;background-position:center 40%}';
+  var refreshT = null;
+  function found(id) {
+    var u = X[id] && X[id].url;
+    if (u) [].forEach.call(document.querySelectorAll('.card[data-id="' + String(id).replace(/["\\]/g, "") + '"]'), function (c) {
+      c.style.setProperty("--xp", 'url("' + u.replace(/"/g, "%22") + '")'); c.setAttribute("data-xp", "");
+    });
     // "No photos" is on: a snake that just found its photo leaves that list
     if (window.SL_NOPHOTO_ON && window.SL_NOPHOTO_ON() && window.SL_REFRESH) { clearTimeout(refreshT); refreshT = setTimeout(window.SL_REFRESH, 1500); }
   }
@@ -25806,7 +25816,7 @@ window.SL_LIC = (function () {
     // photo of the species, then Wikipedia's
     return taxonOf(s.sci).then(function (t) {
       return (t ? bestSighting(t) : Promise.resolve(0)).then(function (v) { return v && !notPhoto(v.url) ? v : 0; });
-    }).then(function (v) { X[id] = v; store("sl-xphoto", X); if (v) found(); }, function () { delete asked[id]; });
+    }).then(function (v) { X[id] = v; store("sl-xphoto", X); if (v) found(id); }, function () { delete asked[id]; });
   }
   if (!("IntersectionObserver" in window)) return;
   var io = new IntersectionObserver(function (entries) {
@@ -25826,6 +25836,9 @@ window.SL_LIC = (function () {
   // to rush it), so the cards and the No photos list are right without scrolling to each snake
   (function background() {
     if (window.claude && window.claude.use) return;
+    // perf-p25 (25 Dec 2026): not on Data Saver or a 2G / 3G connection - each snake is two iNaturalist requests, about one a
+    // second for as long as the page is open (up to 1,000 a visit); the cards on screen still look up their own photo (above)
+    var cn = navigator.connection; if (cn && (cn.saveData || /^(slow-2g|2g|3g)$/.test(cn.effectiveType || ""))) return;
     var queue = missing.filter(function (c) { return X[c.dataset.id] === undefined; }), done = 0;
     function next() {
       if (!queue.length || done >= 500) return;
@@ -32986,7 +32999,7 @@ window.SL_welcome = function (u, back) {
   var raf = 0, cardById = null;
   function paint() {
     raf = 0;
-    if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) { window.SL_WHEN_DRAWN(paint); return; } // v6.11: not during the opening
+    if (window.SL_WHEN_DRAWN && window.SL_INTRO_ON()) { window.SL_WHEN_DRAWN(paint); return; } // v6.11: not during the opening
     popHold(); // measure the cards at their normal size (not popped out under the mouse)
     var favs = window.SL_FAVS();
     st.textContent = favs.length ? favs.map(function (id) { return 'body.tab-wish #grid .card[data-id="' + id + '"]'; }).join(",") + "{order:-2000;box-shadow:0 0 0 2px var(--slb-fav, #d4475b)}" : ""; // v6.99: favourites wear the heart's rose
@@ -34335,7 +34348,7 @@ window.SL_welcome = function (u, back) {
     var tourOn = function () { var t = document.getElementById("tour-layer"); return t && !t.hidden; };
     var fitting = false;
     function fit() {
-      if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) { window.SL_WHEN_DRAWN(fit); return; } // v6.11: not during the opening
+      if (window.SL_WHEN_DRAWN && window.SL_INTRO_ON()) { window.SL_WHEN_DRAWN(fit); return; } // v6.11: not during the opening
       if (fitting) return; fitting = true;
       var list = real();
       list.forEach(function (b) { b.classList.remove("tab-ovf"); });
@@ -34377,7 +34390,7 @@ window.SL_welcome = function (u, back) {
     var tl = document.getElementById("tour-layer"); if (tl) new MutationObserver(fit).observe(tl, { attributes: true, attributeFilter: ["hidden"] });
     fit(); setTimeout(fit, 500);
     // on a narrow screen the picked tab is scrolled into view along the bar
-    function showActive() { if (window.SL_WHEN_DRAWN && document.querySelector(".sl-root.intro-on")) { window.SL_WHEN_DRAWN(showActive); return; }
+    function showActive() { if (window.SL_WHEN_DRAWN && window.SL_INTRO_ON()) { window.SL_WHEN_DRAWN(showActive); return; }
       var a = tabs.querySelector(".tab-btn.active:not(.tab-more)"); if (!a || tabs.scrollWidth <= tabs.clientWidth) return;
       var l = a.offsetLeft - tabs.offsetLeft, r = l + a.offsetWidth;
       if (l < tabs.scrollLeft) tabs.scrollLeft = l - 12; else if (r > tabs.scrollLeft + tabs.clientWidth) tabs.scrollLeft = r - tabs.clientWidth + 12; }
@@ -39487,7 +39500,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (e !== "now" && !(e && e.type) && Date.now() - (window.SL_MAP_MOVING || 0) < 400) return; // (v7.04 map: nor while the map is dragged - nothing floats over it then)
     // v5.73: nothing floats over the opening or its photo while SnakeList under them isn't drawn yet - and measuring here
     // then made the page's thread do its start-up drawing in the middle of the opening's move to the photo
-    if (document.querySelector(".sl-root.intro-on")) return;
+    if (window.SL_INTRO_ON()) return;
     // ...nor over the photo or while it glides away into SnakeList (the bars that wait are held there anyway): measuring
     // every 200 ms then made the glide's frames wait
     var hero = document.getElementById("sl-hero"); if (hero && !hero.hidden && !window.__heroEntered) return;
@@ -41288,7 +41301,7 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
     var NEED = window.SL_IDEA_AFTER || 5 * 60 * 1000, used = 0, last = Date.now(), tip = null, timer = 0;
     function vis(el) { if (!el || el.hidden) return false; var cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden") return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
     function busy(shown) {
-      if (!window.__introDone || de.classList.contains("sl-intro-lock") || document.querySelector(".sl-root.intro-on")) return true;
+      if (!window.__introDone || de.classList.contains("sl-intro-lock") || window.SL_INTRO_ON()) return true;
       var h = document.getElementById("sl-hero"); if (h && !h.hidden && !window.__heroEntered) return true;
       if (vis(document.getElementById("tour-layer"))) return true;
       var atab = document.querySelector(".tab-btn.active"); if (atab && atab.id !== "tab-guide") return true; // (v7.06 ux-fixes #13: only on the Checklist, never over Quiz / Camera / Map)

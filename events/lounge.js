@@ -423,7 +423,7 @@
   var io = null;
   function open(push) {
     if (!NYX.active()) return;
-    var draw = function () { if (window.__introUnhide && D.querySelector(".sl-root.intro-on") && L.root && !L.root.hidden) try { window.__introUnhide(); } catch (e) {} };
+    var draw = function () { if (window.__introUnhide && (window.SL_INTRO_ON ? window.SL_INTRO_ON() : D.querySelector(".sl-root.intro-on")) && L.root && !L.root.hidden) try { window.__introUnhide(); } catch (e) {} };
     if (window.__introDone) setTimeout(draw, 0); else D.addEventListener("sl-intro-done", draw, { once: true });
     if (window.XM && XM.cabin && XM.cabin.close) XM.cabin.close();
     var r = build(), tabs = D.querySelector(".tabs"); if (!tabs) return;

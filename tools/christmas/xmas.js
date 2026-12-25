@@ -693,8 +693,10 @@
     S.crumbs.forEach(function (q) { f.globalAlpha = Math.max(0, Math.min(1, q.a)); f.beginPath(); f.arc(q.x, q.y, q.r, 0, 6.283); f.fill(); });
     f.globalAlpha = 1;
   }
+  var simOdd = false;
   function simFrame(now) {
     simRaf = 0;
+    if (FXL.on && simLast && (simOdd = !simOdd)) { simRaf = requestAnimationFrame(simFrame); return; }   // (lighter effects: every other frame)
     var rdt = simLast ? Math.min(.25, (now - simLast) / 1000) : 0, dt = Math.min(.05, rdt); simLast = now;
     if (D.hidden || still() || D.documentElement.classList.contains("sl3d-lock")) { simLast = 0; return; }
     if (busy()) { simLast = 0; simRaf = requestAnimationFrame(simFrame); return; }
@@ -954,6 +956,33 @@
     return flakesImg;
   }
   var snows = [], raf = 0, last = 0;
+  // seasonal-mobile-p25 / perf-p25 (25 Dec 2026, owner brief section 9: "light on weak devices"): LIGHTER EFFECTS on a weak
+  // device - one with 2 GB of memory or less, 2 processor cores or less, or Data Saver on, or (watched while the whole-screen
+  // snow falls) a phone that cannot keep up: under 16 frames a second for two stretches of ~60 frames in a row, not scrolling.
+  // Then (html.sl-fx-lite) the snow has half the flakes and the screen's snow is drawn every third frame, the snow lying on the
+  // logo moves every other frame, the lights stay lit but stop twinkling and events/season.js's moments use fewer particles.
+  // Everything is still there; nothing is switched off. localStorage "sl-fx" = "full" (never lighter) / "lite" (always).
+  var FXL = window.SL_FX_LITE = window.SL_FX_LITE || (function () {
+    var o = { on: false, why: "", subs: [] }, f = "";
+    try { f = localStorage.getItem("sl-fx") || ""; } catch (e) {}
+    o.set = function (why) {
+      if (o.on || f === "full") return; o.on = true; o.why = why; D.documentElement.classList.add("sl-fx-lite");
+      o.subs.forEach(function (g) { try { g(why); } catch (e) {} });
+    };
+    o.onChange = function (g) { o.subs.push(g); if (o.on) try { g(o.why); } catch (e) {} };
+    var n = navigator, m = n.deviceMemory, c = n.hardwareConcurrency, sd = n.connection && n.connection.saveData;
+    if (f === "lite") o.set("setting");
+    else if ((m && m <= 2) || (c && c <= 2) || sd) o.set(m && m <= 2 ? "memory " + m + " GB" : c && c <= 2 ? c + " cores" : "data saver");
+    return o;
+  })();
+  FXL.onChange(function () { snows.forEach(function (S) { if (S.fl.length > 1) S.fl.length = Math.ceil(S.fl.length / 2); }); });
+  var fxS = [], fxBad = 0;
+  function fxWatch(ms, now) {
+    if (FXL.on || now - lastScrollAt < 600 || ms > 400) return;   // (a scroll or a one-off stall is not the device's pace)
+    fxS.push(ms); if (fxS.length < 60) return;
+    var q = fxS.sort(function (a, b) { return a - b; })[30]; fxS = [];
+    if (q > 62) { if (++fxBad >= 2) FXL.set("slow frames, " + Math.round(1000 / q) + " a second"); } else fxBad = 0;
+  }
   // falling snow stays still (drawn once) with reduce motion - the device's setting or SnakeList's own calm mode
   function still() { return RM.matches || D.documentElement.classList.contains("sl-calm"); }
   function watchHost(S) {
@@ -999,7 +1028,7 @@
     if (S.fixed && S.lowres) dpr = .5;
     if (w === S.w && h === S.h && dpr === S.dpr) return;
     S.w = w; S.h = h; S.dpr = dpr; S.cv.width = Math.round(w * dpr); S.cv.height = Math.round(h * dpr);
-    var n = Math.round(Math.min(240, Math.max(50, w * h / 4200)) * S.dens);
+    var n = Math.round(Math.min(240, Math.max(50, w * h / 4200)) * S.dens * (FXL.on ? .5 : 1));
     S.fl = [];
     for (var i = 0; i < n; i++) {
       // depth 0 (far) .. 1 (near): most flakes far away, few near, a rare soft one right in front of the lens
@@ -1058,7 +1087,8 @@
   var lastScrollAt = -1e9;
   function frame(now) {
     raf = 0;
-    var dt = last ? Math.min(0.05, (now - last) / 1000) : 0; last = now;
+    var raw = last ? now - last : 0, dt = last ? Math.min(0.05, raw / 1000) : 0; last = now;
+    if (raw && !FXL.on) fxWatch(raw, now);
     var any = false;
     // (v7.05) the page's snow also rests while the Cabin's 3D room is loading and walking in (it was work on every frame
     // for snow hidden behind the room, taken from the entrance)
@@ -1074,7 +1104,7 @@
       // (carried with the page - sideScroll) are drawn on every frame, and they keep falling: drawn every other frame and frozen
       // in the air, they lagged behind the page in steps and stopped snowing for as long as you scrolled
       var scrolling = now - lastScrollAt < 180;
-      if (S.fixed) { S.acc = (S.acc || 0) + dt; if ((S.k = !S.k) && !scrolling) continue;
+      if (S.fixed) { S.acc = (S.acc || 0) + dt; S.k = ((S.k | 0) + 1) % (FXL.on ? 3 : 2); if (S.k && !scrolling) continue;   // (lighter effects: every third frame)
         // (v6.79) the gaps for the buttons move with the page; the buttons'
         // places are measured again a few times a second (and right after a scroll), never on every frame
         // (v7.04 map: not while the map is being dragged - measuring every button on the page there made the drag hitch once a second)
@@ -1760,7 +1790,7 @@
       var de = D.documentElement, intro = D.getElementById("intro");
       if (!window.__introDone || de.classList.contains("sl-intro-lock")) return false;
       if (intro && !intro.hidden && !intro.classList.contains("intro-gone")) return false;
-      if (D.querySelector(".sl-root.intro-on")) return false;
+      if ((window.SL_INTRO_ON ? window.SL_INTRO_ON() : D.querySelector(".sl-root.intro-on"))) return false;
       // (3 Dec 2026, Eduardo: panels "only appear after the opening, right away after scrolling down") - never over
       // the cover photo: it waits until you have scrolled down into SnakeList, then opens straight away
       var h = D.getElementById("sl-hero");

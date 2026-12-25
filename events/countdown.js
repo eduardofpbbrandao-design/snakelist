@@ -131,6 +131,48 @@
 
   /* ---------------- the clock: four groups, each digit in its own cell ---------------- */
   var UNITS = [["d", "Days"], ["h", "Hours"], ["m", "Minutes"], ["s", "Seconds"]];
+  // seasonal-mobile-p25 (25 Dec 2026): the unit words are "notranslate" - Google Translate's page widget turned a lone "HOURS"
+  // into German "ÖFFNUNGSZEITEN" (opening hours) - and are written in the visitor's SnakeList language by the browser itself
+  // (Intl: "Stunden", "Minuten", "horas" ...; English when the browser does not know the language). A word too wide for its
+  // cell (German, Greek ...) is drawn a little smaller, never cut off.
+  var UNIT_EN = { d: "Days", h: "Hours", m: "Minutes", s: "Seconds" }, UNIT_I = { d: "day", h: "hour", m: "minute", s: "second" }, unitCache = {};
+  function langCode() { try { return (window.SL_LANG && SL_LANG.code && SL_LANG.code()) || "en"; } catch (e) { return "en"; } }
+  function unitWord(k) {
+    var l = langCode(); if (!l || /^en\b/i.test(l)) return UNIT_EN[k];
+    var key = l + "|" + k; if (unitCache[key] != null) return unitCache[key];
+    var w = UNIT_EN[k];
+    try {
+      if (Intl.NumberFormat.supportedLocalesOf([l]).length) {
+        var u = new Intl.NumberFormat(l, { style: "unit", unit: UNIT_I[k], unitDisplay: "long" }).formatToParts(10).filter(function (p) { return p.type === "unit"; }).map(function (p) { return p.value; }).join("").trim();
+        if (u) w = u;
+      }
+    } catch (e) {}
+    return (unitCache[key] = w);
+  }
+  function fitUnits(root) {
+    [].forEach.call((root || D).querySelectorAll(".sl-ev-g > small.sl-ev-u"), function (s) {
+      var c = s.parentNode, room = c.clientWidth - 4; if (!room || room < 10) return;
+      var key = s.textContent + "|" + room; if (s._fit === key) return; s._fit = key;   // (once per word and cell width: no change to the page otherwise)
+      if (s.style.fontSize || s.style.letterSpacing) { s.style.fontSize = ""; s.style.letterSpacing = ""; }
+      if (s.scrollWidth > room) { s.style.letterSpacing = "0"; var f = parseFloat(getComputedStyle(s).fontSize) || 11, n = 0;
+        while (s.scrollWidth > room && f > 7 && n++ < 8) { f -= 0.5; s.style.fontSize = f + "px"; } }
+    });
+  }
+  // (only for a language whose words can be too wide - the English ones fit even at 320 px - and only once the opening is over:
+  // reading a cell's width lays the page out, which during the opening is exactly what must not happen)
+  var fitted = false;
+  function fitSoon(root) {
+    if (!fitted && /^en\b/i.test(langCode())) return;
+    var go = function () { requestAnimationFrame(function () { fitted = true; fitUnits(root); }); };
+    if (window.__introDone) go(); else D.addEventListener("sl-intro-done", go, { once: true });
+  }
+  function relabel() {
+    [].forEach.call(D.querySelectorAll(".sl-ev-g[data-u] > small.sl-ev-u"), function (s) { var w = unitWord(s.parentNode.getAttribute("data-u")); if (s.textContent !== w) s.textContent = w; });
+    fitSoon();
+  }
+  D.addEventListener("sl-lang-changed", function () { setTimeout(relabel, 0); });
+  var fitT = 0; window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(function () { fitSoon(); }, 200); });
+  EV.fitUnits = fitUnits;
   function vals(ms) { var p = parts(ms); return { d: String(p.d), h: two(p.h), m: two(p.m), s: two(p.s) }; }
   function clockHtml(ms, cls) {
     var v = vals(ms);
@@ -138,7 +180,7 @@
     // visually hidden line next to them that changes only once a minute (srLine / setSr below)
     return '<div class="sl-ev-clock ' + (cls || "") + '" aria-hidden="true">' + UNITS.map(function (u) {
       return '<div class="sl-ev-g" data-u="' + u[0] + '"><div class="sl-ev-num">' + v[u[0]].split("").map(function (c) {
-        return '<span class="sl-ev-dg notranslate" data-v="' + c + '"><i>' + c + "</i></span>"; }).join("") + "</div><small>" + u[1] + "</small></div>";
+        return '<span class="sl-ev-dg notranslate" data-v="' + c + '"><i>' + c + "</i></span>"; }).join("") + "</div><small class=\"sl-ev-u notranslate\" translate=\"no\">" + esc(unitWord(u[0])) + "</small></div>";
     }).join("") + "</div>";
   }
   // only the digits that change move: the old one slides up and out, the new one slides in from below
@@ -423,7 +465,8 @@
     r = theme === "kings" ? 13 : 7; var n = "";
     for (i = 0; i < 26; i++) { var nx = (rnd() * 400).toFixed(0), ny = (rnd() * 300).toFixed(0); n += '<circle cx="' + nx + '" cy="' + ny + '" r="' + (.7 + rnd() * .6).toFixed(2) + '"' + (rnd() < .3 ? ' class="tw" style="animation-delay:-' + (rnd() * 6).toFixed(1) + 's"' : "") + ' fill="#E8EEF6" opacity="' + (.3 + rnd() * .4).toFixed(2) + '"/>'; }
     var nh = '<svg class="sl-ev-sky-n" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect width="400" height="300" fill="url(#slsk-' + theme + '-g)"/><g class="st">' + n + "</g>";
-    if (theme === "kings") nh += '<g transform="translate(352 196)"><circle r="20" fill="#F6E3A8" opacity=".12"/><path d="M0-15L2.3-2.3 15 0 2.3 2.3 0 15-2.3 2.3-15 0-2.3-2.3Z" fill="#FBEFC9"/><path d="M1 6L-30 60" stroke="#F3DFA6" stroke-width="1.1" opacity=".28"/></g>' +
+    // (seasonal-mobile-p25: the star's tail is short on phones - the long one crossed the SECONDS cell of the clock at 320-390 px)
+    if (theme === "kings") nh += '<g transform="translate(352 196)"><circle r="20" fill="#F6E3A8" opacity=".12"/><path d="M0-15L2.3-2.3 15 0 2.3 2.3 0 15-2.3 2.3-15 0-2.3-2.3Z" fill="#FBEFC9"/><path d="M1 6L-11 26" stroke="#F3DFA6" stroke-width="1.1" opacity=".28"/></g>' +
       '<path d="M150 300C220 280 290 276 400 284V300Z" fill="url(#slsk-kings-h)"/>';
     else nh += burst(344, 232, 18, "#E6CB86", "#F6EFD9", 14) + burst(378, 292, 9, "#7FC49A", "#E6CB86", 10) +
       '<path d="M120 300C190 282 250 286 310 278S370 274 400 276V300Z" fill="url(#slsk-newyear-h)"/>';
@@ -494,7 +537,7 @@
     setCls(B, "sl-ev-banner sl-ev-t-" + st.ev.theme + (st.open ? " sl-ev-is-open" : "") + heat(st.left) + (dn ? " sl-ev-dense" : ""));
     if (W) setCls(W, "sl-ev-pubwrap sl-ev-t-" + st.ev.theme + (dn ? " sl-ev-dense" : ""));
     var key = st.ev.id + "|" + st.phase + "|" + st.kind + "|" + st.label + "|" + st.door + "|" + !!st.go + "|" + (st.greeting || "") + "|" + (st.open && PUB && !st.go && st.kind !== "season" ? comingText(st) : "") + "|" + (st.stage || "");
-    if (key !== lastKey) { var keep = B.querySelector(".sl-ev-burst"); B.innerHTML = bannerHtml(st); if (keep) B.appendChild(keep); lastKey = key; }
+    if (key !== lastKey) { var keep = B.querySelector(".sl-ev-burst"); B.innerHTML = bannerHtml(st); if (keep) B.appendChild(keep); lastKey = key; fitSoon(B); }
     else {
       setDigits(B, st.left);
       var dc = B.querySelector(".sl-ev-b-dense"), ct = compact(st.left); if (dc && dc.textContent !== ct) dc.textContent = ct;
@@ -743,7 +786,7 @@
   EV.openCountdown = function () {
     var st = EV.countdownState();
     P = EV.panel("sl-ev-cd", "Events", panelHtml(st), { cls: st ? "sl-ev-t-" + st.ev.theme : "", onClose: function () { P = null; } });
-    pKey = pkey(st);
+    pKey = pkey(st); var P0 = P; setTimeout(function () { fitSoon(P0); }, 450);   // (after the panel's slide-in)
     P.addEventListener("click", function (e) {
       var g = e.target.closest("[data-go]"); if (!g) return;
       var w = g.getAttribute("data-go");
@@ -768,7 +811,7 @@
     if (key !== pKey && hero) {
       var fresh = D.createElement("div"); fresh.innerHTML = heroHtml(st); fresh = fresh.firstChild;
       fresh._evTarget = hero._evTarget; fresh._evDone = hero._evDone;
-      hero.replaceWith(fresh); hero = fresh; pKey = key;
+      hero.replaceWith(fresh); hero = fresh; pKey = key; fitSoon(fresh);
       [].slice.call(P.classList).forEach(function (c) { if (/^sl-ev-t-/.test(c)) P.classList.remove(c); });
       P.classList.add("sl-ev-t-" + st.ev.theme);
     } else if (hero) { setDigits(hero, st.left); setSr(hero, st); }
@@ -880,7 +923,10 @@
      Stands aside for the New Year preview's own 10 ... 1 and for the finale preview's big panel. */
   var TEN = null, tenN = -1, EDGE = null;
   function finalTen(st) {
-    var H = D.documentElement, left = st ? st.left : 0, n = Math.floor(left / SEC), ny = !!D.querySelector(".sl-ny-ten");
+    var H = D.documentElement, left = st ? st.left : 0, n = Math.floor(left / SEC),
+      // (perf-p25: the New Year preview's own 10 ... 1 - events/newyear.js, loaded only with the events preview on - is looked
+      // for only then: searching the whole page for it 4 times a second cost a slow phone ~15 ms a second for nothing)
+      ny = !!(window.SL_EV && window.SL_EV.on) && !!D.querySelector(".sl-ny-ten");
     var other = ny || !!(FX && FX.isConnected && !FX.classList.contains("out"));
     var show = !!st && left > 0 && n <= 10 && !D.hidden, on = show || ny;
     H.classList.toggle("sl-ev-final10", on);
