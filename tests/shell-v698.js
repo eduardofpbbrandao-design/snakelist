@@ -133,6 +133,9 @@ const over = (p) => p.evaluate(() => document.documentElement.scrollWidth - inne
         ok(await p.evaluate(() => !!document.getElementById('mf-toggle').offsetParent), tag + ': unfolded: tools back');
         await p.evaluate(() => localStorage.removeItem('sl-mx-folded'));
       }
+      // (24 Dec, map-p24: on phones the bottom bar only shows once the main tabs at the top are out of sight - scroll past them first)
+      await p.evaluate(() => { const t = document.querySelector('.tabs'); if (t) window.scrollTo(0, t.getBoundingClientRect().bottom + scrollY + 200); });
+      await p.waitForFunction(() => { const n = document.getElementById('sl-bnav'); return n && n.getBoundingClientRect().top < innerHeight - 2 && getComputedStyle(n).visibility !== 'hidden'; }, null, { timeout: 5000 }).catch(() => {});
       await p.click('#sl-bnav [data-more]'); await p.waitForTimeout(400);
       const mo = await p.evaluate(() => [...document.querySelectorAll('#sl-bmore.open [data-go]')].map(b => b.textContent));
       ok(mo.length >= 5, tag + ': More lists ' + mo.join(', '));
