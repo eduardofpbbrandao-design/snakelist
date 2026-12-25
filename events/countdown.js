@@ -519,8 +519,13 @@
     var items = [];
     if (replay) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny is-feat" data-xnav="replay">' + ic("spark", 15) + "<span>Replay the celebration</span></button>");
     if (kings) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny is-feat" data-xnav="kings">' + ic("gift", 15) + "<span>Three gifts<i class=\"xn-l\"> and the quiz</i></span></button>");
+    // (the Advent progress and the Christmas tasks stay: the tasks / games have no December-only rule - the starter games are
+    // there from the start and each covered door's tasks stay with it - so they are open as long as the Cabin is, to 6 January)
+    var sm = adv && A.summary ? A.summary() : null, T = cab && window.SL_XMAS_TASKS && window.SL_XMAS_TASKS.summary ? window.SL_XMAS_TASKS.summary() : null;
+    if (adv) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="advent">' + ic("door", 15) + '<span class="xn-l">Advent Calendar' + (sm ? " · " + sm.covered + " of " + sm.total : "") + '</span><span class="xn-s">Advent' + (sm ? " " + sm.covered + "/" + sm.total : "") + "</span></button>");
+    if (T) { var tk = T.ready ? T.ready + (T.ready === 1 ? " present" : " presents") + " ready" : T.play ? T.play + (T.play === 1 ? " game" : " games") + " to play" : "All done";
+      items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>"); }
     if (cab) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="cabin">' + ic("cabintree", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>");
-    if (adv) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="advent">' + ic("door", 15) + "<span>Advent<i class=\"xn-l\"> Calendar</i></span></button>");
     var note = (cab || adv) ? '<span class="sl-ev-xn-note">' + esc(st.stage === "kings-day" ? "Christmas is open until tonight" : "Christmas stays open until 6 January") + "</span>" : "";
     return items.length ? items.join("") + note : "";
   }

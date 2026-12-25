@@ -1438,3 +1438,6 @@ html.sl-calm .sl-ev-sky .tw { animation: none; }
 .sl-ev-sky-h { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
 .sl-ev-hero .sl-ev-sky .sl-ev-sky-s, .sl-ev-hero .sl-ev-sky .sl-ev-sky-n { display: none !important; }
 .sl-ev-hero .sl-ev-sky .sl-ev-sky-h { display: block; }
+.sl-ev-xn.sl-ev-xn-ny b { color: #8A5A0E; }
+:root[data-sl-theme="dark"] .sl-ev-xn.sl-ev-xn-ny b { color: #F0CC7A; }
+@media (max-width: 560px) { .sl-ev-xnav-season .sl-ev-xn { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 6px 9px; gap: 5px; } }
