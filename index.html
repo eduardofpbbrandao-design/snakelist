@@ -9787,6 +9787,40 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
 .p24-saved[hidden] { display: none; }
 .p24-saved .p24-acts { margin-top: 6px; }
 </style>
+<style id="sl-map-p25-css">
+/* half height: the strip only moves sideways - an upward swipe on it is the sheet's (it pulls the sheet up) */
+#country-panel.slm-sheet:not([data-sheet="expanded"]) #cp-list.cpc-on { touch-action: pan-x; }
+/* pulled up: a grid that scrolls up and down, one photo box and one card height for every card, the buttons on the same line */
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on { --p25-ph: 112px; --p25-ch: 302px; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; grid-auto-columns: auto;
+  gap: 10px; align-content: start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 2px 1px calc(16px + env(safe-area-inset-bottom)) !important; scrollbar-width: thin; }
+@media (min-width: 560px) { #country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on::-webkit-scrollbar { display: block; width: 4px; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on::-webkit-scrollbar-thumb { background: rgba(47,93,58,.28); border-radius: 4px; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on > :not(.cp-sp) { grid-column: 1 / -1; align-self: start; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on > .cp-row.cp-sp { height: var(--p25-ch) !important; min-height: 0 !important; contain: size layout style; } /* (each card box is fixed: building a card as it scrolls into view lays out only that box, not the whole list of hundreds) */
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .card.cpc-card { padding: 10px; gap: 7px; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .card.cpc-card::before { height: var(--p25-ph) !important; margin: -10px -10px 0 !important; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .card .sl-askph-w { height: var(--p25-ph); }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .card:has(.sl-askph-w)::before { color: transparent; } /* (a short box: "Have a photo?" stays on it, the "No openly licensed photo yet" words make room) */
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .card .sl-askph-w { padding-bottom: 6px; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-name { font-size: 15px; line-height: 1.25; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-sci { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card :is(.cpc-extra, .card-tags) { display: none; } /* (the states and tags are on the species page: two narrow cards a row keep the name, Show colours and the buttons) */
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-bottom { flex-wrap: wrap; gap: 6px; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-bottom .map-btn { order: 3; flex: 1 1 100%; justify-content: center; text-align: center; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-bottom .seen-btn { order: 1; flex: 1 1 0; justify-content: center; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-bottom .td-card-btn { order: 2; margin-left: 0; }
+/* "Swipe up to see all 455 species": under the strip while the sheet is at half height (a tap pulls the sheet up too) */
+.p25-more { display: none; }
+#country-panel.slm-sheet:not([data-sheet="expanded"]):has(#cp-list.cpc-on) .p25-more:not([hidden]) { flex: none; display: flex; align-items: center; justify-content: center; gap: 6px; width: 100%; min-height: 28px; margin: 0; padding: 0 10px;
+  border: 0; border-radius: 10px; background: none; color: #2f6b33; font: 600 12.5px/1.2 'Inter', sans-serif; cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.p25-more svg { flex: none; }
+.p25-more:focus-visible { outline: 2px solid #3f7d43; outline-offset: 1px; }
+html[data-sl-theme="dark"] #country-panel.slm-sheet:not([data-sheet="expanded"]):has(#cp-list.cpc-on) .p25-more:not([hidden]) { color: #d8eedd; }
+html[data-sl-theme="dark"] #country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on::-webkit-scrollbar-thumb { background: rgba(230,245,235,.35); }
+/* a phone on its side: the map's list (below the map) is never taller than the screen, so its end can be reached */
+@media (orientation: landscape) and (max-height: 500px) { #cp-list.cpc-on { max-height: min(640px, calc(100vh - 24px)); max-height: min(640px, calc(100dvh - 24px)); } }
+</style>
 </head>
 <body>
 <div class="sl-root intro-on">
@@ -34818,20 +34852,29 @@ window.SL_LIC = (function () {
     el.addEventListener("pointerup", function (e) { if (e.pointerType !== "touch") end(); });
     el.addEventListener("pointercancel", function (e) { if (e.pointerType !== "touch") end(); });
     var sc = null;
+    // (D25-MAPSCROLL, 25 Dec 2026 - Eduardo: "when clicking a country in map it doesn't let you see more species by scrolling":
+    //  with a finger, everything on the sheet that isn't its scrolling list now drags it - the header, the words under it, its
+    //  buttons (a tap still presses them) - so an upward swipe anywhere on the sheet pulls it up and never scrolls the page behind;
+    //  a sideways swipe is left alone, so the species strip and any sideways row still scroll)
     el.addEventListener("touchstart", function (e) {
       if (!h.on || e.touches.length !== 1) return;
       var t = e.target; sc = t.closest && t.closest("[data-sheet-scroll]");
-      if (isDragZone(t)) { sc = null; start(e.touches[0].clientY, e.timeStamp); g.always = true; }
-      else if (sc && el.contains(sc)) { start(e.touches[0].clientY, e.timeStamp); g.sc = sc; g.top = sc.scrollTop; }
+      var x0 = e.touches[0].clientX;
+      if (isDragZone(t) || !(sc && el.contains(sc))) { sc = null; start(e.touches[0].clientY, e.timeStamp); g.always = true; }
+      else { start(e.touches[0].clientY, e.timeStamp); g.sc = sc; g.top = sc.scrollTop; }
+      g.x0 = x0;
     }, { passive: true });
     el.addEventListener("touchmove", function (e) {
       if (!g || !h.on) return;
-      var y = e.touches[0].clientY, dy = y - g.y0;
-      if (!g.drag && !g.always) {
-        if (Math.abs(dy) < 6) return;
-        // the list scrolls, unless it is at its top and the finger pulls down, or the sheet isn't full height yet and the finger pushes up
-        var canDown = dy > 0 && g.sc.scrollTop <= 0, canUp = dy < 0 && h.st !== "expanded";
-        if (!canDown && !canUp) { g = null; return; }
+      var y = e.touches[0].clientY, dy = y - g.y0, dx = e.touches[0].clientX - g.x0;
+      if (!g.drag) {
+        if (Math.abs(dy) < 6 && Math.abs(dx) < 6) { if (g.always && e.cancelable && Math.abs(dy) >= Math.abs(dx)) e.preventDefault(); return; } // (the page behind never starts moving under the sheet)
+        if (Math.abs(dx) > Math.abs(dy)) { g = null; return; } // sideways: the strip (or the map row) scrolls
+        if (!g.always) {
+          // the list scrolls, unless it is at its top and the finger pulls down, or the sheet isn't full height yet and the finger pushes up
+          var canDown = dy > 0 && g.sc.scrollTop <= 0, canUp = dy < 0 && h.st !== "expanded";
+          if (!canDown && !canUp) { g = null; return; }
+        }
       }
       if (move(y, e.timeStamp) && e.cancelable) e.preventDefault();
     }, { passive: false });
@@ -38424,7 +38467,9 @@ window.SL_welcome = function (u, back) {
     }
     row.appendChild(c); row.classList.add("cpc-has");
     // the tags take two lines at most (a third would be cut in half at the bottom of the card)
-    if (tags) { var tops = []; [].forEach.call(tags.children, function (t) { var y = t.offsetTop; if (tops.indexOf(y) < 0) tops.push(y); if (tops.indexOf(y) > 1) t.style.display = "none"; }); }
+    // (D25-MAPSCROLL: not in the phones' sheet, where the tags are hidden at every size - reading their place forced a layout of the
+    //  whole page for every card built, a stutter while the grid of a long list scrolls)
+    if (tags && !L.closest(".slm-sheet")) { var tops = []; [].forEach.call(tags.children, function (t) { var y = t.offsetTop; if (tops.indexOf(y) < 0) tops.push(y); if (tops.indexOf(y) > 1) t.style.display = "none"; }); }
   }
   function drop(row) { var c = row.querySelector(":scope > .cpc-card"); if (c) {
     var nm = c.querySelector(".nm-acts.nm-in-card");
@@ -48446,7 +48491,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     clearTimeout(fitT); fitT = setTimeout(function () {
       var p = D.getElementById("country-panel"), L = D.getElementById("cp-list"); if (!p || !L) return;
       // (a class is only written when it changes: other code - and Google Translate - watches this list, and a needless write would wake it)
-      if (!p.classList.contains("slm-sheet") || !L.classList.contains("cpc-on")) { ["p24-tight", "p24-tighter"].forEach(function (k) { if (L.classList.contains(k)) L.classList.remove(k); }); if (L.style.getPropertyValue("--p24-ph")) L.style.removeProperty("--p24-ph"); return; }
+      if (!p.classList.contains("slm-sheet") || !L.classList.contains("cpc-on") || p.getAttribute("data-sheet") === "expanded") { ["p24-tight", "p24-tighter"].forEach(function (k) { if (L.classList.contains(k)) L.classList.remove(k); }); if (L.style.getPropertyValue("--p24-ph")) L.style.removeProperty("--p24-ph"); return; } // (D25-MAPSCROLL: the expanded sheet is a grid with its own fixed photo box)
       var cs0 = getComputedStyle(L), h = L.clientHeight - (parseFloat(cs0.paddingTop) || 0) - (parseFloat(cs0.paddingBottom) || 0); if (h <= 0) return;
       // the words and buttons under the photo: measured on the cards themselves (the tallest of the first few), so every card's photo is the same height
       var txt = 0;
@@ -48465,6 +48510,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     }, 40);
   }
   W.addEventListener("resize", fit);
+  W.SL_P24_FIT = fit;
   if (W.ResizeObserver) (function ro(n) { var L = D.getElementById("cp-list"); if (!L) { if (n < 60) setTimeout(function () { ro(n + 1); }, 500); return; } new ResizeObserver(fit).observe(L); new MutationObserver(fit).observe(L, { childList: true, attributes: true, attributeFilter: ["class"] }); })(0);
 
   /* ======================= D24-MAP 6: choose a district, municipality or country by hand (and come back to it) ======================= */
@@ -48528,6 +48574,61 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 })();
 </script>
 <!-- ==== map-p24 (end) ==== -->
+<!-- ==== map-p25 (25 Dec 2026, D25-MAPSCROLL) - Eduardo: "On mobile snakelist when clicking a country in map it doesn't let you
+     see more species by scrolling fix this." On a phone the country's species were one sideways strip of cards, even with the
+     sheet pulled up, and an upward swipe did nothing. Now: half height keeps the sideways peek with "Swipe up to see all N species";
+     an upward swipe anywhere on the sheet pulls it up (sl-map-p23), and pulled up the species are a grid (2 cards a row on phones,
+     3 on wider screens) that scrolls up and down inside the sheet only. The cards are still built lazily as they come into view. ==== -->
+
+<script id="sl-map-p25">
+(function () {
+  "use strict";
+  var D = document, W = window;
+  function boot(n) {
+    var p = D.getElementById("country-panel"), L = D.getElementById("cp-list");
+    if (!p || !L) { if (n < 60) setTimeout(function () { boot(n + 1); }, 500); return; }
+    var more = D.createElement("button"); more.type = "button"; more.className = "p25-more"; more.hidden = true;
+    more.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 14l6-6 6 6"></path></svg><span></span>';
+    var txt = "";
+    function sheet() { var S = W.SL_MAP_SHEET, c = S && S.current && S.current(); return c && c.el === p ? c : null; }
+    function count() { return L.querySelectorAll(":scope > .cp-row.cp-sp:not(.cp-gone)").length; }
+    function paint() {
+      if (!p.classList.contains("slm-sheet")) { if (!more.hidden) more.hidden = true; return; }
+      if (more.parentNode !== p || more.previousElementSibling !== L) L.insertAdjacentElement("afterend", more);
+      var n = count(), t = n > 1 ? "Swipe up to see all " + n + " species" : "";
+      if (t !== txt) { txt = t; more.lastChild.textContent = t; more.setAttribute("aria-label", n > 1 ? "Show all " + n + " species" : ""); }
+      var hide = !t; if (more.hidden !== hide) { more.hidden = hide; if (W.SL_P24_FIT) W.SL_P24_FIT(); }
+    }
+    more.addEventListener("click", function () { var h = sheet(); if (h) h.set("expanded"); });
+    // the card in view stays in view when the sheet changes size (the strip's place becomes the grid's row, and back)
+    var at = 0, raf = 0, lastSt = p.getAttribute("data-sheet") || "";
+    function rows() { return L.querySelectorAll(":scope > .cp-row.cp-sp"); }
+    function track() {
+      raf = 0; var r = rows(); if (r.length < 2) { at = 0; return; }
+      var cs = getComputedStyle(L), a = r[0].getBoundingClientRect(), lr = L.getBoundingClientRect();
+      if (cs.gridAutoFlow.indexOf("column") >= 0) { var sx = r[1].getBoundingClientRect().left - a.left; if (sx > 0) at = Math.max(0, Math.round((lr.left - a.left + 4) / sx)); }
+      else { var cols = Math.max(1, cs.gridTemplateColumns.split(" ").length), b = r[Math.min(cols, r.length - 1)].getBoundingClientRect(), sy = b.top - a.top; if (sy > 0) at = Math.max(0, Math.floor((lr.top - a.top + sy / 2) / sy) * cols); }
+      at = Math.min(at, r.length - 1);
+    }
+    L.addEventListener("scroll", function () { if (!raf) raf = requestAnimationFrame(track); }, { passive: true });
+    function restore() {
+      var r = rows(), t = r[at]; if (!t || at === 0) { if (L.scrollTop) L.scrollTop = 0; if (L.scrollLeft) L.scrollLeft = 0; return; }
+      var tr = t.getBoundingClientRect(), lr = L.getBoundingClientRect();
+      if (getComputedStyle(L).gridAutoFlow.indexOf("column") >= 0) { L.scrollLeft += tr.left - lr.left; if (L.scrollTop) L.scrollTop = 0; }
+      else { L.scrollTop += tr.top - lr.top - 2; if (L.scrollLeft) L.scrollLeft = 0; }
+    }
+    new MutationObserver(function () {
+      paint();
+      var st = p.getAttribute("data-sheet") || "";
+      if (st !== lastSt) { var was = lastSt; lastSt = st; if ((was === "expanded") !== (st === "expanded")) requestAnimationFrame(restore); }
+    }).observe(p, { attributes: true, attributeFilter: ["hidden", "data-sheet", "class"] });
+    new MutationObserver(function () { at = 0; paint(); }).observe(L, { childList: true });
+    paint();
+  }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { boot(0); }); else boot(0);
+})();
+</script>
+<!-- ==== map-p25 (end) ==== -->
 
 </body>
 </html>
