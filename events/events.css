@@ -1452,3 +1452,12 @@ html[data-sl-season="kings-day"] #sl-fest-banner.slf-t-kings { display: none; }
 .sl-ev-b-xd-big { font-family: var(--serif, Georgia, serif); font-weight: 700; font-size: 22px; line-height: 1.1; color: #b3262e; white-space: nowrap; }
 html[data-sl-theme="dark"] .sl-ev-b-xd-big { color: #f0c76b; }
 @media (max-width: 760px) { .sl-ev-b-xd-big { font-size: 19px; } }
+
+/* seasonal-mobile-p25 (25 Dec 2026), small phones (320-374 px): the Christmas shortcuts (Advent / Tasks / Cabin) were squeezed
+   into one row - "Cabin" ran out of its pill and "Tasks 12 games" broke in two; they now wrap (two, then one across), as the
+   New Year box already does. The box's small label ("MERRY CHRISTMAS FROM SNAKELIST") wraps instead of ending in "SN...". */
+@media (max-width: 374px) {
+  .sl-ev-xnav { flex-wrap: wrap; }
+  .sl-ev-xnav > .sl-ev-xn { flex: 1 1 40%; white-space: nowrap; }
+  .sl-ev-b-txt small { max-width: 100%; white-space: normal; border-radius: 10px; letter-spacing: .05em; line-height: 1.25; }
+}

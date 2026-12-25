@@ -1,0 +1,135 @@
+{
+ "url": "http://127.0.0.1:9901/",
+ "when": "2026-12-25T20:05:41.572Z",
+ "usable": 149745,
+ "fcp": 5560,
+ "lcp": 14532,
+ "tbt": 121016,
+ "longTasks": 306,
+ "heap": 35.1,
+ "byType": {
+  "Stylesheet": {
+   "n": 5,
+   "bytes": 84895
+  },
+  "Script": {
+   "n": 20,
+   "bytes": 889010
+  },
+  "Font": {
+   "n": 7,
+   "bytes": 236862
+  },
+  "Image": {
+   "n": 185,
+   "bytes": 9428184
+  },
+  "Fetch": {
+   "n": 56,
+   "bytes": 2516810
+  },
+  "Document": {
+   "n": 5,
+   "bytes": 1869559
+  },
+  "Manifest": {
+   "n": 1,
+   "bytes": 1103
+  },
+  "XHR": {
+   "n": 1,
+   "bytes": 14600
+  }
+ },
+ "jsBytes": 889010,
+ "requests": 280,
+ "bytes": 15041023,
+ "outsideHosts": {
+  "pagead2.googlesyndication.com": 6,
+  "fonts.googleapis.com": 1,
+  "fonts.gstatic.com": 4,
+  "googleads.g.doubleclick.net": 2,
+  "www.googletagmanager.com": 1,
+  "www.google-analytics.com": 2,
+  "api.inaturalist.org": 50,
+  "api.country.is": 1,
+  "inaturalist-open-data.s3.amazonaws.com": 13,
+  "ep1.adtrafficquality.google": 2,
+  "ep2.adtrafficquality.google": 3,
+  "www.google.com": 1
+ },
+ "outsideCalls": {
+  "api.inaturalist.org/v1/observations": 26,
+  "api.inaturalist.org/v1/taxa": 24,
+  "inaturalist-open-data.s3.amazonaws.com/photos/…": 13,
+  "pagead2.googlesyndication.com/pagead/gen_204": 2,
+  "www.google-analytics.com/g/collect": 2,
+  "fonts.gstatic.com/s/fraunces/v40/…": 2,
+  "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js": 1,
+  "fonts.googleapis.com/css2": 1,
+  "fonts.gstatic.com/s/ebgaramond/v33/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2": 1,
+  "fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": 1,
+  "pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl.js": 1,
+  "googleads.g.doubleclick.net/pagead/html/r20261217/r20190131/zrt_lookup.html": 1,
+  "googleads.g.doubleclick.net/pagead/ads": 1,
+  "www.googletagmanager.com/gtag/js": 1,
+  "api.country.is/": 1,
+  "ep1.adtrafficquality.google/getconfig/sodar": 1,
+  "ep2.adtrafficquality.google/sodar/sodar2.js": 1,
+  "ep2.adtrafficquality.google/sodar/sodar2/…": 1,
+  "www.google.com/recaptcha/api2/aframe": 1,
+  "pagead2.googlesyndication.com/pagead/sodar": 1,
+  "pagead2.googlesyndication.com/bg/uyvM2qMf13S8CkHjSIMFAXszi4KszAOJSxDDlQM_qTc.js": 1,
+  "ep2.adtrafficquality.google/generate_204": 1,
+  "ep1.adtrafficquality.google/pagead/sodar": 1
+ },
+ "oversizedImages": [
+  {
+   "src": "http://127.0.0.1:9901/christmas/hats/craspedocephalus-gramineus.webp",
+   "nw": 703,
+   "nh": 692,
+   "w": 106,
+   "h": 104
+  }
+ ],
+ "loops": [
+  {
+   "label": "idle at the top",
+   "rafPerS": 5.7,
+   "intervalCbPerS": 9.6,
+   "scriptMsPerS": 336,
+   "taskMsPerS": 1537,
+   "styleMsPerS": 59,
+   "layoutMsPerS": 0
+  },
+  {
+   "label": "idle, scrolled to the list",
+   "rafPerS": 11.4,
+   "intervalCbPerS": 17.4,
+   "scriptMsPerS": 312,
+   "taskMsPerS": 1104,
+   "styleMsPerS": 220,
+   "layoutMsPerS": 1
+  },
+  {
+   "label": "page hidden (visibilitychange)",
+   "rafPerS": 0.4,
+   "intervalCbPerS": 20.5,
+   "scriptMsPerS": 112,
+   "taskMsPerS": 499,
+   "styleMsPerS": 24,
+   "layoutMsPerS": 0
+  }
+ ],
+ "heapMB": {
+  "after10s": 35.1,
+  "during2min": [
+   35.1,
+   35.1
+  ],
+  "end": 28.6
+ },
+ "nodes": 43204,
+ "listeners": 1182,
+ "errors": []
+}

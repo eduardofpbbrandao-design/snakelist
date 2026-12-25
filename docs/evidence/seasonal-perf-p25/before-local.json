@@ -1,0 +1,129 @@
+{
+ "url": "http://127.0.0.1:9902/",
+ "when": "2026-12-25T20:06:11.766Z",
+ "usable": 163581,
+ "fcp": 6668,
+ "lcp": 13420,
+ "tbt": 128024,
+ "longTasks": 387,
+ "heap": 35.1,
+ "byType": {
+  "Stylesheet": {
+   "n": 5,
+   "bytes": 84524
+  },
+  "Script": {
+   "n": 20,
+   "bytes": 886906
+  },
+  "Font": {
+   "n": 7,
+   "bytes": 236862
+  },
+  "Image": {
+   "n": 181,
+   "bytes": 8624265
+  },
+  "Fetch": {
+   "n": 56,
+   "bytes": 2516429
+  },
+  "Document": {
+   "n": 5,
+   "bytes": 1868810
+  },
+  "Manifest": {
+   "n": 1,
+   "bytes": 1103
+  },
+  "XHR": {
+   "n": 1,
+   "bytes": 14634
+  }
+ },
+ "jsBytes": 886906,
+ "requests": 276,
+ "bytes": 14233533,
+ "outsideHosts": {
+  "pagead2.googlesyndication.com": 5,
+  "fonts.googleapis.com": 1,
+  "fonts.gstatic.com": 4,
+  "googleads.g.doubleclick.net": 2,
+  "www.googletagmanager.com": 1,
+  "www.google-analytics.com": 2,
+  "api.inaturalist.org": 46,
+  "api.country.is": 1,
+  "inaturalist-open-data.s3.amazonaws.com": 11,
+  "get.geojs.io": 1,
+  "ep1.adtrafficquality.google": 2,
+  "ep2.adtrafficquality.google": 3,
+  "www.google.com": 1
+ },
+ "outsideCalls": {
+  "api.inaturalist.org/v1/taxa": 23,
+  "api.inaturalist.org/v1/observations": 23,
+  "inaturalist-open-data.s3.amazonaws.com/photos/…": 11,
+  "www.google-analytics.com/g/collect": 2,
+  "fonts.gstatic.com/s/fraunces/v40/…": 2,
+  "pagead2.googlesyndication.com/pagead/js/adsbygoogle.js": 1,
+  "fonts.googleapis.com/css2": 1,
+  "pagead2.googlesyndication.com/getconfig/abg_config": 1,
+  "pagead2.googlesyndication.com/pagead/managed/js/adsense/m202612100101/show_ads_impl.js": 1,
+  "fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2": 1,
+  "fonts.gstatic.com/s/ebgaramond/v33/SlGUmQSNjdsmc35JDF1K5GR1SDk.woff2": 1,
+  "googleads.g.doubleclick.net/pagead/html/r20261217/r20190131/zrt_lookup.html": 1,
+  "googleads.g.doubleclick.net/pagead/ads": 1,
+  "www.googletagmanager.com/gtag/js": 1,
+  "api.country.is/": 1,
+  "get.geojs.io/v1/ip/country.json": 1,
+  "ep1.adtrafficquality.google/getconfig/sodar": 1,
+  "ep2.adtrafficquality.google/sodar/sodar2.js": 1,
+  "ep2.adtrafficquality.google/sodar/sodar2/…": 1,
+  "www.google.com/recaptcha/api2/aframe": 1,
+  "pagead2.googlesyndication.com/pagead/sodar": 1,
+  "pagead2.googlesyndication.com/bg/ZB3P-II1hHguIu66FgRoEA5ZO3Hwrl-Ie6xsIQqn4aU.js": 1,
+  "ep2.adtrafficquality.google/generate_204": 1,
+  "ep1.adtrafficquality.google/pagead/sodar": 1
+ },
+ "oversizedImages": [],
+ "loops": [
+  {
+   "label": "idle at the top",
+   "rafPerS": 4.8,
+   "intervalCbPerS": 3.3,
+   "scriptMsPerS": 347,
+   "taskMsPerS": 1461,
+   "styleMsPerS": 28,
+   "layoutMsPerS": 0
+  },
+  {
+   "label": "idle, scrolled to the list",
+   "rafPerS": 14.9,
+   "intervalCbPerS": 20.5,
+   "scriptMsPerS": 376,
+   "taskMsPerS": 1059,
+   "styleMsPerS": 13,
+   "layoutMsPerS": 1
+  },
+  {
+   "label": "page hidden (visibilitychange)",
+   "rafPerS": 0.2,
+   "intervalCbPerS": 20.8,
+   "scriptMsPerS": 103,
+   "taskMsPerS": 312,
+   "styleMsPerS": 18,
+   "layoutMsPerS": 0
+  }
+ ],
+ "heapMB": {
+  "after10s": 35.1,
+  "during2min": [
+   35.1,
+   35.1
+  ],
+  "end": 29
+ },
+ "nodes": 38962,
+ "listeners": 1180,
+ "errors": []
+}

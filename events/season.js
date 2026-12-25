@@ -103,10 +103,25 @@
     xmas: { sky: ["#04110B", "#0B2418", "#173A28"], far: "#0E2A1C", near: "#06140D", glow: "#E9C77B", cols: [] },
     kings: { sky: ["#050A24", "#0E1A4A", "#1D2C6A"], far: "#16235A", near: "#080F2A", glow: "#E9C77B", cols: [["#FFF6DA", "#E9CB7E"]] }
   };
+  // seasonal-mobile-p25 (25 Dec 2026): LIGHTER EFFECTS on a weak device (christmas/xmas.js SL_FX_LITE: 2 GB of memory or less,
+  // 2 cores or less, Data Saver, or a phone that could not keep 16 frames a second) - half the particles. A moment that drops
+  // under 16 frames a second while it plays goes lighter there and then (E.lighten). localStorage "sl-fx" "full" / "lite".
+  function fxPref() { try { return localStorage.getItem("sl-fx") || ""; } catch (e) { return ""; } }
+  function fxLite() {
+    var F = W.SL_FX_LITE, f = fxPref(), n = navigator; if (F) return !!F.on; if (f) return f === "lite";
+    return !!((n.deviceMemory && n.deviceMemory <= 2) || (n.hardwareConcurrency && n.hardwareConcurrency <= 2) || (n.connection && n.connection.saveData));
+  }
   function Engine(cv, kind) {
     var ctx = cv.getContext("2d"), P = PAL[kind], ph = phone(), dpr = Math.min(W.devicePixelRatio || 1, ph ? 1.5 : 2);
-    var MAXP = ph ? 420 : 900, w = 0, h = 0, bg = null, hills = null, stars = [];
-    var E = { rockets: [], sparks: [], lights: [], flakes: [], motes: [], morph: null, camY: 0, camT: 0, star: 0, frames: 0, kind: kind, max: MAXP };
+    var MAXP = ph ? 420 : 900, w = 0, h = 0, bg = null, hills = null, stars = [], LITE = fxLite();
+    if (LITE) MAXP = Math.round(MAXP / 2);
+    var E = { rockets: [], sparks: [], lights: [], flakes: [], motes: [], morph: null, camY: 0, camT: 0, star: 0, frames: 0, kind: kind, max: MAXP, lite: LITE };
+    E.lighten = function () {
+      if (E.lite || fxPref() === "full") return; E.lite = true; MAXP = E.max = Math.round(MAXP / 2);
+      if (E.flakes.length > 1) E.flakes.length = Math.ceil(E.flakes.length / 2); if (E.motes.length > 1) E.motes.length = Math.ceil(E.motes.length / 2);
+      if (E.sparks.length > MAXP) E.sparks.length = MAXP;
+      if (W.SL_FX_LITE) W.SL_FX_LITE.set("slow frames in a celebration");
+    };
     function off(cw, ch) { var c = D.createElement("canvas"); c.width = Math.max(1, Math.round(cw * dpr)); c.height = Math.max(1, Math.round(ch * dpr)); var x = c.getContext("2d"); x.setTransform(dpr, 0, 0, dpr, 0, 0); return [c, x]; }
     function rnd(seed) { var s = seed; return function () { s = (s * 9301 + 49297) % 233280; return s / 233280; }; }
     E.size = function () {
@@ -159,8 +174,8 @@
     }
     E.count = function () { return E.sparks.length + E.rockets.length + E.flakes.length + E.motes.length + (E.morph ? E.morph.n : 0); };
     // snow (Christmas) and drifting gold motes (Three Kings)
-    E.snow = function (n) { for (var i = 0; i < n; i++) E.flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, v: 18 + Math.random() * 36, s: Math.random() * 6.28 }); };
-    E.goldMotes = function (n) { for (var i = 0; i < n; i++) E.motes.push({ x: Math.random() * w, y: h * (0.2 + Math.random() * 0.8), r: 0.6 + Math.random() * 1.6, v: 8 + Math.random() * 16, s: Math.random() * 6.28, a: 0 }); };
+    E.snow = function (n) { if (E.lite) n = Math.ceil(n / 2); for (var i = 0; i < n; i++) E.flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, v: 18 + Math.random() * 36, s: Math.random() * 6.28 }); };
+    E.goldMotes = function (n) { if (E.lite) n = Math.ceil(n / 2); for (var i = 0; i < n; i++) E.motes.push({ x: Math.random() * w, y: h * (0.2 + Math.random() * 0.8), r: 0.6 + Math.random() * 1.6, v: 8 + Math.random() * 16, s: Math.random() * 6.28, a: 0 }); };
     /* the morph: a glyph's pixels -> particles -> another glyph's pixels (rect = where the digit is on screen) */
     function glyph(ch, rect, font) {
       var o = off(rect.width, rect.height), x = o[1]; x.fillStyle = "#fff"; x.font = font; x.textAlign = "center"; x.textBaseline = "middle"; x.fillText(ch, rect.width / 2, rect.height / 2 + rect.height * 0.04);
@@ -350,17 +365,20 @@
     }
     // the score's clock: the sum of the frames' (clamped) durations - so a hidden tab, a stalled frame or a changed
     // device clock never makes the piece jump ahead; it simply continues where it was
-    var EL = start0, lastNow = Date.now();
+    var EL = start0, lastNow = Date.now(), slowS = [];
     function frame() {
       if (ended) return;
       var tn = Date.now(), dms = Math.max(0, Math.min(100, tn - lastNow)); lastNow = tn;
-      if (D.hidden) { raf = requestAnimationFrame(frame); return; }
+      if (D.hidden) { frame.prev = 0; raf = requestAnimationFrame(frame); return; }
+      if (!frame.prev) frame.prev = tn;
       EL += dms / 1000; var el = EL, ts = tn;
       for (var i = 0; i < T.length; i++) if (!T[i][2] && el >= T[i][0]) { T[i][2] = true; try { T[i][1](); } catch (e) {} }
       if (E) {
         if (fireRate > 0 && el >= nextFire && E.rockets.length < 5) { E.launch(); nextFire = el + (1 / fireRate) * (0.6 + Math.random() * 0.8); }
         E.camY = Math.min(1, el / 9);   // the slow tilt up, over the first nine seconds
         var w0 = performance.now(); E.step(Math.min(0.05, dms / 1000), el); FPS.push(performance.now(), performance.now() - w0);
+        if (!E.lite && el > 1.5) { slowS.push(tn - (frame.prev || tn)); if (slowS.length >= 45) { var q = slowS.sort(function (a, b) { return a - b; })[22]; slowS = []; if (q > 62) E.lighten(); } }
+        frame.prev = tn;
       }
       if (el >= END) { finish(false); return; }
       raf = requestAnimationFrame(frame);
