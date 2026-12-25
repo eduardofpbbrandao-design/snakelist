@@ -31,7 +31,7 @@ const ALIAS = JSON.parse(APP.split('var ALIAS = window.SL_ALIAS = ')[1].split('}
 // what each paper documents (expected values written by hand from the descriptions, not read back from the data)
 const EXPECT = {
   'lycodon-penrissenensis': { fam: 'Colubridae', venom: 0, countries: ['Malaysia'], photo: false },
-  'gloydius-shambhala': { fam: 'Viperidae', venom: 1, countries: ['China'], photo: 'page' },
+  'gloydius-shambhala': { fam: 'Viperidae', venom: 1, countries: ['China'], photo: null },
   'dendrelaphis-beddomei': { fam: 'Colubridae', venom: 0, countries: ['India'], photo: 'card' },
   'gloydius-alticola': { fam: 'Viperidae', venom: 1, countries: ['China'], photo: 'card' },
   'trimeresurus-anantambanii': { fam: 'Viperidae', venom: 1, countries: ['Indonesia'], photo: 'card' },

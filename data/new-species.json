@@ -1839,23 +1839,6 @@
    "identification": "A brown to brownish-yellow mountain pit viper with dumbbell-shaped dark blotches, a thick black figure-of-eight mark on top of the head and a broad reddish-brown stripe behind each eye edged above and below with thick black lines. Matte, keeled scales in 21 rows at midbody.",
    "adultLength": "holotype (adult male) 520 mm total length (445 mm snout-vent)",
    "habitat": "Alpine meadow, shrubland and rocky slopes above 4,000 m; the only specimen was found freshly killed on a road at 4,150 m.",
-   "photo": {
-    "imageUrl": "https://mdpi-res.com/animals/animals-16-03870/article_deploy/html/images/animals-16-03870-g006.png",
-    "pageUrl": "https://doi.org/10.3390/ani16233870",
-    "figure": "Figure 6 C-E (field photographs of the holotype)",
-    "credit": "Yong et al. 2026, Animals, Fig. 6 C-E (photos Yujia Yong)",
-    "licence": "CC BY 4.0",
-    "isHolotypeOrTypeSeries": true,
-    "alive": false,
-    "label": "Holotype, photographed where it was found freshly road-killed",
-    "file": "species-photos/new-species/gloydius-shambhala.webp",
-    "pageCrop": [
-     0.557,
-     0.0,
-     1.0,
-     1.0
-    ]
-   },
    "inSnakeList": {
     "value": false,
     "matchingId": null,
@@ -1864,7 +1847,11 @@
    "splitFrom": null,
    "notes": "Known from a single road-killed adult male. Gloydius alticola was described the same day from neighbouring Daocheng County; neither paper compares the two species.",
    "flags": [],
-   "addedToSnakeList": "2026-12-25"
+   "addedToSnakeList": "2026-12-25",
+   "photo": {
+    "status": "none",
+    "why": "The only openly licensed photos (Yong et al. 2026, Animals, Fig. 6 C-E, CC BY 4.0) show the holotype road-killed, and SnakeList does not show photos of dead snakes. No photo of a live animal with an open licence found yet (no iNaturalist taxon yet)."
+   }
   },
   {
    "id": "dendrelaphis-beddomei",
