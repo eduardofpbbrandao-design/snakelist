@@ -614,6 +614,53 @@ def country_sections(name, n_living=None):
     return out
 
 
+# ---- sightings-p25 (25 Dec 2026, Eduardo: live iNaturalist sightings still missing): "Recent snake sightings on iNaturalist" ----
+# An empty section that sightings/recent.js (in country.js / sp.js) fills with real research-grade observations when it scrolls into
+# view: by the iNaturalist place (data/inat-places.json, tools/inat_places.py), else the region's map rectangle (said so), or for
+# a city the 10 km around its centre. The static text and link stay for readers without JavaScript and for search engines.
+_INP = [None]
+def inat_places():
+    if _INP[0] is None:
+        try: _INP[0] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "inat-places.json"), encoding="utf-8"))
+        except (OSError, ValueError): _INP[0] = {}
+    return _INP[0]
+
+
+def recent_obs(where, place=None, box=None, ll=None, tid=None, sci=None, label=None):
+    """(heading, inner html) for the live "Recent sightings on iNaturalist" section; where = the place's name (with "the")"""
+    web = ["verifiable=true", "quality_grade=research", "captive=false"]
+    if tid: web.append("taxon_id=%d" % tid)
+    elif sci: web.append("taxon_name=" + quote(sci))
+    else: web.append("taxon_id=85553")
+    attrs = ' data-p25="1"'
+    if tid: attrs += ' data-p25-tid="%d"' % tid
+    elif sci: attrs += ' data-p25-sci="%s"' % esc(sci)
+    how = ""
+    if place:
+        attrs += ' data-p25-place="%d"' % place; web.append("place_id=%d" % place)
+    elif box:
+        b = "%.3f,%.3f,%.3f,%.3f" % (box[2], box[0], box[3], box[1])  # swlat, swlng, nelat, nelng
+        attrs += ' data-p25-box="%s"' % b; web += ["swlat=%.3f" % box[2], "swlng=%.3f" % box[0], "nelat=%.3f" % box[3], "nelng=%.3f" % box[1]]
+        how = (" iNaturalist has no place that matches %s exactly, so this asks for the rectangle around it on the map: a few observations "
+               "may come from just across its border." % esc(where))
+    elif ll:
+        attrs += ' data-p25-ll="%.4f,%.4f,%d"' % ll; web += ["lat=%.4f" % ll[0], "lng=%.4f" % ll[1], "radius=%d" % ll[2]]
+    if tid or sci:
+        what = "Real observations of %s shared on iNaturalist and confirmed by its community (research grade), the most recently observed first." % (label or "<i>%s</i>" % esc(sci))
+        none = "No research-grade observations of %s on iNaturalist yet." % (H.unescape(re.sub("<[^>]+>", "", label or sci)))
+    else:
+        what = ("Real snake observations from %s%s shared on iNaturalist and confirmed by its community (research grade), the most recently observed first." % (
+            ("within %d km of the centre of " % ll[2]) if ll else "", esc(where)))
+        none = "No research-grade snake observations from %s on iNaturalist yet." % H.unescape(where)
+    url = "https://www.inaturalist.org/observations?" + "&amp;".join(web + ["order_by=observed_on", "order=desc"])
+    body = ('<p class="cy-note p25-lead">%s They load live from iNaturalist when you scroll here: SnakeList does not store, change or add to them, '
+            'each one links to the original and names its observer, photos are shown only where the photographer chose CC0 or CC BY, '
+            'and hidden (obscured) locations stay hidden.%s</p><div class="p25-obs"%s data-p25-none="%s"><div class="p25-body" aria-live="polite">'
+            '<p class="p25-wait">Recent observations load when this section is opened.</p></div>'
+            '<p class="p25-foot"><a class="p25-all" href="%s" rel="noopener" target="_blank">See them all on iNaturalist</a></p></div>') % (what, how, attrs, esc(none), url)
+    return ("Recent sightings on iNaturalist" if (tid or sci) else "Recent snake sightings on iNaturalist", body)
+
+
 def stats_html(rows, label):
     return '<ul class="cy-stats" aria-label="%s">%s</ul>' % (esc(label), "".join('<li><b>%s</b><span>%s</span></li>' % (v, k) for v, k in rows))
 
@@ -624,7 +671,7 @@ def sections_html(S, order):
 
 TOC = {"all": "Species", "district": "In the area", "incity": "In the city", "possible": "Possible", "recorded": "Most recorded worldwide", "families": "Families",
        "venom": "Venomous", "only": "Only here", "introduced": "Introduced", "fossils": "Fossils", "extinct": "Extinct", "habitats": "Habitats",
-       "who": "Who described them", "cities": "Cities", "nearby": "Nearby cities", "neighbours": "Neighbours"}
+       "who": "Who described them", "cities": "Cities", "nearby": "Nearby cities", "neighbours": "Neighbours", "recent": "Recent sightings"}
 
 
 def toc(S, order, names=None):
@@ -688,7 +735,9 @@ def region_page(r, L, G, P, ctx):
     rs, top = recorded_section(r, L, ctx)  # (v4.63: the iNaturalist records ranking is no longer shown; its species still head "Who described them")
     ws = who_section(top, ctx)
     if ws: S["who"] = ws
-    order = ["all", "possible", "introduced", "venom", "families", "only", "habitats", "fossils", "extinct", "cities", "neighbours", "recorded", "who"]
+    ip = (inat_places().get("region") or {}).get(r["key"])
+    if ip or r.get("box"): S["recent"] = recent_obs(T, place=ip and ip["id"], box=None if ip else r["box"])  # sightings-p25
+    order = ["all", "possible", "introduced", "recent", "venom", "families", "only", "habitats", "fossils", "extinct", "cities", "neighbours", "recorded", "who"]
     merged = len(r["raw"]) > 1 and r["cc"] != "us"
     about = ('<section class="cy-about cy-about-note" aria-label="What this page counts"><p>%s is %s. SnakeList records where snakes live by %s, not by exact spot, '
              'so a species counted here may live in only part of it. The counts are unique living species; fossils, extinct species and invasive snakes are listed apart. %s<a href="../country/%s">All snakes of %s</a>.</p></section>') % (
@@ -752,7 +801,8 @@ def city_page(city, r, L, P, ctx):
     if same:
         S["cities"] = ("Other cities in %s" % esc(T), '<ul class="rg-cols">%s</ul>' % "".join(
             "<li>%s</li>" % (('<a href="%s">%s</a>' % (o["page"], esc(o["name"]))) if o["page"] else esc(o["name"])) for o in same[:15]))
-    order = ["incity", "district", "possible", "introduced", "nearby", "cities"]
+    S["recent"] = recent_obs(cn, ll=(city["lat"], city["lon"], 10))  # sightings-p25
+    order = ["incity", "recent", "district", "possible", "introduced", "nearby", "cities"]
     about = ('<section class="cy-about rg-warn" aria-label="What this page can and cannot say"><p><b>What is known here:</b> %s is %s. '
              'SnakeList has no snake records for the city itself. Below are, separately, the species recorded in %s and those only possible from records for %s as a whole. '
              'For the %s&rsquo;s families, venomous snakes and habitats, see %s.</p></section>') % (

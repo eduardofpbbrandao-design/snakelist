@@ -1303,7 +1303,7 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
         for f in sorted(os.listdir(os.path.join(ROOT, "sightings"))):
             # p22: this copy is offline and at its file limit, so the live-only iNaturalist part (inat.js/css) stays out;
             # its sections say honestly that they need the live website
-            if f in ("inat.js", "inat.css"):
+            if f in ("inat.js", "inat.css", "recent.js", "recent.css"):  # (p25: recent.js = the species sheet's live iNaturalist observations)
                 continue
             if f == "sj.js":
                 sjt = open(os.path.join(ROOT, "sightings", f), encoding="utf-8").read()

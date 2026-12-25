@@ -725,7 +725,7 @@ def build(app):
                ".sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}"
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
     G24_CSS = "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "gallery_p24_page.css"), encoding="utf-8").read()  # gallery-p24
-    open(OUT + "/sp.css", "w").write(theme_css(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS) + G24_CSS))  # v7.06 pages2: + Fraunces; gallery-p24; logo-theme-p24
+    open(OUT + "/sp.css", "w").write(theme_css(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS) + G24_CSS + "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sightings", "recent.css"), encoding="utf-8").read()))  # sightings-p25; v7.06 pages2: + Fraunces; gallery-p24; logo-theme-p24
     # P17 (17 Dec 2026, rehearsal): in the app's Presentation mode (localStorage "sl-present", Settings > Presentation mode)
     # the cookie bar stays away on species pages too, so it never covers buttons in front of a class. No answer is stored:
     # without one, sl-consent.js keeps everything at its "denied" default.
@@ -740,7 +740,8 @@ def build(app):
     try: _nos += sorted(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "photos-p24-watermark-review.json"), encoding="utf-8"))["reject"], key=int)
     except (OSError, ValueError, KeyError): pass
     _js = JS.replace("__NOSHOW__", json.dumps({k: 1 for k in _nos}))
-    open(OUT + "/sp.js", "w").write(APP_BACK_JS + _js + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS + G24_JS)  # v7.04 pages: the list buttons + video
+    P25_JS = "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sightings", "recent.js"), encoding="utf-8").read()  # sightings-p25
+    open(OUT + "/sp.js", "w").write(APP_BACK_JS + _js + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS + G24_JS + P25_JS)  # v7.04 pages: the list buttons + video
     open(OUT + "/sv.css", "w").write(theme_css(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS + P18_CSS)))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
     if os.path.isfile(OUT + "/pro.css"):  # (the hand-made new-design species pages' styles: the same theme rules, rewritten in place once)
         _pc = open(OUT + "/pro.css", encoding="utf-8").read(); _pc2 = theme_css(_pc)
@@ -2238,6 +2239,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             vid = VIDEOS.get(c["id"])
             if vid: svs("video", "Video", "Video", video_html(vid, label))
             svs("sightings", "My sightings & lists", "My sightings & lists", yours_html(c["id"], sci, bool(c["extinct"])))
+            if not c["extinct"] and not c["fossil"]:  # sightings-p25: real recent iNaturalist observations (sightings/recent.js)
+                import build_regions
+                _rh, _rb = build_regions.recent_obs(None, tid=inat_taxa().get(c["id"]), sci=sci, label=None if c["is_sci"] else "%s (<i>%s</i>)" % (esc(nm), esc(sci)))
+                svs("recent", "Recent sightings", _rh, _rb)
             # Did you know?
             # v7.04 pages: the first sourced fact is the hero's "intro fact"; the rest are the Interesting facts
             hero_fact = ('<p class="sx-fact">%s%s</p>' % (R.rich(_fun[0]["text"]), R.cite(_fun[0].get("src")))) if _fun else ""
@@ -3189,7 +3194,7 @@ def hubs(cards, esc, img_of, invasive=None):
         os.makedirs(OUT + "/" + kind, exist_ok=True)
         if kind == "country":  # the redesigned country pages (country_page below) and the country picker's list
             open(OUT + "/country.css", "w", encoding="utf-8").write(theme_css(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)))
-            open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
+            open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS + "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sightings", "recent.js"), encoding="utf-8").read())  # sightings-p25
             with open(OUT + "/countries.json", "w", encoding="utf-8") as fh:
                 json.dump({n: slugify(n) for n in sorted(G) if slugify(n)}, fh, ensure_ascii=False, separators=(",", ":"))
             for name, L in G.items():
@@ -3209,7 +3214,7 @@ def hubs(cards, esc, img_of, invasive=None):
                     country_page(H.unescape(m.group(1).strip()), [], {"_cards": cards}, invasive or {}, esc, f[:-5]))
             continue
         open(OUT + "/country.css", "w", encoding="utf-8").write(theme_css(fr_stack(COUNTRY_CSS + build_regions.REGION_CSS + DS_OVR_COUNTRY + CB_CSS)))
-        open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS)
+        open(OUT + "/country.js", "w", encoding="utf-8").write(DS_PAGE_JS + APP_BACK_JS + COUNTRY_JS + build_regions.PLIST_JS + "\n" + build_regions.DD_JS + "\n" + SUGG_JS + "\n" + FX_JS + "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sightings", "recent.js"), encoding="utf-8").read())  # sightings-p25
         for name, L in G.items():
             slug = slugify(name)
             if not slug: continue
@@ -3631,6 +3636,7 @@ SX_GROUPS = [  # (id, contents label, heading, the v6.98 topic cards it holds; t
     ("taxonomy", "Family &amp; taxonomy", "Family &amp; taxonomy", ["@", "names", "classification", "family", "evolution", "discovery"]),
     ("similar", "Similar species", "Similar species", ["related"]),
     ("media", "Video &amp; 3D", "Video &amp; 3D model", ["@", "video", "explore"]),
+    ("recent", "Recent sightings", "Recent sightings on iNaturalist", ["recent"]),  # sightings-p25
     ("yours", "My sightings", "My sightings &amp; lists", ["sightings"]),
     ("sources", "References", "References &amp; sources", ["sources"]),
 ]
@@ -4914,7 +4920,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
         about = '<section class="cy-about cy-about-note" aria-label="What the totals count"><p>%s</p></section>' % " ".join(bits)
     return COUNTRY.format(hero=build_regions.place_hero("country", slug, name) if kind == "country" else "", about=about, title=esc(title), desc=esc(desc), url=url, img=img, ld=ld, name=esc(name), lead=esc(lead), stats=stats,
                           h1=("<i>%s</i>" % esc(h1)) if kind == "genus" else esc(h1), crumbs=crumbs_html, jump=jump,
-                          cta_href=esc(cta[0]), cta_label=cta[1], controls=controls, fgroups=fgroups, count=count, grid=grid, intro=intro_sec, overview=overview,
+                          cta_href=esc(cta[0]), cta_label=cta[1], controls=controls, fgroups=fgroups, count=count, grid=grid, intro=intro_sec, overview=country_recent(kind, slug, name) + overview,
                           author=AUTHOR, big=" cy-big" if big else "", total=n,
                           site_head=site_header("../../", "species"), site_foot=site_footer("../../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it."),
                           robots="index,follow,max-image-preview:large" if n or G else "noindex,follow")
@@ -4955,6 +4961,25 @@ def sources_section(kind, name, L, esc):
     links.append('<a href="../../about-snakelist.html#how">How SnakeList is made: all its data sources</a>')
     return ('<section class="cy-sec" aria-labelledby="cy-src-h"><h2 id="cy-src-h">Sources</h2><p class="cy-note">%s %s</p>'
             '<ul class="cy-facts">%s</ul></section>') % (what, accs, "".join("<li>%s</li>" % x for x in links))
+
+
+_ITX = [None]
+def inat_taxa():
+    """sightings-p25: SnakeList species id -> iNaturalist taxon id (data/inat-taxa.json, exact accepted name; tools/inat_taxa.py)"""
+    if _ITX[0] is None:
+        try: _ITX[0] = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "inat-taxa.json"), encoding="utf-8"))["species"]
+        except (OSError, ValueError, KeyError): _ITX[0] = {}
+    return _ITX[0]
+
+
+def country_recent(kind, slug, name):
+    """sightings-p25: a country page's "Recent snake sightings on iNaturalist" (by its iNaturalist place; none without one)"""
+    if kind != "country": return ""
+    import build_regions
+    ip = (build_regions.inat_places().get("country") or {}).get(slug)
+    if not ip: return ""
+    h, b = build_regions.recent_obs(the_place(name), place=ip["id"])
+    return '<section class="cy-sec" id="recent" aria-labelledby="h-recent"><h2 id="h-recent">%s</h2>%s</section>' % (h, b)
 
 
 def the_place(name):

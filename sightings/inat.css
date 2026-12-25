@@ -256,3 +256,35 @@ html[data-sl-theme="dark"] .sjl-orig { color: #a9d79a; }
 .sji-dates input:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a); outline-offset: 2px; border-radius: 4px; }
 .sji-dates .sji-ac-x { position: static; }
 .sj-isempty .sjl { margin: 6px 0 18px; }
+
+/* ---- sightings-p25 ui (25 Dec 2026, Eduardo: "the sightings look weird for button, cards it shoud look snakelist"). The cause:
+   every <select> becomes SnakeList's own dropdown button (snakelist-synced.html, v4.80 sl-dd), which COPIES the select's look at the
+   moment it is made - when the Sightings view drew its filters before this stylesheet had arrived, the button kept the browser's
+   plain look (white-grey box, black Arial, square corners: "All snake families"). These rules (!important, so they win over the copied
+   inline look whenever this file arrives) give every Sightings dropdown, date box and tick box the checklist filters' look. */
+#sj-root .sl-dd-btn, .sji-sel .sl-dd-btn, .sjc-filters .sl-dd-btn, .sjy-ysel .sl-dd-btn, .lt-by .sl-dd-btn, .lt .sl-dd-btn, .sj-sheet .sl-dd-btn {
+  background-color: var(--surface) !important; color: var(--text) !important; border: 1px solid var(--border) !important; border-radius: 10px !important;
+  font: 500 14px/1.2 'Inter', sans-serif !important; letter-spacing: normal !important; min-height: 40px !important; height: auto !important;
+  padding: 0 12px 0 12px !important; box-shadow: none !important; }
+.lt-by .sl-dd-btn, .lt .sl-dd-btn { min-height: 36px !important; font-size: 13px !important; border-radius: 9px !important; }
+#sj-root .sl-dd-btn:hover, .sji-sel .sl-dd-btn:hover, .lt-by .sl-dd-btn:hover, .lt .sl-dd-btn:hover { border-color: var(--sl-primary, #3f7d43) !important; }
+#sj-root .sl-dd-btn:focus-visible, .lt .sl-dd-btn:focus-visible, .lt-by .sl-dd-btn:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a) !important; outline-offset: 2px; }
+#sj-root .sl-dd-btn[aria-expanded="true"], .lt .sl-dd-btn[aria-expanded="true"] { border-color: var(--sl-primary, #3f7d43) !important; box-shadow: 0 0 0 3px var(--sl-primary-tint-hover, rgba(63,125,67,.17)) !important; }
+#sj-root .sl-dd-btn:disabled, #sj-root .sl-dd > select:disabled + .sl-dd-btn { opacity: .55; }
+#sj-root input[type="date"], .lt input[type="date"] { font-family: 'Inter', sans-serif; color: var(--text); accent-color: var(--sl-primary, #3f7d43); }
+#sj-root input[type="date"]::-webkit-calendar-picker-indicator, .lt input[type="date"]::-webkit-calendar-picker-indicator { opacity: .6; cursor: pointer; }
+html[data-sl-theme="dark"] #sj-root input[type="date"], html[data-sl-theme="dark"] .lt input[type="date"] { color-scheme: dark; }
+#sj-root input[type="checkbox"], #sj-root input[type="radio"], .lt input[type="checkbox"] { accent-color: var(--sl-primary, #3f7d43); }
+html[data-sl-theme="dark"] #sj-root input[type="checkbox"], html[data-sl-theme="dark"] #sj-root input[type="radio"], html[data-sl-theme="dark"] .lt input[type="checkbox"] { accent-color: #8fd18a; color-scheme: dark; }
+/* sightings-p25 ui: tick boxes and date boxes in SnakeList's look (not the browser's grey square / plain field) */
+#sj-root input[type="checkbox"], .lt input[type="checkbox"] { -webkit-appearance: none; appearance: none; flex: none; width: 18px; height: 18px; margin: 1px 0 0; border: 1.5px solid var(--border-strong, #9fb594); border-radius: 5px; background: var(--surface) center / 12px 12px no-repeat; cursor: pointer; vertical-align: -3px; transition: background-color .12s, border-color .12s; }
+#sj-root input[type="checkbox"]:hover, .lt input[type="checkbox"]:hover { border-color: var(--sl-primary, #3f7d43); }
+#sj-root input[type="checkbox"]:checked, .lt input[type="checkbox"]:checked { border-color: var(--sl-primary, #3f7d43); background-color: var(--sl-primary, #3f7d43);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23fff' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+#sj-root input[type="checkbox"]:focus-visible, .lt input[type="checkbox"]:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a); outline-offset: 2px; }
+html[data-sl-theme="dark"] #sj-root input[type="checkbox"]:checked, html[data-sl-theme="dark"] .lt input[type="checkbox"]:checked { border-color: #8fd18a; background-color: #8fd18a;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23163a20' stroke-width='3.2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 12.5l4.5 4.5L19 7.5'/%3E%3C/svg%3E"); }
+#sj-root input[type="date"], .lt input[type="date"] { -webkit-appearance: none; appearance: none; }
+#sj-root .sji-dates input[type="date"] { border-radius: 8px; }
+/* sightings-p25 ui: the Explore map's markers and clusters (buttons) in Inter, not the browser's Arial */
+.sj-pins button, .lt-pins button { font-family: 'Inter', sans-serif; }

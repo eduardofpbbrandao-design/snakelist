@@ -11702,7 +11702,7 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p24b", P = null; // (p22: new sj.js / sj.css; p24: Latest sightings strip; p24b: sj.css chips may wrap)
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p25", P = null; // (p22: new sj.js / sj.css; p24: Latest sightings strip; p24b: sj.css chips may wrap)
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -23612,6 +23612,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     setSheetBig(true); // opens wide - the map as big as the screen allows
     sheet.classList.add("open");
     fitSheetToRange();
+    if (window.SL_P25_SHEET) window.SL_P25_SHEET(card); // sightings-p25: real recent iNaturalist observations of this species
     // states / islands (Florida, the Canaries) need the detailed shapes: fetched if they aren't here yet
     if (!window.SL_GEO && window.SL_LOAD_GEO) window.SL_LOAD_GEO().then(function () {
       if (sheetCard === card && sheet.classList.contains("open")) { sheetMode(null); fitSheetToRange(); }
@@ -31583,7 +31584,7 @@ window.SL_LIC = (function () {
     var queue = missing.filter(function (c) { return X[c.dataset.id] === undefined; }), done = 0;
     function next() {
       if (!queue.length || done >= 500) return;
-      if (document.hidden || (window.SL_INAT_BUSY && window.SL_INAT_BUSY())) { setTimeout(next, 5000); return; } // (p24: waits while Sightings asks iNaturalist)
+      if (document.hidden || (window.SL_INAT_BUSY && window.SL_INAT_BUSY()) || Date.now() - (window.__p25at || 0) < 60000) { setTimeout(next, 5000); return; } // (p24: waits while Sightings asks iNaturalist)
       var c = queue.shift();
       if (X[c.dataset.id] !== undefined || asked[c.dataset.id]) { setTimeout(next, 0); return; }
       done++;
@@ -34698,7 +34699,7 @@ window.SL_LIC = (function () {
 <script id="sl-map-p23">
 (function () {
   "use strict";
-  var D = document, W = window, V = "p24"; // (lang-fix-p23b: latest.js / latest.css changed; p24: inat.js changed)
+  var D = document, W = window, V = "p25"; // (lang-fix-p23b: latest.js / latest.css changed; p24: inat.js changed)
   // ---------------------------------------------------------------- the phones' bottom sheet
   var Q = W.matchMedia ? W.matchMedia("(max-width: 767px) and (orientation: portrait)") : null;
   var cur = null, stack = []; // (one sheet shows at a time: one opened over another hides it until it closes)
@@ -40909,6 +40910,45 @@ window.SL_welcome = function (u, back) {
   };
   // a habitat picked while the 3D map shows: say what a click does now
   document.addEventListener("click", function (e) { if (on && e.target.closest && e.target.closest("#hab-list [data-h], #hab-toggle")) setTimeout(function () { showTip(); }, 300); }, true);
+})();
+</script>
+<script>
+// sightings-p25 (25 Dec 2026, Eduardo: live iNaturalist sightings still missing): the species sheet ("See more info") shows the
+// species' most recently observed research-grade iNaturalist observations - asked once each time the sheet opens (a tap), by
+// name, only that exact species or its subspecies kept (sightings/recent.js, the same code as the species pages; loaded on
+// first use, so the checklist itself loads nothing more).
+(function () {
+  var box = null, loaded = null;
+  function need() {
+    if (loaded) return loaded;
+    loaded = new Promise(function (ok, no) {
+      var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "sightings/recent.css?v=p25"; document.head.appendChild(l);
+      var s = document.createElement("script"); s.src = "sightings/recent.js?v=p25"; s.onload = ok; s.onerror = function () { loaded = null; no(); }; document.head.appendChild(s);
+    });
+    return loaded;
+  }
+  window.SL_P25_SHEET = function (card) {
+    // (a snake with no common name: its card shows the scientific name as the name and "No common name" below it)
+    var sciEl = card && (card.querySelector(".card-sci:not(.no-common)") || card.querySelector(".card-name.is-sci")), sci = sciEl ? sciEl.textContent.trim() : "";
+    var mc = document.querySelector("#map-sheet .map-card");
+    if (!mc) return;
+    if (!/^[A-Z][a-z]+ [a-z-]+( [a-z-]+)?$/.test(sci)) { if (box) box.hidden = true; return; }
+    if (!box) {
+      box = document.createElement("div"); box.className = "p25-sheet";
+      box.innerHTML = '<h3>Recently seen on iNaturalist</h3><p class="p25-lead">Real research-grade observations, the most recently observed first, live from iNaturalist. ' +
+        'Each links to the original and names its observer; hidden locations stay hidden.</p><div class="p25-obs" data-p25="1" data-p25-manual="1" data-p25-n="4">' +
+        '<div class="p25-body" aria-live="polite"></div><p class="p25-foot"><a class="p25-all" href="https://www.inaturalist.org/" rel="noopener" target="_blank">See them all on iNaturalist</a></p></div>';
+      mc.appendChild(box);
+    }
+    box.hidden = false;
+    var o = box.querySelector(".p25-obs"), nm = (card.querySelector(".card-name") || {}).textContent || sci;
+    o.setAttribute("data-p25-sci", sci);
+    o.setAttribute("data-p25-none", "No research-grade observations of " + nm + " on iNaturalist yet.");
+    o.querySelector(".p25-body").innerHTML = '<p class="p25-wait">Loading recent observations from iNaturalist\u2026</p>';
+    need().then(function () { if (window.SL_P25_MOUNT && o.getAttribute("data-p25-sci") === sci) window.SL_P25_MOUNT(o, true); }, function () {
+      o.querySelector(".p25-body").innerHTML = '<p class="p25-wait">Recent iNaturalist observations could not be loaded here - they need a connection and the live website, snakelist.com.</p>';
+    });
+  };
 })();
 </script>
 <script>

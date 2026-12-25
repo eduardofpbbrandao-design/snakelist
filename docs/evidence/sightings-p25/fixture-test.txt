@@ -1,0 +1,94 @@
+PASS A desk: no iNaturalist sightings request before the section is reached (0)
+PASS A desk: section "Recent sightings on iNaturalist" with taxon 35060, in the contents list
+PASS A desk: exactly one request (1)
+PASS A desk: asks research grade, taxon 35060, newest observation date first
+PASS A desk: 5 cards - the species and its subspecies, never the lizard or another species (1000000101,1000000102,1000000103,1000000104,1000000107)
+PASS A desk: non-snake and other-species records dropped
+PASS A desk: every card links to its original observation
+PASS A desk: CC BY photo shown with photographer credit + licence link
+PASS A desk: CC BY-NC photo NOT shown (slim "Photo on iNaturalist" band instead)
+PASS A desk: CC0 photo credited CC0 1.0
+PASS A desk: obscured record: only "Western Australia, AU" + approximate, never the hidden spot
+PASS A desk: observed date, and the upload date when it is another day
+PASS A desk: record without photos: no photo box at all
+PASS A desk: observer named (iNaturalist login, no SnakeList account) + Research Grade
+PASS A desk: count line uses iNaturalist's total; "See them all" opens the same search on iNaturalist
+PASS A desk: SL_INAT_BUSY raised while/after asking (the photo finder waits)
+PASS A desk: no sideways scroll
+PASS A desk: no page errors 
+PASS A desk: a reload within 15 minutes asks iNaturalist nothing more
+PASS A phone: no iNaturalist sightings request before the section is reached (0)
+PASS A phone: section "Recent sightings on iNaturalist" with taxon 35060, in the contents list
+PASS A phone: exactly one request (1)
+PASS A phone: asks research grade, taxon 35060, newest observation date first
+PASS A phone: 5 cards - the species and its subspecies, never the lizard or another species (1000000101,1000000102,1000000103,1000000104,1000000107)
+PASS A phone: non-snake and other-species records dropped
+PASS A phone: every card links to its original observation
+PASS A phone: CC BY photo shown with photographer credit + licence link
+PASS A phone: CC BY-NC photo NOT shown (slim "Photo on iNaturalist" band instead)
+PASS A phone: CC0 photo credited CC0 1.0
+PASS A phone: obscured record: only "Western Australia, AU" + approximate, never the hidden spot
+PASS A phone: observed date, and the upload date when it is another day
+PASS A phone: record without photos: no photo box at all
+PASS A phone: observer named (iNaturalist login, no SnakeList account) + Research Grade
+PASS A phone: count line uses iNaturalist's total; "See them all" opens the same search on iNaturalist
+PASS A phone: SL_INAT_BUSY raised while/after asking (the photo finder waits)
+PASS A phone: no sideways scroll
+PASS A phone: no page errors 
+PASS A phone: a reload within 15 minutes asks iNaturalist nothing more
+PASS A pt: Portuguese words, marked translate=no (As 5 observações mais recentes (pela data de observação) de 321 de gra)
+PASS B 503: "iNaturalist is temporarily unavailable", no cards, nothing made up
+PASS B Try again: the cards come
+PASS B empty: says there are none yet (no blank box)
+PASS B crawler: no request; the static text + iNaturalist link stay
+PASS B name-only species: asked by taxon_name, other species' records never shown as it
+PASS C country desk: nothing asked before the section is reached
+PASS C country desk: one request, snakes (85553) in the place (fiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=7122&order_by=observed_on&order=desc&per_page=8)
+PASS C country desk: observations shown (6)
+PASS C country desk: no sideways scroll
+PASS C country desk: no page errors
+PASS C country phone: nothing asked before the section is reached
+PASS C country phone: one request, snakes (85553) in the place (fiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=7122&order_by=observed_on&order=desc&per_page=8)
+PASS C country phone: observations shown (6)
+PASS C country phone: no sideways scroll
+PASS C country phone: no page errors
+PASS C state desk: nothing asked before the section is reached
+PASS C state desk: one request, snakes (85553) in the place (rifiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=18&order_by=observed_on&order=desc&per_page=8)
+PASS C state desk: observations shown (6)
+PASS C state desk: no sideways scroll
+PASS C state desk: no page errors
+PASS C state phone: nothing asked before the section is reached
+PASS C state phone: one request, snakes (85553) in the place (rifiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=18&order_by=observed_on&order=desc&per_page=8)
+PASS C state phone: observations shown (6)
+PASS C state phone: no sideways scroll
+PASS C state phone: no page errors
+PASS C city desk: nothing asked before the section is reached
+PASS C city desk: one request, snakes (85553) in the place (grade=research&captive=false&taxon_id=85553&lat=38.7170&lng=-9.1330&radius=10&order_by=observed_on&order=desc&per_page=8)
+PASS C city desk: observations shown (6)
+PASS C city desk: no sideways scroll
+PASS C city desk: no page errors
+PASS C city phone: nothing asked before the section is reached
+PASS C city phone: one request, snakes (85553) in the place (grade=research&captive=false&taxon_id=85553&lat=38.7170&lng=-9.1330&radius=10&order_by=observed_on&order=desc&per_page=8)
+PASS C city phone: observations shown (6)
+PASS C city phone: no sideways scroll
+PASS C city phone: no page errors
+PASS D desk: opening See more info asks once, by the species' name (Acanthophis antarcticus)
+PASS D desk: 4 cards, only that species (+ subspecies)
+PASS D desk: no page errors 
+PASS D no-common-name species asked by its scientific name (Atractus orcesi)
+PASS D android: opening See more info asks once, by the species' name (Acanthophis antarcticus)
+PASS D android: 4 cards, only that species (+ subspecies)
+PASS D android: no page errors 
+PASS E desk light: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E desk light: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E desk light: "All snake families" is a SnakeList dropdown ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif","h":40})
+PASS E phone light: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E phone light: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E phone light: "All snake families" is a SnakeList dropdown ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif","h":40})
+PASS E desk dark: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E desk dark: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E desk dark: "All snake families" is a SnakeList dropdown ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif","h":40})
+PASS E phone dark: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E phone dark: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E phone dark: "All snake families" is a SnakeList dropdown ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif","h":40})
+ALL PASSED: 93 passed, 0 failed

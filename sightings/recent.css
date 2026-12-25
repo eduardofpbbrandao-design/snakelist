@@ -1,0 +1,61 @@
+/* sightings-p25: "Recent sightings on iNaturalist" (sightings/recent.js) - species pages, place pages and the app's species sheet.
+   SnakeList's own card look: rounded, a thin sage border, the page's card colour, Fraunces names, muted Inter details (light + dark). */
+.p25-obs { --p25-card: var(--surface, var(--card, #fbfdf9)); --p25-line: var(--border, var(--line, #d5e4cf)); --p25-mut: var(--text-muted, var(--muted, #4b7a55)); margin: 10px 0 0; }
+.p25-body { min-height: 60px; }
+.p25-wait, .p25-count, .p25-empty { margin: 0 0 10px; font: 500 14px/1.45 Inter, system-ui, sans-serif; color: var(--p25-mut); }
+.p25-empty { padding: 14px 16px; border: 1px dashed var(--p25-line); border-radius: 14px; background: var(--p25-card); }
+.p25-grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 12px; }
+.p25-card { display: flex; flex-direction: column; min-width: 0; border: 1px solid var(--p25-line); border-radius: 14px; background: var(--p25-card); overflow: hidden; }
+.p25-ph { display: block; aspect-ratio: 4 / 3; background: color-mix(in srgb, var(--p25-line) 55%, transparent); overflow: hidden; }
+.p25-ph img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.p25-noph { display: flex; align-items: center; justify-content: center; color: var(--p25-mut); font: 600 12.5px Inter, system-ui, sans-serif; text-decoration: none; }
+.p25-b { display: flex; flex-direction: column; gap: 3px; padding: 10px 12px 12px; flex: 1; font: 400 13px/1.4 Inter, system-ui, sans-serif; }
+.p25-b p { margin: 0; max-width: none; }
+.p25-n { font: 700 16px/1.25 Fraunces, "Fraunces Fallback", Georgia, serif; color: var(--text, #183020); overflow-wrap: anywhere; }
+.p25-sci { color: var(--p25-mut); font-size: 13px; overflow-wrap: anywhere; }
+.p25-m { color: var(--text, #183020); overflow-wrap: anywhere; }
+.p25-m small { color: var(--p25-mut); font-size: 12px; }
+.p25-ap { display: inline-block; margin-top: 2px; padding: 0 7px; border-radius: 999px; border: 1px solid var(--p25-line); color: var(--p25-mut); font-size: 11.5px; font-weight: 600; line-height: 1.6; }
+.p25-rg { display: inline-block; padding: 0 7px; border-radius: 999px; background: rgba(63, 125, 67, .12); color: #2f6b33; font-size: 11.5px; font-weight: 600; line-height: 1.6; white-space: nowrap; }
+.p25-cr { color: var(--p25-mut); font-size: 11.5px; }
+.p25-cr a { color: inherit; }
+.p25-orig { align-self: flex-start; margin-top: auto; padding-top: 6px; font: 600 13px Inter, system-ui, sans-serif; color: var(--link, #2b6a2a); }
+.p25-foot { margin: 12px 0 0; font: 600 14px Inter, system-ui, sans-serif; }
+.p25-err { padding: 14px 16px; border: 1px solid var(--p25-line); border-radius: 14px; background: var(--p25-card); font: 500 14px/1.45 Inter, system-ui, sans-serif; }
+.p25-err p { margin: 0 0 10px; }
+.p25-again { min-height: 40px; padding: 8px 16px; border-radius: 12px; border: 1px solid var(--p25-line); background: var(--p25-card); color: var(--text, #183020); font: 600 14px Inter, system-ui, sans-serif; cursor: pointer; }
+.p25-again:hover { border-color: #58b351; }
+.p25-again:focus-visible, .p25-orig:focus-visible, .p25-ph:focus-visible { outline: 2px solid var(--ds-focus, #1f6f2a); outline-offset: 2px; }
+.p25-sk .p25-ph { animation: p25-pulse 1.4s ease-in-out infinite; }
+.p25-sk .p25-b i { display: block; height: 11px; border-radius: 6px; background: color-mix(in srgb, var(--p25-line) 70%, transparent); }
+.p25-sk .p25-b i:nth-child(1) { width: 70%; height: 14px; } .p25-sk .p25-b i:nth-child(2) { width: 50%; } .p25-sk .p25-b i:nth-child(3) { width: 85%; }
+@keyframes p25-pulse { 50% { opacity: .55; } }
+@media (prefers-reduced-motion: reduce) { .p25-sk .p25-ph { animation: none; } }
+html[data-sl-theme="dark"] .p25-rg { background: rgba(214, 240, 200, .14); color: #e3f5da; }
+@media (prefers-color-scheme: dark) { html:not([data-sl-theme="light"]) .p25-rg { background: rgba(214, 240, 200, .14); color: #e3f5da; } }
+@media (max-width: 560px) {
+  .p25-grid { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .p25-b { padding: 8px 10px 10px; font-size: 12.5px; }
+  .p25-n { font-size: 15px; }
+}
+@media (max-width: 360px) { .p25-grid { grid-template-columns: 1fr; } }
+/* the app's species sheet ("See more info") */
+.map-card .p25-sheet { margin: 18px 0 4px; padding: 16px 0 0; border-top: 1px solid var(--p25-line, var(--border, #d5e4cf)); }
+.map-card .p25-sheet h3 { margin: 0 0 4px; font: 600 18px/1.25 Fraunces, Georgia, serif; color: var(--text); }
+.map-card .p25-sheet .p25-lead { margin: 0 0 8px; font: 400 13px/1.45 Inter, system-ui, sans-serif; color: var(--text-muted); max-width: 70ch; }
+/* the species / place pages' own paragraph sizes (16.5px, 72ch) must not reach inside the cards */
+:is(#recent, .p25-sheet) .p25-obs p { max-width: none; line-height: 1.4; }
+:is(#recent, .p25-sheet) .p25-obs .p25-b p { margin: 0; font-size: 13px; }
+:is(#recent, .p25-sheet) .p25-obs .p25-b p.p25-n { font-size: 16px; line-height: 1.25; }
+:is(#recent, .p25-sheet) .p25-obs .p25-b p.p25-cr { font-size: 11.5px; }
+:is(#recent, .p25-sheet) .p25-obs p.p25-count, :is(#recent, .p25-sheet) .p25-obs p.p25-wait, :is(#recent, .p25-sheet) .p25-obs p.p25-empty { font-size: 14px; margin: 0 0 10px; }
+:is(#recent, .p25-sheet) .p25-obs p.p25-foot { font-size: 14px; margin: 12px 0 0; }
+/* an observation whose photos are not openly licensed: a slim band (no big empty box), linking to the photo on iNaturalist */
+.p25-ph.p25-noph { aspect-ratio: auto; height: 40px; gap: 6px; padding: 0 10px; justify-content: flex-start; border-bottom: 1px solid var(--p25-line); background: color-mix(in srgb, var(--p25-line) 30%, transparent); }
+.p25-noph svg { flex: none; width: 16px; height: 16px; }
+@media (max-width: 560px) { :is(#recent, .p25-sheet) .p25-obs .p25-b p { font-size: 12.5px; } :is(#recent, .p25-sheet) .p25-obs .p25-b p.p25-n { font-size: 15px; } }
+.p25-obs .p25-foot a, .p25-obs a.p25-orig { color: var(--link, var(--sl-primary-ink, #2b6a2a)); }
+html[data-sl-theme="dark"] .p25-obs .p25-foot a, html[data-sl-theme="dark"] .p25-obs a.p25-orig { color: var(--link, #a3d4b0); }
+.p25-obs .p25-ap { display: inline; margin: 0; padding: 0 6px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; }
+.p25-ph.p25-noph { height: auto; min-height: 36px; padding: 7px 10px; }
+.p25-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }

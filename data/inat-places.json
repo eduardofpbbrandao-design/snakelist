@@ -1,0 +1,8015 @@
+{
+"about": "sightings-p25 (25 Dec 2026): iNaturalist place ids for SnakeList's country and state/province pages, so their\n\"Recent snake sightings on iNaturalist\" section can ask iNaturalist for observations IN that place (place_id) instead of a\nrectangle that also covers the neighbours.",
+"country": {
+"afghanistan": {
+"id": 7341,
+"name": "Afghanistan"
+},
+"albania": {
+"id": 8505,
+"name": "Albania"
+},
+"algeria": {
+"id": 7300,
+"name": "Algeria"
+},
+"american-samoa": {
+"id": 8548,
+"name": "American Samoa"
+},
+"andorra": {
+"id": 8226,
+"name": "Andorra"
+},
+"angola": {
+"id": 7100,
+"name": "Angola"
+},
+"anguilla": {
+"id": 10281,
+"name": "Anguilla"
+},
+"antigua-and-barbuda": {
+"id": 10283,
+"name": "Antigua and Barbuda"
+},
+"argentina": {
+"id": 7190,
+"name": "Argentina"
+},
+"armenia": {
+"id": 8433,
+"name": "Armenia"
+},
+"aruba": {
+"id": 8359,
+"name": "Aruba"
+},
+"australia": {
+"id": 6744,
+"name": "Australia"
+},
+"austria": {
+"id": 8057,
+"name": "Austria"
+},
+"azerbaijan": {
+"id": 8434,
+"name": "Azerbaijan"
+},
+"bahamas": {
+"id": 7313,
+"name": "Bahamas"
+},
+"bahrain": {
+"id": 10284,
+"name": "Bahrain"
+},
+"bangladesh": {
+"id": 7154,
+"name": "Bangladesh"
+},
+"barbados": {
+"id": 10285,
+"name": "Barbados"
+},
+"belarus": {
+"id": 7578,
+"name": "Belarus"
+},
+"belgium": {
+"id": 7008,
+"name": "Belgium"
+},
+"belize": {
+"id": 6953,
+"name": "Belize"
+},
+"benin": {
+"id": 8509,
+"name": "Benin"
+},
+"bhutan": {
+"id": 7707,
+"name": "Bhutan"
+},
+"bolivia": {
+"id": 6783,
+"name": "Bolivia"
+},
+"bosnia-and-herzegovina": {
+"id": 8268,
+"name": "Bosnia and Herzegovina"
+},
+"botswana": {
+"id": 7105,
+"name": "Botswana"
+},
+"brazil": {
+"id": 6878,
+"name": "Brazil"
+},
+"british-virgin-islands": {
+"id": 10318,
+"name": "British Virgin Islands"
+},
+"brunei": {
+"id": 7838,
+"name": "Brunei"
+},
+"bulgaria": {
+"id": 8241,
+"name": "Bulgaria"
+},
+"burkina-faso": {
+"id": 8510,
+"name": "Burkina Faso"
+},
+"burundi": {
+"id": 7106,
+"name": "Burundi"
+},
+"cambodia": {
+"id": 7002,
+"name": "Cambodia"
+},
+"cameroon": {
+"id": 7546,
+"name": "Cameroon"
+},
+"canada": {
+"id": 6712,
+"name": "Canada"
+},
+"cayman-islands": {
+"id": 7488,
+"name": "Cayman Islands"
+},
+"central-african-republic": {
+"id": 8356,
+"name": "Central African Republic"
+},
+"chad": {
+"id": 7074,
+"name": "Chad"
+},
+"chile": {
+"id": 7182,
+"name": "Chile"
+},
+"china": {
+"id": 6903,
+"name": "China"
+},
+"colombia": {
+"id": 7196,
+"name": "Colombia"
+},
+"comoros": {
+"id": 8421,
+"name": "Comoros"
+},
+"costa-rica": {
+"id": 6924,
+"name": "Costa Rica"
+},
+"crimea": null,
+"croatia": {
+"id": 8196,
+"name": "Croatia"
+},
+"cuba": {
+"id": 6944,
+"name": "Cuba"
+},
+"curacao": {
+"id": 10408,
+"name": "Curaçao"
+},
+"cyprus": {
+"id": 10289,
+"name": "Cyprus"
+},
+"czechia": {
+"id": 8264,
+"name": "Czechia"
+},
+"democratic-republic-of-the-congo": {
+"id": 7054,
+"name": "Democratic Republic of the Congo"
+},
+"denmark": {
+"id": 8051,
+"name": "Denmark"
+},
+"djibouti": {
+"id": 8511,
+"name": "Djibouti"
+},
+"dominica": {
+"id": 9184,
+"name": "Dominica"
+},
+"dominican-republic": {
+"id": 6931,
+"name": "Dominican Republic"
+},
+"ecuador": {
+"id": 7512,
+"name": "Ecuador"
+},
+"egypt": {
+"id": 7055,
+"name": "Egypt"
+},
+"el-salvador": {
+"id": 7563,
+"name": "El Salvador"
+},
+"equatorial-guinea": {
+"id": 9240,
+"name": "Equatorial Guinea"
+},
+"eritrea": {
+"id": 8208,
+"name": "Eritrea"
+},
+"estonia": {
+"id": 8265,
+"name": "Estonia"
+},
+"eswatini": {
+"id": 7143,
+"name": "Eswatini"
+},
+"ethiopia": {
+"id": 6846,
+"name": "Ethiopia"
+},
+"fiji": {
+"id": 7332,
+"name": "Fiji"
+},
+"finland": {
+"id": 7020,
+"name": "Finland"
+},
+"france": {
+"id": 6753,
+"name": "France"
+},
+"french-guiana": {
+"id": 6949,
+"name": "French Guiana"
+},
+"gabon": {
+"id": 7112,
+"name": "Gabon"
+},
+"gambia": {
+"id": 7063,
+"name": "The Gambia"
+},
+"georgia": {
+"id": 8857,
+"name": "Georgia"
+},
+"germany": {
+"id": 7207,
+"name": "Germany"
+},
+"ghana": {
+"id": 7228,
+"name": "Ghana"
+},
+"gibraltar": {
+"id": 10292,
+"name": "Gibraltar"
+},
+"greece": {
+"id": 7094,
+"name": "Greece"
+},
+"grenada": {
+"id": 9992,
+"name": "Grenada"
+},
+"guam": {
+"id": 7316,
+"name": "Guam"
+},
+"guatemala": {
+"id": 6940,
+"name": "Guatemala"
+},
+"guinea": {
+"id": 8512,
+"name": "Guinea"
+},
+"guinea-bissau": {
+"id": 8513,
+"name": "Guinea-Bissau"
+},
+"guyana": {
+"id": 8142,
+"name": "Guyana"
+},
+"haiti": {
+"id": 7526,
+"name": "Haiti"
+},
+"honduras": {
+"id": 6929,
+"name": "Honduras"
+},
+"hungary": {
+"id": 7399,
+"name": "Hungary"
+},
+"india": {
+"id": 6681,
+"name": "India"
+},
+"indonesia": {
+"id": 6966,
+"name": "Indonesia"
+},
+"iran": {
+"id": 6818,
+"name": "Iran"
+},
+"iraq": {
+"id": 8206,
+"name": "Iraq"
+},
+"israel": {
+"id": 6815,
+"name": "Israel"
+},
+"italy": {
+"id": 6973,
+"name": "Italy"
+},
+"ivory-coast": {
+"id": 8004,
+"name": "Côte d'Ivoire"
+},
+"jamaica": {
+"id": 8748,
+"name": "Jamaica"
+},
+"japan": {
+"id": 6737,
+"name": "Japan"
+},
+"jersey": {
+"id": 10296,
+"name": "Jersey"
+},
+"jordan": {
+"id": 7833,
+"name": "Jordan"
+},
+"kazakhstan": {
+"id": 7342,
+"name": "Kazakhstan"
+},
+"kenya": {
+"id": 7042,
+"name": "Kenya"
+},
+"kosovo": {
+"id": 10298,
+"name": "Kosovo"
+},
+"kuwait": {
+"id": 7355,
+"name": "Kuwait"
+},
+"kyrgyzstan": {
+"id": 7346,
+"name": "Kyrgyzstan"
+},
+"laos": {
+"id": 7001,
+"name": "Laos"
+},
+"latvia": {
+"id": 8050,
+"name": "Latvia"
+},
+"lebanon": {
+"id": 10299,
+"name": "Lebanon"
+},
+"lesotho": {
+"id": 8489,
+"name": "Lesotho"
+},
+"liberia": {
+"id": 8514,
+"name": "Liberia"
+},
+"libya": {
+"id": 7305,
+"name": "Libya"
+},
+"liechtenstein": {
+"id": 8263,
+"name": "Liechtenstein"
+},
+"lithuania": {
+"id": 8266,
+"name": "Lithuania"
+},
+"luxembourg": {
+"id": 8147,
+"name": "Luxembourg"
+},
+"madagascar": {
+"id": 7783,
+"name": "Madagascar"
+},
+"malawi": {
+"id": 7113,
+"name": "Malawi"
+},
+"malaysia": {
+"id": 7155,
+"name": "Malaysia"
+},
+"maldives": {
+"id": 8425,
+"name": "Maldives"
+},
+"mali": {
+"id": 7846,
+"name": "Mali"
+},
+"malta": {
+"id": 8240,
+"name": "Malta"
+},
+"mauritania": {
+"id": 7133,
+"name": "Mauritania"
+},
+"mauritius": {
+"id": 8357,
+"name": "Mauritius"
+},
+"mexico": {
+"id": 6793,
+"name": "Mexico"
+},
+"micronesia": {
+"id": 10322,
+"name": "Federated States of Micronesia"
+},
+"moldova": {
+"id": 10302,
+"name": "Moldova"
+},
+"monaco": {
+"id": 8227,
+"name": "Monaco"
+},
+"mongolia": {
+"id": 7347,
+"name": "Mongolia"
+},
+"montenegro": {
+"id": 8859,
+"name": "Montenegro"
+},
+"montserrat": {
+"id": 10304,
+"name": "Montserrat"
+},
+"morocco": {
+"id": 7306,
+"name": "Morocco"
+},
+"mozambique": {
+"id": 7134,
+"name": "Mozambique"
+},
+"myanmar": {
+"id": 6992,
+"name": "Myanmar"
+},
+"namibia": {
+"id": 7140,
+"name": "Namibia"
+},
+"nepal": {
+"id": 7335,
+"name": "Nepal"
+},
+"netherlands": {
+"id": 7506,
+"name": "Netherlands"
+},
+"new-caledonia": {
+"id": 7083,
+"name": "New Caledonia"
+},
+"new-zealand": {
+"id": 6803,
+"name": "New Zealand"
+},
+"nicaragua": {
+"id": 6925,
+"name": "Nicaragua"
+},
+"niger": {
+"id": 8515,
+"name": "Niger"
+},
+"nigeria": {
+"id": 7141,
+"name": "Nigeria"
+},
+"north-korea": {
+"id": 8432,
+"name": "North Korea"
+},
+"north-macedonia": {
+"id": 10303,
+"name": "North Macedonia"
+},
+"northern-mariana-islands": null,
+"norway": {
+"id": 7016,
+"name": "Norway"
+},
+"oman": {
+"id": 7356,
+"name": "Oman"
+},
+"pakistan": {
+"id": 7076,
+"name": "Pakistan"
+},
+"palau": {
+"id": 7320,
+"name": "Palau"
+},
+"palestine": {
+"id": 9753,
+"name": "Palestine"
+},
+"panama": {
+"id": 7003,
+"name": "Panama"
+},
+"papua-new-guinea": {
+"id": 7013,
+"name": "Papua New Guinea"
+},
+"paraguay": {
+"id": 7254,
+"name": "Paraguay"
+},
+"peru": {
+"id": 7513,
+"name": "Peru"
+},
+"philippines": {
+"id": 6873,
+"name": "Philippines"
+},
+"poland": {
+"id": 7800,
+"name": "Poland"
+},
+"portugal": {
+"id": 7122,
+"name": "Portugal"
+},
+"puerto-rico": {
+"id": 6848,
+"name": "Puerto Rico"
+},
+"qatar": {
+"id": 7357,
+"name": "Qatar"
+},
+"republic-of-the-congo": {
+"id": 7046,
+"name": "Republic of Congo"
+},
+"romania": {
+"id": 8858,
+"name": "Romania"
+},
+"russia": {
+"id": 7161,
+"name": "Russia"
+},
+"rwanda": {
+"id": 7142,
+"name": "Rwanda"
+},
+"saint-barthelemy": {
+"id": 51356,
+"name": "Saint-Barthélemy"
+},
+"saint-lucia": {
+"id": 10300,
+"name": "Saint Lucia"
+},
+"saint-martin": {
+"id": 51360,
+"name": "Saint-Martin"
+},
+"saint-vincent-and-the-grenadines": {
+"id": 10317,
+"name": "Saint Vincent and the Grenadines"
+},
+"samoa": {
+"id": 8504,
+"name": "Samoa"
+},
+"san-marino": {
+"id": 10310,
+"name": "San Marino"
+},
+"sao-tome-and-principe": {
+"id": 9173,
+"name": "Sao Tome and Principe"
+},
+"saudi-arabia": {
+"id": 7358,
+"name": "Saudi Arabia"
+},
+"senegal": {
+"id": 6845,
+"name": "Senegal"
+},
+"serbia": {
+"id": 7147,
+"name": "Serbia"
+},
+"seychelles": {
+"id": 8358,
+"name": "Seychelles"
+},
+"sierra-leone": {
+"id": 7487,
+"name": "Sierra Leone"
+},
+"singapore": {
+"id": 6734,
+"name": "Singapore"
+},
+"sint-maarten": {
+"id": 10411,
+"name": "Sint Maarten"
+},
+"slovakia": {
+"id": 8267,
+"name": "Slovakia"
+},
+"slovenia": {
+"id": 8228,
+"name": "Slovenia"
+},
+"solomon-islands": {
+"id": 7081,
+"name": "Solomon Islands"
+},
+"somalia": {
+"id": 7218,
+"name": "Somalia"
+},
+"south-africa": {
+"id": 6986,
+"name": "South Africa"
+},
+"south-korea": {
+"id": 6891,
+"name": "South Korea"
+},
+"south-sudan": {
+"id": 51754,
+"name": "South Sudan"
+},
+"southern-kuril-islands": null,
+"spain": {
+"id": 6774,
+"name": "Spain"
+},
+"sri-lanka": {
+"id": 7077,
+"name": "Sri Lanka"
+},
+"sudan": {
+"id": 7064,
+"name": "Sudan"
+},
+"suriname": {
+"id": 7827,
+"name": "Suriname"
+},
+"sweden": {
+"id": 7599,
+"name": "Sweden"
+},
+"switzerland": {
+"id": 7236,
+"name": "Switzerland"
+},
+"syria": {
+"id": 8207,
+"name": "Syria"
+},
+"taiwan": {
+"id": 7887,
+"name": "Taiwan"
+},
+"tajikistan": {
+"id": 8435,
+"name": "Tajikistan"
+},
+"tanzania": {
+"id": 7144,
+"name": "Tanzania"
+},
+"thailand": {
+"id": 6967,
+"name": "Thailand"
+},
+"timor-leste": {
+"id": 10314,
+"name": "East Timor"
+},
+"togo": {
+"id": 8516,
+"name": "Togo"
+},
+"tonga": {
+"id": 7841,
+"name": "Tonga"
+},
+"trinidad-and-tobago": {
+"id": 7375,
+"name": "Trinidad and Tobago"
+},
+"tunisia": {
+"id": 7312,
+"name": "Tunisia"
+},
+"turkey": {
+"id": 7183,
+"name": "Türkiye"
+},
+"turkmenistan": {
+"id": 7351,
+"name": "Turkmenistan"
+},
+"turks-and-caicos-islands": {
+"id": 7315,
+"name": "Turks and Caicos Islands"
+},
+"uganda": {
+"id": 6968,
+"name": "Uganda"
+},
+"ukraine": {
+"id": 8860,
+"name": "Ukraine"
+},
+"united-arab-emirates": {
+"id": 7359,
+"name": "United Arab Emirates"
+},
+"united-kingdom": {
+"id": 6857,
+"name": "United Kingdom"
+},
+"united-states": {
+"id": 1,
+"name": "United States"
+},
+"uruguay": {
+"id": 7259,
+"name": "Uruguay"
+},
+"us-virgin-islands": {
+"id": 10319,
+"name": "United States Virgin Islands"
+},
+"uzbekistan": {
+"id": 7352,
+"name": "Uzbekistan"
+},
+"vanuatu": {
+"id": 7082,
+"name": "Vanuatu"
+},
+"vatican-city": {
+"id": 9213,
+"name": "Vatican City"
+},
+"venezuela": {
+"id": 1303,
+"name": "Venezuela"
+},
+"vietnam": {
+"id": 6847,
+"name": "Vietnam"
+},
+"yemen": {
+"id": 7837,
+"name": "Yemen"
+},
+"zambia": {
+"id": 7145,
+"name": "Zambia"
+},
+"zimbabwe": {
+"id": 7146,
+"name": "Zimbabwe"
+}
+},
+"region": {
+"ae-emirate-of-abu-dhabi": {
+"id": 12981,
+"name": "Abu Dhabi"
+},
+"ae-emirate-of-dubai": null,
+"ae-emirate-of-fujairah": null,
+"ae-emirate-of-ras-al-khaimah": null,
+"ae-emirate-of-sharjah": {
+"id": 10417,
+"name": "Sharjah"
+},
+"ae-emirate-of-umm-al-quwain": null,
+"ag-saint-john": {
+"id": 10455,
+"name": "Saint John"
+},
+"ag-saint-peter": {
+"id": 10458,
+"name": "Saint Peter"
+},
+"ag-saint-philip": {
+"id": 10459,
+"name": "Saint Philip"
+},
+"ai-blowing-point": null,
+"ai-island-harbour": null,
+"al-berat": {
+"id": 10389,
+"name": "Berat"
+},
+"al-diber": {
+"id": 10390,
+"name": "Dibër"
+},
+"al-durres": {
+"id": 10391,
+"name": "Durrës"
+},
+"al-elbasan": {
+"id": 10392,
+"name": "Elbasan"
+},
+"al-fier": {
+"id": 10393,
+"name": "Fier"
+},
+"al-gjirokaster": {
+"id": 10394,
+"name": "Gjirokastër"
+},
+"al-korce": {
+"id": 10395,
+"name": "Korçë"
+},
+"al-kukes": {
+"id": 10396,
+"name": "Kukës"
+},
+"al-lezhe": {
+"id": 10397,
+"name": "Lezhë"
+},
+"al-shkoder": {
+"id": 10398,
+"name": "Shkodër"
+},
+"al-tirana": null,
+"al-vlore": {
+"id": 10400,
+"name": "Vlorë"
+},
+"am-aragatsotn": {
+"id": 10427,
+"name": "Aragatsotn"
+},
+"am-ararat": {
+"id": 10428,
+"name": "Ararat"
+},
+"am-kotayk": {
+"id": 10432,
+"name": "Kotayk"
+},
+"am-syunik": {
+"id": 10437,
+"name": "Syunik"
+},
+"am-vayots-dzor": {
+"id": 10444,
+"name": "Vayots Dzor"
+},
+"am-yerevan": null,
+"ao-bengo": {
+"id": 10357,
+"name": "Bengo"
+},
+"ao-benguela": {
+"id": 10358,
+"name": "Benguela"
+},
+"ao-bie": {
+"id": 10359,
+"name": "Bié"
+},
+"ao-cabinda": {
+"id": 10360,
+"name": "Cabinda"
+},
+"ao-cuando-cubango": {
+"id": 10361,
+"name": "Cuando Cubango"
+},
+"ao-cuanza-norte": {
+"id": 10362,
+"name": "Cuanza Norte"
+},
+"ao-cuanza-sul": {
+"id": 10363,
+"name": "Cuanza Sul"
+},
+"ao-huila": {
+"id": 10366,
+"name": "Huíla"
+},
+"ao-luanda": {
+"id": 10367,
+"name": "Luanda"
+},
+"ao-lunda-sul": {
+"id": 10369,
+"name": "Lunda Sul"
+},
+"ao-malanje": {
+"id": 10370,
+"name": "Malanje"
+},
+"ao-moxico": {
+"id": 10371,
+"name": "Moxico"
+},
+"ao-namibe": {
+"id": 9233,
+"name": "Namibe"
+},
+"ao-zaire": {
+"id": 7253,
+"name": "Zaire"
+},
+"ar-buenos-aires": {
+"id": 7860,
+"name": "Buenos Aires"
+},
+"ar-catamarca": {
+"id": 8387,
+"name": "Catamarca"
+},
+"ar-chaco": {
+"id": 10419,
+"name": "Chaco"
+},
+"ar-chubut": {
+"id": 12984,
+"name": "Chubut"
+},
+"ar-cordoba": {
+"id": 10438,
+"name": "Córdoba"
+},
+"ar-corrientes": {
+"id": 10439,
+"name": "Corrientes"
+},
+"ar-entre-rios": {
+"id": 10440,
+"name": "Entre Ríos"
+},
+"ar-formosa": {
+"id": 10441,
+"name": "Formosa"
+},
+"ar-jujuy": {
+"id": 7596,
+"name": "Jujuy"
+},
+"ar-la-pampa": {
+"id": 10442,
+"name": "La Pampa"
+},
+"ar-la-rioja": {
+"id": 10420,
+"name": "La Rioja"
+},
+"ar-mendoza": {
+"id": 10421,
+"name": "Mendoza"
+},
+"ar-misiones": {
+"id": 10422,
+"name": "Misiones"
+},
+"ar-neuquen": {
+"id": 10423,
+"name": "Neuquén"
+},
+"ar-rio-negro": {
+"id": 12982,
+"name": "Río Negro"
+},
+"ar-salta": {
+"id": 10424,
+"name": "Salta"
+},
+"ar-san-juan": {
+"id": 10425,
+"name": "San Juan"
+},
+"ar-san-luis": {
+"id": 8460,
+"name": "San Luis"
+},
+"ar-santa-fe": {
+"id": 8625,
+"name": "Santa Fe"
+},
+"ar-santiago-del-estero": {
+"id": 7191,
+"name": "Santiago del Estero"
+},
+"ar-tucuman": {
+"id": 10426,
+"name": "Tucumán"
+},
+"at-burgenland": {
+"id": 10463,
+"name": "Burgenland"
+},
+"at-carinthia": null,
+"at-lower-austria": null,
+"at-salzburg": {
+"id": 10467,
+"name": "Salzburg"
+},
+"at-styria": null,
+"at-tyrol": null,
+"at-upper-austria": null,
+"at-vienna": null,
+"at-vorarlberg": {
+"id": 10470,
+"name": "Vorarlberg"
+},
+"au-australian-capital-territory": {
+"id": 12986,
+"name": "Australian Capital Territory"
+},
+"au-jervis-bay-territory": {
+"id": 96781,
+"name": "Jervis Bay Territory"
+},
+"au-new-south-wales": {
+"id": 6825,
+"name": "New South Wales"
+},
+"au-northern-territory": {
+"id": 9994,
+"name": "Northern Territory"
+},
+"au-queensland": {
+"id": 7308,
+"name": "Queensland"
+},
+"au-south-australia": {
+"id": 6899,
+"name": "South Australia"
+},
+"au-tasmania": {
+"id": 6829,
+"name": "Tasmania"
+},
+"au-victoria": {
+"id": 7830,
+"name": "Victoria"
+},
+"au-western-australia": {
+"id": 6827,
+"name": "Western Australia"
+},
+"az-absheron-economic-region": null,
+"az-daghlig-shirvan-economic-region": null,
+"az-ganja-gazakh-economic-region": null,
+"az-guba-khachmaz-economic-region": null,
+"az-kalbajar-lachin-economic-region": null,
+"az-lankaran-economic-region": null,
+"ba-banja-luka": {
+"id": 97688,
+"name": "Banja Luka"
+},
+"ba-foca": {
+"id": 97690,
+"name": "Foča"
+},
+"ba-herzegovina-neretva-canton": {
+"id": 20094,
+"name": "Herzegovina-Neretva"
+},
+"ba-livno": null,
+"ba-sarajevo-canton": {
+"id": 20095,
+"name": "Sarajevo"
+},
+"ba-sarajevo-romanija": null,
+"ba-trebinje": {
+"id": 97692,
+"name": "Trebinje"
+},
+"ba-tuzla-canton": {
+"id": 20096,
+"name": "Tuzla"
+},
+"ba-una-sana-canton": {
+"id": 20097,
+"name": "Una-Sana"
+},
+"ba-vlasenica": {
+"id": 97693,
+"name": "Vlasenica"
+},
+"ba-west-herzegovina-canton": {
+"id": 20099,
+"name": "West Herzegovina"
+},
+"ba-zenica-doboj-canton": {
+"id": 20100,
+"name": "Zenica-Doboj"
+},
+"bb-saint-michael": {
+"id": 12606,
+"name": "Saint Michael"
+},
+"bd-barisal": {
+"id": 13268,
+"name": "Barisal"
+},
+"bd-chattogram": null,
+"bd-dhaka": {
+"id": 12182,
+"name": "Dhaka"
+},
+"bd-khulna": {
+"id": 13270,
+"name": "Khulna"
+},
+"bd-rajshahi": {
+"id": 13271,
+"name": "Rajshahi"
+},
+"bd-rangpur": {
+"id": 96811,
+"name": "Rangpur"
+},
+"bd-sylhet": {
+"id": 12184,
+"name": "Sylhet"
+},
+"be-antwerp": null,
+"be-flemish-brabant": null,
+"be-hainaut": {
+"id": 97583,
+"name": "Hainaut"
+},
+"be-liege": {
+"id": 97584,
+"name": "Liège"
+},
+"be-limburg": {
+"id": 97585,
+"name": "Limburg"
+},
+"be-luxembourg": {
+"id": 97586,
+"name": "Luxembourg"
+},
+"be-namur": {
+"id": 97587,
+"name": "Namur"
+},
+"bf-kompienga": {
+"id": 97618,
+"name": "Kompienga"
+},
+"bf-leraba": {
+"id": 97600,
+"name": "Léraba"
+},
+"bf-tuy": {
+"id": 97603,
+"name": "Tuy"
+},
+"bg-blagoevgrad": {
+"id": 12185,
+"name": "Blagoevgrad"
+},
+"bg-burgas": {
+"id": 12186,
+"name": "Burgas"
+},
+"bg-dobrich": {
+"id": 12193,
+"name": "Dobrich"
+},
+"bg-gabrovo": {
+"id": 12194,
+"name": "Gabrovo"
+},
+"bg-haskovo": {
+"id": 12196,
+"name": "Haskovo"
+},
+"bg-kardzhali": {
+"id": 12197,
+"name": "Kardzhali"
+},
+"bg-kyustendil": {
+"id": 12198,
+"name": "Kyustendil"
+},
+"bg-lovech": {
+"id": 12199,
+"name": "Lovech"
+},
+"bg-montana": {
+"id": 8242,
+"name": "Montana"
+},
+"bg-pazardzhik": {
+"id": 12200,
+"name": "Pazardzhik"
+},
+"bg-pleven": {
+"id": 12202,
+"name": "Pleven"
+},
+"bg-plovdiv": {
+"id": 12203,
+"name": "Plovdiv"
+},
+"bg-ruse": {
+"id": 12205,
+"name": "Ruse"
+},
+"bg-silistra": {
+"id": 12207,
+"name": "Silistra"
+},
+"bg-sliven": {
+"id": 12208,
+"name": "Sliven"
+},
+"bg-smolyan": {
+"id": 12209,
+"name": "Smolyan"
+},
+"bg-sofia": {
+"id": 12210,
+"name": "Sofia"
+},
+"bg-stara-zagora": {
+"id": 12211,
+"name": "Stara Zagora"
+},
+"bg-varna": {
+"id": 12213,
+"name": "Varna"
+},
+"bg-veliko-tarnovo": {
+"id": 12214,
+"name": "Veliko Tarnovo"
+},
+"bg-vidin": {
+"id": 12215,
+"name": "Vidin"
+},
+"bg-vratsa": {
+"id": 12216,
+"name": "Vratsa"
+},
+"bg-yambol": {
+"id": 9126,
+"name": "Yambol"
+},
+"bi-bujumbura-mairie": {
+"id": 11302,
+"name": "Bujumbura Mairie"
+},
+"bj-alibori": {
+"id": 11325,
+"name": "Alibori"
+},
+"bj-atakora": {
+"id": 9611,
+"name": "Atakora"
+},
+"bj-atlantique": {
+"id": 11326,
+"name": "Atlantique"
+},
+"bj-borgou": {
+"id": 11327,
+"name": "Borgou"
+},
+"bj-donga": {
+"id": 11329,
+"name": "Donga"
+},
+"bj-oueme": {
+"id": 11333,
+"name": "Ouémé"
+},
+"bj-zou": {
+"id": 11335,
+"name": "Zou"
+},
+"bn-brunei-muara": null,
+"bn-temburong": {
+"id": 12612,
+"name": "Temburong"
+},
+"bo-beni": null,
+"bo-chuquisaca": {
+"id": 6788,
+"name": "Chuquisaca"
+},
+"bo-cochabamba": {
+"id": 6784,
+"name": "Cochabamba"
+},
+"bo-la-paz": {
+"id": 13327,
+"name": "La Paz"
+},
+"bo-oruro": {
+"id": 12587,
+"name": "Oruro"
+},
+"bo-pando": {
+"id": 7971,
+"name": "Pando"
+},
+"bo-potosi": {
+"id": 12588,
+"name": "Potosí"
+},
+"bo-santa-cruz": {
+"id": 9467,
+"name": "Santa Cruz"
+},
+"bo-tarija": {
+"id": 12589,
+"name": "Tarija"
+},
+"br-acre": {
+"id": 9316,
+"name": "Acre"
+},
+"br-alagoas": {
+"id": 12590,
+"name": "Alagoas"
+},
+"br-amapa": {
+"id": 13328,
+"name": "Amapá"
+},
+"br-amazonas": {
+"id": 10033,
+"name": "Amazonas"
+},
+"br-bahia": {
+"id": 7988,
+"name": "Bahia"
+},
+"br-ceara": {
+"id": 13329,
+"name": "Ceará"
+},
+"br-distrito-federal": {
+"id": 12591,
+"name": "Distrito Federal"
+},
+"br-espirito-santo": {
+"id": 13330,
+"name": "Espírito Santo"
+},
+"br-goias": {
+"id": 12592,
+"name": "Goiás"
+},
+"br-maranhao": {
+"id": 13331,
+"name": "Maranhão"
+},
+"br-mato-grosso": {
+"id": 8239,
+"name": "Mato Grosso"
+},
+"br-mato-grosso-do-sul": {
+"id": 7555,
+"name": "Mato Grosso do Sul"
+},
+"br-minas-gerais": {
+"id": 7302,
+"name": "Minas Gerais"
+},
+"br-para": {
+"id": 13332,
+"name": "Pará"
+},
+"br-paraiba": {
+"id": 12593,
+"name": "Paraíba"
+},
+"br-parana": {
+"id": 12594,
+"name": "Paraná"
+},
+"br-pernambuco": {
+"id": 7293,
+"name": "Pernambuco"
+},
+"br-piaui": {
+"id": 12595,
+"name": "Piauí"
+},
+"br-rio-de-janeiro": {
+"id": 13333,
+"name": "Rio de Janeiro"
+},
+"br-rio-grande-do-norte": {
+"id": 8116,
+"name": "Rio Grande do Norte"
+},
+"br-rio-grande-do-sul": {
+"id": 9470,
+"name": "Rio Grande do Sul"
+},
+"br-rondonia": {
+"id": 12596,
+"name": "Rondônia"
+},
+"br-roraima": {
+"id": 12597,
+"name": "Roraima"
+},
+"br-santa-catarina": {
+"id": 7994,
+"name": "Santa Catarina"
+},
+"br-sao-paulo": {
+"id": 13334,
+"name": "São Paulo"
+},
+"br-sergipe": {
+"id": 12598,
+"name": "Sergipe"
+},
+"br-tocantins": {
+"id": 9181,
+"name": "Tocantins"
+},
+"bs-berry-islands": {
+"id": 12223,
+"name": "Berry Islands"
+},
+"bs-bimini": null,
+"bs-black-point": {
+"id": 12225,
+"name": "Black Point"
+},
+"bs-cat-island": {
+"id": 12226,
+"name": "Cat Island"
+},
+"bs-central-abaco": {
+"id": 13272,
+"name": "Central Abaco"
+},
+"bs-central-andros": {
+"id": 12227,
+"name": "Central Andros"
+},
+"bs-central-eleuthera": {
+"id": 12228,
+"name": "Central Eleuthera"
+},
+"bs-exuma": {
+"id": 13273,
+"name": "Exuma"
+},
+"bs-inagua": {
+"id": 12234,
+"name": "Inagua"
+},
+"bs-long-island": {
+"id": 12235,
+"name": "Long Island"
+},
+"bs-new-providence": {
+"id": 12238,
+"name": "New Providence"
+},
+"bs-north-andros": {
+"id": 12239,
+"name": "North Andros"
+},
+"bs-north-eleuthera": {
+"id": 12240,
+"name": "North Eleuthera"
+},
+"bs-san-salvador-island": {
+"id": 12243,
+"name": "San Salvador"
+},
+"bs-south-abaco": {
+"id": 12244,
+"name": "South Abaco"
+},
+"bs-south-eleuthera": {
+"id": 12245,
+"name": "South Eleuthera"
+},
+"bt-chukha": null,
+"bt-gasa": {
+"id": 12618,
+"name": "Gasa"
+},
+"bt-geylegphug": null,
+"bt-lhuntse": null,
+"bt-mongar": {
+"id": 97747,
+"name": "Mongar"
+},
+"bt-punakha": {
+"id": 12625,
+"name": "Punakha"
+},
+"bt-samdrup-jongkhar": null,
+"bt-samtse": {
+"id": 96819,
+"name": "Samtse"
+},
+"bt-thimphu": {
+"id": 12631,
+"name": "Thimphu"
+},
+"bt-trashigang": {
+"id": 96821,
+"name": "Trashigang"
+},
+"bt-trashiyangtse": {
+"id": 97857,
+"name": "Trashiyangtse"
+},
+"bt-trongsa": {
+"id": 96822,
+"name": "Trongsa"
+},
+"bt-tsirang": {
+"id": 96823,
+"name": "Tsirang"
+},
+"bt-wangdue-phodrang": null,
+"bt-zhemgang": {
+"id": 96826,
+"name": "Zhemgang"
+},
+"bw-central": {
+"id": 8829,
+"name": "Central"
+},
+"bw-gaborone": {
+"id": 96830,
+"name": "Gaborone"
+},
+"bw-ghanzi": {
+"id": 12634,
+"name": "Ghanzi"
+},
+"bw-kgalagadi": {
+"id": 12635,
+"name": "Kgalagadi"
+},
+"bw-north-west": {
+"id": 12639,
+"name": "North-West"
+},
+"bw-south-east": {
+"id": 12640,
+"name": "South-East"
+},
+"bw-southern": {
+"id": 12641,
+"name": "Southern"
+},
+"by-brest": {
+"id": 12250,
+"name": "Brest"
+},
+"by-gomel": null,
+"by-grodno": null,
+"by-mahiliou": null,
+"by-minsk": {
+"id": 12529,
+"name": "Minsk"
+},
+"by-vitebsk": null,
+"bz-belize": {
+"id": 6954,
+"name": "Belize"
+},
+"bz-cayo": {
+"id": 12541,
+"name": "Cayo"
+},
+"bz-corozal": {
+"id": 12542,
+"name": "Corozal"
+},
+"bz-orange-walk": {
+"id": 12543,
+"name": "Orange Walk"
+},
+"bz-stann-creek": {
+"id": 12544,
+"name": "Stann Creek"
+},
+"bz-toledo": {
+"id": 12545,
+"name": "Toledo"
+},
+"ca-alberta": {
+"id": 6834,
+"name": "Alberta"
+},
+"ca-british-columbia": {
+"id": 7085,
+"name": "British Columbia"
+},
+"ca-manitoba": {
+"id": 7590,
+"name": "Manitoba"
+},
+"ca-new-brunswick": {
+"id": 7587,
+"name": "New Brunswick"
+},
+"ca-newfoundland-and-labrador": {
+"id": 7289,
+"name": "Newfoundland and Labrador"
+},
+"ca-nova-scotia": {
+"id": 6853,
+"name": "Nova Scotia"
+},
+"ca-ontario": {
+"id": 6883,
+"name": "Ontario"
+},
+"ca-prince-edward-island": {
+"id": 9116,
+"name": "Prince Edward Island"
+},
+"ca-quebec": {
+"id": 13336,
+"name": "Québec"
+},
+"ca-saskatchewan": {
+"id": 7953,
+"name": "Saskatchewan"
+},
+"cd-bandundu": {
+"id": 12530,
+"name": "Bandundu"
+},
+"cd-equateur": {
+"id": 12532,
+"name": "Équateur"
+},
+"cd-katanga": {
+"id": 12535,
+"name": "Katanga"
+},
+"cd-kinshasa": {
+"id": 12536,
+"name": "Kinshasa City"
+},
+"cd-kongo-central": null,
+"cd-maniema": {
+"id": 28211,
+"name": "Maniema"
+},
+"cd-north-kivu": null,
+"cd-orientale": {
+"id": 9236,
+"name": "Orientale"
+},
+"cf-haute-kotto-prefecture": {
+"id": 12645,
+"name": "Haute-Kotto"
+},
+"cf-mbomou-prefecture": {
+"id": 12650,
+"name": "Mbomou"
+},
+"cf-sangha-mbaere": {
+"id": 12657,
+"name": "Sangha-Mbaéré"
+},
+"cg-brazzaville": {
+"id": 96843,
+"name": "Brazzaville"
+},
+"cg-cuvette-ouest": {
+"id": 12540,
+"name": "Cuvette-Ouest"
+},
+"cg-kouilou": {
+"id": 12722,
+"name": "Kouilou"
+},
+"cg-likouala": {
+"id": 12724,
+"name": "Likouala"
+},
+"cg-niari": {
+"id": 12726,
+"name": "Niari"
+},
+"cg-pool": {
+"id": 12727,
+"name": "Pool"
+},
+"cg-sangha": {
+"id": 12736,
+"name": "Sangha"
+},
+"ch-aargau": {
+"id": 12659,
+"name": "Aargau"
+},
+"ch-appenzell-ausserrhoden": {
+"id": 12660,
+"name": "Appenzell Ausserrhoden"
+},
+"ch-basel-landschaft": {
+"id": 12662,
+"name": "Basel-Landschaft"
+},
+"ch-bern": {
+"id": 12681,
+"name": "Bern"
+},
+"ch-fribourg": {
+"id": 12684,
+"name": "Fribourg"
+},
+"ch-geneva": null,
+"ch-glarus": {
+"id": 12686,
+"name": "Glarus"
+},
+"ch-grisons": null,
+"ch-jura": {
+"id": 12688,
+"name": "Jura"
+},
+"ch-lucerne": {
+"id": 12663,
+"name": "Lucerne"
+},
+"ch-neuchatel": {
+"id": 12664,
+"name": "Neuchâtel"
+},
+"ch-obwalden": {
+"id": 12666,
+"name": "Obwalden"
+},
+"ch-schaffhausen": {
+"id": 12668,
+"name": "Schaffhausen"
+},
+"ch-schwyz": {
+"id": 12669,
+"name": "Schwyz"
+},
+"ch-solothurn": {
+"id": 12670,
+"name": "Solothurn"
+},
+"ch-st-gallen": null,
+"ch-thurgau": {
+"id": 12671,
+"name": "Thurgau"
+},
+"ch-ticino": {
+"id": 12672,
+"name": "Ticino"
+},
+"ch-uri": {
+"id": 12674,
+"name": "Uri"
+},
+"ch-valais": {
+"id": 12675,
+"name": "Valais"
+},
+"ch-vaud": {
+"id": 12676,
+"name": "Vaud"
+},
+"ch-zug": {
+"id": 12677,
+"name": "Zug"
+},
+"ch-zurich": {
+"id": 12678,
+"name": "Zürich"
+},
+"ci-bas-sassandra": {
+"id": 8094,
+"name": "Bas-Sassandra"
+},
+"ci-comoe": {
+"id": 96839,
+"name": "Comoé"
+},
+"ci-dix-huit-montagnes": null,
+"ci-lacs": {
+"id": 12705,
+"name": "Lacs"
+},
+"ci-lagunes": {
+"id": 12706,
+"name": "Lagunes"
+},
+"ci-moyen-cavally": null,
+"ci-sud-comoe": {
+"id": 98058,
+"name": "Sud Comoé"
+},
+"cl-antofagasta": {
+"id": 13339,
+"name": "Antofagasta"
+},
+"cl-araucania": {
+"id": 12679,
+"name": "Araucanía"
+},
+"cl-arica-y-parinacota": {
+"id": 96834,
+"name": "Arica y Parinacota"
+},
+"cl-atacama": {
+"id": 12680,
+"name": "Atacama"
+},
+"cl-biobio": {
+"id": 27717,
+"name": "Biobío"
+},
+"cl-coquimbo": {
+"id": 12682,
+"name": "Coquimbo"
+},
+"cl-maule": {
+"id": 12690,
+"name": "Maule"
+},
+"cl-nuble": {
+"id": 27719,
+"name": "Ñuble"
+},
+"cl-o-higgins": null,
+"cl-santiago": null,
+"cl-tarapaca": {
+"id": 12692,
+"name": "Tarapacá"
+},
+"cl-valparaiso": {
+"id": 13343,
+"name": "Valparaíso"
+},
+"cm-centre": {
+"id": 12717,
+"name": "Centre"
+},
+"cm-east": null,
+"cm-far-north": null,
+"cm-littoral": {
+"id": 13363,
+"name": "Littoral"
+},
+"cm-northwest": null,
+"cm-south": null,
+"cm-southwest": null,
+"cn-anhui": {
+"id": 65973,
+"name": "Anhui"
+},
+"cn-beijing": {
+"id": 6907,
+"name": "Beijing"
+},
+"cn-chongqing": {
+"id": 13345,
+"name": "Chongqing"
+},
+"cn-fujian": {
+"id": 54517,
+"name": "Fujian"
+},
+"cn-gansu": {
+"id": 13347,
+"name": "Gansu"
+},
+"cn-guangdong": {
+"id": 53101,
+"name": "Guangdong"
+},
+"cn-guangxi": {
+"id": 66994,
+"name": "Guangxi"
+},
+"cn-guizhou": {
+"id": 53099,
+"name": "Guizhou"
+},
+"cn-hainan": {
+"id": 7825,
+"name": "Hainan"
+},
+"cn-hebei": {
+"id": 13350,
+"name": "Hebei"
+},
+"cn-heilongjiang": {
+"id": 8949,
+"name": "Heilongjiang"
+},
+"cn-henan": {
+"id": 13351,
+"name": "Henan"
+},
+"cn-hubei": {
+"id": 53105,
+"name": "Hubei"
+},
+"cn-hunan": {
+"id": 57824,
+"name": "Hunan"
+},
+"cn-inner-mongolia": null,
+"cn-jiangsu": {
+"id": 7285,
+"name": "Jiangsu"
+},
+"cn-jiangxi": {
+"id": 57829,
+"name": "Jiangxi"
+},
+"cn-jilin": {
+"id": 13354,
+"name": "Jilin"
+},
+"cn-liaoning": {
+"id": 13355,
+"name": "Liaoning"
+},
+"cn-ningxia": null,
+"cn-qinghai": {
+"id": 13356,
+"name": "Qinghai"
+},
+"cn-shaanxi": {
+"id": 13357,
+"name": "Shaanxi"
+},
+"cn-shandong": {
+"id": 13358,
+"name": "Shandong"
+},
+"cn-shanghai": {
+"id": 6904,
+"name": "Shanghai"
+},
+"cn-shanxi": {
+"id": 12697,
+"name": "Shanxi"
+},
+"cn-sichuan": {
+"id": 9738,
+"name": "Sichuan"
+},
+"cn-tianjin": {
+"id": 12698,
+"name": "Tianjin"
+},
+"cn-tibet": null,
+"cn-xinjiang": null,
+"cn-yunnan": {
+"id": 53055,
+"name": "Yunnan"
+},
+"cn-zhejiang": {
+"id": 53098,
+"name": "Zhejiang"
+},
+"co-amazonas": {
+"id": 12742,
+"name": "Amazonas"
+},
+"co-antioquia": {
+"id": 9495,
+"name": "Antioquia"
+},
+"co-arauca": {
+"id": 12746,
+"name": "Arauca"
+},
+"co-atlantico": {
+"id": 12747,
+"name": "Atlántico"
+},
+"co-bolivar": {
+"id": 12748,
+"name": "Bolívar"
+},
+"co-boyaca": {
+"id": 12749,
+"name": "Boyacá"
+},
+"co-caldas": {
+"id": 7540,
+"name": "Caldas"
+},
+"co-caqueta": {
+"id": 12728,
+"name": "Caquetá"
+},
+"co-casanare": {
+"id": 12729,
+"name": "Casanare"
+},
+"co-cauca": {
+"id": 12730,
+"name": "Cauca"
+},
+"co-cesar": {
+"id": 12731,
+"name": "Cesar"
+},
+"co-choco": {
+"id": 13364,
+"name": "Chocó"
+},
+"co-cordoba": {
+"id": 12732,
+"name": "Córdoba"
+},
+"co-cundinamarca": {
+"id": 12733,
+"name": "Cundinamarca"
+},
+"co-guainia": {
+"id": 12734,
+"name": "Guainía"
+},
+"co-guaviare": {
+"id": 12735,
+"name": "Guaviare"
+},
+"co-huila": {
+"id": 7197,
+"name": "Huila"
+},
+"co-la-guajira": {
+"id": 13365,
+"name": "La Guajira"
+},
+"co-magdalena": {
+"id": 8170,
+"name": "Magdalena"
+},
+"co-meta": {
+"id": 7968,
+"name": "Meta"
+},
+"co-narino": {
+"id": 12737,
+"name": "Nariño"
+},
+"co-norte-de-santander": {
+"id": 12738,
+"name": "Norte de Santander"
+},
+"co-putumayo": {
+"id": 8803,
+"name": "Putumayo"
+},
+"co-quindio": {
+"id": 12739,
+"name": "Quindío"
+},
+"co-risaralda": {
+"id": 12740,
+"name": "Risaralda"
+},
+"co-san-andres-providencia-y-santa-catalina": null,
+"co-santander": {
+"id": 7536,
+"name": "Santander"
+},
+"co-sucre": {
+"id": 12743,
+"name": "Sucre"
+},
+"co-tolima": {
+"id": 12744,
+"name": "Tolima"
+},
+"co-valle-del-cauca": {
+"id": 12745,
+"name": "Valle del Cauca"
+},
+"co-vaupes": {
+"id": 12750,
+"name": "Vaupés"
+},
+"co-vichada": {
+"id": 12751,
+"name": "Vichada"
+},
+"cr-alajuela": {
+"id": 12772,
+"name": "Alajuela"
+},
+"cr-cartago": {
+"id": 12773,
+"name": "Cartago"
+},
+"cr-guanacaste": {
+"id": 12774,
+"name": "Guanacaste"
+},
+"cr-heredia": {
+"id": 12775,
+"name": "Heredia"
+},
+"cr-limon": {
+"id": 12776,
+"name": "Limón"
+},
+"cr-puntarenas": {
+"id": 8579,
+"name": "Puntarenas"
+},
+"cr-san-jose": {
+"id": 12777,
+"name": "San José"
+},
+"cu-artemisa": {
+"id": 98184,
+"name": "Artemisa"
+},
+"cu-camaguey": {
+"id": 13366,
+"name": "Camagüey"
+},
+"cu-ciego-de-avila": {
+"id": 13367,
+"name": "Ciego de Ávila"
+},
+"cu-cienfuegos": {
+"id": 12778,
+"name": "Cienfuegos"
+},
+"cu-granma": {
+"id": 12779,
+"name": "Granma"
+},
+"cu-guantanamo": {
+"id": 12780,
+"name": "Guantánamo"
+},
+"cu-havana": null,
+"cu-holguin": {
+"id": 12781,
+"name": "Holguín"
+},
+"cu-matanzas": {
+"id": 7903,
+"name": "Matanzas"
+},
+"cu-mayabeque": {
+"id": 96850,
+"name": "Mayabeque"
+},
+"cu-pinar-del-rio": {
+"id": 13369,
+"name": "Pinar del Río"
+},
+"cu-sancti-spiritus": {
+"id": 13370,
+"name": "Sancti Spíritus"
+},
+"cu-santiago-de-cuba": {
+"id": 12782,
+"name": "Santiago de Cuba"
+},
+"cu-villa-clara": {
+"id": 12783,
+"name": "Villa Clara"
+},
+"cy-famagusta": {
+"id": 12791,
+"name": "Famagusta"
+},
+"cy-larnaca": {
+"id": 12793,
+"name": "Larnaca"
+},
+"cy-limassol": {
+"id": 12794,
+"name": "Limassol"
+},
+"cy-nicosia": {
+"id": 12795,
+"name": "Nicosia"
+},
+"cy-paphos": {
+"id": 12796,
+"name": "Paphos"
+},
+"cz-central-bohemian": null,
+"cz-hradec-kralove": {
+"id": 29385,
+"name": "Hradec Králové"
+},
+"cz-karlovy-vary": {
+"id": 29378,
+"name": "Karlovy Vary"
+},
+"cz-liberec": {
+"id": 29392,
+"name": "Liberec"
+},
+"cz-moravian-silesian": null,
+"cz-olomouc": {
+"id": 29401,
+"name": "Olomouc"
+},
+"cz-pardubice": {
+"id": 29406,
+"name": "Pardubice"
+},
+"cz-plzen": {
+"id": 98303,
+"name": "Plzeň"
+},
+"cz-prague": {
+"id": 12806,
+"name": "Prague"
+},
+"cz-south-bohemian": null,
+"cz-south-moravian": null,
+"cz-usti-nad-labem": {
+"id": 29456,
+"name": "Ústí nad Labem"
+},
+"cz-vysocina": null,
+"cz-zlin": {
+"id": 29460,
+"name": "Zlín"
+},
+"de-baden-wurttemberg": {
+"id": 12870,
+"name": "Baden-Württemberg"
+},
+"de-bavaria": null,
+"de-berlin": {
+"id": 12872,
+"name": "Berlin"
+},
+"de-brandenburg": {
+"id": 9190,
+"name": "Brandenburg"
+},
+"de-free-hanseatic-bremen": null,
+"de-hamburg": {
+"id": 12874,
+"name": "Hamburg"
+},
+"de-hesse": null,
+"de-lower-saxony": null,
+"de-mecklenburg-western-pomerania": null,
+"de-north-rhine-westphalia": null,
+"de-rhineland-palatinate": null,
+"de-saarland": {
+"id": 12878,
+"name": "Saarland"
+},
+"de-saxony": null,
+"de-saxony-anhalt": null,
+"de-schleswig-holstein": {
+"id": 8247,
+"name": "Schleswig-Holstein"
+},
+"de-thuringia": null,
+"dj-arta": null,
+"dk-central-denmark": null,
+"dk-denmark": null,
+"dk-north-denmark": null,
+"dk-southern-denmark": null,
+"dk-zealand": null,
+"dm-saint-andrew": {
+"id": 12887,
+"name": "Saint Andrew"
+},
+"dm-saint-david": {
+"id": 12888,
+"name": "Saint David"
+},
+"dm-saint-george": {
+"id": 12889,
+"name": "Saint George"
+},
+"dm-saint-john": {
+"id": 12890,
+"name": "Saint John"
+},
+"dm-saint-joseph": {
+"id": 12891,
+"name": "Saint Joseph"
+},
+"dm-saint-mark": {
+"id": 12893,
+"name": "Saint Mark"
+},
+"dm-saint-patrick": {
+"id": 12894,
+"name": "Saint Patrick"
+},
+"dm-saint-peter": {
+"id": 12895,
+"name": "Saint Peter"
+},
+"do-azua": {
+"id": 12901,
+"name": "Azua"
+},
+"do-baoruco": null,
+"do-barahona": {
+"id": 12903,
+"name": "Barahona"
+},
+"do-hato-mayor": {
+"id": 12909,
+"name": "Hato Mayor"
+},
+"do-independencia": {
+"id": 12910,
+"name": "Independencia"
+},
+"do-la-altagracia": {
+"id": 12911,
+"name": "La Altagracia"
+},
+"do-la-vega": {
+"id": 12914,
+"name": "La Vega"
+},
+"do-maria-trinidad-sanchez": {
+"id": 12915,
+"name": "María Trinidad Sánchez"
+},
+"do-monsenor-nouel": {
+"id": 12917,
+"name": "Monseñor Nouel"
+},
+"do-monte-cristi": {
+"id": 12918,
+"name": "Monte Cristi"
+},
+"do-monte-plata": {
+"id": 12919,
+"name": "Monte Plata"
+},
+"do-pedernales": {
+"id": 12925,
+"name": "Pedernales"
+},
+"do-peravia": {
+"id": 12926,
+"name": "Peravia"
+},
+"do-puerto-plata": {
+"id": 12927,
+"name": "Puerto Plata"
+},
+"do-samana": {
+"id": 12929,
+"name": "Samaná"
+},
+"do-san-cristobal": {
+"id": 12930,
+"name": "San Cristóbal"
+},
+"do-san-jose-de-ocoa": {
+"id": 12931,
+"name": "San José de Ocoa"
+},
+"do-san-juan": {
+"id": 12932,
+"name": "San Juan"
+},
+"do-sanchez-ramirez": {
+"id": 12934,
+"name": "Sánchez Ramírez"
+},
+"do-santiago": {
+"id": 12935,
+"name": "Santiago"
+},
+"do-santo-domingo": {
+"id": 12937,
+"name": "Santo Domingo"
+},
+"do-valverde": {
+"id": 12938,
+"name": "Valverde"
+},
+"dz-adrar": {
+"id": 12939,
+"name": "Adrar"
+},
+"dz-bechar": {
+"id": 12943,
+"name": "Béchar"
+},
+"dz-bejaia": {
+"id": 12944,
+"name": "Béjaïa"
+},
+"dz-biskra": {
+"id": 13384,
+"name": "Biskra"
+},
+"dz-bordj-bou-arreridj": {
+"id": 12946,
+"name": "Bordj Bou Arréridj"
+},
+"dz-constantine": {
+"id": 12949,
+"name": "Constantine"
+},
+"dz-djelfa": {
+"id": 12950,
+"name": "Djelfa"
+},
+"dz-ghardaia": {
+"id": 12954,
+"name": "Ghardaïa"
+},
+"dz-illizi": {
+"id": 12956,
+"name": "Illizi"
+},
+"dz-mascara": {
+"id": 13386,
+"name": "Mascara"
+},
+"dz-naama": {
+"id": 12962,
+"name": "Naâma"
+},
+"dz-oran": {
+"id": 12963,
+"name": "Oran"
+},
+"dz-tebessa": {
+"id": 12970,
+"name": "Tébessa"
+},
+"dz-tizi-ouzou": {
+"id": 12973,
+"name": "Tizi Ouzou"
+},
+"ec-azuay": {
+"id": 12975,
+"name": "Azuay"
+},
+"ec-bolivar": {
+"id": 12976,
+"name": "Bolivar"
+},
+"ec-canar": {
+"id": 12977,
+"name": "Cañar"
+},
+"ec-carchi": {
+"id": 12978,
+"name": "Carchi"
+},
+"ec-chimborazo": {
+"id": 12980,
+"name": "Chimborazo"
+},
+"ec-cotopaxi": {
+"id": 12979,
+"name": "Cotopaxi"
+},
+"ec-el-oro": {
+"id": 10502,
+"name": "El Oro"
+},
+"ec-esmeraldas": {
+"id": 12989,
+"name": "Esmeraldas"
+},
+"ec-galapagos": {
+"id": 12990,
+"name": "Galápagos"
+},
+"ec-guayas": {
+"id": 12991,
+"name": "Guayas"
+},
+"ec-imbabura": {
+"id": 10521,
+"name": "Imbabura"
+},
+"ec-loja": {
+"id": 8217,
+"name": "Loja"
+},
+"ec-los-rios": {
+"id": 10522,
+"name": "Los Rios"
+},
+"ec-manabi": {
+"id": 8126,
+"name": "Manabi"
+},
+"ec-morona-santiago": {
+"id": 10523,
+"name": "Morona Santiago"
+},
+"ec-napo": {
+"id": 96858,
+"name": "Napo"
+},
+"ec-orellana": {
+"id": 12987,
+"name": "Orellana"
+},
+"ec-pastaza": {
+"id": 8161,
+"name": "Pastaza"
+},
+"ec-pichincha": {
+"id": 10011,
+"name": "Pichincha"
+},
+"ec-santa-elena": {
+"id": 91250,
+"name": "Santa Elena"
+},
+"ec-santo-domingo-de-los-tsachilas": {
+"id": 96859,
+"name": "Santo Domingo de los Tsáchilas"
+},
+"ec-sucumbios": {
+"id": 10094,
+"name": "Sucumbios"
+},
+"ec-tungurahua": {
+"id": 10503,
+"name": "Tungurahua"
+},
+"ec-zamora-chinchipe": {
+"id": 10504,
+"name": "Zamora Chinchipe"
+},
+"ee-harju": {
+"id": 10549,
+"name": "Harju"
+},
+"ee-hiiu": {
+"id": 10550,
+"name": "Hiiu"
+},
+"ee-ida-viru": {
+"id": 10551,
+"name": "Ida-Viru"
+},
+"ee-jarva": {
+"id": 10552,
+"name": "Järva"
+},
+"ee-jogeva": {
+"id": 10553,
+"name": "Jõgeva"
+},
+"ee-laane": {
+"id": 10554,
+"name": "Lääne"
+},
+"ee-laane-viru": {
+"id": 10555,
+"name": "Lääne-Viru"
+},
+"ee-parnu": {
+"id": 10556,
+"name": "Pärnu"
+},
+"ee-saare": {
+"id": 10559,
+"name": "Saare"
+},
+"ee-tartu": {
+"id": 10560,
+"name": "Tartu"
+},
+"ee-valga": {
+"id": 10561,
+"name": "Valga"
+},
+"ee-viljandi": {
+"id": 10562,
+"name": "Viljandi"
+},
+"ee-voru": {
+"id": 10563,
+"name": "Võru"
+},
+"eg-aswan": {
+"id": 10519,
+"name": "Aswan"
+},
+"eg-cairo": null,
+"eg-faiyum": null,
+"eg-giza": {
+"id": 99057,
+"name": "Giza"
+},
+"eg-new-valley": null,
+"eg-north-sinai": null,
+"eg-qena": null,
+"eg-red-sea": null,
+"eg-south-sinai": null,
+"es-a-coruna": {
+"id": 30034,
+"name": "A Coruña"
+},
+"es-albacete": {
+"id": 30017,
+"name": "Albacete"
+},
+"es-alicante": {
+"id": 30030,
+"name": "Alicante"
+},
+"es-almeria": {
+"id": 29998,
+"name": "Almería"
+},
+"es-araba-alava": null,
+"es-asturias": {
+"id": 30042,
+"name": "Asturias"
+},
+"es-avila": {
+"id": 30008,
+"name": "Ávila"
+},
+"es-badajoz": {
+"id": 49273,
+"name": "Badajoz"
+},
+"es-balearic-islands": null,
+"es-barcelona": {
+"id": 30022,
+"name": "Barcelona"
+},
+"es-biscay": null,
+"es-burgos": {
+"id": 30009,
+"name": "Burgos"
+},
+"es-caceres": {
+"id": 30033,
+"name": "Cáceres"
+},
+"es-cadiz": {
+"id": 29999,
+"name": "Cádiz"
+},
+"es-cantabria": {
+"id": 7751,
+"name": "Cantabria"
+},
+"es-castellon": {
+"id": 30031,
+"name": "Castellón"
+},
+"es-ciudad-real": {
+"id": 30018,
+"name": "Ciudad Real"
+},
+"es-community-of-madrid": {
+"id": 30028,
+"name": "Madrid"
+},
+"es-cordoba": {
+"id": 30000,
+"name": "Córdoba"
+},
+"es-cuenca": {
+"id": 30019,
+"name": "Cuenca"
+},
+"es-gipuzkoa": null,
+"es-girona": {
+"id": 30023,
+"name": "Girona"
+},
+"es-granada": {
+"id": 30001,
+"name": "Granada"
+},
+"es-guadalajara": {
+"id": 30020,
+"name": "Guadalajara"
+},
+"es-huelva": {
+"id": 49272,
+"name": "Huelva"
+},
+"es-huesca": {
+"id": 30005,
+"name": "Huesca"
+},
+"es-jaen": {
+"id": 30002,
+"name": "Jaén"
+},
+"es-la-rioja": {
+"id": 10545,
+"name": "La Rioja"
+},
+"es-leon": {
+"id": 30010,
+"name": "León"
+},
+"es-lleida": {
+"id": 30024,
+"name": "Lleida"
+},
+"es-lugo": {
+"id": 30035,
+"name": "Lugo"
+},
+"es-malaga": {
+"id": 30003,
+"name": "Málaga"
+},
+"es-murcia": {
+"id": 30043,
+"name": "Murcia"
+},
+"es-navarre": null,
+"es-ourense": {
+"id": 30036,
+"name": "Ourense"
+},
+"es-palencia": {
+"id": 30011,
+"name": "Palencia"
+},
+"es-pontevedra": {
+"id": 30037,
+"name": "Pontevedra"
+},
+"es-salamanca": {
+"id": 30012,
+"name": "Salamanca"
+},
+"es-segovia": {
+"id": 30013,
+"name": "Segovia"
+},
+"es-seville": null,
+"es-soria": {
+"id": 30014,
+"name": "Soria"
+},
+"es-tarragona": {
+"id": 30025,
+"name": "Tarragona"
+},
+"es-teruel": {
+"id": 30006,
+"name": "Teruel"
+},
+"es-toledo": {
+"id": 30021,
+"name": "Toledo"
+},
+"es-valencia": {
+"id": 30032,
+"name": "Valencia"
+},
+"es-valladolid": {
+"id": 30015,
+"name": "Valladolid"
+},
+"es-zamora": {
+"id": 30016,
+"name": "Zamora"
+},
+"es-zaragoza": {
+"id": 30007,
+"name": "Zaragoza"
+},
+"et-addis-ababa": null,
+"et-afar": {
+"id": 10565,
+"name": "Afar"
+},
+"et-amhara": {
+"id": 13001,
+"name": "Amhara"
+},
+"et-gambela": null,
+"et-oromia": {
+"id": 13003,
+"name": "Oromia"
+},
+"et-somali": {
+"id": 10569,
+"name": "Somali"
+},
+"et-southern-nations": null,
+"et-tigray": {
+"id": 13004,
+"name": "Tigray"
+},
+"fi-central-finland": {
+"id": 30122,
+"name": "Central Finland"
+},
+"fi-central-ostrobothnia": {
+"id": 30123,
+"name": "Central Ostrobothnia"
+},
+"fi-finland-proper": null,
+"fi-kainuu": {
+"id": 30116,
+"name": "Kainuu"
+},
+"fi-kymenlaakso": {
+"id": 30118,
+"name": "Kymenlaakso"
+},
+"fi-lapland": {
+"id": 13005,
+"name": "Lapland"
+},
+"fi-north-karelia": {
+"id": 30112,
+"name": "North Karelia"
+},
+"fi-northern-ostrobothnia": null,
+"fi-northern-savonia": null,
+"fi-ostrobothnia": {
+"id": 49283,
+"name": "Ostrobothnia"
+},
+"fi-paijanne-tavastia": null,
+"fi-pirkanmaa": {
+"id": 30125,
+"name": "Pirkanmaa"
+},
+"fi-satakunta": {
+"id": 30126,
+"name": "Satakunta"
+},
+"fi-south-karelia": {
+"id": 30120,
+"name": "South Karelia"
+},
+"fi-southern-ostrobothnia": null,
+"fi-southern-savonia": null,
+"fi-tavastia-proper": null,
+"fi-uusimaa": {
+"id": 30121,
+"name": "Uusimaa"
+},
+"fj-central": {
+"id": 13007,
+"name": "Central"
+},
+"fj-eastern": {
+"id": 13009,
+"name": "Eastern"
+},
+"fj-western": {
+"id": 13012,
+"name": "Western"
+},
+"fr-auvergne-rhone-alpes": null,
+"fr-bourgogne-franche-comte": null,
+"fr-bretagne": {
+"id": 13008,
+"name": "Bretagne"
+},
+"fr-centre-val-de-loire": null,
+"fr-corse": {
+"id": 10574,
+"name": "Corse"
+},
+"fr-grand-est": null,
+"fr-guadeloupe": null,
+"fr-hauts-de-france": null,
+"fr-ile-de-france": {
+"id": 10577,
+"name": "Île-de-France"
+},
+"fr-martinique": null,
+"fr-mayotte": null,
+"fr-normandie": null,
+"fr-nouvelle-aquitaine": null,
+"fr-occitanie": null,
+"fr-pays-de-la-loire": {
+"id": 10581,
+"name": "Pays de la Loire"
+},
+"fr-provence-alpes-cote-d-azur": null,
+"ga-estuaire": {
+"id": 10597,
+"name": "Estuaire"
+},
+"ga-haut-ogooue": {
+"id": 10598,
+"name": "Haut-Ogooué"
+},
+"ga-moyen-ogooue": {
+"id": 10599,
+"name": "Moyen-Ogooué"
+},
+"ga-ngounie": {
+"id": 10600,
+"name": "Ngounié"
+},
+"ga-ogooue-ivindo": {
+"id": 10602,
+"name": "Ogooué-Ivindo"
+},
+"ga-ogooue-lolo": {
+"id": 10603,
+"name": "Ogooué-Lolo"
+},
+"ga-ogooue-maritime": {
+"id": 13014,
+"name": "Ogooué-Maritime"
+},
+"gb-england": {
+"id": 6858,
+"name": "England"
+},
+"gb-scotland": {
+"id": 7382,
+"name": "Scotland"
+},
+"gb-wales": {
+"id": 6886,
+"name": "Wales"
+},
+"gd-carriacou-and-petite-martinique": null,
+"gd-saint-andrew": {
+"id": 10656,
+"name": "Saint Andrew"
+},
+"gd-saint-george": {
+"id": 10658,
+"name": "Saint George"
+},
+"gd-saint-patrick": {
+"id": 10661,
+"name": "Saint Patrick"
+},
+"ge-adjara": null,
+"ge-imereti": {
+"id": 10608,
+"name": "Imereti"
+},
+"ge-kakheti": {
+"id": 10609,
+"name": "Kakheti"
+},
+"ge-kvemo-kartli": {
+"id": 10610,
+"name": "Kvemo Kartli"
+},
+"ge-mtskheta-mtianeti": {
+"id": 10611,
+"name": "Mtskheta-Mtianeti"
+},
+"ge-racha-lechkhumi-and-kvemo-svaneti": null,
+"ge-samegrelo-zemo-svaneti": {
+"id": 10613,
+"name": "Samegrelo-Zemo Svaneti"
+},
+"ge-samtskhe-javakheti": null,
+"ge-shida-kartli": {
+"id": 10615,
+"name": "Shida Kartli"
+},
+"ge-tbilisi": {
+"id": 10616,
+"name": "Tbilisi"
+},
+"gh-ashanti": {
+"id": 10617,
+"name": "Ashanti"
+},
+"gh-brong-ahafo": {
+"id": 10618,
+"name": "Brong Ahafo"
+},
+"gh-central": {
+"id": 10619,
+"name": "Central"
+},
+"gh-eastern": {
+"id": 10620,
+"name": "Eastern"
+},
+"gh-greater-accra": {
+"id": 10621,
+"name": "Greater Accra"
+},
+"gh-northern": {
+"id": 10622,
+"name": "Northern"
+},
+"gh-upper-east": {
+"id": 10623,
+"name": "Upper East"
+},
+"gh-volta": {
+"id": 10624,
+"name": "Volta"
+},
+"gh-western": {
+"id": 10625,
+"name": "Western"
+},
+"gm-banjul": {
+"id": 10636,
+"name": "Banjul"
+},
+"gm-central-river": null,
+"gm-north-bank": {
+"id": 10639,
+"name": "North Bank"
+},
+"gm-west-coast": null,
+"gn-boffa-prefecture": {
+"id": 30710,
+"name": "Boffa"
+},
+"gn-boke": {
+"id": 13015,
+"name": "Boké"
+},
+"gn-faranah": {
+"id": 10628,
+"name": "Faranah"
+},
+"gn-forecariah-prefecture": {
+"id": 30727,
+"name": "Forécariah"
+},
+"gn-kindia": {
+"id": 10630,
+"name": "Kindia"
+},
+"gn-kouroussa-prefecture": {
+"id": 30722,
+"name": "Kouroussa"
+},
+"gn-lola-prefecture": {
+"id": 30740,
+"name": "Lola"
+},
+"gn-macenta-prefecture": {
+"id": 30741,
+"name": "Macenta"
+},
+"gn-pita-prefecture": {
+"id": 30737,
+"name": "Pita"
+},
+"gn-siguiri-prefecture": {
+"id": 30724,
+"name": "Siguiri"
+},
+"gn-tougue-prefecture": {
+"id": 30734,
+"name": "Tougué"
+},
+"gq-bioko-sur": {
+"id": 10654,
+"name": "Bioko Sur"
+},
+"gr-attica": {
+"id": 52756,
+"name": "Attica"
+},
+"gr-central-greece": {
+"id": 99676,
+"name": "Central Greece"
+},
+"gr-centre-macedonia": null,
+"gr-crete": {
+"id": 7095,
+"name": "Crete"
+},
+"gr-east-macedonia-and-thrace": {
+"id": 53572,
+"name": "East Macedonia and Thrace"
+},
+"gr-epirus": {
+"id": 99669,
+"name": "Epirus"
+},
+"gr-ionian-islands": {
+"id": 99672,
+"name": "Ionian Islands"
+},
+"gr-north-aegean": {
+"id": 99667,
+"name": "North Aegean"
+},
+"gr-peloponnese": {
+"id": 99673,
+"name": "Peloponnese"
+},
+"gr-south-aegean": {
+"id": 51834,
+"name": "South Aegean"
+},
+"gr-thessalia": null,
+"gr-west-greece": {
+"id": 99674,
+"name": "West Greece"
+},
+"gr-west-macedonia": {
+"id": 56799,
+"name": "West Macedonia"
+},
+"gt-alta-verapaz": {
+"id": 10663,
+"name": "Alta Verapaz"
+},
+"gt-baja-verapaz": {
+"id": 10664,
+"name": "Baja Verapaz"
+},
+"gt-chimaltenango": {
+"id": 10669,
+"name": "Chimaltenango"
+},
+"gt-el-progreso": {
+"id": 10671,
+"name": "El Progreso"
+},
+"gt-escuintla": {
+"id": 10672,
+"name": "Escuintla"
+},
+"gt-guatemala": {
+"id": 6941,
+"name": "Guatemala"
+},
+"gt-huehuetenango": {
+"id": 10673,
+"name": "Huehuetenango"
+},
+"gt-izabal": {
+"id": 10674,
+"name": "Izabal"
+},
+"gt-jalapa": {
+"id": 10675,
+"name": "Jalapa"
+},
+"gt-jutiapa": {
+"id": 10676,
+"name": "Jutiapa"
+},
+"gt-peten": {
+"id": 10677,
+"name": "Petén"
+},
+"gt-quetzaltenango": {
+"id": 31049,
+"name": "Quetzaltenango"
+},
+"gt-quiche": {
+"id": 10679,
+"name": "Quiché"
+},
+"gt-retalhuleu": {
+"id": 10680,
+"name": "Retalhuleu"
+},
+"gt-sacatepequez": {
+"id": 10681,
+"name": "Sacatepéquez"
+},
+"gt-san-marcos": {
+"id": 10682,
+"name": "San Marcos"
+},
+"gt-santa-rosa": {
+"id": 10683,
+"name": "Santa Rosa"
+},
+"gt-solola": {
+"id": 10684,
+"name": "Sololá"
+},
+"gt-suchitepequez": {
+"id": 10685,
+"name": "Suchitepéquez"
+},
+"gt-zacapa": {
+"id": 10687,
+"name": "Zacapa"
+},
+"gw-gabu": {
+"id": 10646,
+"name": "Gabú"
+},
+"gw-tombali": {
+"id": 10650,
+"name": "Tombali"
+},
+"gy-east-berbice-corentyne": {
+"id": 13030,
+"name": "East Berbice-Corentyne"
+},
+"gy-mahaica-berbice": {
+"id": 10711,
+"name": "Mahaica-Berbice"
+},
+"gy-pomeroon-supenaam": {
+"id": 13032,
+"name": "Pomeroon-Supenaam"
+},
+"gy-potaro-siparuni": {
+"id": 10712,
+"name": "Potaro-Siparuni"
+},
+"gy-upper-demerara-berbice": {
+"id": 10713,
+"name": "Upper Demerara-Berbice"
+},
+"gy-upper-takutu-upper-essequibo": {
+"id": 10714,
+"name": "Upper Takutu-Upper Essequibo"
+},
+"hn-atlantida": {
+"id": 10720,
+"name": "Atlántida"
+},
+"hn-bay-islands": null,
+"hn-choluteca": {
+"id": 10721,
+"name": "Choluteca"
+},
+"hn-colon": {
+"id": 10722,
+"name": "Colón"
+},
+"hn-comayagua": {
+"id": 10723,
+"name": "Comayagua"
+},
+"hn-copan": {
+"id": 10724,
+"name": "Copán"
+},
+"hn-cortes": {
+"id": 10725,
+"name": "Cortés"
+},
+"hn-el-paraiso": {
+"id": 10726,
+"name": "El Paraíso"
+},
+"hn-francisco-morazan": {
+"id": 10727,
+"name": "Francisco Morazán"
+},
+"hn-gracias-a-dios": {
+"id": 13033,
+"name": "Gracias a Dios"
+},
+"hn-intibuca": {
+"id": 10728,
+"name": "Intibucá"
+},
+"hn-la-paz": {
+"id": 10729,
+"name": "La Paz"
+},
+"hn-lempira": {
+"id": 10731,
+"name": "Lempira"
+},
+"hn-ocotepeque": {
+"id": 10742,
+"name": "Ocotepeque"
+},
+"hn-olancho": {
+"id": 10750,
+"name": "Olancho"
+},
+"hn-santa-barbara": {
+"id": 10754,
+"name": "Santa Bárbara"
+},
+"hn-valle": {
+"id": 10755,
+"name": "Valle"
+},
+"hn-yoro": {
+"id": 13037,
+"name": "Yoro"
+},
+"hr-bjelovar-bilogora": null,
+"hr-brod-posavina": null,
+"hr-dubrovnik-neretva": null,
+"hr-istria": null,
+"hr-karlovac": {
+"id": 99946,
+"name": "Karlovac"
+},
+"hr-koprivnica-krizevci": null,
+"hr-krapina-zagorje": null,
+"hr-lika-senj": null,
+"hr-me-imurje": null,
+"hr-osijek-baranja": null,
+"hr-pozega-slavonia": null,
+"hr-primorje-gorski": null,
+"hr-sibenik-knin": null,
+"hr-sisak-moslavina": null,
+"hr-split-dalmatia": null,
+"hr-varazdin": {
+"id": 100234,
+"name": "Varaždin"
+},
+"hr-virovitica-podravina": null,
+"hr-vukovar-syrmia": null,
+"hr-zadar": {
+"id": 100323,
+"name": "Zadar"
+},
+"hr-zagreb": {
+"id": 99893,
+"name": "Zagreb"
+},
+"ht-nord": {
+"id": 10753,
+"name": "Nord"
+},
+"ht-ouest": {
+"id": 10760,
+"name": "Ouest"
+},
+"hu-bacs-kiskun": {
+"id": 10763,
+"name": "Bács-Kiskun"
+},
+"hu-baranya": {
+"id": 10764,
+"name": "Baranya"
+},
+"hu-bekes": {
+"id": 10765,
+"name": "Békés"
+},
+"hu-borsod-abauj-zemplen": {
+"id": 10766,
+"name": "Borsod-Abaúj-Zemplén"
+},
+"hu-budapest": {
+"id": 10767,
+"name": "Budapest"
+},
+"hu-csongrad-csanad": null,
+"hu-debrecen": {
+"id": 100418,
+"name": "Debrecen"
+},
+"hu-eger": {
+"id": 100426,
+"name": "Eger"
+},
+"hu-fejer": {
+"id": 10769,
+"name": "Fejér"
+},
+"hu-gyor-moson-sopron": {
+"id": 10770,
+"name": "Gyor-Moson-Sopron"
+},
+"hu-hajdu-bihar": {
+"id": 10771,
+"name": "Hajdú-Bihar"
+},
+"hu-heves": {
+"id": 10772,
+"name": "Heves"
+},
+"hu-jasz-nagykun-szolnok": {
+"id": 10773,
+"name": "Jász-Nagykun-Szolnok"
+},
+"hu-kecskemet": {
+"id": 100349,
+"name": "Kecskemét"
+},
+"hu-komarom-esztergom": {
+"id": 10774,
+"name": "Komárom-Esztergom"
+},
+"hu-miskolc": null,
+"hu-nograd": {
+"id": 10775,
+"name": "Nógrád"
+},
+"hu-pecs": {
+"id": 100368,
+"name": "Pécs"
+},
+"hu-pest": {
+"id": 10776,
+"name": "Pest"
+},
+"hu-somogy": {
+"id": 9123,
+"name": "Somogy"
+},
+"hu-sopron": null,
+"hu-szabolcs-szatmar-bereg": {
+"id": 10777,
+"name": "Szabolcs-Szatmár-Bereg"
+},
+"hu-szeged": {
+"id": 100399,
+"name": "Szeged"
+},
+"hu-szekesfehervar": {
+"id": 100406,
+"name": "Székesfehérvár"
+},
+"hu-tolna": {
+"id": 10778,
+"name": "Tolna"
+},
+"hu-vas": {
+"id": 10779,
+"name": "Vas"
+},
+"hu-veszprem": {
+"id": 10780,
+"name": "Veszprém"
+},
+"hu-zala": {
+"id": 10781,
+"name": "Zala"
+},
+"id-adonara": null,
+"id-alor": {
+"id": 31903,
+"name": "Alor"
+},
+"id-ambon": {
+"id": 31892,
+"name": "Ambon"
+},
+"id-aru-islands": null,
+"id-babar": null,
+"id-bacan": null,
+"id-bali": {
+"id": 10782,
+"name": "Bali"
+},
+"id-bangka": {
+"id": 31704,
+"name": "Bangka"
+},
+"id-belitung": {
+"id": 31707,
+"name": "Belitung"
+},
+"id-buru": {
+"id": 31893,
+"name": "Buru"
+},
+"id-damar": null,
+"id-enggano": null,
+"id-flores": null,
+"id-halmahera": null,
+"id-java": null,
+"id-kai-islands": null,
+"id-kalimantan-borneo": null,
+"id-karimata-archipelago": null,
+"id-komodo": null,
+"id-lembata": {
+"id": 31908,
+"name": "Lembata"
+},
+"id-lingga-archipelago": null,
+"id-lombok": null,
+"id-maluku": {
+"id": 13052,
+"name": "Maluku"
+},
+"id-mentawai-islands": null,
+"id-morotai": null,
+"id-natuna-islands": {
+"id": 100528,
+"name": "Natuna"
+},
+"id-nias": {
+"id": 49360,
+"name": "Nias"
+},
+"id-nusa-tenggara": null,
+"id-pantar": null,
+"id-papua": {
+"id": 7915,
+"name": "Papua"
+},
+"id-raja-ampat-islands": {
+"id": 49319,
+"name": "Raja Ampat"
+},
+"id-riau-archipelago": null,
+"id-roti": null,
+"id-sangihe-islands": null,
+"id-sawu": null,
+"id-semau": null,
+"id-seram": null,
+"id-simeulue": {
+"id": 31694,
+"name": "Simeulue"
+},
+"id-solor": null,
+"id-sula-islands": null,
+"id-sulawesi": null,
+"id-sumatra": null,
+"id-sumba": null,
+"id-sumbawa": {
+"id": 49340,
+"name": "Sumbawa"
+},
+"id-talaud-islands": null,
+"id-tanimbar-islands": null,
+"id-ternate": {
+"id": 31896,
+"name": "Ternate"
+},
+"id-tidore": null,
+"id-timor": null,
+"id-weh-island": null,
+"id-wetar": null,
+"id-yapen-island": null,
+"il-central": null,
+"il-haifa": {
+"id": 10862,
+"name": "Haifa"
+},
+"il-jerusalem": {
+"id": 10865,
+"name": "Jerusalem"
+},
+"il-northern": null,
+"il-southern": null,
+"il-tel-aviv": {
+"id": 10866,
+"name": "Tel Aviv"
+},
+"in-andaman-and-nicobar-islands": {
+"id": 13065,
+"name": "Andaman and Nicobar"
+},
+"in-andhra-pradesh": {
+"id": 6810,
+"name": "Andhra Pradesh"
+},
+"in-arunachal-pradesh": {
+"id": 10787,
+"name": "Arunachal Pradesh"
+},
+"in-assam": {
+"id": 7453,
+"name": "Assam"
+},
+"in-bihar": {
+"id": 6894,
+"name": "Bihar"
+},
+"in-chhattisgarh": {
+"id": 7480,
+"name": "Chhattisgarh"
+},
+"in-delhi": null,
+"in-goa": {
+"id": 10791,
+"name": "Goa"
+},
+"in-gujarat": {
+"id": 6682,
+"name": "Gujarat"
+},
+"in-haryana": {
+"id": 10797,
+"name": "Haryana"
+},
+"in-himachal-pradesh": {
+"id": 9248,
+"name": "Himachal Pradesh"
+},
+"in-jammu-and-kashmir": {
+"id": 9640,
+"name": "Jammu and Kashmir"
+},
+"in-jharkhand": {
+"id": 7066,
+"name": "Jharkhand"
+},
+"in-karnataka": {
+"id": 7043,
+"name": "Karnataka"
+},
+"in-kerala": {
+"id": 9627,
+"name": "Kerala"
+},
+"in-lakshadweep": {
+"id": 10800,
+"name": "Lakshadweep"
+},
+"in-madhya-pradesh": {
+"id": 7745,
+"name": "Madhya Pradesh"
+},
+"in-maharashtra": {
+"id": 6683,
+"name": "Maharashtra"
+},
+"in-manipur": {
+"id": 7461,
+"name": "Manipur"
+},
+"in-meghalaya": {
+"id": 7471,
+"name": "Meghalaya"
+},
+"in-mizoram": {
+"id": 10792,
+"name": "Mizoram"
+},
+"in-nagaland": {
+"id": 7460,
+"name": "Nagaland"
+},
+"in-odisha": {
+"id": 8907,
+"name": "Odisha"
+},
+"in-puducherry": null,
+"in-punjab": {
+"id": 7069,
+"name": "Punjab"
+},
+"in-rajasthan": {
+"id": 7215,
+"name": "Rajasthan"
+},
+"in-sikkim": {
+"id": 7454,
+"name": "Sikkim"
+},
+"in-tamil-nadu": {
+"id": 6842,
+"name": "Tamil Nadu"
+},
+"in-telangana": {
+"id": 96902,
+"name": "Telangana"
+},
+"in-tripura": {
+"id": 8214,
+"name": "Tripura"
+},
+"in-uttar-pradesh": {
+"id": 7468,
+"name": "Uttar Pradesh"
+},
+"in-uttarakhand": {
+"id": 96903,
+"name": "Uttarakhand"
+},
+"in-west-bengal": {
+"id": 7158,
+"name": "West Bengal"
+},
+"iq-basra": null,
+"iq-erbil": null,
+"iq-maysan": {
+"id": 10856,
+"name": "Maysan"
+},
+"iq-nineveh": null,
+"iq-sulaymaniyah": null,
+"ir-alborz": {
+"id": 96904,
+"name": "Alborz"
+},
+"ir-ardabil": null,
+"ir-east-azerbaijan": null,
+"ir-fars": {
+"id": 10823,
+"name": "Fars"
+},
+"ir-gilan": {
+"id": 10824,
+"name": "Gilan"
+},
+"ir-golestan": {
+"id": 10825,
+"name": "Golestan"
+},
+"ir-hamadan": {
+"id": 10826,
+"name": "Hamadan"
+},
+"ir-hormozgan": {
+"id": 13068,
+"name": "Hormozgan"
+},
+"ir-ilam": {
+"id": 10827,
+"name": "Ilam"
+},
+"ir-isfahan": null,
+"ir-kerman": {
+"id": 10828,
+"name": "Kerman"
+},
+"ir-khuzestan": {
+"id": 8718,
+"name": "Khuzestan"
+},
+"ir-kurdistan": null,
+"ir-lorestan": {
+"id": 7114,
+"name": "Lorestan"
+},
+"ir-markazi": {
+"id": 10832,
+"name": "Markazi"
+},
+"ir-mazandaran": {
+"id": 10833,
+"name": "Mazandaran"
+},
+"ir-north-khorasan": {
+"id": 10834,
+"name": "North Khorasan"
+},
+"ir-qom": {
+"id": 10836,
+"name": "Qom"
+},
+"ir-razavi-khorasan": {
+"id": 10837,
+"name": "Razavi Khorasan"
+},
+"ir-semnan": {
+"id": 10838,
+"name": "Semnan"
+},
+"ir-sistan-and-baluchestan": {
+"id": 10839,
+"name": "Sistan and Baluchestan"
+},
+"ir-south-khorasan": {
+"id": 10840,
+"name": "South Khorasan"
+},
+"ir-tehran": {
+"id": 6819,
+"name": "Tehran"
+},
+"ir-yazd": {
+"id": 7365,
+"name": "Yazd"
+},
+"ir-zanjan": {
+"id": 10842,
+"name": "Zanjan"
+},
+"it-abruzzo": {
+"id": 10867,
+"name": "Abruzzo"
+},
+"it-apulia": {
+"id": 13069,
+"name": "Apulia"
+},
+"it-basilicata": {
+"id": 8763,
+"name": "Basilicata"
+},
+"it-calabria": {
+"id": 9323,
+"name": "Calabria"
+},
+"it-campania": {
+"id": 9703,
+"name": "Campania"
+},
+"it-emilia-romagna": {
+"id": 96905,
+"name": "Emilia-Romagna"
+},
+"it-friuli-venezia-giulia": {
+"id": 10869,
+"name": "Friuli-Venezia Giulia"
+},
+"it-lazio": {
+"id": 8670,
+"name": "Lazio"
+},
+"it-liguria": {
+"id": 96906,
+"name": "Liguria"
+},
+"it-lombardia": {
+"id": 10870,
+"name": "Lombardia"
+},
+"it-marche": {
+"id": 7029,
+"name": "Marche"
+},
+"it-molise": {
+"id": 10871,
+"name": "Molise"
+},
+"it-piemonte": {
+"id": 10872,
+"name": "Piemonte"
+},
+"it-sardegna": {
+"id": 13071,
+"name": "Sardegna"
+},
+"it-sicily": {
+"id": 96908,
+"name": "Sicily"
+},
+"it-toscana": {
+"id": 13073,
+"name": "Toscana"
+},
+"it-trentino-alto-adige": {
+"id": 10874,
+"name": "Trentino-Alto Adige"
+},
+"it-umbria": {
+"id": 10875,
+"name": "Umbria"
+},
+"it-valle-d-aosta": null,
+"it-veneto": {
+"id": 13074,
+"name": "Veneto"
+},
+"jm-hanover": {
+"id": 10883,
+"name": "Hanover"
+},
+"jm-manchester": {
+"id": 10885,
+"name": "Manchester"
+},
+"jm-portland": {
+"id": 9344,
+"name": "Portland"
+},
+"jm-saint-andrew": {
+"id": 10886,
+"name": "Saint Andrew"
+},
+"jm-saint-ann": {
+"id": 8749,
+"name": "Saint Ann"
+},
+"jm-saint-catherine": {
+"id": 10887,
+"name": "Saint Catherine"
+},
+"jm-saint-elizabeth": {
+"id": 10888,
+"name": "Saint Elizabeth"
+},
+"jm-saint-james": {
+"id": 10889,
+"name": "Saint James"
+},
+"jm-saint-mary": {
+"id": 10890,
+"name": "Saint Mary"
+},
+"jm-saint-thomas": {
+"id": 10891,
+"name": "Saint Thomas"
+},
+"jm-trelawny": {
+"id": 9220,
+"name": "Trelawny"
+},
+"jo-aqaba": {
+"id": 10895,
+"name": "Aqaba"
+},
+"jo-irbid": {
+"id": 10897,
+"name": "Irbid"
+},
+"jo-karak": {
+"id": 10899,
+"name": "Karak"
+},
+"jo-ma-an": {
+"id": 10900,
+"name": "Ma`an"
+},
+"jo-tafilah": {
+"id": 10903,
+"name": "Tafilah"
+},
+"jp-aichi-prefecture": {
+"id": 10905,
+"name": "Aichi"
+},
+"jp-akita-prefecture": {
+"id": 10906,
+"name": "Akita"
+},
+"jp-aomori-prefecture": {
+"id": 13075,
+"name": "Aomori"
+},
+"jp-chiba-prefecture": {
+"id": 10907,
+"name": "Chiba"
+},
+"jp-ehime-prefecture": {
+"id": 13076,
+"name": "Ehime"
+},
+"jp-fukui-prefecture": {
+"id": 10908,
+"name": "Fukui"
+},
+"jp-fukuoka-prefecture": {
+"id": 10909,
+"name": "Fukuoka"
+},
+"jp-fukushima-prefecture": {
+"id": 10910,
+"name": "Fukushima"
+},
+"jp-gifu-prefecture": {
+"id": 10911,
+"name": "Gifu"
+},
+"jp-gunma-prefecture": {
+"id": 10912,
+"name": "Gunma"
+},
+"jp-hiroshima-prefecture": {
+"id": 13077,
+"name": "Hiroshima"
+},
+"jp-hokkaido": {
+"id": 13078,
+"name": "Hokkaido"
+},
+"jp-hyogo-prefecture": {
+"id": 10913,
+"name": "Hyōgo"
+},
+"jp-ibaraki-prefecture": {
+"id": 10914,
+"name": "Ibaraki"
+},
+"jp-ishikawa-prefecture": {
+"id": 10915,
+"name": "Ishikawa"
+},
+"jp-iwate-prefecture": {
+"id": 10916,
+"name": "Iwate"
+},
+"jp-kagawa-prefecture": {
+"id": 10917,
+"name": "Kagawa"
+},
+"jp-kagoshima-prefecture": {
+"id": 13079,
+"name": "Kagoshima"
+},
+"jp-kanagawa-prefecture": {
+"id": 10918,
+"name": "Kanagawa"
+},
+"jp-kochi-prefecture": {
+"id": 10919,
+"name": "Kochi"
+},
+"jp-kumamoto-prefecture": {
+"id": 10920,
+"name": "Kumamoto"
+},
+"jp-kyoto-prefecture": {
+"id": 10921,
+"name": "Kyoto"
+},
+"jp-mie-prefecture": {
+"id": 10922,
+"name": "Mie"
+},
+"jp-miyagi-prefecture": {
+"id": 10923,
+"name": "Miyagi"
+},
+"jp-miyazaki-prefecture": {
+"id": 10924,
+"name": "Miyazaki"
+},
+"jp-nagano-prefecture": {
+"id": 10925,
+"name": "Nagano"
+},
+"jp-nagasaki-prefecture": {
+"id": 13080,
+"name": "Nagasaki"
+},
+"jp-nara-prefecture": {
+"id": 10926,
+"name": "Nara"
+},
+"jp-niigata-prefecture": {
+"id": 13081,
+"name": "Niigata"
+},
+"jp-oita-prefecture": {
+"id": 10927,
+"name": "Oita"
+},
+"jp-okayama-prefecture": {
+"id": 10928,
+"name": "Okayama"
+},
+"jp-okinawa-prefecture": {
+"id": 13082,
+"name": "Okinawa"
+},
+"jp-osaka-prefecture": {
+"id": 10929,
+"name": "Osaka"
+},
+"jp-saga-prefecture": {
+"id": 10930,
+"name": "Saga"
+},
+"jp-saitama-prefecture": {
+"id": 10931,
+"name": "Saitama"
+},
+"jp-shiga-prefecture": {
+"id": 10932,
+"name": "Shiga"
+},
+"jp-shimane-prefecture": {
+"id": 13083,
+"name": "Shimane"
+},
+"jp-shizuoka-prefecture": {
+"id": 13084,
+"name": "Shizuoka"
+},
+"jp-tochigi-prefecture": {
+"id": 10934,
+"name": "Tochigi"
+},
+"jp-tokushima-prefecture": {
+"id": 10933,
+"name": "Tokushima"
+},
+"jp-tokyo": {
+"id": 10935,
+"name": "Tokyo"
+},
+"jp-tottori-prefecture": {
+"id": 10936,
+"name": "Tottori"
+},
+"jp-toyama-prefecture": {
+"id": 10937,
+"name": "Toyama"
+},
+"jp-wakayama-prefecture": {
+"id": 10938,
+"name": "Wakayama"
+},
+"jp-yamagata-prefecture": {
+"id": 10939,
+"name": "Yamagata"
+},
+"jp-yamaguchi-prefecture": {
+"id": 13085,
+"name": "Yamaguchi"
+},
+"jp-yamanashi-prefecture": {
+"id": 10940,
+"name": "Yamanashi"
+},
+"ke-central": null,
+"ke-coast": null,
+"ke-eastern": null,
+"ke-nairobi": {
+"id": 10957,
+"name": "Nairobi"
+},
+"ke-nyanza": null,
+"ke-rift-valley": null,
+"ke-western": null,
+"kg-chuy": {
+"id": 96968,
+"name": "Chüy"
+},
+"kg-issyk-kul": null,
+"kg-jalal-abad": {
+"id": 10964,
+"name": "Jalal-Abad"
+},
+"kg-naryn": {
+"id": 10965,
+"name": "Naryn"
+},
+"kg-osh": {
+"id": 10966,
+"name": "Osh"
+},
+"kg-talas": {
+"id": 10967,
+"name": "Talas"
+},
+"kh-battambang": null,
+"kh-kampong-cham": {
+"id": 13089,
+"name": "Kâmpóng Cham"
+},
+"kh-kampong-thom": null,
+"kh-kampot": {
+"id": 10971,
+"name": "Kâmpôt"
+},
+"kh-kandal": {
+"id": 10972,
+"name": "Kândal"
+},
+"kh-koh-kong": null,
+"kh-mondulkiri": null,
+"kh-phnom-penh": {
+"id": 10976,
+"name": "Phnom Penh"
+},
+"kh-preah-vihear": {
+"id": 13095,
+"name": "Preah Vihéar"
+},
+"kh-pursat": null,
+"kh-ratanakiri": null,
+"kh-siem-reap": null,
+"kh-sihanoukville": null,
+"km-andjazidja": null,
+"km-anjouan": null,
+"km-moheli": null,
+"kr-daejeon": {
+"id": 10999,
+"name": "Daejeon"
+},
+"kr-gangwon": null,
+"kr-gyeonggi": null,
+"kr-incheon": {
+"id": 13100,
+"name": "Incheon"
+},
+"kr-jeju": {
+"id": 11003,
+"name": "Jeju"
+},
+"kr-north-chungcheong": null,
+"kr-north-gyeongsang": null,
+"kr-north-jeolla": null,
+"kr-sejong": null,
+"kr-seoul": {
+"id": 11005,
+"name": "Seoul"
+},
+"kr-south-chungcheong": null,
+"kr-south-gyeongsang": null,
+"kr-south-jeolla": null,
+"kw-al-jahra": null,
+"kz-akmola": null,
+"kz-aktobe": null,
+"kz-almaty": {
+"id": 10941,
+"name": "Almaty"
+},
+"kz-atyrau": {
+"id": 10944,
+"name": "Atyrau"
+},
+"kz-east-kazakhstan": {
+"id": 10945,
+"name": "East Kazakhstan"
+},
+"kz-jambyl": null,
+"kz-karaganda": null,
+"kz-kostanay": null,
+"kz-kyzylorda": null,
+"kz-mangystau": null,
+"kz-turkistan": null,
+"kz-west-kazakhstan": {
+"id": 10953,
+"name": "West Kazakhstan"
+},
+"la-bokeo": {
+"id": 11036,
+"name": "Bokeo"
+},
+"la-bolikhamsai": null,
+"la-champasak": {
+"id": 13102,
+"name": "Champasak"
+},
+"la-khammouane": null,
+"la-luang-namtha": null,
+"la-luang-prabang": null,
+"la-sainyabuli": null,
+"la-sekong": null,
+"la-vientiane": {
+"id": 12819,
+"name": "Vientiane [prefecture]"
+},
+"la-vientiane-prefecture": {
+"id": 12819,
+"name": "Vientiane [prefecture]"
+},
+"lb-beqaa": null,
+"lb-mount-lebanon": {
+"id": 12826,
+"name": "Mount Lebanon"
+},
+"lb-nabatieh": null,
+"lb-north": {
+"id": 96978,
+"name": "North"
+},
+"lb-south": {
+"id": 96979,
+"name": "South"
+},
+"lc-choiseul-quarter": null,
+"lc-dauphin-quarter": null,
+"lc-dennery-quarter": null,
+"lc-micoud-quarter": null,
+"lc-praslin-quarter": null,
+"lc-soufriere-quarter": null,
+"lk-anuradhapura": {
+"id": 11074,
+"name": "Anuradhapura"
+},
+"lk-badulla": {
+"id": 11075,
+"name": "Badulla"
+},
+"lk-batticaloa": {
+"id": 11076,
+"name": "Batticaloa"
+},
+"lk-colombo": {
+"id": 11077,
+"name": "Colombo"
+},
+"lk-galle": {
+"id": 11078,
+"name": "Galle"
+},
+"lk-gampaha": {
+"id": 11079,
+"name": "Gampaha"
+},
+"lk-hambantota": {
+"id": 11080,
+"name": "Hambantota"
+},
+"lk-jaffna": {
+"id": 13107,
+"name": "Jaffna"
+},
+"lk-kalutara": {
+"id": 11081,
+"name": "Kalutara"
+},
+"lk-kandy": {
+"id": 11082,
+"name": "Kandy"
+},
+"lk-kegalle": {
+"id": 11083,
+"name": "Kegalle"
+},
+"lk-kurunegala": {
+"id": 11084,
+"name": "Kurunegala"
+},
+"lk-mannar": {
+"id": 11085,
+"name": "Mannar"
+},
+"lk-matale": {
+"id": 11086,
+"name": "Matale"
+},
+"lk-matara": {
+"id": 11087,
+"name": "Matara"
+},
+"lk-monaragala": null,
+"lk-mullaitivu": {
+"id": 13109,
+"name": "Mullaitivu"
+},
+"lk-nuwara-eliya": {
+"id": 11089,
+"name": "Nuwara Eliya"
+},
+"lk-polonnaruwa": {
+"id": 11090,
+"name": "Polonnaruwa"
+},
+"lk-puttalam": {
+"id": 11091,
+"name": "Puttalam"
+},
+"lk-ratnapura": {
+"id": 11092,
+"name": "Ratnapura"
+},
+"lk-trincomalee": {
+"id": 11093,
+"name": "Trincomalee"
+},
+"lr-gbarpolu": null,
+"lr-grand-bassa": null,
+"lr-grand-cape-mount": {
+"id": 11015,
+"name": "Grand Cape Mount"
+},
+"lr-lofa": {
+"id": 12827,
+"name": "Lofa"
+},
+"lr-sinoe": {
+"id": 12840,
+"name": "Sinoe"
+},
+"ls-mokhotlong": {
+"id": 11100,
+"name": "Mokhotlong"
+},
+"lt-alytus": null,
+"lt-kaunas": null,
+"lt-klaipeda": null,
+"lt-marijampole": null,
+"lt-panevezys": null,
+"lt-siauliai": {
+"id": 96986,
+"name": "Šiauliai"
+},
+"lt-taurage": null,
+"lt-utena": null,
+"lt-vilnius": null,
+"lv-kurzeme": {
+"id": 11110,
+"name": "Kurzeme"
+},
+"lv-latgale": {
+"id": 11111,
+"name": "Latgale"
+},
+"lv-riga": {
+"id": 11112,
+"name": "Riga"
+},
+"lv-vidzeme": {
+"id": 11114,
+"name": "Vidzeme"
+},
+"lv-zemgale": {
+"id": 11115,
+"name": "Zemgale"
+},
+"ma-chaouia-ouardigha": {
+"id": 11117,
+"name": "Chaouia - Ouardigha"
+},
+"ma-fes-meknas-boulmane": null,
+"ma-gharb-chrarda-beni-hssen": {
+"id": 11120,
+"name": "Gharb - Chrarda - Béni Hssen"
+},
+"ma-guelmim-es-semara": {
+"id": 11122,
+"name": "Guelmim - Es-Semara"
+},
+"ma-laayoune-boujdour-sakia-el-hamra": {
+"id": 11123,
+"name": "Laâyoune - Boujdour - Sakia El Hamra"
+},
+"ma-marrakesh-tensift-el-haouz": null,
+"ma-meknes-tafilalet": {
+"id": 11126,
+"name": "Meknès - Tafilalet"
+},
+"ma-oriental": {
+"id": 13110,
+"name": "Oriental"
+},
+"ma-oued-ed-dahab": null,
+"ma-rabat-sale-zemmour-zaer": {
+"id": 11133,
+"name": "Rabat - Salé - Zemmour - Zaer"
+},
+"ma-suss-massa-draa": null,
+"ma-taza-al-hoceima-taounate": {
+"id": 11137,
+"name": "Taza - Al Hoceima - Taounate"
+},
+"me-bar": {
+"id": 11200,
+"name": "Bar"
+},
+"me-berane": {
+"id": 11201,
+"name": "Berane"
+},
+"me-budva": {
+"id": 11203,
+"name": "Budva"
+},
+"me-cetinje": {
+"id": 11204,
+"name": "Cetinje"
+},
+"me-danilovgrad": {
+"id": 11205,
+"name": "Danilovgrad"
+},
+"me-herceg-novi": {
+"id": 11206,
+"name": "Herceg Novi"
+},
+"me-kolasin": {
+"id": 97093,
+"name": "Kolašin"
+},
+"me-mojkovac": {
+"id": 11209,
+"name": "Mojkovac"
+},
+"me-niksic": {
+"id": 97094,
+"name": "Nikšic"
+},
+"me-plav": {
+"id": 11211,
+"name": "Plav"
+},
+"me-pljevlja": {
+"id": 11212,
+"name": "Pljevlja"
+},
+"me-pluzine": {
+"id": 97095,
+"name": "Plužine"
+},
+"me-podgorica": {
+"id": 11214,
+"name": "Podgorica"
+},
+"me-ulcinj": {
+"id": 11218,
+"name": "Ulcinj"
+},
+"me-zabljak": {
+"id": 97091,
+"name": "Žabljak"
+},
+"mg-amoron-i-mania": null,
+"mg-androy": {
+"id": 49397,
+"name": "Androy"
+},
+"mg-anosy": {
+"id": 49398,
+"name": "Anosy"
+},
+"mg-antananarivo": {
+"id": 13111,
+"name": "Antananarivo"
+},
+"mg-atsimo-andrefana": {
+"id": 49399,
+"name": "Atsimo-Andrefana"
+},
+"mg-atsimo-atsinanana": null,
+"mg-betsiboka": {
+"id": 49390,
+"name": "Betsiboka"
+},
+"mg-boeny": {
+"id": 49391,
+"name": "Boeny"
+},
+"mg-diana": {
+"id": 49383,
+"name": "Diana"
+},
+"mg-haute-matsiatra": {
+"id": 49387,
+"name": "Haute matsiatra"
+},
+"mg-ihorombe": {
+"id": 49388,
+"name": "Ihorombe"
+},
+"mg-melaky": {
+"id": 49392,
+"name": "Melaky"
+},
+"mg-menabe": {
+"id": 49400,
+"name": "Menabe"
+},
+"mg-sava": {
+"id": 49384,
+"name": "Sava"
+},
+"mg-sofia": {
+"id": 49393,
+"name": "Sofia"
+},
+"mg-toamasina": {
+"id": 13114,
+"name": "Toamasina"
+},
+"mg-vatovavy-fitovinany": {
+"id": 49389,
+"name": "Vatovavy Fitovinany"
+},
+"mk-negotino": {
+"id": 97052,
+"name": "Negotino"
+},
+"mk-ohrid": {
+"id": 97057,
+"name": "Ohrid"
+},
+"mk-resen": {
+"id": 97077,
+"name": "Resen"
+},
+"mk-struga": {
+"id": 97082,
+"name": "Struga"
+},
+"ml-kayes": {
+"id": 11175,
+"name": "Kayes"
+},
+"ml-koulikoro": {
+"id": 11177,
+"name": "Koulikoro"
+},
+"mm-ayeyarwady": {
+"id": 11181,
+"name": "Ayeyarwady"
+},
+"mm-bago": {
+"id": 11182,
+"name": "Bago"
+},
+"mm-chin-state": {
+"id": 11184,
+"name": "Chin"
+},
+"mm-kachin-state": {
+"id": 11185,
+"name": "Kachin"
+},
+"mm-magway": {
+"id": 11187,
+"name": "Magway"
+},
+"mm-mandalay": {
+"id": 11188,
+"name": "Mandalay"
+},
+"mm-mon-state": {
+"id": 11189,
+"name": "Mon"
+},
+"mm-rakhine-state": {
+"id": 13120,
+"name": "Rakhine"
+},
+"mm-sagaing": {
+"id": 11190,
+"name": "Sagaing"
+},
+"mm-shan-state": {
+"id": 13121,
+"name": "Shan"
+},
+"mm-tanintharyi": {
+"id": 13122,
+"name": "Tanintharyi"
+},
+"mm-yangon": {
+"id": 11192,
+"name": "Yangon"
+},
+"mn-dornod": {
+"id": 11225,
+"name": "Dornod"
+},
+"mn-dornogovi": {
+"id": 11226,
+"name": "Dornogovi"
+},
+"mn-dundgovi": {
+"id": 11227,
+"name": "Dundgovi"
+},
+"mn-govi-altai": null,
+"mn-khentii": null,
+"mn-khovd": {
+"id": 38552,
+"name": "Khovd"
+},
+"mn-khovsgol": {
+"id": 38460,
+"name": "Khövsgöl"
+},
+"mn-omnogovi": {
+"id": 11234,
+"name": "Ömnögovi"
+},
+"mn-tov": {
+"id": 11239,
+"name": "Töv"
+},
+"mn-ulaanbaatar": {
+"id": 11240,
+"name": "Ulaanbaatar"
+},
+"mn-zavkhan": {
+"id": 38691,
+"name": "Zavkhan"
+},
+"mp-rota": null,
+"mp-tinian": null,
+"mr-trarza": {
+"id": 11356,
+"name": "Trarza"
+},
+"ms-saint-anthony": null,
+"ms-saint-george": null,
+"mu-riviere-du-rempart": {
+"id": 11362,
+"name": "Rivière du Rempart"
+},
+"mu-riviere-noire": null,
+"mv-alif-alif-atoll": null,
+"mv-alif-dhaal-atoll": null,
+"mv-baa-atoll": null,
+"mw-balaka": {
+"id": 11365,
+"name": "Balaka"
+},
+"mw-blantyre": {
+"id": 11366,
+"name": "Blantyre"
+},
+"mw-chikwawa": {
+"id": 13128,
+"name": "Chikwawa"
+},
+"mw-chitipa": {
+"id": 11369,
+"name": "Chitipa"
+},
+"mw-dedza": {
+"id": 11370,
+"name": "Dedza"
+},
+"mw-kasungu": {
+"id": 11372,
+"name": "Kasungu"
+},
+"mw-lilongwe": {
+"id": 13130,
+"name": "Lilongwe"
+},
+"mw-mangochi": {
+"id": 11374,
+"name": "Mangochi"
+},
+"mw-mchinji": {
+"id": 11376,
+"name": "Mchinji"
+},
+"mw-mulanje": {
+"id": 11377,
+"name": "Mulanje"
+},
+"mw-mzimba": {
+"id": 13131,
+"name": "Mzimba"
+},
+"mw-neno": {
+"id": 97101,
+"name": "Neno"
+},
+"mw-nkhata-bay": {
+"id": 11385,
+"name": "Nkhata Bay"
+},
+"mw-nkhotakota": {
+"id": 13132,
+"name": "Nkhotakota"
+},
+"mw-nsanje": {
+"id": 11386,
+"name": "Nsanje"
+},
+"mw-phalombe": {
+"id": 11389,
+"name": "Phalombe"
+},
+"mw-rumphi": {
+"id": 11390,
+"name": "Rumphi"
+},
+"mw-salima": {
+"id": 11391,
+"name": "Salima"
+},
+"mw-thyolo": {
+"id": 11392,
+"name": "Thyolo"
+},
+"mw-zomba": {
+"id": 11393,
+"name": "Zomba"
+},
+"mx-aguascalientes": {
+"id": 11163,
+"name": "Aguascalientes"
+},
+"mx-baja-california": {
+"id": 8501,
+"name": "Baja California"
+},
+"mx-baja-california-sur": {
+"id": 7403,
+"name": "Baja California Sur"
+},
+"mx-campeche": {
+"id": 7434,
+"name": "Campeche"
+},
+"mx-chiapas": {
+"id": 97003,
+"name": "Chiapas"
+},
+"mx-chihuahua": {
+"id": 11165,
+"name": "Chihuahua"
+},
+"mx-ciudad-de-mexico": null,
+"mx-coahuila": {
+"id": 6935,
+"name": "Coahuila"
+},
+"mx-colima": {
+"id": 7255,
+"name": "Colima"
+},
+"mx-durango": {
+"id": 11166,
+"name": "Durango"
+},
+"mx-estado-de-mexico": null,
+"mx-guanajuato": {
+"id": 8150,
+"name": "Guanajuato"
+},
+"mx-guerrero": {
+"id": 9741,
+"name": "Guerrero"
+},
+"mx-hidalgo": {
+"id": 11167,
+"name": "Hidalgo"
+},
+"mx-jalisco": {
+"id": 7411,
+"name": "Jalisco"
+},
+"mx-michoacan": {
+"id": 67520,
+"name": "Michoacán"
+},
+"mx-morelos": {
+"id": 7430,
+"name": "Morelos"
+},
+"mx-nayarit": {
+"id": 8498,
+"name": "Nayarit"
+},
+"mx-nuevo-leon": {
+"id": 11169,
+"name": "Nuevo León"
+},
+"mx-oaxaca": {
+"id": 8295,
+"name": "Oaxaca"
+},
+"mx-puebla": {
+"id": 7404,
+"name": "Puebla"
+},
+"mx-queretaro": {
+"id": 67136,
+"name": "Querétaro"
+},
+"mx-quintana-roo": {
+"id": 7426,
+"name": "Quintana Roo"
+},
+"mx-san-luis-potosi": {
+"id": 58810,
+"name": "San Luis Potosí"
+},
+"mx-sinaloa": {
+"id": 7187,
+"name": "Sinaloa"
+},
+"mx-sonora": {
+"id": 6794,
+"name": "Sonora"
+},
+"mx-tabasco": {
+"id": 7450,
+"name": "Tabasco"
+},
+"mx-tamaulipas": {
+"id": 7443,
+"name": "Tamaulipas"
+},
+"mx-tlaxcala": {
+"id": 11172,
+"name": "Tlaxcala"
+},
+"mx-veracruz": {
+"id": 13117,
+"name": "Veracruz"
+},
+"mx-yucatan": {
+"id": 67478,
+"name": "Yucatán"
+},
+"mx-zacatecas": {
+"id": 7447,
+"name": "Zacatecas"
+},
+"my-johor": {
+"id": 13133,
+"name": "Johor"
+},
+"my-kedah": {
+"id": 11394,
+"name": "Kedah"
+},
+"my-kelantan": {
+"id": 11395,
+"name": "Kelantan"
+},
+"my-kuala-lumpur": {
+"id": 97102,
+"name": "Kuala Lumpur"
+},
+"my-melaka": {
+"id": 11396,
+"name": "Melaka"
+},
+"my-negeri-sembilan": {
+"id": 11397,
+"name": "Negeri Sembilan"
+},
+"my-pahang": {
+"id": 10000,
+"name": "Pahang"
+},
+"my-penang": null,
+"my-perak": {
+"id": 11398,
+"name": "Perak"
+},
+"my-perlis": {
+"id": 11399,
+"name": "Perlis"
+},
+"my-sabah": {
+"id": 13134,
+"name": "Sabah"
+},
+"my-sarawak": {
+"id": 13135,
+"name": "Sarawak"
+},
+"my-selangor": {
+"id": 11401,
+"name": "Selangor"
+},
+"my-terengganu": null,
+"mz-cabo-delgado": {
+"id": 7793,
+"name": "Cabo Delgado"
+},
+"mz-gaza": {
+"id": 11246,
+"name": "Gaza"
+},
+"mz-inhambane": {
+"id": 13123,
+"name": "Inhambane"
+},
+"mz-manica": {
+"id": 11247,
+"name": "Manica"
+},
+"mz-maputo": {
+"id": 97096,
+"name": "Maputo City"
+},
+"mz-nampula": {
+"id": 7135,
+"name": "Nampula"
+},
+"mz-niassa": {
+"id": 11248,
+"name": "Niassa"
+},
+"mz-sofala": {
+"id": 13125,
+"name": "Sofala"
+},
+"mz-tete": {
+"id": 13126,
+"name": "Tete"
+},
+"mz-zambezia": {
+"id": 13127,
+"name": "Zambezia"
+},
+"na-erongo": {
+"id": 13136,
+"name": "Erongo"
+},
+"na-hardap": {
+"id": 11404,
+"name": "Hardap"
+},
+"na-karas": {
+"id": 13137,
+"name": "!Karas"
+},
+"na-kavango": {
+"id": 11405,
+"name": "Kavango"
+},
+"na-khomas": {
+"id": 11406,
+"name": "Khomas"
+},
+"na-kunene": {
+"id": 13138,
+"name": "Kunene"
+},
+"na-ohangwena": {
+"id": 11407,
+"name": "Ohangwena"
+},
+"na-omaheke": {
+"id": 11408,
+"name": "Omaheke"
+},
+"na-omusati": {
+"id": 11409,
+"name": "Omusati"
+},
+"na-oshana": {
+"id": 11410,
+"name": "Oshana"
+},
+"na-oshikoto": {
+"id": 11411,
+"name": "Oshikoto"
+},
+"na-otjozondjupa": {
+"id": 11412,
+"name": "Otjozondjupa"
+},
+"na-zambezi": {
+"id": 97120,
+"name": "Zambezi"
+},
+"nc-loyalty-islands": null,
+"nc-north": null,
+"nc-south": null,
+"ne-agadez": {
+"id": 11413,
+"name": "Agadez"
+},
+"ne-tillaberi": null,
+"ng-adamawa-state": {
+"id": 12863,
+"name": "Adamawa"
+},
+"ng-bauchi-state": {
+"id": 11417,
+"name": "Bauchi"
+},
+"ng-bayelsa-state": {
+"id": 13142,
+"name": "Bayelsa"
+},
+"ng-benue-state": {
+"id": 11418,
+"name": "Benue"
+},
+"ng-cross-river-state": {
+"id": 11420,
+"name": "Cross River"
+},
+"ng-ekiti-state": {
+"id": 11424,
+"name": "Ekiti"
+},
+"ng-federal-capital-territory": {
+"id": 11426,
+"name": "Federal Capital Territory"
+},
+"ng-jigawa-state": {
+"id": 11429,
+"name": "Jigawa"
+},
+"ng-lagos": {
+"id": 11436,
+"name": "Lagos"
+},
+"ng-niger-state": {
+"id": 11439,
+"name": "Niger"
+},
+"ng-osun-state": {
+"id": 11449,
+"name": "Osun"
+},
+"ng-oyo-state": {
+"id": 11459,
+"name": "Oyo"
+},
+"ng-plateau-state": {
+"id": 11462,
+"name": "Plateau"
+},
+"ng-rivers-state": {
+"id": 9898,
+"name": "Rivers"
+},
+"ng-yobe-state": {
+"id": 11466,
+"name": "Yobe"
+},
+"ni-carazo": {
+"id": 11443,
+"name": "Carazo"
+},
+"ni-chinandega": {
+"id": 11444,
+"name": "Chinandega"
+},
+"ni-chontales": {
+"id": 11445,
+"name": "Chontales"
+},
+"ni-esteli": {
+"id": 11446,
+"name": "Estelí"
+},
+"ni-granada": {
+"id": 11447,
+"name": "Granada"
+},
+"ni-jinotega": {
+"id": 11448,
+"name": "Jinotega"
+},
+"ni-leon": {
+"id": 11450,
+"name": "León"
+},
+"ni-madriz": {
+"id": 11451,
+"name": "Madriz"
+},
+"ni-managua": {
+"id": 11452,
+"name": "Managua"
+},
+"ni-masaya": {
+"id": 11453,
+"name": "Masaya"
+},
+"ni-matagalpa": {
+"id": 11454,
+"name": "Matagalpa"
+},
+"ni-north-caribbean-coast": null,
+"ni-rio-san-juan": {
+"id": 11457,
+"name": "Río San Juan"
+},
+"ni-rivas": {
+"id": 6926,
+"name": "Rivas"
+},
+"ni-south-caribbean-coast": null,
+"nl-drenthe": {
+"id": 7507,
+"name": "Drenthe"
+},
+"nl-flevoland": {
+"id": 11460,
+"name": "Flevoland"
+},
+"nl-friesland": {
+"id": 11461,
+"name": "Friesland"
+},
+"nl-gelderland": {
+"id": 11467,
+"name": "Gelderland"
+},
+"nl-groningen": {
+"id": 8528,
+"name": "Groningen"
+},
+"nl-limburg": {
+"id": 8824,
+"name": "Limburg"
+},
+"nl-north-brabant": null,
+"nl-north-holland": null,
+"nl-overijssel": {
+"id": 11471,
+"name": "Overijssel"
+},
+"nl-saba": null,
+"nl-sint-eustatius": null,
+"nl-south-holland": null,
+"nl-utrecht": {
+"id": 11472,
+"name": "Utrecht"
+},
+"no-akershus": {
+"id": 11476,
+"name": "Akershus"
+},
+"no-aust-agder": {
+"id": 11478,
+"name": "Aust-Agder"
+},
+"no-buskerud": {
+"id": 11479,
+"name": "Buskerud"
+},
+"no-hedmark": {
+"id": 11480,
+"name": "Hedmark"
+},
+"no-hordaland": {
+"id": 11481,
+"name": "Hordaland"
+},
+"no-m-re-og-romsdal": null,
+"no-oppland": {
+"id": 11484,
+"name": "Oppland"
+},
+"no-oslo": {
+"id": 11485,
+"name": "Oslo"
+},
+"no-rogaland": {
+"id": 13147,
+"name": "Rogaland"
+},
+"no-s-r-tr-ndelag": null,
+"no-sogn-og-fjordane": {
+"id": 11486,
+"name": "Sogn og Fjordane"
+},
+"no-stfold": null,
+"no-telemark": {
+"id": 11487,
+"name": "Telemark"
+},
+"no-vest-agder": {
+"id": 11488,
+"name": "Vest-Agder"
+},
+"no-vestfold": {
+"id": 11489,
+"name": "Vestfold"
+},
+"np-bagmati-zone": null,
+"np-bheri-zone": null,
+"np-bhojpur": null,
+"np-dhaulagiri-zone": null,
+"np-gandaki-zone": null,
+"np-janakpur-zone": null,
+"np-karnali-zone": null,
+"np-lumbini-zone": null,
+"np-mahakali-zone": null,
+"np-mechi-zone": null,
+"np-narayani-zone": null,
+"np-rapti-zone": null,
+"np-sagarmatha-zone": null,
+"np-seti-zone": null,
+"om-ad-dakhiliyah": null,
+"om-al-batinah-north": {
+"id": 97123,
+"name": "Al Batinah North"
+},
+"om-al-batinah-south": {
+"id": 97122,
+"name": "Al Batinah South"
+},
+"om-al-wusta": {
+"id": 11517,
+"name": "Al Wusta"
+},
+"om-ash-sharqiyah": null,
+"om-ash-sharqiyah-north": {
+"id": 97125,
+"name": "Ash Sharqiyah North"
+},
+"om-dhofar": {
+"id": 13160,
+"name": "Dhofar"
+},
+"om-musandam": {
+"id": 11530,
+"name": "Musandam"
+},
+"om-muscat": {
+"id": 11531,
+"name": "Muscat"
+},
+"pa-chiriqui": {
+"id": 13152,
+"name": "Chiriquí"
+},
+"pa-cocle": {
+"id": 11522,
+"name": "Coclé"
+},
+"pa-colon": {
+"id": 13153,
+"name": "Colón"
+},
+"pa-comarca-ngabe-bugle": null,
+"pa-darien": {
+"id": 13154,
+"name": "Darién"
+},
+"pa-embera-wounaan-comarca": null,
+"pa-guna-yala": null,
+"pa-herrera": {
+"id": 11524,
+"name": "Herrera"
+},
+"pa-los-santos": {
+"id": 11526,
+"name": "Los Santos"
+},
+"pa-ngobe-bugle-comarca": null,
+"pa-panama": {
+"id": 13157,
+"name": "Panamá"
+},
+"pa-veraguas": {
+"id": 13158,
+"name": "Veraguas"
+},
+"pe-amazonas": {
+"id": 11527,
+"name": "Amazonas"
+},
+"pe-ancash": {
+"id": 11528,
+"name": "Ancash"
+},
+"pe-apurimac": {
+"id": 11529,
+"name": "Apurímac"
+},
+"pe-arequipa": {
+"id": 13159,
+"name": "Arequipa"
+},
+"pe-ayacucho": {
+"id": 13161,
+"name": "Ayacucho"
+},
+"pe-cajamarca": {
+"id": 8223,
+"name": "Cajamarca"
+},
+"pe-cusco-departament": null,
+"pe-huanuco": {
+"id": 13165,
+"name": "Huánuco"
+},
+"pe-ica": {
+"id": 13166,
+"name": "Ica"
+},
+"pe-junin": {
+"id": 13167,
+"name": "Junín"
+},
+"pe-la-libertad": {
+"id": 13168,
+"name": "La Libertad"
+},
+"pe-lambayeque": {
+"id": 11536,
+"name": "Lambayeque"
+},
+"pe-lima": {
+"id": 9856,
+"name": "Lima"
+},
+"pe-loreto": {
+"id": 8321,
+"name": "Loreto"
+},
+"pe-madre-de-dios": {
+"id": 8209,
+"name": "Madre de Dios"
+},
+"pe-moquegua": {
+"id": 11537,
+"name": "Moquegua"
+},
+"pe-pasco": {
+"id": 11538,
+"name": "Pasco"
+},
+"pe-piura": {
+"id": 13169,
+"name": "Piura"
+},
+"pe-puno": {
+"id": 13170,
+"name": "Puno"
+},
+"pe-san-martin": {
+"id": 13171,
+"name": "San Martín"
+},
+"pe-tacna": {
+"id": 11539,
+"name": "Tacna"
+},
+"pe-ucayali": {
+"id": 13172,
+"name": "Ucayali"
+},
+"pg-bougainville": {
+"id": 97132,
+"name": "Bougainville"
+},
+"pg-central": {
+"id": 13182,
+"name": "Central"
+},
+"pg-east-sepik": {
+"id": 11601,
+"name": "East Sepik"
+},
+"pg-madang": {
+"id": 13185,
+"name": "Madang"
+},
+"pg-manus": {
+"id": 7014,
+"name": "Manus"
+},
+"pg-milne-bay": {
+"id": 13186,
+"name": "Milne Bay"
+},
+"pg-morobe": {
+"id": 13187,
+"name": "Morobe"
+},
+"pg-new-ireland": {
+"id": 13188,
+"name": "New Ireland"
+},
+"pg-port-moresby": null,
+"pg-sandaun": {
+"id": 11611,
+"name": "Sandaun"
+},
+"pg-west-new-britain": {
+"id": 13190,
+"name": "West New Britain"
+},
+"pg-western": {
+"id": 97137,
+"name": "Western"
+},
+"ph-autonomous-region-in-muslim-mindanao-armm": null,
+"ph-bicol-region-v": null,
+"ph-cagayan-valley-region-ii": null,
+"ph-calabarzon-region-iv-a": null,
+"ph-central-luzon-region-iii": null,
+"ph-central-visayas-region-vii": null,
+"ph-cordillera-administrative-region-car": null,
+"ph-davao-region-xi": null,
+"ph-dinagat-islands-region-xiii": null,
+"ph-eastern-visayas-region-viii": null,
+"ph-ilocos-region-i": null,
+"ph-mimaropa-region-iv-b": null,
+"ph-national-capital-region": null,
+"ph-northern-mindanao-region-x": null,
+"ph-soccsksargen-region-xii": null,
+"ph-western-visayas-region-vi": null,
+"ph-zamboanga-peninsula-region-ix": null,
+"pk-azad-kashmir": {
+"id": 11532,
+"name": "Azad Kashmir"
+},
+"pk-balochistan": null,
+"pk-khyber-pakhtunkhwa": null,
+"pk-punjab": {
+"id": 11520,
+"name": "Punjab"
+},
+"pk-sindh": null,
+"pl-greater-poland-voivodeship": {
+"id": 11614,
+"name": "Greater Poland"
+},
+"pl-kuyavian-pomeranian-voivodeship": {
+"id": 11615,
+"name": "Kuyavian-Pomeranian"
+},
+"pl-lesser-poland-voivodeship": {
+"id": 8403,
+"name": "Lesser Poland"
+},
+"pl-lower-silesian-voivodeship": {
+"id": 11617,
+"name": "Lower Silesian"
+},
+"pl-lublin-voivodeship": {
+"id": 11618,
+"name": "Lublin"
+},
+"pl-lubusz-voivodeship": {
+"id": 11619,
+"name": "Lubusz"
+},
+"pl-masovian-voivodeship": {
+"id": 8600,
+"name": "Masovian"
+},
+"pl-odz-voivodeship": null,
+"pl-opole-voivodeship": {
+"id": 9556,
+"name": "Opole"
+},
+"pl-podkarpackie-voivodeship": null,
+"pl-podlaskie-voivodeship": null,
+"pl-pomeranian-voivodeship": {
+"id": 11621,
+"name": "Pomeranian"
+},
+"pl-silesian-voivodeship": {
+"id": 7801,
+"name": "Silesian"
+},
+"pl-swietokrzyskie-voivodeship": {
+"id": 97139,
+"name": "Świętokrzyskie"
+},
+"pl-warmian-masurian-voivodeship": {
+"id": 11623,
+"name": "Warmian-Masurian"
+},
+"pl-west-pomeranian-voivodeship": {
+"id": 11624,
+"name": "West Pomeranian"
+},
+"pt-aveiro": {
+"id": 13196,
+"name": "Aveiro"
+},
+"pt-beja": {
+"id": 8110,
+"name": "Beja"
+},
+"pt-braga": {
+"id": 13198,
+"name": "Braga"
+},
+"pt-braganca": {
+"id": 76808,
+"name": "Bragança"
+},
+"pt-castelo-branco": {
+"id": 7123,
+"name": "Castelo Branco"
+},
+"pt-coimbra": {
+"id": 8422,
+"name": "Coimbra"
+},
+"pt-evora": {
+"id": 57156,
+"name": "Évora"
+},
+"pt-faro": {
+"id": 13201,
+"name": "Faro"
+},
+"pt-guarda": {
+"id": 7130,
+"name": "Guarda"
+},
+"pt-leiria": {
+"id": 13202,
+"name": "Leiria"
+},
+"pt-lisbon": null,
+"pt-portalegre": {
+"id": 8113,
+"name": "Portalegre"
+},
+"pt-porto": {
+"id": 13204,
+"name": "Porto"
+},
+"pt-santarem": {
+"id": 60658,
+"name": "Santarém"
+},
+"pt-setubal": {
+"id": 76815,
+"name": "Setúbal"
+},
+"pt-viana-do-castelo": {
+"id": 9708,
+"name": "Viana do Castelo"
+},
+"pt-vila-real": {
+"id": 8079,
+"name": "Vila Real"
+},
+"pt-viseu": {
+"id": 8071,
+"name": "Viseu"
+},
+"pw-airai": {
+"id": 12553,
+"name": "Airai"
+},
+"pw-koror": {
+"id": 12555,
+"name": "Koror"
+},
+"pw-ngarchelong": {
+"id": 12558,
+"name": "Ngarchelong"
+},
+"pw-ngardmau": {
+"id": 12559,
+"name": "Ngardmau"
+},
+"pw-ngatpang": {
+"id": 12560,
+"name": "Ngatpang"
+},
+"pw-ngchesar": {
+"id": 12561,
+"name": "Ngchesar"
+},
+"pw-peleliu": {
+"id": 12564,
+"name": "Peleliu"
+},
+"py-alto-paraguay": {
+"id": 11711,
+"name": "Alto Paraguay"
+},
+"py-alto-parana": {
+"id": 11712,
+"name": "Alto Paraná"
+},
+"py-asuncion": {
+"id": 11714,
+"name": "Asunción"
+},
+"py-boqueron": {
+"id": 11715,
+"name": "Boquerón"
+},
+"py-caaguazu": {
+"id": 11716,
+"name": "Caaguazú"
+},
+"py-caazapa": {
+"id": 11717,
+"name": "Caazapá"
+},
+"py-canindeyu": {
+"id": 11718,
+"name": "Canindeyú"
+},
+"py-central": {
+"id": 11719,
+"name": "Central"
+},
+"py-concepcion": {
+"id": 11720,
+"name": "Concepción"
+},
+"py-cordillera": {
+"id": 11721,
+"name": "Cordillera"
+},
+"py-itapua": {
+"id": 11723,
+"name": "Itapúa"
+},
+"py-misiones": {
+"id": 11724,
+"name": "Misiones"
+},
+"py-neembucu": {
+"id": 11725,
+"name": "Ñeembucú"
+},
+"py-paraguari": {
+"id": 11726,
+"name": "Paraguarí"
+},
+"py-presidente-hayes": {
+"id": 11727,
+"name": "Presidente Hayes"
+},
+"py-san-pedro": {
+"id": 11728,
+"name": "San Pedro"
+},
+"qa-al-rayyan": null,
+"qa-al-wakrah": {
+"id": 11735,
+"name": "Al Wakrah"
+},
+"ro-alba": {
+"id": 11767,
+"name": "Alba"
+},
+"ro-arad": {
+"id": 11768,
+"name": "Arad"
+},
+"ro-arges": {
+"id": 97157,
+"name": "Argeș"
+},
+"ro-bacau": {
+"id": 97158,
+"name": "Bacău"
+},
+"ro-bihor": {
+"id": 11740,
+"name": "Bihor"
+},
+"ro-bistrita-nasaud": {
+"id": 97159,
+"name": "Bistrița-Năsăud"
+},
+"ro-botosani": {
+"id": 97160,
+"name": "Botoșani"
+},
+"ro-braila": {
+"id": 97162,
+"name": "Brăila"
+},
+"ro-brasov": {
+"id": 97161,
+"name": "Brașov"
+},
+"ro-bucharest": {
+"id": 11745,
+"name": "Bucharest"
+},
+"ro-buzau": {
+"id": 97163,
+"name": "Buzău"
+},
+"ro-caras-severin": {
+"id": 97165,
+"name": "Caraș-Severin"
+},
+"ro-cluj": {
+"id": 11750,
+"name": "Cluj"
+},
+"ro-constanta": {
+"id": 97167,
+"name": "Constanța"
+},
+"ro-covasna": {
+"id": 11752,
+"name": "Covasna"
+},
+"ro-dambovita": {
+"id": 97168,
+"name": "Dâmbovița"
+},
+"ro-giurgiu": {
+"id": 11756,
+"name": "Giurgiu"
+},
+"ro-harghita": {
+"id": 11758,
+"name": "Harghita"
+},
+"ro-hunedoara": {
+"id": 11759,
+"name": "Hunedoara"
+},
+"ro-ialomita": {
+"id": 97172,
+"name": "Ialomița"
+},
+"ro-iasi": {
+"id": 97171,
+"name": "Iași"
+},
+"ro-ilfov": {
+"id": 97173,
+"name": "Ilfov"
+},
+"ro-maramures": {
+"id": 97166,
+"name": "Maramureș"
+},
+"ro-mehedinti": {
+"id": 97174,
+"name": "Mehedinți"
+},
+"ro-mures": {
+"id": 97170,
+"name": "Mureș"
+},
+"ro-neamt": {
+"id": 97175,
+"name": "Neamț"
+},
+"ro-prahova": {
+"id": 11774,
+"name": "Prahova"
+},
+"ro-sibiu": {
+"id": 11777,
+"name": "Sibiu"
+},
+"ro-suceava": {
+"id": 11778,
+"name": "Suceava"
+},
+"ro-teleorman": {
+"id": 11779,
+"name": "Teleorman"
+},
+"ro-timis": {
+"id": 97177,
+"name": "Timiș"
+},
+"ro-tulcea": {
+"id": 11781,
+"name": "Tulcea"
+},
+"ro-valcea": {
+"id": 11782,
+"name": "Vâlcea"
+},
+"ro-vaslui": {
+"id": 11783,
+"name": "Vaslui"
+},
+"ro-vrancea": {
+"id": 11784,
+"name": "Vrancea"
+},
+"rs-belgrade": null,
+"rs-bor": null,
+"rs-branicevo": null,
+"rs-central-banat": null,
+"rs-kolubara": null,
+"rs-macva": null,
+"rs-moravica": null,
+"rs-nisava": null,
+"rs-pirot": {
+"id": 44419,
+"name": "Pirot"
+},
+"rs-rasina": null,
+"rs-raska": {
+"id": 105646,
+"name": "Raška"
+},
+"rs-south-backa": null,
+"rs-south-banat": null,
+"rs-srem": null,
+"rs-sumadija": null,
+"rs-west-backa": null,
+"rs-zajecar": {
+"id": 105669,
+"name": "Zaječar"
+},
+"rs-zlatibor": null,
+"ru-altai-republic": null,
+"ru-amur": {
+"id": 11788,
+"name": "Amur"
+},
+"ru-arkhangelsk": null,
+"ru-astrakhan": {
+"id": 11789,
+"name": "Astrakhan'"
+},
+"ru-autonomous-republic-of-crimea": null,
+"ru-bashkortostan": {
+"id": 11790,
+"name": "Bashkortostan"
+},
+"ru-belgorod": {
+"id": 11791,
+"name": "Belgorod"
+},
+"ru-bryansk": {
+"id": 11792,
+"name": "Bryansk"
+},
+"ru-chechen-republic": null,
+"ru-chelyabinsk": {
+"id": 11795,
+"name": "Chelyabinsk"
+},
+"ru-chuvash-republic": {
+"id": 11797,
+"name": "Chuvash"
+},
+"ru-irkutsk": {
+"id": 11803,
+"name": "Irkutsk"
+},
+"ru-ivanovo": {
+"id": 11804,
+"name": "Ivanovo"
+},
+"ru-jewish": null,
+"ru-kabardino-balkaria": null,
+"ru-kaliningrad": {
+"id": 13209,
+"name": "Kaliningrad"
+},
+"ru-kaluga": {
+"id": 11807,
+"name": "Kaluga"
+},
+"ru-karachay-cherkess-republic": {
+"id": 12864,
+"name": "Karachay-Cherkess"
+},
+"ru-karelia": {
+"id": 13376,
+"name": "Karelia"
+},
+"ru-kemerovo": {
+"id": 12865,
+"name": "Kemerovo"
+},
+"ru-khabarovsk-krai": {
+"id": 13377,
+"name": "Khabarovsk"
+},
+"ru-khanty-mansi-autonomous-okrug": null,
+"ru-kirov": {
+"id": 11808,
+"name": "Kirov"
+},
+"ru-kostroma": {
+"id": 11811,
+"name": "Kostroma"
+},
+"ru-krasnodar-krai": {
+"id": 13212,
+"name": "Krasnodar"
+},
+"ru-krasnoyarsk-krai": {
+"id": 11812,
+"name": "Krasnoyarsk"
+},
+"ru-kurgan": {
+"id": 11813,
+"name": "Kurgan"
+},
+"ru-kursk": {
+"id": 11814,
+"name": "Kursk"
+},
+"ru-leningrad": {
+"id": 13213,
+"name": "Leningrad"
+},
+"ru-lipetsk": {
+"id": 11815,
+"name": "Lipetsk"
+},
+"ru-mari-el-republic": null,
+"ru-moscow": {
+"id": 97179,
+"name": "Moscow City"
+},
+"ru-murmansk": {
+"id": 13215,
+"name": "Murmansk"
+},
+"ru-nizhny-novgorod": null,
+"ru-novgorod": {
+"id": 11821,
+"name": "Novgorod"
+},
+"ru-novosibirsk": {
+"id": 11822,
+"name": "Novosibirsk"
+},
+"ru-omsk": {
+"id": 11823,
+"name": "Omsk"
+},
+"ru-orenburg": {
+"id": 11825,
+"name": "Orenburg"
+},
+"ru-oryol": null,
+"ru-penza": {
+"id": 11827,
+"name": "Penza"
+},
+"ru-perm-krai": {
+"id": 11826,
+"name": "Perm'"
+},
+"ru-primorsky-krai": null,
+"ru-pskov": {
+"id": 11837,
+"name": "Pskov"
+},
+"ru-republic-of-adygea": null,
+"ru-republic-of-buryatia": null,
+"ru-republic-of-dagestan": {
+"id": 11799,
+"name": "Dagestan"
+},
+"ru-republic-of-ingushetia": null,
+"ru-republic-of-kalmykia": null,
+"ru-republic-of-khakassia": null,
+"ru-republic-of-mordovia": {
+"id": 11817,
+"name": "Mordovia"
+},
+"ru-republic-of-north-ossetia-alania": null,
+"ru-republic-of-tatarstan": {
+"id": 11831,
+"name": "Tatarstan"
+},
+"ru-rostov": {
+"id": 11847,
+"name": "Rostov"
+},
+"ru-ryazan": {
+"id": 11851,
+"name": "Ryazan'"
+},
+"ru-saint-petersburg": null,
+"ru-samara": {
+"id": 11852,
+"name": "Samara"
+},
+"ru-saratov": {
+"id": 11853,
+"name": "Saratov"
+},
+"ru-sevastopol": null,
+"ru-smolensk": {
+"id": 11854,
+"name": "Smolensk"
+},
+"ru-stavropol-krai": {
+"id": 11828,
+"name": "Stavropol'"
+},
+"ru-sverdlovsk": {
+"id": 11829,
+"name": "Sverdlovsk"
+},
+"ru-tambov": {
+"id": 11830,
+"name": "Tambov"
+},
+"ru-tomsk": {
+"id": 11832,
+"name": "Tomsk"
+},
+"ru-tula": {
+"id": 11833,
+"name": "Tula"
+},
+"ru-tuva-republic": {
+"id": 11834,
+"name": "Tuva"
+},
+"ru-tver": {
+"id": 11835,
+"name": "Tver'"
+},
+"ru-tyumen": {
+"id": 11836,
+"name": "Tyumen'"
+},
+"ru-udmurt-republic": {
+"id": 11838,
+"name": "Udmurt"
+},
+"ru-ulyanovsk": null,
+"ru-vladimir": {
+"id": 11841,
+"name": "Vladimir"
+},
+"ru-volgograd": {
+"id": 11842,
+"name": "Volgograd"
+},
+"ru-vologda": {
+"id": 11843,
+"name": "Vologda"
+},
+"ru-voronezh": {
+"id": 11844,
+"name": "Voronezh"
+},
+"ru-yaroslavl": {
+"id": 11845,
+"name": "Yaroslavl'"
+},
+"ru-zabaykalsky-krai": null,
+"rw-eastern": null,
+"rw-southern": null,
+"rw-western": null,
+"sa-al-baha": null,
+"sa-al-jowf": null,
+"sa-al-madinah": {
+"id": 11866,
+"name": "Al Madinah"
+},
+"sa-asir": {
+"id": 11862,
+"name": "`Asir"
+},
+"sa-eastern": null,
+"sa-ha-il": null,
+"sa-jazan": null,
+"sa-makkah": {
+"id": 13224,
+"name": "Makkah"
+},
+"sa-northern-borders": null,
+"sa-riyadh": null,
+"sa-tabuk": {
+"id": 13225,
+"name": "Tabuk"
+},
+"sb-central": {
+"id": 90006,
+"name": "Central"
+},
+"sb-choiseul": {
+"id": 11892,
+"name": "Choiseul"
+},
+"sb-guadalcanal": {
+"id": 13227,
+"name": "Guadalcanal"
+},
+"sb-malaita": {
+"id": 13228,
+"name": "Malaita"
+},
+"sb-rennell-and-bellona": {
+"id": 11894,
+"name": "Rennell and Bellona"
+},
+"sb-western": {
+"id": 13230,
+"name": "Western"
+},
+"sc-la-digue": null,
+"sc-mont-fleuri": {
+"id": 97252,
+"name": "Mont Fleuri"
+},
+"sc-takamaka": {
+"id": 97238,
+"name": "Takamaka"
+},
+"sd-al-jazirah": {
+"id": 97186,
+"name": "Al Jazirah"
+},
+"sd-al-qadarif": {
+"id": 97185,
+"name": "Al Qadarif"
+},
+"sd-east-darfur": {
+"id": 97188,
+"name": "East Darfur"
+},
+"sd-kassala": {
+"id": 13226,
+"name": "Kassala"
+},
+"sd-khartoum": {
+"id": 11875,
+"name": "Khartoum"
+},
+"sd-northern": {
+"id": 11877,
+"name": "Northern"
+},
+"sd-sennar": {
+"id": 97194,
+"name": "Sennar"
+},
+"se-blekinge": {
+"id": 11997,
+"name": "Blekinge"
+},
+"se-dalarna": {
+"id": 8898,
+"name": "Dalarna"
+},
+"se-gavleborg": {
+"id": 11998,
+"name": "Gävleborg"
+},
+"se-gotland": {
+"id": 7600,
+"name": "Gotland"
+},
+"se-halland": {
+"id": 11999,
+"name": "Halland"
+},
+"se-jamtland": {
+"id": 12000,
+"name": "Jämtland"
+},
+"se-jonkoping": {
+"id": 12001,
+"name": "Jönköping"
+},
+"se-kalmar": {
+"id": 13232,
+"name": "Kalmar"
+},
+"se-kronoberg": {
+"id": 12002,
+"name": "Kronoberg"
+},
+"se-norrbotten": {
+"id": 13233,
+"name": "Norrbotten"
+},
+"se-orebro": {
+"id": 9354,
+"name": "Orebro"
+},
+"se-ostergotland": {
+"id": 12003,
+"name": "Östergötland"
+},
+"se-skane": {
+"id": 13235,
+"name": "Skåne"
+},
+"se-sodermanland": {
+"id": 13236,
+"name": "Södermanland"
+},
+"se-stockholm": {
+"id": 9357,
+"name": "Stockholm"
+},
+"se-uppsala": {
+"id": 12026,
+"name": "Uppsala"
+},
+"se-varmland": {
+"id": 12027,
+"name": "Värmland"
+},
+"se-vasterbotten": {
+"id": 13237,
+"name": "Västerbotten"
+},
+"se-vasternorrland": {
+"id": 12028,
+"name": "Västernorrland"
+},
+"se-vastmanland": {
+"id": 12029,
+"name": "Västmanland"
+},
+"se-vastra-gotaland": {
+"id": 13234,
+"name": "Västra Götaland"
+},
+"sg-central-singapore-community-development-council": null,
+"sg-north-west": null,
+"sg-south-east-community-development-council": null,
+"sg-south-west-community-development-council": null,
+"si-gorenjska": {
+"id": 11985,
+"name": "Gorenjska"
+},
+"si-goriska": {
+"id": 97232,
+"name": "Goriška"
+},
+"si-jugovzhodna-slovenija": {
+"id": 11987,
+"name": "Jugovzhodna Slovenija"
+},
+"si-koroska": {
+"id": 97234,
+"name": "Koroška"
+},
+"si-notranjsko-kraska": {
+"id": 97233,
+"name": "Notranjsko-kraška"
+},
+"si-obalno-kraska": {
+"id": 97235,
+"name": "Obalno-kraška"
+},
+"si-osrednjeslovenska": {
+"id": 11991,
+"name": "Osrednjeslovenska"
+},
+"si-podravska": {
+"id": 11992,
+"name": "Podravska"
+},
+"si-pomurska": {
+"id": 11993,
+"name": "Pomurska"
+},
+"si-savinjska": {
+"id": 11994,
+"name": "Savinjska"
+},
+"si-spodnjeposavska": {
+"id": 11995,
+"name": "Spodnjeposavska"
+},
+"sk-banska-bystrica": {
+"id": 44552,
+"name": "Banská Bystrica"
+},
+"sk-bratislava": null,
+"sk-kosice": null,
+"sk-nitra": {
+"id": 44586,
+"name": "Nitra"
+},
+"sk-presov": {
+"id": 105765,
+"name": "Prešov"
+},
+"sk-trencin": {
+"id": 105779,
+"name": "Trenčín"
+},
+"sk-trnava": {
+"id": 44619,
+"name": "Trnava"
+},
+"sk-zilina": {
+"id": 105731,
+"name": "Žilina"
+},
+"sl-eastern": {
+"id": 11895,
+"name": "Eastern"
+},
+"sl-northern": {
+"id": 11896,
+"name": "Northern"
+},
+"sl-southern": {
+"id": 11897,
+"name": "Southern"
+},
+"sl-western-area": null,
+"sn-fatick": {
+"id": 8613,
+"name": "Fatick"
+},
+"sn-kaolack": {
+"id": 11881,
+"name": "Kaolack"
+},
+"sn-saint-louis": {
+"id": 11885,
+"name": "Saint-Louis"
+},
+"sn-tambacounda": {
+"id": 11886,
+"name": "Tambacounda"
+},
+"sn-thies": {
+"id": 11887,
+"name": "Thiès"
+},
+"sn-ziguinchor": {
+"id": 11888,
+"name": "Ziguinchor"
+},
+"so-lower-shebelle": null,
+"sr-brokopondo": {
+"id": 11967,
+"name": "Brokopondo"
+},
+"sr-commewijne": {
+"id": 11968,
+"name": "Commewijne"
+},
+"sr-marowijne": {
+"id": 11970,
+"name": "Marowijne"
+},
+"sr-nickerie": {
+"id": 11971,
+"name": "Nickerie"
+},
+"sr-para": {
+"id": 11972,
+"name": "Para"
+},
+"sr-paramaribo": {
+"id": 11973,
+"name": "Paramaribo"
+},
+"sr-saramacca": {
+"id": 11974,
+"name": "Saramacca"
+},
+"sr-sipaliwini": {
+"id": 11975,
+"name": "Sipaliwini"
+},
+"sr-wanica": {
+"id": 11976,
+"name": "Wanica"
+},
+"ss-central-equatoria": {
+"id": 57296,
+"name": "Central Equatoria"
+},
+"ss-jonglei": null,
+"ss-unity": {
+"id": 73931,
+"name": "Unity"
+},
+"st-principe": {
+"id": 11965,
+"name": "Príncipe"
+},
+"st-sao-tome": {
+"id": 11966,
+"name": "São Tomé"
+},
+"sv-ahuachapan": {
+"id": 11899,
+"name": "Ahuachapán"
+},
+"sv-cabanas": {
+"id": 11900,
+"name": "Cabañas"
+},
+"sv-chalatenango": {
+"id": 11901,
+"name": "Chalatenango"
+},
+"sv-cuscatlan": {
+"id": 11902,
+"name": "Cuscatlán"
+},
+"sv-la-libertad": {
+"id": 11903,
+"name": "La Libertad"
+},
+"sv-la-paz": {
+"id": 11904,
+"name": "La Paz"
+},
+"sv-la-union": {
+"id": 11905,
+"name": "La Unión"
+},
+"sv-morazan": {
+"id": 11906,
+"name": "Morazán"
+},
+"sv-san-miguel": {
+"id": 11907,
+"name": "San Miguel"
+},
+"sv-san-salvador": {
+"id": 11909,
+"name": "San Salvador"
+},
+"sv-san-vicente": {
+"id": 11908,
+"name": "San Vicente"
+},
+"sv-santa-ana": {
+"id": 11910,
+"name": "Santa Ana"
+},
+"sv-sonsonate": {
+"id": 11920,
+"name": "Sonsonate"
+},
+"sv-usulutan": {
+"id": 11930,
+"name": "Usulután"
+},
+"sy-as-suwayda": {
+"id": 12010,
+"name": "As Suwayda'"
+},
+"sy-daraa": {
+"id": 105931,
+"name": "Daraa"
+},
+"sy-latakia": {
+"id": 105970,
+"name": "Latakia"
+},
+"sy-rif-dimashq": {
+"id": 12020,
+"name": "Rif Dimashq"
+},
+"sy-tartus": {
+"id": 12021,
+"name": "Tartus"
+},
+"sz-hhohho": {
+"id": 12004,
+"name": "Hhohho"
+},
+"sz-lubombo": {
+"id": 12005,
+"name": "Lubombo"
+},
+"sz-manzini": {
+"id": 12006,
+"name": "Manzini"
+},
+"sz-shiselweni": {
+"id": 12007,
+"name": "Shiselweni"
+},
+"tc-north-caicos": {
+"id": 97268,
+"name": "North Caicos"
+},
+"tc-providenciales-and-west-caicos": {
+"id": 97265,
+"name": "Providenciales and West Caicos"
+},
+"tc-south-caicos-and-east-caicos": {
+"id": 97269,
+"name": "South Caicos and East Caicos"
+},
+"td-ennedi": null,
+"td-salamat": {
+"id": 12039,
+"name": "Salamat"
+},
+"tg-centre": {
+"id": 12043,
+"name": "Centre"
+},
+"tg-maritime": {
+"id": 12045,
+"name": "Maritime"
+},
+"tg-plateaux": {
+"id": 12046,
+"name": "Plateaux"
+},
+"th-bangkok": null,
+"th-bueng-kan": {
+"id": 97276,
+"name": "Bueng Kan"
+},
+"th-chachoengsao": {
+"id": 13240,
+"name": "Chachoengsao"
+},
+"th-chaiyaphum": {
+"id": 13318,
+"name": "Chaiyaphum"
+},
+"th-chanthaburi": {
+"id": 13319,
+"name": "Chanthaburi"
+},
+"th-chiang-mai": {
+"id": 13320,
+"name": "Chiang Mai"
+},
+"th-chiang-rai": {
+"id": 13321,
+"name": "Chiang Rai"
+},
+"th-chon-buri": {
+"id": 12566,
+"name": "Chon Buri"
+},
+"th-chumphon": {
+"id": 13322,
+"name": "Chumphon"
+},
+"th-kalasin": {
+"id": 13323,
+"name": "Kalasin"
+},
+"th-kamphaeng-phet": {
+"id": 12567,
+"name": "Kamphaeng Phet"
+},
+"th-kanchanaburi": {
+"id": 12568,
+"name": "Kanchanaburi"
+},
+"th-khon-kaen": {
+"id": 13324,
+"name": "Khon Kaen"
+},
+"th-krabi": {
+"id": 13325,
+"name": "Krabi"
+},
+"th-lampang": {
+"id": 9842,
+"name": "Lampang"
+},
+"th-lamphun": {
+"id": 12569,
+"name": "Lamphun"
+},
+"th-loei": {
+"id": 13326,
+"name": "Loei"
+},
+"th-lopburi": null,
+"th-mae-hong-son": {
+"id": 12051,
+"name": "Mae Hong Son"
+},
+"th-nakhon-nayok": {
+"id": 12052,
+"name": "Nakhon Nayok"
+},
+"th-nakhon-pathom": {
+"id": 12053,
+"name": "Nakhon Pathom"
+},
+"th-nakhon-phanom": {
+"id": 13243,
+"name": "Nakhon Phanom"
+},
+"th-nakhon-ratchasima": {
+"id": 13244,
+"name": "Nakhon Ratchasima"
+},
+"th-nakhon-sawan": {
+"id": 12054,
+"name": "Nakhon Sawan"
+},
+"th-nakhon-si-thammarat": {
+"id": 13245,
+"name": "Nakhon Si Thammarat"
+},
+"th-nan": {
+"id": 13246,
+"name": "Nan"
+},
+"th-narathiwat": {
+"id": 12055,
+"name": "Narathiwat"
+},
+"th-nong-bua-lam-phu": {
+"id": 13247,
+"name": "Nong Bua Lam Phu"
+},
+"th-nong-khai": {
+"id": 13248,
+"name": "Nong Khai"
+},
+"th-nonthaburi": {
+"id": 12056,
+"name": "Nonthaburi"
+},
+"th-pathum-thani": {
+"id": 12057,
+"name": "Pathum Thani"
+},
+"th-pattani": {
+"id": 12058,
+"name": "Pattani"
+},
+"th-phang-nga": null,
+"th-phatthalung": {
+"id": 12067,
+"name": "Phatthalung"
+},
+"th-phayao": {
+"id": 12069,
+"name": "Phayao"
+},
+"th-phetchabun": {
+"id": 12070,
+"name": "Phetchabun"
+},
+"th-phetchaburi": {
+"id": 12071,
+"name": "Phetchaburi"
+},
+"th-phichit": {
+"id": 12072,
+"name": "Phichit"
+},
+"th-phitsanulok": {
+"id": 13250,
+"name": "Phitsanulok"
+},
+"th-phra-nakhon-si-ayutthaya": {
+"id": 12073,
+"name": "Phra Nakhon Si Ayutthaya"
+},
+"th-phrae": {
+"id": 12074,
+"name": "Phrae"
+},
+"th-phuket": {
+"id": 12075,
+"name": "Phuket"
+},
+"th-prachin-buri": {
+"id": 13251,
+"name": "Prachin Buri"
+},
+"th-prachuap-khiri-khan": {
+"id": 13252,
+"name": "Prachuap Khiri Khan"
+},
+"th-ranong": {
+"id": 13253,
+"name": "Ranong"
+},
+"th-ratchaburi": {
+"id": 12076,
+"name": "Ratchaburi"
+},
+"th-rayong": {
+"id": 12077,
+"name": "Rayong"
+},
+"th-sa-kaeo": {
+"id": 13256,
+"name": "Sa Kaeo"
+},
+"th-samut-prakan": {
+"id": 12078,
+"name": "Samut Prakan"
+},
+"th-samut-sakhon": {
+"id": 12081,
+"name": "Samut Sakhon"
+},
+"th-samut-songkhram": {
+"id": 12091,
+"name": "Samut Songkhram"
+},
+"th-saraburi": {
+"id": 12095,
+"name": "Saraburi"
+},
+"th-satun": {
+"id": 12096,
+"name": "Satun"
+},
+"th-si-sa-ket": {
+"id": 13266,
+"name": "Si Sa Ket"
+},
+"th-sing-buri": {
+"id": 7884,
+"name": "Sing Buri"
+},
+"th-songkhla": {
+"id": 13267,
+"name": "Songkhla"
+},
+"th-sukhothai": {
+"id": 13257,
+"name": "Sukhothai"
+},
+"th-suphan-buri": {
+"id": 12079,
+"name": "Suphan Buri"
+},
+"th-surat-thani": {
+"id": 13258,
+"name": "Surat Thani"
+},
+"th-tak": {
+"id": 13260,
+"name": "Tak"
+},
+"th-trang": {
+"id": 13261,
+"name": "Trang"
+},
+"th-trat": {
+"id": 13262,
+"name": "Trat"
+},
+"th-ubon-ratchathani": {
+"id": 13263,
+"name": "Ubon Ratchathani"
+},
+"th-udon-thani": {
+"id": 13264,
+"name": "Udon Thani"
+},
+"th-uthai-thani": {
+"id": 12080,
+"name": "Uthai Thani"
+},
+"th-uttaradit": {
+"id": 12082,
+"name": "Uttaradit"
+},
+"th-yala": {
+"id": 12083,
+"name": "Yala"
+},
+"tj-khatlon": {
+"id": 12085,
+"name": "Khatlon"
+},
+"tl-aileu": {
+"id": 12100,
+"name": "Aileu"
+},
+"tl-baucau": {
+"id": 12103,
+"name": "Baucau"
+},
+"tl-cova-lima": null,
+"tl-dili": {
+"id": 12106,
+"name": "Dili"
+},
+"tl-lautem": {
+"id": 97280,
+"name": "Lautém"
+},
+"tl-manatuto": {
+"id": 12110,
+"name": "Manatuto"
+},
+"tl-oe-cusse-ambeno": null,
+"tn-bizerte": {
+"id": 12135,
+"name": "Bizerte"
+},
+"tn-gabes": {
+"id": 12136,
+"name": "Gabès"
+},
+"tn-gafsa": {
+"id": 12137,
+"name": "Gafsa"
+},
+"tn-jendouba": {
+"id": 12138,
+"name": "Jendouba"
+},
+"tn-kebili": {
+"id": 12141,
+"name": "Kebili"
+},
+"tn-manouba": {
+"id": 46329,
+"name": "Manouba"
+},
+"tn-medenine": {
+"id": 12060,
+"name": "Médenine"
+},
+"tn-sfax": {
+"id": 12063,
+"name": "Sfax"
+},
+"tn-sidi-bouzid": null,
+"tn-sousse": {
+"id": 12066,
+"name": "Sousse"
+},
+"tn-tozeur": {
+"id": 12145,
+"name": "Tozeur"
+},
+"tr-adana": {
+"id": 12148,
+"name": "Adana"
+},
+"tr-afyonkarahisar": null,
+"tr-agr": null,
+"tr-ankara": {
+"id": 12154,
+"name": "Ankara"
+},
+"tr-antalya": {
+"id": 12155,
+"name": "Antalya"
+},
+"tr-artvin": {
+"id": 12156,
+"name": "Artvin"
+},
+"tr-ayd-n": null,
+"tr-bal-kesir": null,
+"tr-burdur": {
+"id": 12164,
+"name": "Burdur"
+},
+"tr-bursa": {
+"id": 12253,
+"name": "Bursa"
+},
+"tr-canakkale": {
+"id": 12263,
+"name": "Çanakkale"
+},
+"tr-denizli": {
+"id": 12279,
+"name": "Denizli"
+},
+"tr-erzincan": {
+"id": 12283,
+"name": "Erzincan"
+},
+"tr-eskisehir": {
+"id": 12255,
+"name": "Eskisehir"
+},
+"tr-gaziantep": {
+"id": 12256,
+"name": "Gaziantep"
+},
+"tr-gumushane": {
+"id": 12258,
+"name": "Gümüshane"
+},
+"tr-hakkari": {
+"id": 12259,
+"name": "Hakkari"
+},
+"tr-hatay": {
+"id": 12260,
+"name": "Hatay"
+},
+"tr-isparta": {
+"id": 12261,
+"name": "Isparta"
+},
+"tr-istanbul": {
+"id": 7184,
+"name": "Istanbul"
+},
+"tr-izmir": {
+"id": 12262,
+"name": "Izmir"
+},
+"tr-k-rklareli": null,
+"tr-kahramanmaras": null,
+"tr-kars": {
+"id": 12266,
+"name": "Kars"
+},
+"tr-kilis": {
+"id": 97290,
+"name": "Kilis"
+},
+"tr-kocaeli": {
+"id": 12272,
+"name": "Kocaeli"
+},
+"tr-konya": {
+"id": 12273,
+"name": "Konya"
+},
+"tr-kutahya": {
+"id": 12275,
+"name": "Kütahya"
+},
+"tr-manisa": {
+"id": 12277,
+"name": "Manisa"
+},
+"tr-mersin": {
+"id": 12285,
+"name": "Mersin"
+},
+"tr-mugla": {
+"id": 13278,
+"name": "Mugla"
+},
+"tr-nevsehir": {
+"id": 12287,
+"name": "Nevsehir"
+},
+"tr-nigde": {
+"id": 12288,
+"name": "Nigde"
+},
+"tr-osmaniye": {
+"id": 97292,
+"name": "Osmaniye"
+},
+"tr-sakarya": {
+"id": 12290,
+"name": "Sakarya"
+},
+"tr-samsun": {
+"id": 12291,
+"name": "Samsun"
+},
+"tr-sivas": {
+"id": 12296,
+"name": "Sivas"
+},
+"tr-tekirdag": {
+"id": 12297,
+"name": "Tekirdag"
+},
+"tr-tokat": {
+"id": 12298,
+"name": "Tokat"
+},
+"tr-tunceli": {
+"id": 12300,
+"name": "Tunceli"
+},
+"tr-van": {
+"id": 12302,
+"name": "Van"
+},
+"tr-yozgat": {
+"id": 12303,
+"name": "Yozgat"
+},
+"tt-couva-tabaquite-talparo": {
+"id": 97284,
+"name": "Couva-Tabaquite-Talparo"
+},
+"tt-diego-martin-regional-corporation": null,
+"tt-mayaro-rio-claro": {
+"id": 12121,
+"name": "Mayaro/Rio Claro"
+},
+"tt-penal-debe-regional-corporation": null,
+"tt-princes-town": {
+"id": 12125,
+"name": "Princes Town"
+},
+"tt-san-juan-laventille": null,
+"tt-sangre-grande-regional-corporation": null,
+"tt-siparia-regional-corporation": null,
+"tt-tobago": {
+"id": 12130,
+"name": "Tobago"
+},
+"tt-tunapuna-piarco-regional-corporation": null,
+"tz-arusha": {
+"id": 9958,
+"name": "Arusha"
+},
+"tz-dar-es-salaam": {
+"id": 97298,
+"name": "Dar es Salaam"
+},
+"tz-dodoma": {
+"id": 12317,
+"name": "Dodoma"
+},
+"tz-geita": {
+"id": 97299,
+"name": "Geita"
+},
+"tz-iringa": {
+"id": 12318,
+"name": "Iringa"
+},
+"tz-kagera": {
+"id": 7701,
+"name": "Kagera"
+},
+"tz-katavi": {
+"id": 97300,
+"name": "Katavi"
+},
+"tz-kigoma": {
+"id": 13279,
+"name": "Kigoma"
+},
+"tz-kilimanjaro": {
+"id": 10028,
+"name": "Kilimanjaro"
+},
+"tz-lindi": {
+"id": 13280,
+"name": "Lindi"
+},
+"tz-manyara": {
+"id": 12322,
+"name": "Manyara"
+},
+"tz-mara": {
+"id": 12323,
+"name": "Mara"
+},
+"tz-mbeya": {
+"id": 13281,
+"name": "Mbeya"
+},
+"tz-mjini-magharibi": null,
+"tz-morogoro": {
+"id": 12324,
+"name": "Morogoro"
+},
+"tz-mtwara": {
+"id": 12325,
+"name": "Mtwara"
+},
+"tz-njombe": {
+"id": 97301,
+"name": "Njombe"
+},
+"tz-north-pemba": null,
+"tz-pwani": {
+"id": 7789,
+"name": "Pwani"
+},
+"tz-rukwa": {
+"id": 13282,
+"name": "Rukwa"
+},
+"tz-simiyu": {
+"id": 97304,
+"name": "Simiyu"
+},
+"tz-south-pemba": null,
+"tz-tanga": {
+"id": 12329,
+"name": "Tanga"
+},
+"tz-unguja-north": null,
+"tz-unguja-south": null,
+"ua-cherkasy": {
+"id": 12373,
+"name": "Cherkasy"
+},
+"ua-chernihiv": {
+"id": 12374,
+"name": "Chernihiv"
+},
+"ua-chernivtsi": {
+"id": 12375,
+"name": "Chernivtsi"
+},
+"ua-dnipropetrovsk": null,
+"ua-donetsk": null,
+"ua-ivano-frankivsk": null,
+"ua-kharkiv": {
+"id": 12380,
+"name": "Kharkiv"
+},
+"ua-kherson": {
+"id": 12381,
+"name": "Kherson"
+},
+"ua-khmelnytskyi": null,
+"ua-kirovohrad": {
+"id": 12385,
+"name": "Kirovohrad"
+},
+"ua-kyiv": null,
+"ua-luhansk": null,
+"ua-lviv": null,
+"ua-mykolaiv": null,
+"ua-odessa": {
+"id": 12389,
+"name": "Odessa"
+},
+"ua-poltava": {
+"id": 12390,
+"name": "Poltava"
+},
+"ua-rivne": {
+"id": 12391,
+"name": "Rivne"
+},
+"ua-sumy": {
+"id": 12393,
+"name": "Sumy"
+},
+"ua-ternopil": {
+"id": 12394,
+"name": "Ternopil'"
+},
+"ua-vinnytsia": null,
+"ua-volyn": {
+"id": 12397,
+"name": "Volyn"
+},
+"ua-zakarpattia": null,
+"ua-zaporizhzhia": null,
+"ua-zhytomyr": {
+"id": 12399,
+"name": "Zhytomyr"
+},
+"ug-central": null,
+"ug-eastern": null,
+"ug-northern": null,
+"ug-western": null,
+"us-alabama": {
+"id": 19,
+"name": "Alabama"
+},
+"us-alaska": {
+"id": 6,
+"name": "Alaska"
+},
+"us-american-samoa": null,
+"us-arizona": {
+"id": 40,
+"name": "Arizona"
+},
+"us-arkansas": {
+"id": 36,
+"name": "Arkansas"
+},
+"us-california": {
+"id": 14,
+"name": "California"
+},
+"us-colorado": {
+"id": 34,
+"name": "Colorado"
+},
+"us-commonwealth-of-the-northern-mariana-islands": null,
+"us-connecticut": {
+"id": 49,
+"name": "Connecticut"
+},
+"us-delaware": {
+"id": 4,
+"name": "Delaware"
+},
+"us-district-of-columbia": {
+"id": 5,
+"name": "District of Columbia"
+},
+"us-florida": {
+"id": 21,
+"name": "Florida"
+},
+"us-georgia": {
+"id": 23,
+"name": "Georgia"
+},
+"us-guam": null,
+"us-hawaii": {
+"id": 11,
+"name": "Hawaii"
+},
+"us-idaho": {
+"id": 22,
+"name": "Idaho"
+},
+"us-illinois": {
+"id": 35,
+"name": "Illinois"
+},
+"us-indiana": {
+"id": 20,
+"name": "Indiana"
+},
+"us-iowa": {
+"id": 24,
+"name": "Iowa"
+},
+"us-kansas": {
+"id": 25,
+"name": "Kansas"
+},
+"us-kentucky": {
+"id": 26,
+"name": "Kentucky"
+},
+"us-louisiana": {
+"id": 27,
+"name": "Louisiana"
+},
+"us-maine": {
+"id": 17,
+"name": "Maine"
+},
+"us-maryland": {
+"id": 39,
+"name": "Maryland"
+},
+"us-massachusetts": {
+"id": 2,
+"name": "Massachusetts"
+},
+"us-michigan": {
+"id": 29,
+"name": "Michigan"
+},
+"us-minnesota": {
+"id": 38,
+"name": "Minnesota"
+},
+"us-mississippi": {
+"id": 37,
+"name": "Mississippi"
+},
+"us-missouri": {
+"id": 28,
+"name": "Missouri"
+},
+"us-montana": {
+"id": 16,
+"name": "Montana"
+},
+"us-nebraska": {
+"id": 3,
+"name": "Nebraska"
+},
+"us-nevada": {
+"id": 50,
+"name": "Nevada"
+},
+"us-new-hampshire": {
+"id": 41,
+"name": "New Hampshire"
+},
+"us-new-jersey": {
+"id": 51,
+"name": "New Jersey"
+},
+"us-new-mexico": {
+"id": 9,
+"name": "New Mexico"
+},
+"us-new-york": {
+"id": 48,
+"name": "New York"
+},
+"us-north-carolina": {
+"id": 30,
+"name": "North Carolina"
+},
+"us-north-dakota": {
+"id": 13,
+"name": "North Dakota"
+},
+"us-ohio": {
+"id": 31,
+"name": "Ohio"
+},
+"us-oklahoma": {
+"id": 12,
+"name": "Oklahoma"
+},
+"us-oregon": {
+"id": 10,
+"name": "Oregon"
+},
+"us-pennsylvania": {
+"id": 42,
+"name": "Pennsylvania"
+},
+"us-puerto-rico": null,
+"us-rhode-island": {
+"id": 8,
+"name": "Rhode Island"
+},
+"us-south-carolina": {
+"id": 43,
+"name": "South Carolina"
+},
+"us-south-dakota": {
+"id": 44,
+"name": "South Dakota"
+},
+"us-tennessee": {
+"id": 45,
+"name": "Tennessee"
+},
+"us-texas": {
+"id": 18,
+"name": "Texas"
+},
+"us-united-states-virgin-islands": null,
+"us-utah": {
+"id": 52,
+"name": "Utah"
+},
+"us-vermont": {
+"id": 47,
+"name": "Vermont"
+},
+"us-virginia": {
+"id": 7,
+"name": "Virginia"
+},
+"us-washington": {
+"id": 46,
+"name": "Washington"
+},
+"us-west-virginia": {
+"id": 33,
+"name": "West Virginia"
+},
+"us-wisconsin": {
+"id": 32,
+"name": "Wisconsin"
+},
+"us-wyoming": {
+"id": 15,
+"name": "Wyoming"
+},
+"uy-artigas": {
+"id": 12409,
+"name": "Artigas"
+},
+"uy-canelones": {
+"id": 12410,
+"name": "Canelones"
+},
+"uy-cerro-largo": {
+"id": 12411,
+"name": "Cerro Largo"
+},
+"uy-colonia": {
+"id": 8007,
+"name": "Colonia"
+},
+"uy-durazno": {
+"id": 12412,
+"name": "Durazno"
+},
+"uy-flores": {
+"id": 12413,
+"name": "Flores"
+},
+"uy-florida": {
+"id": 7534,
+"name": "Florida"
+},
+"uy-lavalleja": {
+"id": 12414,
+"name": "Lavalleja"
+},
+"uy-maldonado": {
+"id": 12415,
+"name": "Maldonado"
+},
+"uy-montevideo": {
+"id": 12416,
+"name": "Montevideo"
+},
+"uy-paysandu": {
+"id": 12417,
+"name": "Paysandú"
+},
+"uy-rio-negro": {
+"id": 12419,
+"name": "Río Negro"
+},
+"uy-rivera": {
+"id": 12418,
+"name": "Rivera"
+},
+"uy-rocha": {
+"id": 12420,
+"name": "Rocha"
+},
+"uy-salto": {
+"id": 12421,
+"name": "Salto"
+},
+"uy-san-jose": {
+"id": 12422,
+"name": "San José"
+},
+"uy-soriano": {
+"id": 12423,
+"name": "Soriano"
+},
+"uy-tacuarembo": {
+"id": 12424,
+"name": "Tacuarembó"
+},
+"uy-treinta-y-tres": {
+"id": 12425,
+"name": "Treinta y Tres"
+},
+"uz-bukhara": null,
+"uz-jizzakh": {
+"id": 12429,
+"name": "Jizzakh"
+},
+"uz-karakalpakstan": {
+"id": 12430,
+"name": "Karakalpakstan"
+},
+"uz-navoiy": null,
+"uz-qashqadaryo": null,
+"uz-samarqand": {
+"id": 107224,
+"name": "Samarqand"
+},
+"uz-surxondaryo": null,
+"uz-tashkent": {
+"id": 12439,
+"name": "Tashkent City"
+},
+"uz-xorazm": null,
+"vc-charlotte": {
+"id": 12440,
+"name": "Charlotte"
+},
+"vc-grenadines": {
+"id": 12441,
+"name": "Grenadines"
+},
+"vc-saint-andrew": {
+"id": 12442,
+"name": "Saint Andrew"
+},
+"vc-saint-david": {
+"id": 12443,
+"name": "Saint David"
+},
+"vc-saint-george": {
+"id": 12444,
+"name": "Saint George"
+},
+"vc-saint-patrick": {
+"id": 12445,
+"name": "Saint Patrick"
+},
+"ve-amazonas": {
+"id": 12446,
+"name": "Amazonas"
+},
+"ve-apure": {
+"id": 12448,
+"name": "Apure"
+},
+"ve-aragua": {
+"id": 12449,
+"name": "Aragua"
+},
+"ve-barinas": {
+"id": 12450,
+"name": "Barinas"
+},
+"ve-bolivar": {
+"id": 13301,
+"name": "Bolívar"
+},
+"ve-capital": null,
+"ve-carabobo": {
+"id": 12451,
+"name": "Carabobo"
+},
+"ve-cojedes": {
+"id": 12452,
+"name": "Cojedes"
+},
+"ve-delta-amacuro": {
+"id": 13302,
+"name": "Delta Amacuro"
+},
+"ve-falcon": {
+"id": 13303,
+"name": "Falcón"
+},
+"ve-guarico-state": {
+"id": 12455,
+"name": "Guárico"
+},
+"ve-lara": {
+"id": 12456,
+"name": "Lara"
+},
+"ve-merida": {
+"id": 12457,
+"name": "Mérida"
+},
+"ve-miranda": {
+"id": 12458,
+"name": "Miranda"
+},
+"ve-nueva-esparta": {
+"id": 1304,
+"name": "Nueva Esparta"
+},
+"ve-portuguesa": {
+"id": 12460,
+"name": "Portuguesa"
+},
+"ve-sucre": {
+"id": 12461,
+"name": "Sucre"
+},
+"ve-tachira": {
+"id": 12462,
+"name": "Táchira"
+},
+"ve-trujillo": {
+"id": 12464,
+"name": "Trujillo"
+},
+"ve-vargas-state": {
+"id": 97307,
+"name": "Vargas"
+},
+"ve-yaracuy": {
+"id": 12463,
+"name": "Yaracuy"
+},
+"ve-zulia": {
+"id": 7502,
+"name": "Zulia"
+},
+"vi-saint-croix": null,
+"vi-saint-john": null,
+"vi-saint-thomas": null,
+"vn-ak-lak": null,
+"vn-ak-nong": null,
+"vn-ba-ria-vung-tau": {
+"id": 97327,
+"name": "Bà Rịa - Vũng Tàu"
+},
+"vn-bac-giang": {
+"id": 97332,
+"name": "Bắc Giang"
+},
+"vn-ben-tre": {
+"id": 97317,
+"name": "Bến Tre"
+},
+"vn-binh-duong": {
+"id": 97329,
+"name": "Bình Dương"
+},
+"vn-binh-inh": null,
+"vn-binh-phuoc": {
+"id": 97330,
+"name": "Bình Phước"
+},
+"vn-binh-thuan": {
+"id": 97331,
+"name": "Bình Thuận"
+},
+"vn-can-tho": {
+"id": 97337,
+"name": "Cần Thơ"
+},
+"vn-cao-bang": {
+"id": 97336,
+"name": "Cao Bằng"
+},
+"vn-da-nang": null,
+"vn-gia-lai": {
+"id": 97338,
+"name": "Gia Lai"
+},
+"vn-ha-giang": {
+"id": 97340,
+"name": "Hà Giang"
+},
+"vn-ha-tinh": {
+"id": 97342,
+"name": "Hà Tĩnh"
+},
+"vn-hanoi": null,
+"vn-ho-chi-minh": {
+"id": 97343,
+"name": "Hồ Chí Minh city"
+},
+"vn-hoa-binh": {
+"id": 97344,
+"name": "Hòa Bình"
+},
+"vn-khanh-hoa": {
+"id": 97349,
+"name": "Khánh Hòa"
+},
+"vn-kien-giang": {
+"id": 97350,
+"name": "Kiên Giang"
+},
+"vn-kon-tum": {
+"id": 97351,
+"name": "Kon Tum"
+},
+"vn-lai-chau": {
+"id": 97357,
+"name": "Lai Châu"
+},
+"vn-lam-ong": null,
+"vn-lang-son": {
+"id": 97356,
+"name": "Lạng Sơn"
+},
+"vn-lao-cai": {
+"id": 97354,
+"name": "Lào Cai"
+},
+"vn-long-an": {
+"id": 97358,
+"name": "Long An"
+},
+"vn-nghe-an": {
+"id": 97360,
+"name": "Nghệ An"
+},
+"vn-ninh-binh": {
+"id": 97361,
+"name": "Ninh Bình"
+},
+"vn-ninh-thuan": {
+"id": 97362,
+"name": "Ninh Thuận"
+},
+"vn-northeast-vietnam": null,
+"vn-ong-nam-bo": null,
+"vn-phu-tho": {
+"id": 97363,
+"name": "Phú Thọ"
+},
+"vn-phu-yen": {
+"id": 97352,
+"name": "Phú Yên"
+},
+"vn-quang-binh": {
+"id": 97353,
+"name": "Quảng Bình"
+},
+"vn-quang-nam": {
+"id": 97364,
+"name": "Quảng Nam"
+},
+"vn-quang-ninh": {
+"id": 97366,
+"name": "Quảng Ninh"
+},
+"vn-quang-tri": {
+"id": 97367,
+"name": "Quảng Trị"
+},
+"vn-soc-trang": {
+"id": 97322,
+"name": "Sóc Trăng"
+},
+"vn-son-la": {
+"id": 97368,
+"name": "Sơn La"
+},
+"vn-tay-ninh": {
+"id": 97370,
+"name": "Tây Ninh"
+},
+"vn-thanh-hoa": {
+"id": 97373,
+"name": "Thanh Hóa"
+},
+"vn-thua-thien-hue": {
+"id": 97372,
+"name": "Thừa Thiên - Huế"
+},
+"vn-tien-giang": {
+"id": 96720,
+"name": "Tiền Giang"
+},
+"vn-tuyen-quang": {
+"id": 97375,
+"name": "Tuyên Quang"
+},
+"vn-vinh-long": {
+"id": 97376,
+"name": "Vĩnh Long"
+},
+"vn-vinh-phuc": {
+"id": 97316,
+"name": "Vĩnh Phúc"
+},
+"vn-yen-bai": {
+"id": 97377,
+"name": "Yên Bái"
+},
+"vu-penama": {
+"id": 12476,
+"name": "Penama"
+},
+"vu-sanma": {
+"id": 12477,
+"name": "Sanma"
+},
+"vu-shefa": {
+"id": 12478,
+"name": "Shefa"
+},
+"vu-tafea": {
+"id": 12479,
+"name": "Tafea"
+},
+"vu-torba": {
+"id": 12480,
+"name": "Torba"
+},
+"xk-kosovo-and-metohija": null,
+"xk-kosovo-pomoravlje": null,
+"xk-pluzine": null,
+"ye-al-mahrah": {
+"id": 12500,
+"name": "Al Mahrah"
+},
+"ye-hadhramaut": null,
+"za-eastern-cape": {
+"id": 8872,
+"name": "Eastern Cape"
+},
+"za-free-state": {
+"id": 50327,
+"name": "Free State"
+},
+"za-gauteng": {
+"id": 9576,
+"name": "Gauteng"
+},
+"za-kwazulu-natal": {
+"id": 13313,
+"name": "KwaZulu-Natal"
+},
+"za-limpopo": {
+"id": 9074,
+"name": "Limpopo"
+},
+"za-mpumalanga": {
+"id": 7478,
+"name": "Mpumalanga"
+},
+"za-north-west": {
+"id": 12513,
+"name": "North West"
+},
+"za-northern-cape": {
+"id": 13314,
+"name": "Northern Cape"
+},
+"za-western-cape": {
+"id": 6987,
+"name": "Western Cape"
+},
+"zm-central": {
+"id": 12516,
+"name": "Central"
+},
+"zm-copperbelt": {
+"id": 12517,
+"name": "Copperbelt"
+},
+"zm-eastern": {
+"id": 12518,
+"name": "Eastern"
+},
+"zm-luapula": {
+"id": 12570,
+"name": "Luapula"
+},
+"zm-lusaka": {
+"id": 12571,
+"name": "Lusaka"
+},
+"zm-muchinga": {
+"id": 97388,
+"name": "Muchinga"
+},
+"zm-northern": {
+"id": 12572,
+"name": "Northern"
+},
+"zm-northwestern": null,
+"zm-southern": {
+"id": 7791,
+"name": "Southern"
+},
+"zm-western": {
+"id": 12573,
+"name": "Western"
+},
+"zw-bulawayo": {
+"id": 12574,
+"name": "Bulawayo"
+},
+"zw-harare": {
+"id": 12575,
+"name": "Harare"
+},
+"zw-manicaland": {
+"id": 12576,
+"name": "Manicaland"
+},
+"zw-mashonaland-central": {
+"id": 12577,
+"name": "Mashonaland Central"
+},
+"zw-mashonaland-east": {
+"id": 12578,
+"name": "Mashonaland East"
+},
+"zw-mashonaland-west": {
+"id": 12579,
+"name": "Mashonaland West"
+},
+"zw-masvingo": {
+"id": 12580,
+"name": "Masvingo"
+},
+"zw-matabeleland-north": {
+"id": 12581,
+"name": "Matabeleland North"
+},
+"zw-matabeleland-south": {
+"id": 12582,
+"name": "Matabeleland South"
+},
+"zw-midlands": {
+"id": 12583,
+"name": "Midlands"
+}
+}
+}
