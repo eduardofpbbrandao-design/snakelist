@@ -59,7 +59,22 @@ Portuguese + German with real Google Translate: 11 states (home top, a card row,
 
 English pixel check, before vs after (1366 and 1920, top of the app and Map): the only differences are the falling snow, the cursor decoration and the random "Picked for you" card photos. The header, tabs, filters and Map are pixel-identical. The visible changes happen only where something overlapped: the strip behind the Bookmarks pill, the footer's extra bottom space, the Layers sheet on phones, and long translated labels.
 
-Regression tests (one at a time, port 9691, while other helpers' browsers ran on the same 4 cores): see the final report and the checklist row for the numbers of the last run.
+Final build, re-checked: the English audit at 320, 390, 768 and 844x390 (card row, page end, home sweep, Sightings, Map Layers, cookie bar over the list, species sweep) passed 56/56. Portuguese + German at 360 and 768 (home top, filters, Map, Sightings, Quiz, Camera, Settings) passed 84/84.
+
+Regression tests on the final build (run one at a time, port 9691, while other helpers' browsers shared the 4 cores):
+
+| Test | Result |
+|---|---|
+| home-p23 | 94 passed, 0 failed. Two earlier runs under load 25-44 failed once on "species page + its link back: both kept" (a timing problem); part C then passed 3 times in a row. |
+| mobile-p18 | Parts A-E: 218 passed, 0 failed. Part F stops at `waitForSelector('.sl3d-ov .sp3d-bar')` (3D viewer at 844x390, software WebGL). It fails the same way on the build without these changes, so the cause was there before. |
+| buttons-p18 | 264 passed, 0 failed |
+| filters-hover-p22 | 97 passed, 0 failed |
+| neon-p23 | 63 passed, 0 failed |
+| lang-fix-p23b | 47 passed, 0 failed |
+| lang-cards-p23c | 20 passed, 0 failed |
+| map-p23 | 60 passed, 0 failed. An earlier run under heavy load failed once on "H flick up -> collapsed" (a timing problem). |
+| photo-p23 | 28 passed, 0 failed. An earlier run crashed in its own `openCard` under load. |
+| shell-v698 | ALL PASSED. An earlier run under load failed once with "bottom nav shown=false" at 375. |
 
 ## Not fixed / notes
 
