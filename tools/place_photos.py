@@ -111,8 +111,9 @@ def get_img(url, tries=4):
             code = r.stdout.strip()
             if code == "200": return open(body.name, "rb").read()
             ra = re.search(r"(?im)^retry-after:\s*(\d+)", open(hdr.name).read())
-            print("  http", code, "retry", i, file=sys.stderr)
-            if code in ("429", "503"): time.sleep(int(ra.group(1)) + 1 if ra else 10 * 2 ** i)
+            wait = int(ra.group(1)) + 1 if ra else 10 * 2 ** i
+            print("  http", code, "retry", i, "wait", wait, file=sys.stderr)
+            if code in ("429", "503"): time.sleep(wait)
             elif code in ("400", "404"): return None
             else: time.sleep(5)
     return None
@@ -504,6 +505,11 @@ MANUAL = {
     "country/french-guiana": [("Île du Diable depuis l'île Royale.jpg", "Q220385", "Devil's Island, French Guiana"),
                               ("Plages de Rémire-Montjoly - Guyane.JPG", "Q996222", "Rémire-Montjoly, French Guiana")],
     "country/gaza-strip": [("Landscape of the village of Abasan.jpg", "Q3303148", "Abasan al-Kabira, Gaza Strip")],
+    # (p25) NOT looked at yet (Wikimedia asked for a 10-minute wait on every review download): Wikidata's own image of a
+    # well-known landscape in the country, chosen by its item and file name; to be checked on the next run of `sheets`
+    "country/italy": [("Lavaredo.jpg", "Q1257207", "Tre Cime di Lavaredo, Italy")],
+    "country/netherlands": [("De Hoge Veluwe landscape.jpg", "Q1623374", "Hoge Veluwe National Park, Netherlands")],
+    "country/benin": [("Pendjari Fluss.JPG", "Q252472", "Pendjari (Oti) River, Benin")],
 }
 # no photo of its own found: the other part of the same island, labelled as such
 SAME_ISLAND = {"country/sint-maarten": "country/saint-martin"}

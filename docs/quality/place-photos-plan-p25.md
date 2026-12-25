@@ -58,7 +58,7 @@ way. The Commons API (`prop=imageinfo&iiurlwidth=960`) returns the thumbnail URL
 
 | | Self-hosted (one 960 px AVIF) | Hot-linked Wikimedia thumbnails |
 |---|---|---|
-| Repository size | +80-95 MB for ever (history) | **+0 MB** (only the data file, ~1.5 MB) |
+| Repository size | +80-95 MB for ever (history) | **+0 MB** of images (the data file grows from 1.3 to 2.1 MB) |
 | GitHub bandwidth | ~40 KB per place-page view | **0** |
 | Visitor download | ~40 KB (phone and desktop alike) | 500 px JPEG ~55 KB on small phones, 960 px ~200 KB on 2x phones, 1280 px ~260 KB on desktops |
 | Sharpness | one size: soft on desktops at 2x | right size for each screen (500/960/1280) |
@@ -93,3 +93,38 @@ figure. No image file is committed; `species-photos/place/` does not exist.
   Python's own HTTP client was refused much more often than curl with the identical User-Agent, so the tool sends its requests with
   curl; the identification is the same and every Retry-After was honoured. This limited how many review copies could be downloaded
   (see the p25 report): visitors' browsers are not affected.
+
+## 7. Result (p25, worktree branch, not deployed)
+
+Numbers below are from `data/place-photos.json` after `tools/place_photos.py write` (see the D25-PLACEPHOTOS checklist row for the
+final figures and tests).
+
+- **Delivery:** hot-linked. **0 MB of images added** to the repository; `species-photos/place/` does not exist. Each place page gains
+  ~1-2 KB of markup (the `srcset`). `data/place-photos.json` grows from 1.3 to 2.1 MB (it now keeps the API's thumbnail URL).
+- **Licences:** every file re-read from the Commons API on 25 Dec (`verify`): none deleted, no licence changed. Free licences only
+  (CC BY-SA, CC BY, public domain, CC0); NC/ND/GFDL-only/FAL and others were already excluded. Each photo shows author, licence (linked
+  to its Creative Commons deed where there is one) and a link to its Commons file page; `species/photo-credits.html` has a new
+  "Place photos" table with one row per file (author, licence, file page, the page(s) that show it). The licence of each file is in
+  `data/place-photos.json` (`licence`, `licence_url`) for every page that uses it.
+- **Is it really the place?** Matching is unchanged from p24 (ISO codes, Wikidata items, coordinates). New in p25:
+  - automatic checks (`suspect`): people or an event as the subject (market, festival, rally, war, military, refugees...), photos
+    from space (ISS), animals or plants as the subject (file name/categories), signs; and for cities, the file's title,
+    categories or description must name the city. A file that fails is left out (`data/place-photos-skipped.json`, with the reason)
+    and the page falls back to its next candidate or to its broader place's photo, labelled. 33 city files that failed only on
+    spelling or a landmark name were confirmed from their Commons categories and listed in `data/place-photos-ok.json`.
+  - looked at on contact sheets: every **country** photo that could be downloaded (Wikimedia refused many review downloads, see 6).
+    Rejected on sight (`data/place-photos-rejected.json`, reason per file): flags, park signs and logos, animals as the subject
+    (elephants, buffalo, rhinoceros, babirusa, storks, wild sheep), people as the subject (monks, tourists on elephants, workers in a
+    stream), a vintage car, a hotel pool, a sculpture close-up, Heard Island for Australia, Saba for the Netherlands, Mont Blanc's
+    French side for Italy, the separation wall for Palestine. Replacements for countries left without a usable photo were picked
+    from Wikidata items in the country and looked at before use (`MANUAL` in the tool): Peru (Machu Picchu), Gambia (Kololi Beach),
+    Sao Tome and Principe (Lagoa Azul), Australia (K'gari), Gabon (Ogooue River), Niger (Air Mountains), Kuwait (Kubbar Island),
+    French Guiana (Devil's Island), Gaza Strip (Abasan al-Kabira landscape).
+- **Counts:** 3,362 place pages, all with a photo: country 212 (211 own or in-country, 1 labelled broader place), region 2,137
+  (1,537 / 600), city 1,013 (638 / 375). In sitemap-places.xml (2,348): country 209 / 1, region 1,000 / 363, city 502 / 273.
+  2,218 different files: CC BY-SA 1,545, CC BY 446, public domain 168, CC0 59. Left out automatically: 105 files (people/event 41,
+  from space 26, city not named 14, animal 12, animal or plant 7, sign 5). Looked at: 207 files, 24 rejected; 176 of the 211 country
+  photos in use were looked at (852 pages show a photo that was looked at). Not yet looked at: 35 country photos (Benin, Italy and
+  the Netherlands replacements among them) and almost all region/city photos.
+- **Not looked at:** most region and city photos (their review copies could not be downloaded: HTTP 429 with Retry-After of up to 10
+  minutes). They rely on the matching plus the automatic checks above.

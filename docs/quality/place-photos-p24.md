@@ -2,7 +2,11 @@
 
 Eduardo, 24 Dec: "snakes pages of states countries whatver should always have a photo of the place."
 
-## Status: NOT FINISHED. The photo files could not be downloaded
+> **Superseded on 25 Dec (p25):** the photos are now hot-linked from Wikimedia's own thumbnail servers instead of being stored here;
+> see `docs/quality/place-photos-plan-p25.md` (storage plan, licences re-checked, automatic and visual checks). The size budgets and
+> the `species-photos/place/` files described below are no longer used.
+
+## Status (p24): NOT FINISHED. The photo files could not be downloaded
 
 Everything up to the photo files is done: matching, licences, credit data, page markup, CSS and tests. The files themselves are missing.
 **upload.wikimedia.org** refused the downloads with HTTP 429 *"Your request does not comply with our robot policy"* (Wikimedia's
