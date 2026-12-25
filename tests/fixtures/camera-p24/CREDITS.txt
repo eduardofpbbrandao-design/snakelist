@@ -1,0 +1,6 @@
+Photos used by tests/camera-ai-p24.js (resized to at most 800 px). All from iNaturalist research-grade observations, licence as stated.
+
+vipera-berus__421216635.jpg: Vipera berus - (c) Bob, some rights reserved (CC BY) - licence CC BY - https://www.inaturalist.org/observations/421216635
+daboia-russelii__421360496.jpg: Daboia russelii - no rights reserved - licence CC0 - https://www.inaturalist.org/observations/421360496
+micrurus-fulvius__417735962.jpg: Micrurus fulvius - (c) James Rogers, some rights reserved (CC BY) - licence CC BY - https://www.inaturalist.org/observations/417735962
+cat__felis-catus__421495034.jpg: Felis catus (domestic cat) - (c) Tiago Carrapiço, some rights reserved (CC BY) - licence CC BY - https://www.inaturalist.org/observations/421495034

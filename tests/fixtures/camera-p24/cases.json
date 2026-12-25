@@ -1,0 +1,27 @@
+[
+ {
+  "file": "vipera-berus__421216635.jpg",
+  "kind": "snake",
+  "id": "vipera-berus",
+  "country": "United Kingdom",
+  "photoTop": 5
+ },
+ {
+  "file": "daboia-russelii__421360496.jpg",
+  "kind": "snake",
+  "id": "daboia-russelii",
+  "country": "India",
+  "photoTop": 5
+ },
+ {
+  "file": "micrurus-fulvius__417735962.jpg",
+  "kind": "snake",
+  "id": "micrurus-fulvius",
+  "country": "United States",
+  "photoTop": 5
+ },
+ {
+  "file": "cat__felis-catus__421495034.jpg",
+  "kind": "other"
+ }
+]

@@ -4575,6 +4575,28 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet, html[data-sl-theme="dark"] 
     #cam-results .cam-res .cam-btn { flex: 1 1 calc(50% - 6px); }
   }
   @media (max-width: 560px) { .cam-res { flex-wrap: wrap; } .cam-thumb { width: 84px; height: 56px; } .cam-acts { flex-direction: row; flex-wrap: wrap; width: 100%; } }
+  /* ==== D24-CAMAI (camera-ai-p24): AI label, optional place step, country menu, photo-only and not-a-snake boxes ==== */
+  .cam-ai { display: flex; align-items: center; gap: 8px; margin: 0 0 8px; font: 600 13px 'Inter', sans-serif; color: var(--moss); }
+  .cam-ai-tag { display: inline-grid; place-items: center; padding: 2px 8px; border-radius: 7px; background: rgba(88,179,81,0.14); border: 1px solid rgba(88,179,81,0.35); font: 700 11.5px/1.3 'Inter', sans-serif; letter-spacing: .06em; color: var(--moss); }
+  html[data-sl-theme="dark"] .cam-ai, html[data-sl-theme="dark"] .cam-ai-tag { color: #d7efd3; }
+  html[data-sl-theme="dark"] .cam-ai-tag { border-color: rgba(215,239,211,0.45); background: rgba(215,239,211,0.10); }
+  .cam-opt { margin-left: 6px; padding: 1px 8px; border-radius: 999px; border: 1px solid var(--border); font: 500 11.5px 'Inter', sans-serif; color: var(--text-muted); vertical-align: 1px; }
+  .cam-cty { display: inline-flex; min-width: 0; max-width: 100%; }
+  .cam-cty select { font: 600 14px 'Inter', sans-serif; padding: 9px 30px 9px 12px; border-radius: 12px; border: 1px solid #58b351; background: transparent; color: var(--moss); max-width: 100%; min-width: 0; cursor: pointer; }
+  html[data-sl-theme="dark"] .cam-cty select { color: #9ed39a; background: var(--surface); }
+  .cam-place { padding: 11px 13px; border-radius: 12px; border: 1px solid var(--border); background: rgba(224,165,38,0.08); font-size: 13.5px; line-height: 1.45; }
+  .cam-place .cam-again { margin-top: 9px; }
+  .cam-nosnake { padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(224,165,38,0.55); background: rgba(224,165,38,0.10); font-size: 14px; line-height: 1.5; }
+  .cam-nosnake b { display: block; margin-bottom: 2px; }
+  #cam-results .cam-info b a.cam-name { color: inherit; text-decoration: none; }
+  #cam-results .cam-info b a.cam-name:hover, #cam-results .cam-info b a.cam-name:focus-visible { text-decoration: underline; }
+  .cam-again .cam-btn { flex: 0 1 auto; }
+  @media (max-width: 560px) {
+    .cam-step .cam-btns { width: 100%; }
+    .cam-step .cam-btns > .cam-btn, .cam-step .cam-btns > .cam-cty { flex: 1 1 calc(50% - 4px); }
+    .cam-step .cam-btns > .cam-cty { flex-basis: 100%; } .cam-cty select { width: 100%; }
+    .cam-again .cam-btn { flex: 1 1 calc(50% - 4px); }
+  }
 </style>
 <style>
   #fav-layer { position: absolute; left: 0; top: 0; width: 0; height: 0; z-index: 5; }
@@ -17531,23 +17553,26 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
     <div class="cam-panel" id="cam-panel" hidden>
       <div class="cam-card">
         <h2 class="cam-h">What snake is this?</h2>
-        <p class="cam-sub">Take a photo and SnakeList guesses the species, from the snakes that live where you are. The guessing happens on your device &mdash; the photo isn&rsquo;t uploaded anywhere. Only the place is sent to iNaturalist, to check which snakes are seen there.</p>
-        <div class="cam-step" id="cam-loc">
-          <div class="cam-num">1</div>
-          <div class="cam-body"><b>Where are you?</b><span id="cam-loc-txt">Needed so SnakeList only suggests snakes that live there - use your location, pick the spot on a map, or choose a photo that has its location saved in it.</span></div>
-          <div class="cam-btns" id="cam-loc-btns">
-            <button type="button" class="cam-btn" id="cam-loc-btn">Use my location</button>
-            <button type="button" class="cam-btn ghost" id="cam-map-btn">Choose on a map</button>
-          </div>
-          <div class="cam-pickmap" id="cam-pickmap" hidden><p>Tap the map where you are - drag to move, zoom with + or by pinching.</p><div id="cam-lmap"></div></div>
-        </div>
+        <!-- D24-CAMAI (camera-ai-p24): the photo comes first and the AI answers straight away; the place is optional and makes it better -->
+        <p class="cam-ai"><span class="cam-ai-tag">AI</span><span>Snake identification that runs on your device</span></p>
+        <p class="cam-sub">Take or choose a photo and SnakeList&rsquo;s AI compares it with about 3,000 snake species. It runs on your device &mdash; your photo is never uploaded. Telling it where you saw the snake makes the guess much better.</p>
         <div class="cam-step" id="cam-shot">
-          <div class="cam-num">2</div>
-          <div class="cam-body"><b>Photo of the snake</b><span>From a safe distance &mdash; zoom in, never go closer. If the photo knows where it was taken, that place is used.</span></div>
+          <div class="cam-num">1</div>
+          <div class="cam-body"><b>Photo of the snake</b><span>From a safe distance &mdash; zoom in, never go closer. One snake, filling most of the photo, works best.</span></div>
           <div class="cam-btns">
             <button type="button" class="cam-btn" id="cam-take">Take a photo</button>
             <button type="button" class="cam-btn ghost" id="cam-pick">Choose a photo</button>
           </div>
+        </div>
+        <div class="cam-step" id="cam-loc">
+          <div class="cam-num">2</div>
+          <div class="cam-body"><b>Where did you see it? <small class="cam-opt">Optional</small></b><span id="cam-loc-txt">The AI then only suggests snakes that live there &mdash; a much better guess. Use your location, pick the spot on a map or choose the country. A photo with its place saved in it is used automatically.</span></div>
+          <div class="cam-btns" id="cam-loc-btns">
+            <button type="button" class="cam-btn ghost" id="cam-loc-btn">Use my location</button>
+            <button type="button" class="cam-btn ghost" id="cam-map-btn">Choose on a map</button>
+            <label class="cam-cty"><span class="sr-only">Country</span><select id="cam-cty"><option value="">Choose the country&hellip;</option></select></label>
+          </div>
+          <div class="cam-pickmap" id="cam-pickmap" hidden><p>Tap the map where you saw the snake - drag to move, zoom with + or by pinching.</p><div id="cam-lmap"></div></div>
         </div>
         <input type="file" id="cam-file-take" accept="image/*" capture="environment" hidden>
         <input type="file" id="cam-file-pick" accept="image/*" hidden>
@@ -17556,7 +17581,7 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
           <div class="cam-status" id="cam-status"></div>
         </div>
         <div class="cam-results" id="cam-results"></div>
-        <p class="cam-safe">Never touch or approach a snake, even one SnakeList calls low risk &mdash; guesses can be wrong. If someone is bitten, call your local emergency number straight away.</p>
+        <p class="cam-safe"><b>AI suggestions can be wrong &mdash; check before you trust one.</b> Never touch, catch or approach a snake, even one SnakeList calls low risk. If someone is bitten, call your local emergency number straight away.</p>
       </div>
     </div>
 
@@ -37210,10 +37235,12 @@ window.SL_LIC = (function () {
   var here = null, model = null, classes = null, loading = null;
   var locStep = $("cam-loc"), shotStep = $("cam-shot");
   var pendingImg = null; // a photo waiting for a location
+  // D24-CAMAI (camera-ai-p24): the last photo's AI result, kept so a place given afterwards re-ranks it without running the AI again
+  var last = null, gate = null, gateLoading = null;
   function setLoc(t, ok) { $("cam-loc-txt").textContent = t; locStep.classList.toggle("done", !!ok); }
   var whereSrc = "";
   function whereNow(lat, lon, tries, src) {
-    if (!tries) whereSrc = src || "";
+    if (!tries) { whereSrc = src || ""; if ($("cam-cty")) $("cam-cty").value = ""; }
     // F47 (3 Dec 2026, Eduardo: "when clicking allow location SnakeList hides the location"): the place is named from the
     // map's country outlines - with the Map never opened they weren't loaded, so after Allow it waited 10 s and then said
     // "That spot is at sea". The outlines are loaded now, and "at sea" is only said once they are there.
@@ -37228,7 +37255,7 @@ window.SL_LIC = (function () {
       setLoc("Near " + lat.toFixed(2) + ", " + lon.toFixed(2) + " - snakes from anywhere will be suggested.", true);
       $("cam-loc-btn").textContent = "Use my location"; $("cam-map-btn").textContent = "Change on the map";
       loadModel(); nearby(lat, lon);
-      if (pendingImg) { var im0 = pendingImg; pendingImg = null; identify(im0); }
+      if (pendingImg) { var im0 = pendingImg; pendingImg = null; identify(im0); } else if (last) refine(); // (D24-CAMAI)
       return;
     }
     var geo = window.SL_MAP_GEO ? window.SL_MAP_GEO() : null;
@@ -37244,7 +37271,7 @@ window.SL_LIC = (function () {
     $("cam-map-btn").textContent = "Change on the map";
     loadModel(); // start the download while they line up the photo
     nearby(lat, lon);
-    if (pendingImg) { var im = pendingImg; pendingImg = null; identify(im); }
+    if (pendingImg) { var im = pendingImg; pendingImg = null; identify(im); } else if (last) refine(); // (D24-CAMAI)
   }
   $("cam-loc-btn").addEventListener("click", function () {
     if (!navigator.geolocation) { setLoc("This browser can't share a location, so the camera can't be used here."); return; }
@@ -37335,7 +37362,7 @@ window.SL_LIC = (function () {
   }
   $("cam-map-btn").addEventListener("click", function () {
     var wrap = $("cam-pickmap"), box = $("cam-lmap"); wrap.hidden = false;
-    (pick || (pick = buildPicker(box, function (lat, lon) { whereNow(lat, lon, 0, "map"); }, here))).then(function () { wrap.scrollIntoView({ behavior: "smooth", block: "nearest" }); },
+    (pick || (pick = buildPicker(box, function (lat, lon) { whereNow(lat, lon, 0, "map"); }, here && here.lat != null ? here : null))).then(function () { wrap.scrollIntoView({ behavior: "smooth", block: "nearest" }); },
       function () { pick = null; wrap.hidden = true; setLoc("Couldn't load the map - check your connection and try again."); });
   });
   window.SL_buildPicker = buildPicker;
@@ -37374,6 +37401,56 @@ window.SL_LIC = (function () {
     loading.catch(function () { loading = null; });
     return loading;
   }
+  // ==== D24-CAMAI (camera-ai-p24): "is this a snake at all?" ====
+  // a small check trained on the recogniser's own photo features (1,408 numbers per photo): snake photos vs. photos of lizards,
+  // slow worms, worms, eels, caecilians, other animals and plants (tools/camera/train_snake_gate.js, docs/quality/camera-ai-p24.md).
+  // It only says "this may not be a snake" - the closest snakes are one tap away, never hidden for good.
+  var FEAT = "StatefulPartitionedCall/functional_5_1/functional_4_1/avg_pool_1/Mean";
+  function loadGate() {
+    if (gate || gateLoading) return gateLoading || Promise.resolve(gate);
+    return (gateLoading = fetch("data/camid2/snakegate.json").then(function (r) { if (!r.ok) throw 0; return r.json(); })
+      .then(function (g) { gate = g; return g; }, function () { gateLoading = null; return null; })); // (no check file: every photo counts as a snake)
+  }
+  function snakeScore(f) {
+    if (!gate) return 1;
+    var z = gate.b;
+    for (var i = 0; i < gate.w.length; i++) z += gate.w[i] * (f[i] - gate.mu[i]) / gate.sd[i];
+    return 1 / (1 + Math.exp(-z));
+  }
+  // a place given after the photo: the same AI result, ranked again for the snakes found there
+  function refine() {
+    if (!last) return;
+    $("cam-results").innerHTML = "";
+    status(here && here.lat != null ? "Checking which snakes have been seen near there…" : "Narrowing it down to the snakes found there…");
+    var nearP = here && here.lat != null ? Promise.race([nearby(here.lat, here.lon), new Promise(function (r) { setTimeout(function () { r(null); }, 7000); })]) : Promise.resolve(null);
+    nearP.then(function (n) { near = n; show(last.d); });
+  }
+  // or just the country, from a menu - no location permission, nothing sent anywhere
+  (function () {
+    var sel = $("cam-cty"); if (!sel) return;
+    var filled = false;
+    function fill() {
+      if (filled) return; filled = true;
+      var seen = {};
+      [].slice.call(document.querySelectorAll("#grid .card[data-countries]")).forEach(function (c) { c.getAttribute("data-countries").split("|").forEach(function (n) { if (n) seen[n] = 1; }); });
+      Object.keys(seen).sort(function (a, b) { return a.localeCompare(b); }).forEach(function (n) { var o = document.createElement("option"); o.value = n; o.textContent = n; sel.appendChild(o); });
+    }
+    sel.addEventListener("focus", fill); sel.addEventListener("pointerdown", fill); sel.addEventListener("keydown", fill);
+    var txt0 = $("cam-loc-txt").textContent;
+    sel.addEventListener("change", function () {
+      if (!sel.value) { // "Choose the country..." again: back to the photo alone
+        if (here && here._src === "country") { here = null; setLoc(txt0, false); if (last) refine(); }
+        return;
+      }
+      here = { lat: null, lon: null, cc: null, country: sel.value, prov: null, _src: "country" };
+      setLoc("In " + sel.value + " - only snakes found there are suggested.", true);
+      $("cam-map-btn").textContent = "Choose on a map";
+      loadModel();
+      if (last) refine();
+    });
+    window.SL_CAM_FILL_COUNTRIES = fill;
+  })();
+  // ==== D24-CAMAI (end) ====
   // where a photo was taken, from the GPS tags cameras and phones save inside JPEGs (EXIF)
   function photoGPS(buf) {
     try {
@@ -37417,8 +37494,7 @@ window.SL_LIC = (function () {
       var gps = buf && photoGPS(buf);
       img.onload = function () {
         if (gps) { pendingImg = img; whereNow(gps.lat, gps.lon, 0, "photo"); return; }
-        if (!here) { pendingImg = img; status("This photo doesn't say where it was taken - tell SnakeList where you are above (your location or the map) and it will carry on."); locStep.scrollIntoView({ behavior: "smooth", block: "center" }); return; }
-        identify(img);
+        identify(img); // D24-CAMAI: no place needed first - the AI answers from the photo, a place (step 2) narrows it down
       };
       img.onerror = notPhoto;
       img.src = url;
@@ -37456,14 +37532,19 @@ window.SL_LIC = (function () {
       status("Working out which snake it is…");
       return new Promise(function (r) { setTimeout(r, 30); });
     }).then(function () {
-      var probs = tf.tidy(function () {
+      var out = tf.tidy(function () {
         var x = tf.stack(LOOKS.map(function (L) { return L.length === 4 ? tensorFrom(img, L[0], L[1], L[2], true) : tensorFrom(img, L[0], L[1], L[2]); }));
-        var p = model.predict(x);
-        return p.mean(0).mul(0.55).add(p.max(0).mul(0.45)); // the average look, plus whatever one look saw clearly
+        var r = model.execute(x, ["Identity", FEAT]), p = r[0];
+        // the average look, plus whatever one look saw clearly; and the average of the looks' features (for the snake check)
+        return [p.mean(0).mul(0.55).add(p.max(0).mul(0.45)), r[1].mean(0)];
       });
-      var nearP = here ? Promise.race([nearby(here.lat, here.lon), new Promise(function (r) { setTimeout(function () { r(null); }, 7000); })]) : Promise.resolve(null);
-      status("Checking which snakes have been seen near there…");
-      return Promise.all([probs.data(), nearP]).then(function (r) { probs.dispose(); near = r[1]; return r[0]; });
+      var nearP = here && here.lat != null ? Promise.race([nearby(here.lat, here.lon), new Promise(function (r) { setTimeout(function () { r(null); }, 7000); })]) : Promise.resolve(null);
+      if (here && here.lat != null) status("Checking which snakes have been seen near there…");
+      return Promise.all([out[0].data(), out[1].data(), nearP, loadGate()]).then(function (r) {
+        out[0].dispose(); out[1].dispose(); near = r[2];
+        last = { d: r[0], img: img, snake: snakeScore(r[1]), anyway: false };
+        return r[0];
+      });
     }).then(show, function (e) {
       if (window.console) console.warn("SnakeList camera:", e);
       status("Sorry - the recogniser couldn't load" + (navigator.onLine === false ? " (you're offline - it needs the internet the first time)" : "") + ". Try again in a moment.");
@@ -37490,7 +37571,30 @@ window.SL_LIC = (function () {
       (P.cols > 1 ? col / (P.cols - 1) * 100 : 0) + "% " + (P.rows > 1 ? row / (P.rows - 1) * 100 : 0) + "%";
   }
   function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  // D24-CAMAI: a suggestion's species page - the cards' own rule (SL_PAGE_URL when it is there): name slug from data-name (never the
+  // translated words on screen) + id; species/<id>.html also exists for every species
+  function spUrl(card) {
+    if (window.SL_PAGE_URL) return window.SL_PAGE_URL(card);
+    var id = card.getAttribute("data-id"), nmEl = card.querySelector(".card-name");
+    var nm = nmEl && !nmEl.classList.contains("is-sci") ? String(card.getAttribute("data-name") || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "") : "";
+    if (nm && nm !== id) id = nm + "-" + id;
+    if (window.claude && window.claude.use) return "https://snakelist.com/species/" + id;
+    return "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html");
+  }
+  // D24-CAMAI: where the photo-only and "may not be a snake" boxes send you - the place step's own controls
+  function placeBtns() {
+    return '<div class="cam-again"><button type="button" class="cam-btn" data-place="loc">Use my location</button><button type="button" class="cam-btn ghost" data-place="map">Choose on a map</button><button type="button" class="cam-btn ghost" data-place="cty">Choose the country</button></div>';
+  }
+  var again = '<div class="cam-again"><button type="button" class="cam-btn" data-again="pick">Try another photo</button><button type="button" class="cam-btn ghost" data-again="take">Take a new photo</button></div>';
   function show(d) {
+    // D24-CAMAI: the "is this a snake?" check said no - say so, with the closest snakes one tap away
+    if (last && last.d === d && last.snake < (gate ? gate.th : 0) && !last.anyway) {
+      status("<b>This may not be a snake.</b>");
+      $("cam-results").innerHTML = '<div class="cam-nosnake" role="status"><b>SnakeList&rsquo;s AI doesn&rsquo;t think this photo shows a snake.</b> It could be a lizard, a slow worm, a worm, an eel, an object - or a snake that is hard to see. If it is a snake, try a closer, sharper photo where it fills most of the frame. Treat any snake you can&rsquo;t name for certain as venomous.</div>' +
+        '<div class="cam-again"><button type="button" class="cam-btn" data-anyway="1">Show the closest snakes anyway</button><button type="button" class="cam-btn ghost" data-again="pick">Try another photo</button><button type="button" class="cam-btn ghost" data-again="take">Take a new photo</button></div>';
+      return;
+    }
+    var placed = !!(here && here.country);
     var key = here && here.cc ? here.cc.toUpperCase() + ":" + here.prov : null, list = [], anyHere = false, got = {};
     for (var i = 0; i < d.length; i++) {
       // D23-CAUSE (catalog-p23): 16 of the recogniser's classes are old ids of species merged into another (SL_ALIAS, e.g.
@@ -37499,7 +37603,7 @@ window.SL_LIC = (function () {
       var inCountry = here && here.country ? info.countries.indexOf(here.country) >= 0 : true;
       // invasive populations count as living there too (Burmese pythons in Florida)
       var intro = here && (window.SL_INTRODUCED || {})[info.id];
-      var introHere = !!(intro && intro.some(function (a) { return Math.abs(a.lat - here.lat) < 4 && Math.abs(a.lon - here.lon) < 5; }));
+      var introHere = !!(intro && here.lat != null && intro.some(function (a) { return Math.abs(a.lat - here.lat) < 4 && Math.abs(a.lon - here.lon) < 5; }));
       if (introHere) inCountry = true;
       if (inCountry && here && here.country) anyHere = true;
       var w = inCountry ? 1 : 0;
@@ -37509,7 +37613,9 @@ window.SL_LIC = (function () {
       }
       // seen near that spot on iNaturalist: a big push up; never seen there: pushed down
       var nn = near && Object.keys(near.m).length ? (near.m[info.sci.toLowerCase()] || 0) : null;
-      if (w && nn != null) w *= nn ? 1.6 + 1.4 * Math.log(1 + nn) / Math.log(1 + 50) : 0.4;
+      // D24-CAMAI: how often each snake is seen there, as a smooth weight ((sightings + 1) ^ 0.7) - right first guess 47% -> 54% in
+      // the camera-ai-p24 test (172 new iNaturalist photos), and still no hard cut for snakes nobody has photographed nearby
+      if (w && nn != null) w *= Math.pow(nn + 1, 0.7);
       if (got[info.id]) { got[info.id].p += d[i]; got[info.id].s += d[i] * w; continue; } // (D23: one row per species)
       list.push(got[info.id] = { info: info, p: d[i], s: d[i] * w, near: nn });
     }
@@ -37517,12 +37623,15 @@ window.SL_LIC = (function () {
     list.sort(function (a, b) { return b.s - a.s; });
     var tot = list.reduce(function (t, x) { return t + x.s; }, 0) || 1, top = list.slice(0, 5);
     var best = top[0] ? top[0].s / tot : 0;
-    status(best >= 0.5 ? "Best guess: <b>" + esc(top[0].info.name) + "</b>." : best >= 0.2 ? "Probably <b>" + esc(top[0].info.name) + "</b> - but check the others below." : "Not sure - compare these with your snake:");
+    // D24-CAMAI: honest wording, measured (docs/quality/camera-ai-p24.md): with a place, guesses at 80%+ were right ~6 in 7 times, at
+    // 50-80% about half the time; from the photo alone the AI is much less often right, so it never says "strong" then
+    var hi = placed && anyHere && best >= 0.8, mid = !hi && best >= 0.5;
+    status(!top[0] ? "The AI couldn't find a match in SnakeList - try another photo." : (hi ? "AI best guess: <b>" : mid ? "AI suggestion: probably <b>" : "AI suggestion: perhaps <b>") + esc(top[0].info.name) + "</b>" + (hi ? "." : " - check the others below."));
     // ==== H21 camera: honest confidence + venom safety (start) ====
     // a confidence word for the whole guess, a meter on every row, a loud warning when any likely match is dangerously
     // venomous (also a look-alike further down), tips when the recogniser isn't sure, and "try another photo" right there
     var harmOfId = function (id) { return window.SL_HARM ? window.SL_HARM(id) : "unknown"; };
-    var lvl = best >= 0.5 ? ["high", "High confidence"] : best >= 0.2 ? ["mid", "Medium confidence"] : ["low", "Low confidence - not sure"];
+    var lvl = hi ? ["high", "Strong match"] : mid ? ["mid", "Likely - check it"] : ["low", "Not sure"];
     // v7.06 pages2: "dangerously venomous" = the species pages' Medically significant venom (data/danger.json, SL_DANGER)
     var dgOfId = function (id) { return window.SL_DANGER ? window.SL_DANGER(id) : (harmOfId(id) === "harmful" ? "medical" : "unknown"); };
     var venOfId = function (id) { var c = document.querySelector('#grid .card[data-id="' + String(id).replace(/"/g, "") + '"]'); return !!c && c.dataset.venomous === "1"; };
@@ -37538,14 +37647,14 @@ window.SL_LIC = (function () {
     else if (topDg === "unknown" && topVen) safety = '<div class="cam-warn soft" role="status"><b>Venomous - not enough information.</b> The best match, ' + esc(top[0].info.name) + ", is venomous, and there is not enough clinical information to say how dangerous it is. Treat any bite as potentially serious and keep your distance.</div>";
     else if (best < 0.2) safety = '<div class="cam-warn soft" role="status"><b>Not sure.</b> Treat any snake you can&rsquo;t name for certain as venomous and keep your distance.</div>';
     var head = '<div class="cam-conf ' + lvl[0] + '"><span class="cam-conf-dot" aria-hidden="true"></span><b>' + lvl[1] + "</b><span>" +
-      (lvl[0] === "high" ? "The photo matches one snake far better than the rest." : lvl[0] === "mid" ? "One snake fits best, but others are close." : "No snake clearly fits this photo.") + "</span></div>" + safety;
+      (lvl[0] === "high" ? "Usually right at this level - still compare your photo with the species page." : lvl[0] === "mid" ? "Right about half the time at this level - compare it with the other suggestions." : "Often wrong at this level - the right snake may be lower in the list, or not in it.") + "</span></div>" + safety +
+      (placed ? "" : '<div class="cam-place"><b>Photo only.</b> Without a place, the AI&rsquo;s first guess was right only about 1 in 10 times in SnakeList&rsquo;s tests - with the place, about half the time. Where did you see this snake?' + placeBtns() + "</div>");
     var tips = best < 0.5 ? '<div class="cam-tips"><b>For a better guess</b><ul><li>Zoom in so the snake fills most of the photo - from a safe distance.</li><li>Show the head and the body pattern, side-on if you can.</li><li>Good light, no blur; one snake per photo.</li></ul></div>' : "";
-    var again = '<div class="cam-again"><button type="button" class="cam-btn" data-again="pick">Try another photo</button><button type="button" class="cam-btn ghost" data-again="take">Take a new photo</button></div>';
     // ==== H21 camera (end of the head part) ====
     $("cam-results").innerHTML = head + top.map(function (x, k) {
       var i = x.info, pct = Math.round(x.s / tot * 100);
       var seen = i.card.classList.contains("done");
-      return '<div class="cam-res' + (k === 0 ? " top" : "") + '" data-id="' + esc(i.id) + '"><button type="button" class="cam-thumb" data-photo="' + esc(i.id) + '" aria-label="See the full photo" style="' + thumb(i.id) + '"></button><div class="cam-info"><b>' + esc(i.name) + "</b><i>" + esc(i.sci) + "</i>" +
+      return '<div class="cam-res' + (k === 0 ? " top" : "") + '" data-id="' + esc(i.id) + '"><button type="button" class="cam-thumb" data-photo="' + esc(i.id) + '" aria-label="See the full photo" style="' + thumb(i.id) + '"></button><div class="cam-info"><b>' + '<a class="cam-name" href="' + esc(spUrl(i.card)) + '"' + (i.name === i.sci ? ' translate="no"' : "") + ">" + esc(i.name) + "</a>" + '</b><i translate="no" class="notranslate">' + esc(i.sci) + "</i>" + // (D24-CAMAI: the name opens the species page; scientific names never translated)
         '<div class="cam-meta">' + (i.venom ? '<button type="button" class="v" data-filter="venom">Venomous</button>' : '<button type="button" data-filter="safe">Not venomous</button>') +
         (i.type ? '<button type="button" data-filter="type" data-value="' + esc(i.type) + '">' + esc(i.type) + "</button>" : "") +
         (x.near ? '<span class="cam-near">Seen ' + x.near + " time" + (x.near === 1 ? "" : "s") + " within " + near.r + " km</span>" : near && Object.keys(near.m).length ? '<span class="cam-near no">No sightings within ' + near.r + " km</span>" : "") + "</div></div>" +
@@ -37554,11 +37663,17 @@ window.SL_LIC = (function () {
         '<button type="button" class="cam-btn ghost sl-sb' + (seen ? " seen" : "") + '" data-seen="' + esc(i.id) + '">' + (window.SL_SEEN_UI ? window.SL_SEEN_UI.html() : seen ? "&#10003; Seen" : "Mark Seen") + "</button>" + // (Mark Seen smooth)
         '<button type="button" class="cam-btn ghost" data-countries="' + esc(i.id) + '">' + SL_DSW("See countries", "See more info") + '</button>' +
         '<button type="button" class="cam-btn ghost" data-see="' + esc(i.name) + '">See in checklist</button></div></div>';
-    }).join("") + (anyHere || !here ? "" : '<p class="cam-note">No snakes are on record where you are, so these are from anywhere in the world.</p>') +
-      '<p class="cam-note">Guesses come from what the snake looks like, where you are' + (near && Object.keys(near.m).length ? " and the snakes recorded within " + near.r + " km of there on iNaturalist" : "") + '. Use them as a starting point, not a final answer.</p>' +
-      (here && !near ? '<p class="cam-note">Couldn\u2019t check iNaturalist just now, so nearby sightings weren\u2019t used.</p>' : "") + tips + again; // (H21: tips + try again)
+    }).join("") + (anyHere || !placed ? "" : '<p class="cam-note">No snakes are on record there, so these are from anywhere in the world.</p>') +
+      '<p class="cam-note">AI suggestions, made on your device from what the snake looks like' + (placed ? ", where you saw it" : "") + (near && Object.keys(near.m).length ? " and the snakes recorded within " + near.r + " km of there on iNaturalist" : "") + '. A starting point, not a final answer.</p>' +
+      (here && here.lat != null && !near ? '<p class="cam-note">Couldn\u2019t check iNaturalist just now, so nearby sightings weren\u2019t used.</p>' : "") + tips + again; // (H21: tips + try again)
   }
   $("cam-results").addEventListener("click", function (e) {
+    var nl = e.target.closest("a.cam-name"); if (nl && window.claude && window.claude.use) { e.preventDefault(); window.open(nl.href, "_blank", "noopener"); return; } // (D24-CAMAI)
+    var an = e.target.closest("[data-anyway]"); if (an && last) { last.anyway = true; show(last.d); return; } // (D24-CAMAI)
+    var pl = e.target.closest("[data-place]"); if (pl) { var w = pl.getAttribute("data-place"); // (D24-CAMAI: the place step's controls)
+      locStep.scrollIntoView({ behavior: "smooth", block: "center" });
+      if (w === "loc") $("cam-loc-btn").click(); else if (w === "map") $("cam-map-btn").click(); else { if (window.SL_CAM_FILL_COUNTRIES) window.SL_CAM_FILL_COUNTRIES(); $("cam-cty").focus({ preventScroll: true }); if ($("cam-cty").showPicker) try { $("cam-cty").showPicker(); } catch (x) {} }
+      return; }
     var ag = e.target.closest("[data-again]"); if (ag) { $(ag.getAttribute("data-again") === "take" ? "cam-file-take" : "cam-file-pick").click(); return; } // (H21)
     var b = e.target.closest("[data-see]"); if (b && window.SL_showInChecklist) { window.SL_showInChecklist(b.getAttribute("data-see")); return; }
     var f = e.target.closest("[data-filter]"); if (f && window.SL_applyFilter) { window.SL_applyFilter(f.getAttribute("data-filter"), f.getAttribute("data-value")); window.scrollTo({ top: 0 }); return; }
@@ -37568,7 +37683,7 @@ window.SL_LIC = (function () {
     if (kp && window.SL_keepSighting) {
       var img = $("cam-preview"), c3 = document.createElement("canvas"), sc3 = Math.min(1, 640 / (img.naturalWidth || 640));
       c3.width = Math.round(img.naturalWidth * sc3); c3.height = Math.round(img.naturalHeight * sc3); c3.getContext("2d").drawImage(img, 0, 0, c3.width, c3.height);
-      var where = here ? window.SL_placeLabel(here.lat, here.lon) : "";
+      var where = here ? (here.lat != null ? window.SL_placeLabel(here.lat, here.lon) : here.country) : "";
       var r = window.SL_keepSighting(kp.getAttribute("data-keep"), c3.toDataURL("image/jpeg", 0.82), where);
       kp.textContent = r === "full" ? "Marked seen - but storage is full, the photo wasn't kept" : r ? "Saved to " + SL_DSW("My Sightings", "My sightings") + (where ? " - " + where : "") : "Couldn't save";
       kp.disabled = true;
@@ -43854,9 +43969,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       text: "Each section opens with a {tap}. Pick a chip - like a family or a continent - and the list shows only those snakes.", cleanup: "closeDetails" },
     "filters-traits": { stage: 1, target: "filter-traits", route: "guide", title: "Search by what it looks like", text: "Open Characteristics and type in its search box - like black, green, rattle, stripes or horns - to find snakes that look like that." },
     "filters-map": { stage: 1, target: "filters", route: "guide", title: "Filters everywhere", text: "Your filters stay while you switch tabs, and “View filtered species on map” shows the snakes you filtered on the map." },
-    "cam-intro": { stage: 4, target: "cam-panel", route: "cam", title: "What snake is this?", text: "The camera guesses the species from your photo and the snakes that live where you are. The guessing happens on your device - the photo isn't uploaded." },
-    "cam-loc": { stage: 4, target: "cam-loc", route: "cam", title: "1. Where are you?", text: "Use your location, pick the spot on a map, or choose a photo that has its place saved in it. SnakeList only asks for your location when you {tap} Use my location." },
-    "cam-shot": { stage: 4, target: "cam-shot", route: "cam", title: "2. The photo", text: "Take a photo or choose one. You get a short list of snakes it might be - check them against the species pages before you're sure.",
+    "cam-intro": { stage: 4, target: "cam-panel", route: "cam", title: "What snake is this?", text: "SnakeList's AI guesses the species from your photo - and, if you tell it, the snakes that live where you saw it. It runs on your device - the photo isn't uploaded." },
+    "cam-loc": { stage: 4, target: "cam-loc", route: "cam", title: "2. Where did you see it?", text: "Optional, but it makes the guess much better: use your location, pick the spot on a map or choose the country. SnakeList only asks for your location when you {tap} Use my location." },
+    "cam-shot": { stage: 4, target: "cam-shot", route: "cam", title: "1. The photo", text: "Take a photo or choose one. The AI answers straight away with a short list of snakes it might be - check them against the species pages before you're sure.",
       extra: function () { return '<p class="tour-safe">Never go closer to take a photo - zoom in from a safe distance. Treat any snake you don\'t know as venomous.</p>'; } },
     "3d-open": { stage: 4, target: "card-3d", route: "guide", interact: "click", tryIt: "Try it: {tap} 3D to open this snake in 3D.", title: "3D", text: "Every snake in SnakeList has its own 3D model. {Tap} 3D and we'll look at it together." },
     "3d-stage": { stage: 4, target: function () { return D.querySelector(".sl3d-ov .sp3d-stage"); }, need3d: true, wait: 10000, title: "Your snake in 3D", text: "Its colours, pattern and size come from photos and measurements of the real species. Drag to go round it, and {zoom} to zoom in where you point." },
@@ -43884,7 +43999,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     sightings: { name: "Recording sightings", guide: true, steps: ["seen", "record", "sightings", "ach-share", "wish", "follow", "guide-done"] },
     checklist: { name: "Checklist", guide: true, steps: ["nav", "checklist", "search", "sort", "card", "page", "guide-done"] },
     filters: { name: "Filters", guide: true, steps: ["filters", "filters-try", "filters-traits", "filters-map", "guide-done"] },
-    camera: { name: "Camera ID", guide: true, steps: ["cam-intro", "cam-loc", "cam-shot", "guide-done"] },
+    camera: { name: "Camera ID", guide: true, steps: ["cam-intro", "cam-shot", "cam-loc", "guide-done"] },
     "3d": { name: "3D Explorer", guide: true, steps: ["3d-open", "3d-stage", "3d-mouth", "3d-anatomy", "3d-eat", "3d-slither", "3d-more", "3d-compare", "3d-countries", "3d-close", "guide-done"] },
     achievements: { name: "Achievements", guide: true, steps: ["achievements", "ach-share", "guide-done"] },
     christmas: { name: "Christmas events", guide: true, when: hasEvents, steps: ["events", "events-adv", "cabin-open", "guide-done"] },
