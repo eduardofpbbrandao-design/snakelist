@@ -111,6 +111,7 @@ def main():
     fcat = json.load(open(J("data/fossil-catalog.json"), encoding="utf-8"))
     fossil_rows = dict(fcat.get("existing", {})); fossil_rows.update(fcat.get("added", {}))
     photos = jblock(app, "photo-index"); P = photos.get("items", {})
+    NEWSP = {x.get("id"): x for x in (json.load(open(J("data/new-species.json"), encoding="utf-8")).get("species") or [])}
     acc_rep = json.load(open(J("data/species-accounts-report.json"), encoding="utf-8"))
     not_ready = acc_rep.get("not_ready", {})
 
@@ -128,6 +129,10 @@ def main():
         if c["status"] == "living":
             ver = "rdb" if r else "rdb-not-listed (kept, flagged for review)"
             refs = [r["url"]] if r else ([nm["url"]] if nm.get("url") else [])
+            ns = NEWSP.get(i) or {}
+            if not r and (ns.get("taxonomy") or {}).get("inReptileDatabase") is False:  # D24-NEWSPECIES: added from its original description
+                ver = "original description (%s; not yet in The Reptile Database)" % ("abstract read" if ns.get("factsFrom") == "abstract" else "full text read")
+                refs = [x for x in [(ns.get("publication") or {}).get("doi") and "https://doi.org/" + ns["publication"]["doi"], (ns.get("publication") or {}).get("url")] if x][:1]
         else:
             fr = fossil_rows.get(i, {})
             ver = ("pbdb:%s" % fr.get("pbdb")) if fr.get("pbdb") else "pbdb:valid (added 19 Dec)" if fr.get("pbdb_url") else "fossil (published description, not in PBDB)" if fr else ("rdb (%s)" % c["extinct_note"] if r else "extinct (%s)" % c["extinct_note"] if c["status"] == "extinct" else "fossil (not in the PBDB comparison)")
@@ -349,7 +354,7 @@ def main():
         with open(J("data/catalog/catalog.json"), "w", encoding="utf-8") as fh:
             json.dump({"about": "SnakeList's species catalogue, one row per accepted species, read from the checklist cards in snakelist-synced.html "
                                 "(the source every page, list and total is built from) by tools/catalog_consistency.py. status: living / extinct "
-                                "(historically) / fossil. verification: rdb = an accepted name on The Reptile Database checklist of source_date, rdb-not-listed = kept and flagged, pbdb:<status> = the Paleobiology Database's status for a fossil name. "
+                                "(historically) / fossil. verification: rdb = an accepted name on The Reptile Database checklist of source_date, rdb-not-listed = kept and flagged, original description = added from its checked peer-reviewed original description before The Reptile Database lists it, pbdb:<status> = the Paleobiology Database's status for a fossil name. "
                                 "synonyms: older names that find the species in search (never counted as species). merged_ids: ids of former "
                                 "duplicates whose saved data moves to this species. photo: photo / illustration / none.",
                        "source_date": names["date"], "counts": R["cards"], "species": catalog}, fh, ensure_ascii=False, separators=(",", ":"))

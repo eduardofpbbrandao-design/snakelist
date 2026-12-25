@@ -9,21 +9,21 @@ The catalogue = the checklist's species cards in `snakelist-synced.html`; `data/
 
 ## Numbers
 
-- **cards**: {"species": 4591, "living": 4284, "extinct": 6, "fossil": 301, "families": 40}
-- **catalog**: {"rows": 4591, "living_on_rdb": 4247, "living_flagged": 37}
+- **cards**: {"species": 4601, "living": 4294, "extinct": 6, "fossil": 301, "families": 40}
+- **catalog**: {"rows": 4601, "living_on_rdb": 4247, "living_flagged": 47}
 - **rdb**: {"date": "2026-12-19", "rdb_species": 4252, "with_card": 4252, "of_them_listed_extinct": ["Bolyeria multocarinata", "Borikenophis sanctaecrucis", "Clelia errabunda", "Erythrolamprus cursor", "Erythrolamprus perfuscus"]}
 - **synonyms**: {"cards_with_older_names": 414, "older_names": 1294, "fossil_cards_with_other_names": 21, "merged_old_ids": 107}
-- **search**: {"checked": 4591, "older_names_checked": 1294}
-- **index.html**: {"cards": 4591}
-- **all-species page**: {"entries": 4591, "families": 41, "families_with_see_more": 22}
-- **pages**: {"checked": 4591, "http": false}
+- **search**: {"checked": 4601, "older_names_checked": 1294}
+- **index.html**: {"cards": 4601}
+- **all-species page**: {"entries": 4601, "families": 41, "families_with_see_more": 22}
+- **pages**: {"checked": 4601, "http": false}
 - **family/genus/country pages**: {"family_pages": 40, "genus_pages": 700, "country_pages_checked": 210}
 - **map**: {"countries": 211}
-- **sitemaps**: {"indexable": 2694, "noindex": 1897}
-- **3d**: {"profiles": 4591}
+- **sitemaps**: {"indexable": 2704, "noindex": 1897}
+- **3d**: {"profiles": 4601}
 - **camera id**: {"classes": 3007, "species_it_can_name": 2992, "note": "the recogniser was trained on the species with enough photos; the rest are never offered as a guess"}
 - **counts**: {"checked": ["about/stats.json", "species/index.html", "llms.txt", "about-snakelist.html", "index.html meta"]}
-- **photos**: {"living_with_photo": 1848, "living_without_photo": 2436, "extinct_fossil_with_photo": 0, "extinct_fossil_illustration_or_none": 307, "photo_file_missing": 0}
+- **photos**: {"living_with_photo": 1851, "living_without_photo": 2443, "extinct_fossil_with_photo": 0, "extinct_fossil_illustration_or_none": 307, "photo_file_missing": 0}
 
 ## Problems (these stop the build)
 

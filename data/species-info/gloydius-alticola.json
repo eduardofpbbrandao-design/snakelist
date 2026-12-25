@@ -1,0 +1,154 @@
+{
+  "id": "gloydius-alticola",
+  "reviewed": "2026-12-25",
+  "status": "rich",
+  "authority": "Tan, Liu, Jiang, Liu, Lyu & Guo, 2026",
+  "facts": {
+    "reproduction": {
+      "text": "Live young (6-7 per litter)",
+      "src": [
+        "desc"
+      ]
+    }
+  },
+  "sections": {
+    "overview": [
+      {
+        "text": "A small pit viper of the high Hengduan Mountains, described in December 2026 from Daocheng County, Sichuan, China, where it lives in alpine marshes at about 4,300 m. The authors suggested the English name Daocheng Pit Viper.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Irregular black blotches on the throat in front of the belly scales - absent in every other *Gloydius* of the Hengduan Mountains.",
+        "src": [
+          "desc"
+        ],
+        "label": "Throat"
+      },
+      {
+        "text": "Light brown to dark brown, covered from snout to tail in minute brown speckles; no stripes along the sides; scales matte, without a metallic sheen; irregular dark brown speckles on the upper lip scales.",
+        "src": [
+          "desc"
+        ],
+        "label": "Colour"
+      },
+      {
+        "text": "Dorsal scales in 21-21-17/15 rows; 151-162 belly scales; 35-39 pairs under the tail; temporals 2+3.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "size": [
+      {
+        "text": "The four known adults measure 479-557 mm in total length; the tail is 10.7-14.6% of the length. Newborns measured 164-182 mm snout-vent length and weighed 3.8-5.1 g.",
+        "src": [
+          "desc"
+        ],
+        "label": "Known specimens"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Known only from its type locality in Daocheng County, Garze Tibetan Autonomous Prefecture, Sichuan, China, at about 4,300 m.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "habitat": [
+      {
+        "text": "Alpine marsh wetland next to streams, with shrubs (mostly *Dasiphora fruticosa* and *Cotoneaster microphyllus*) and scattered rocks.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "behaviour": [
+      {
+        "text": "All four were found between 10:00 and 13:00; three were basking on rocks or beside shrubs and one was under a rock. The newborns readily struck in defence.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "Gives birth to live young: two females gave birth in captivity to 6 and 7 young on 2 and 8 August 2026.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Tan, Liu, Jiang, Liu, Lyu & Guo (2026): “A new high-elevation pit viper of the genus *Gloydius* Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from the Hengduan Mountains of western China”. Zoosystematics and Evolution 102(6): 1405-1423 (published 3 December 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Daocheng County, Garze Tibetan Autonomous Prefecture, Sichuan, China, about 4,300 m.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type locality"
+      },
+      {
+        "text": "Holotype YBU 251720, an adult male collected on 19 July 2026; three adult female paratypes from the same place and day.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type specimens"
+      },
+      {
+        "text": "From the Latin altus (high) and -cola (dweller), for its very high habitat.",
+        "src": [
+          "desc"
+        ],
+        "label": "Name"
+      },
+      {
+        "text": "Genetically it differs from the other species of its group by 7.4-13.4% (ND4 gene).",
+        "src": [
+          "desc"
+        ],
+        "label": "Relationships"
+      }
+    ]
+  },
+  "recognise": [
+    {
+      "text": "Black blotches on the throat.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Minute brown speckles all over; no side stripes.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Alpine marshes at about 4,300 m, Daocheng, Sichuan.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Tan, S., Liu, F., Jiang, Y., Liu, Q., Lyu, B. & Guo, P. (2026). A new high-elevation pit viper of the genus Gloydius Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from the Hengduan Mountains of western China. Zoosystematics and Evolution 102(6): 1405-1423",
+      "publisher": "Zoosystematics and Evolution (Pensoft)",
+      "url": "https://doi.org/10.3897/zse.102.216575",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,83 @@
+{
+  "id": "indotyphlops-orlovi",
+  "reviewed": "2026-12-25",
+  "status": "limited",
+  "authority": "Vu et al., 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "A small blind snake described in October 2026 from the Central Highlands of Vietnam, the second *Indotyphlops* and sixth blind snake (Typhlopidae) known from Vietnam.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Dorsal scales in 18 rows all along the body; 304 ventral scales; four upper lip scales (the 1st smallest, the 4th largest); one preocular; paired scales in front of the vent and a single cloacal scale.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "size": [
+      {
+        "text": "Known specimens are 139.7-143 mm long (133.5-136.7 mm snout-vent length, 6.2-6.3 mm tail) and about 2.3-2.9 mm wide.",
+        "src": [
+          "desc"
+        ],
+        "label": "Known specimens"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Described from the Central Highlands of Vietnam.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Vu, Nguyen, Pham, Van Tran Thi Thuy & Ziegler (2026): “A New Species of the Blindsnake Genus *Indotyphlops* (Reptilia: Squamata: Serpentes: Typhlopidae) from Vietnam”. Russian Journal of Herpetology 33(3): 239-248 (published 5 October 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Closest to the lineage of *Indotyphlops albiceps* and the Brahminy blind snake (*I. braminus*), from which it differs genetically by 15.5-25.8% (cytochrome b).",
+        "src": [
+          "desc"
+        ],
+        "label": "Relationships"
+      },
+      {
+        "text": "Only the publisher's abstract could be read; habitat, behaviour, diet and reproduction are not given there and are unknown to SnakeList.",
+        "src": [
+          "desc"
+        ],
+        "label": "About this account"
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "indotyphlops-braminus",
+      "text": "is a close relative.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Vu, M.B., Nguyen, T.T., Pham, Y.B., Van Tran Thi Thuy & Ziegler, T. (2026). A New Species of the Blindsnake Genus Indotyphlops (Reptilia: Squamata: Serpentes: Typhlopidae) from Vietnam. Russian Journal of Herpetology 33(3): 239-248",
+      "publisher": "Russian Journal of Herpetology 33(3): 239-248",
+      "url": "https://doi.org/10.30906/1026-2296-2026-33-3-239-248",
+      "year": 2026
+    }
+  }
+}

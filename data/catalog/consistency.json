@@ -2,16 +2,16 @@
  "about": "tools/catalog_consistency.py - every list and total on SnakeList compared with the catalogue (the checklist cards)",
  "numbers": {
   "cards": {
-   "species": 4591,
-   "living": 4284,
+   "species": 4601,
+   "living": 4294,
    "extinct": 6,
    "fossil": 301,
    "families": 40
   },
   "catalog": {
-   "rows": 4591,
+   "rows": 4601,
    "living_on_rdb": 4247,
-   "living_flagged": 37
+   "living_flagged": 47
   },
   "rdb": {
    "date": "2026-12-19",
@@ -32,19 +32,19 @@
    "merged_old_ids": 107
   },
   "search": {
-   "checked": 4591,
+   "checked": 4601,
    "older_names_checked": 1294
   },
   "index.html": {
-   "cards": 4591
+   "cards": 4601
   },
   "all-species page": {
-   "entries": 4591,
+   "entries": 4601,
    "families": 41,
    "families_with_see_more": 22
   },
   "pages": {
-   "checked": 4591,
+   "checked": 4601,
    "http": false
   },
   "family/genus/country pages": {
@@ -56,11 +56,11 @@
    "countries": 211
   },
   "sitemaps": {
-   "indexable": 2694,
+   "indexable": 2704,
    "noindex": 1897
   },
   "3d": {
-   "profiles": 4591
+   "profiles": 4601
   },
   "camera id": {
    "classes": 3007,
@@ -77,8 +77,8 @@
    ]
   },
   "photos": {
-   "living_with_photo": 1848,
-   "living_without_photo": 2436,
+   "living_with_photo": 1851,
+   "living_without_photo": 2443,
    "extinct_fossil_with_photo": 0,
    "extinct_fossil_illustration_or_none": 307,
    "photo_file_missing": 0

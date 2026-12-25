@@ -1,0 +1,148 @@
+{
+  "id": "trimeresurus-anantambanii",
+  "reviewed": "2026-12-25",
+  "status": "rich",
+  "authority": "Vogel, David, Gunalen, Gonggoli, Hamidy & Sidik, 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "A large green pit viper from the lowland rainforest of West Kalimantan, Indonesian Borneo, described in November 2026 from a single adult female. It belongs to the subgenus *Parias* and is closely related to *Trimeresurus hageni*. The authors suggested the English name Painted Bornean Pitviper.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Bright yellowish-green (more green than yellow) with many blackish-brown, crosswise blotches on the back and blotches on the sides; no pale stripe low along the sides; tail coloured and patterned like the body, not red.",
+        "src": [
+          "desc"
+        ],
+        "label": "Colour"
+      },
+      {
+        "text": "Head triangular and much elongated (about 1.65 times longer than wide), narrowing towards the snout; dark olive green on top with large black blotches.",
+        "src": [
+          "desc"
+        ],
+        "label": "Head"
+      },
+      {
+        "text": "Dorsal scales in 21-21-15 rows, strongly keeled except the two lowest rows; 172 belly scales; 52 paired scales under the tail.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "size": [
+      {
+        "text": "The holotype, an adult female, is 844 mm long (719 mm snout-vent length, 125 mm tail).",
+        "src": [
+          "desc"
+        ],
+        "label": "Holotype"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Endemic to Borneo; known only from near Putussibau, in the upper Kapuas River basin, Kapuas Hulu Regency, West Kalimantan, Indonesia. The authors withheld the exact locality to protect it from collection for the pet trade.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "habitat": [
+      {
+        "text": "Hills covered with lowland evergreen rainforest, at about 250 m, in a very wet region (about 4,230 mm of rain a year).",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "behaviour": [
+      {
+        "text": "Its biology is unknown, except that it is largely arboreal and moves swiftly.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "text": "Not assessed by the IUCN. The authors suggest it should be assessed as Vulnerable: it seems rare or restricted to remote forest and may suffer from the destruction of lowland forest.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Vogel, David, Gunalen, Gonggoli, Hamidy & Sidik (2026): “A new species of *Trimeresurus* (*Parias*) Lacépède, 1804 (Reptilia, Squamata, Viperidae) from Kalimantan, Borneo, Indonesia”. ZooKeys 1298: 207-231 (published 25 November 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Lowland rainforest near Putussibau, Putussibau Utara District, Kapuas Hulu Regency, West Kalimantan, Indonesia, about 250 m.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type locality"
+      },
+      {
+        "text": "Holotype MZB.Ophi.6466, an adult female collected on 2 June 2026.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type specimen"
+      },
+      {
+        "text": "Earlier shown as *Trimeresurus* sp. “Kalimantan” by Vogel & David (2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Earlier name"
+      }
+    ]
+  },
+  "recognise": [
+    {
+      "text": "Bright yellowish-green with many blackish-brown blotches.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Long triangular head narrowing to the snout.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Tail not red.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "similar": [
+    {
+      "id": "trimeresurus-hageni",
+      "text": "is its close relative; the new species differs genetically and in its strongly blotched pattern and long, narrowing head.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Vogel, G., David, P., Gunalen, D., Gonggoli, A.D., Hamidy, A. & Sidik, I. (2026). A new species of Trimeresurus (Parias) Lacépède, 1804 (Reptilia, Squamata, Viperidae) from Kalimantan, Borneo, Indonesia. ZooKeys 1298: 207-231",
+      "publisher": "ZooKeys (Pensoft)",
+      "url": "https://doi.org/10.3897/zookeys.1298.210643",
+      "year": 2026
+    }
+  }
+}

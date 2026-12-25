@@ -1174,7 +1174,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         return (", ".join(L[:-1]) + " and " + L[-1]) if len(L) <= n + 1 else ", ".join(L[:n]) + " and %d more" % (len(L) - n)
     # photos that came with the photographer's name printed on them: SnakeList keeps a cleaned
     # copy (the name cropped off; the credit is shown under the photo), used instead of the original
-    CLEANED = set(['0-9', '1-0', '1-17', '10-19', '100-1', '100-24', '100-3', '102-12', '103-2', '107-16', '109-0', '11-19', '110-22', '114-4', '121-21', '121-22', '122-10', '122-11', '123-10', '123-11', '123-12', '123-13', '123-2', '123-3', '123-4', '123-5', '123-6', '123-7', '123-8', '123-9', '13-22', '16-2', '18-14', '18-17', '18-6', '19-14', '19-19', '19-2', '19-7', '2-13', '23-12', '23-5', '24-10', '25-7', '28-13', '3-10', '3-2', '31-10', '31-15', '31-9', '32-3', '32-6', '33-4', '34-11', '38-11', '4-6', '40-7', '43-1', '43-24', '5-3', '50-13', '51-16', '52-15', '52-23', '53-19', '54-15', '54-16', '59-4', '6-14', '60-18', '61-10', '61-2', '65-5', '68-7', '69-4', '7-15', '7-21', '7-9', '71-9', '72-1', '75-9', '76-13', '80-16', '80-3', '81-7', '82-23', '87-15', '87-17', '89-20', '89-22', '9-2', '9-5', '93-9', '97-2', '97-7', '98-5'])
+    CLEANED = set(['0-9', '1-0', '1-17', '10-19', '100-1', '100-24', '100-3', '102-12', '103-2', '107-16', '109-0', '11-19', '110-22', '114-4', '121-21', '121-22', '122-10', '122-11', '123-10', '123-11', '123-12', '123-13', '123-2', '123-3', '123-4', '123-5', '123-6', '123-7', '123-8', '123-9', '124-13', '124-14', '124-15', '13-22', '16-2', '18-14', '18-17', '18-6', '19-14', '19-19', '19-2', '19-7', '2-13', '23-12', '23-5', '24-10', '25-7', '28-13', '3-10', '3-2', '31-10', '31-15', '31-9', '32-3', '32-6', '33-4', '34-11', '38-11', '4-6', '40-7', '43-1', '43-24', '5-3', '50-13', '51-16', '52-15', '52-23', '53-19', '54-15', '54-16', '59-4', '6-14', '60-18', '61-10', '61-2', '65-5', '68-7', '69-4', '7-15', '7-21', '7-9', '71-9', '72-1', '75-9', '76-13', '80-16', '80-3', '81-7', '82-23', '87-15', '87-17', '89-20', '89-22', '9-2', '9-5', '93-9', '97-2', '97-7', '98-5'])
     def img_of(c, size="medium"):
         p = c["photo"]
         if not p or len(p) < 5 or "Illustration" in p[2]: return None
@@ -2643,7 +2643,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
              '<form class="sx-box" id="sx-cf" role="search" action="#by-country" onsubmit="return false"><label for="sx-c">Snakes of a country</label><span class="sx-row">'
              '<input id="sx-c" list="sx-cl" enterkeyhint="go" autocomplete="off"></span>'
              '<datalist id="sx-cl">%s</datalist></form></div>') % "".join('<option value="%s">' % esc(n) for n, k in countries)
-    jump = ('<nav class="sx-jump" aria-label="Jump to"><a href="#by-country">By country</a><a href="#by-family">Families</a><a href="#az">A-Z by family</a></nav>'
+    jump = ('<nav class="sx-jump" aria-label="Jump to"><a href="#by-country">By country</a><a href="#by-family">Families</a><a href="#az">A-Z by family</a><a href="recently-described">Recently described</a></nav>'
             '<nav class="sx-chips" aria-label="Families">%s</nav>') % "".join(
         '<a href="#%s">%s <small>%s</small></a>' % (fid(f), esc(f or "Other"), "{:,}".format(len(L))) for f, L in fams)
     hub_lists = ('<section id="by-country"><h2>Snakes by country</h2><ul class="sp-hubs">%s</ul></section>' % "".join(
@@ -2673,13 +2673,136 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         nfam=len([f for f, L in fams if f]), ncountry="{:,}".format(len(countries)), cslugs=cslugs, appback=APP_BACK_JS + SUGG_JS,
         site_head=site_header("../", "species"), site_foot=site_footer("../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it.")))
     credits_page(cards, esc)
+    recent_page(cards, esc, INFO)  # D24-NEWSPECIES
     reg_urls = build_regions.build(cards, by_id, INFO, invasive, iso, harm)
     if os.environ.get("SL_THIN_OUT"):  # D19-THIN
         with open(os.environ["SL_THIN_OUT"], "w") as fh: json.dump(sorted(set(THIN_IDS)), fh)
-    out = [SITE + "species/"] + [SITE + "species/" + page_name(c) for c in links if page_name(c) not in THIN_PAGES] + hubs(cards, esc, img_of, invasive) + reg_urls + [SITE + "species/photo-credits.html"]
+    out = [SITE + "species/"] + [SITE + "species/" + page_name(c) for c in links if page_name(c) not in THIN_PAGES] + hubs(cards, esc, img_of, invasive) + reg_urls + [SITE + "species/photo-credits.html", SITE + "species/recently-described"]
     # v6.20 content audit: what this build changed or found, for tools/species-content-audit.md
     with open("data/content-audit.json", "w", encoding="utf-8") as fh: json.dump(dict(sorted(HAB_STATS.items())), fh, indent=1)
     return out
+
+
+def recent_page(cards, esc, INFO=None):
+    """species/recently-described.html (D24-NEWSPECIES, 24 Dec 2026, Eduardo: a "Recently Described Snakes" section with the
+    description year, a filter by year, and "newly described" kept apart from "newly added to SnakeList" - a species SnakeList
+    only added now, or a name change, is not a new discovery). Built only from data SnakeList already keeps: the description
+    year (#nf-data "year": the reviewed account's or data/authorities.json authority), data/new-species.json (exact dates,
+    publications, the description's own words) and data/taxonomy/names.json ("added": the day a card was added)."""
+    nf = json.loads(re.search(r'<script type="application/json" id="nf-data">(.*?)</script>', APP[0], re.S).group(1))
+    years = nf.get("year") or {}
+    NS = new_species()
+    try: TXN = json.load(open(TAXO_FILE, encoding="utf-8")).get("species") or {}
+    except (OSError, ValueError): TXN = {}
+    INFO = INFO or INFO_ALL[0] or {}
+    this_year = datetime.date.today().year
+    first = this_year - 2  # "recently described": the last three description years (2024-2026 in 2026)
+
+    def added_of(cid):
+        x = NS.get(cid) or {}
+        return x.get("addedToSnakeList") or (TXN.get(cid) or {}).get("added") or ""
+
+    def first_sentence(t):
+        t = re.sub(r"\*([^*]+)\*", r"\1", re.sub(r"\[\[([^|\]]+\|)?([^\]]+)\]\]", r"\2", t or "")).strip()
+        m = re.match(r"(.+?[.!?])(\s|$)", t)
+        return (m.group(1) if m else t)[:260]
+
+    rows = []
+    for c in cards:
+        if c["extinct"] or c["fossil"]: continue
+        cid = c["id"]; y = years.get(cid); x = NS.get(cid) or {}
+        if x.get("described"): y = int(x["described"][:4])
+        add = added_of(cid)
+        new_desc = bool(y and y >= first)
+        if not new_desc and not add: continue
+        info = INFO.get(cid) or {}
+        secs = info.get("sections") or {}
+        expl = x.get("identification") or (first_sentence((secs.get("overview") or [{}])[0].get("text")) if secs.get("overview") else "") or (
+            first_sentence((secs.get("distribution") or [{}])[0].get("text")) if secs.get("distribution") else "")
+        pub = x.get("publication") or {}
+        if pub.get("journal"):
+            pub_t = "%s %s" % (pub["journal"], pub.get("volumePages") or "")
+            pub_u = ("https://doi.org/" + pub["doi"]) if pub.get("doi") else pub.get("url") or ""
+        else:
+            o = (TXN.get(cid) or {}).get("original") or {}
+            pub_t, pub_u = (o.get("text") or "").replace("\ufeff", "")[:220], o.get("url") or ""
+        # the authority, unless the reference already names the authors (The Reptile Database's original-description text)
+        auth = x.get("authority") or ("" if pub_t else (TXN.get(cid) or {}).get("authority") or info.get("authority") or "")
+        rows.append({"c": c, "y": y or 0, "date": x.get("described") or "", "add": add, "new": new_desc, "expl": expl, "pub": pub_t.strip(),
+                     "pub_u": pub_u, "auth": auth, "rdb": (x.get("taxonomy") or {}).get("inReptileDatabase") is not False, "abstract": x.get("factsFrom") == "abstract"})
+    rows.sort(key=lambda r: (0 if r["new"] else 1, -(r["y"] or 0), r["date"] and -int(r["date"].replace("-", "")) or 0, (r["c"]["sci"] if r["c"]["is_sci"] else r["c"]["name"]).lower()))
+    n_new = sum(1 for r in rows if r["new"]); n_add = sum(1 for r in rows if r["add"] and not r["new"])
+    by_year = {}
+    for r in rows:
+        if r["new"]: by_year[r["y"]] = by_year.get(r["y"], 0) + 1
+
+    def item(r):
+        x = r["c"]; p = x["photo"]
+        has = bool(p and len(p) >= 5 and "Illustration" not in p[2])
+        nm = x["sci"] if x["is_sci"] else x["name"]
+        img = ('<img src="../species-photos/t/%d-%d.webp" alt="Photo of %s" width="540" height="360" loading="lazy" decoding="async">' % (p[0], p[1], esc(nm))
+               if has else '<span class="cy-noimg">No photo yet</span>')
+        title = ('<strong class="cy-name"><i>%s</i></strong>' % esc(nm)) if x["is_sci"] else ('<strong class="cy-name">%s</strong><i class="cy-sci">%s</i>' % (esc(x["name"]), esc(x["sci"])))
+        badges = ('<span class="cy-b rd-new">Described %s</span>' % (esc(fmt_date(r["date"])) if r["date"] else r["y"])) if r["new"] else (
+            '<span class="cy-b x">Described %s</span>' % r["y"] if r["y"] else '<span class="cy-b x">Description year not recorded</span>')
+        if r["add"]: badges += '<span class="cy-b rd-add">Added to SnakeList %s</span>' % esc(fmt_date(r["add"]))
+        if not r["rdb"]: badges += '<span class="cy-b x">Not yet in The Reptile Database</span>'
+        where = ", ".join(x["countries"]) or "Range not recorded"
+        bits = '<span class="rd-where">%s</span>' % esc(where)
+        if r["expl"]: bits += '<span class="rd-expl">%s%s</span>' % (esc(r["expl"]), " (from the abstract)" if r["abstract"] else "")
+        if r["auth"] or r["pub"]:
+            bits += '<span class="rd-pub">%s%s</span>' % (esc(r["auth"]), (" &middot; " if r["auth"] and r["pub"] else "") + esc(r["pub"]))
+        kind = "new" if r["new"] else "added"
+        yk = str(r["y"]) if r["y"] and r["y"] >= first else "older"
+        return ('<li class="cy-card rd-card" data-kind="%s" data-added="%d" data-y="%s"><a href="%s"><span class="cy-img">%s</span>'
+                '<span class="cy-body">%s<span class="cy-meta">%s</span>%s<span class="rd-more">See more info</span></span></a></li>') % (
+            kind, 1 if r["add"] else 0, yk, page_name(x), img, title, badges, bits)
+
+    ybtn = "".join('<button type="button" class="rd-f" data-y="%d" aria-pressed="false">%d <small>%d</small></button>' % (y, y, by_year.get(y, 0))
+                   for y in range(this_year, first - 1, -1))
+    body = """<h1>Recently described snakes</h1>
+<p class="rd-lead">Snake species first described by scientists in %(first)d&ndash;%(last)d, and the species SnakeList added recently. A species is <b>newly described</b> when its original scientific description was published in that year. <b>Newly added to SnakeList</b> only means SnakeList did not list it before: many of these were described long ago, and a new name or a move to another genus is not a new discovery.</p>
+<ul class="cy-stats" aria-label="At a glance"><li><b>%(n_new)s</b><span>described %(first)d&ndash;%(last)d</span></li><li><b>%(n_add)s</b><span>older species newly added</span></li></ul>
+<div class="rd-filters" role="group" aria-label="Show"><button type="button" class="rd-k" data-k="new" aria-pressed="true">Newly described</button><button type="button" class="rd-k" data-k="added" aria-pressed="false">Newly added to SnakeList</button><button type="button" class="rd-k" data-k="all" aria-pressed="false">Both</button></div>
+<div class="rd-filters" role="group" aria-label="Description year"><button type="button" class="rd-f" data-y="" aria-pressed="true">Any year</button>%(ybtn)s<button type="button" class="rd-f" data-y="older" aria-pressed="false">Before %(first)d</button></div>
+<p class="rd-count" id="rd-count" aria-live="polite"></p>
+<ul class="cy-grid" id="rd-grid">%(items)s</ul>
+<p class="cy-empty" id="rd-none" hidden>No snake matches these choices.</p>
+<p class="sp-note">Description years come from each species&rsquo; authority (the scientists and year that named it) as SnakeList records it; exact dates and publications for the newest species are from their original descriptions. Species marked &ldquo;Not yet in The Reptile Database&rdquo; were added from their peer-reviewed original description before that checklist listed them.</p>""" % {
+        "first": first, "last": this_year, "n_new": "{:,}".format(n_new), "n_add": "{:,}".format(n_add), "ybtn": ybtn, "items": "".join(item(r) for r in rows)}
+    ld = json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Recently described snakes", "url": SITE + "species/recently-described",
+                     "mainEntity": {"@type": "ItemList", "numberOfItems": n_new, "itemListElement": [
+                         {"@type": "ListItem", "position": k + 1, "url": SITE + "species/" + page_name(r["c"]), "name": r["c"]["sci"]} for k, r in enumerate([r for r in rows if r["new"]])]}},
+                    ensure_ascii=False).replace("</", "<\\/")
+    desc = "%s snake species described in %d-%d, with where they live, who described them and when - kept apart from older species SnakeList only added recently." % ("{:,}".format(n_new), first, this_year)
+    js = """<script>(function(){var g=document.getElementById('rd-grid'),it=[].slice.call(g.children),K='new',Y='',cnt=document.getElementById('rd-count'),none=document.getElementById('rd-none');
+function run(){var n=0;it.forEach(function(e){var k=e.getAttribute('data-kind'),ok=(K==='all'||(K==='new'?k==='new':e.getAttribute('data-added')==='1'))&&(!Y||e.getAttribute('data-y')===Y);e.hidden=!ok;if(ok)n++});cnt.textContent=n+(n===1?' species':' species');none.hidden=n>0}
+function wire(sel,set){[].forEach.call(document.querySelectorAll(sel),function(b){b.addEventListener('click',function(){[].forEach.call(document.querySelectorAll(sel),function(o){o.setAttribute('aria-pressed',o===b?'true':'false')});set(b);run()})})}
+wire('.rd-k',function(b){K=b.getAttribute('data-k')});wire('.rd-f',function(b){Y=b.getAttribute('data-y')});run()})();</script>"""
+    css = ("<style>.rd-lead{max-width:760px}.rd-filters{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0}"
+           ".rd-k,.rd-f{font:500 14px/1.2 Inter,system-ui,sans-serif;padding:7px 12px;border-radius:10px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer}"
+           ".rd-k[aria-pressed=true],.rd-f[aria-pressed=true]{background:var(--tag);border-color:var(--tagline,var(--line));font-weight:600}"
+           ".rd-f small{color:var(--muted);font-weight:400;margin-left:2px}.rd-count{color:var(--muted);font-size:14px;margin:4px 0 10px}"
+           ".rd-card .cy-body{gap:4px}.rd-where,.rd-expl,.rd-pub{display:block;font-size:13px;line-height:1.4}.rd-where{font-weight:600}"
+           ".rd-pub{color:var(--muted)}.rd-more{display:inline-block;margin-top:6px;font-size:13px;font-weight:600;text-decoration:underline}"
+           ".cy-b.rd-new{background:var(--tag);color:var(--text)}.cy-b.rd-add{background:transparent;border:1px solid var(--line);color:var(--muted)}</style>")
+    html = """<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Recently described snakes (%(first)d-%(last)d) | SnakeList</title><meta name="description" content="%(desc)s">
+<link rel="canonical" href="%(site)sspecies/recently-described"><meta name="robots" content="index,follow,max-image-preview:large"><link rel="icon" href="../favicon.ico" sizes="any"><link rel="stylesheet" href="sp.css"><link rel="stylesheet" href="country.css"><script src="sl-fx.js" defer></script>
+%(css)s<script type="application/ld+json">%(ld)s</script>
+</head><body>
+%(head)s
+<main class="sp-main"><nav class="sp-crumbs" aria-label="Breadcrumb"><a href="../">SnakeList</a> &rsaquo; <a href="./">All species</a> &rsaquo; <span aria-current="page">Recently described</span></nav>
+%(body)s
+</main>
+%(foot)s
+%(js)s
+</body></html>
+""" % {"first": first, "last": this_year, "desc": esc(desc), "site": SITE, "css": css, "ld": ld, "head": site_header("../", "species"), "body": body, "foot": site_footer("../"), "js": js}
+    html = html.replace('<link rel="stylesheet" href="sp.css">', FONT_PRELOAD + '<link rel="stylesheet" href="sp.css">' + DS_HEAD, 1)
+    open(OUT + "/recently-described.html", "w", encoding="utf-8").write(html)
+    return n_new, n_add
 
 
 def credits_page(cards, esc):
@@ -2776,8 +2899,17 @@ def new_species_html(sid, esc):
     if link:
         h += '<p><a class="sp-newsp-link" href="%s" rel="noopener">Read the original description%s</a></p>' % (esc(link), (" (doi:%s)" % esc(doi)) if doi else "")
     tx = x.get("taxonomy") or {}
-    if tx.get("source"):
+    if tx.get("inReptileDatabase") is False:  # D24-NEWSPECIES: added from its checked original description alone
+        h += ('<p class="sp-newsp-rdb"><b>Described %d &mdash; not yet in The Reptile Database.</b> SnakeList lists it from its peer-reviewed '
+              'original description (%s%s%s)%s.</p>') % (d.year, esc(re.sub(r",?\s*\d{4}\s*\)?$", "", x.get("authority") or "").strip("( ")),
+              (" %d" % d.year), (", <cite>%s</cite> %s" % (esc(pub["journal"]), esc(pub.get("volumePages") or ""))) if pub.get("journal") else "",
+              ("; checked against The Reptile Database on %s" % esc(fmt_date(tx["reptileDatabaseChecked"]))) if tx.get("reptileDatabaseChecked") else "")
+    elif tx.get("source"):
         h += '<p class="sp-newsp-src">Taxonomy checked with %s.</p>' % (('<a href="%s" rel="noopener">%s</a>' % (esc(tx["url"]), esc(tx["source"]))) if tx.get("url") else esc(tx["source"]))
+    if x.get("commonName") and x.get("commonNameSource"):
+        h += '<p>English name %s: <b>%s</b>.</p>' % (esc(x["commonNameSource"]), esc(x["commonName"]))
+    if x.get("factsFrom") == "abstract":
+        h += '<p class="sp-newsp-src">The full article could not be read, so the facts below come only from the publisher&rsquo;s abstract.</p>'
     al = x.get("alsoListedAs") or {}
     if al.get("name"):
         h += '<p>Also listed as <i>%s</i>%s.</p>' % (esc(al["name"]), (" by " + esc(al["source"])) if al.get("source") else "")
@@ -2790,12 +2922,15 @@ def new_species_html(sid, esc):
         if ph.get("file"): src = "../" + ph["file"]
         lu = ph.get("licence_url") or NEWSP_LIC.get(ph["licence"])
         lic = ('<a href="%s" rel="noopener license">%s</a>' % (esc(lu), esc(ph["licence"]))) if lu else esc(ph["licence"])
-        what = "Type specimen (preserved)" if ph.get("typeSpecimen") else ("In life" if ph.get("alive") is True else "Photo")
+        what = ph.get("label") or ("Type specimen (preserved)" if ph.get("typeSpecimen") else ("In life" if ph.get("alive") is True else "Photo"))
         page = ph.get("pageUrl") or ph.get("source")
         h += ('<figure class="sp-newsp-fig"><img src="%s" alt="%s: %s, from the original description" loading="lazy" decoding="async">'
               '<figcaption><b>%s</b>, from the original description. Credit: %s &middot; %s%s</figcaption></figure>' % (
             esc(src), esc(x.get("sci") or ""), esc(what.lower()), esc(what), esc(ph["credit"]), lic,
             (' &middot; <a href="%s" rel="noopener">source</a>' % esc(page)) if page else ""))
+    elif ph.get("status") == "none" and ph.get("why"):
+        h += '<p class="sp-newsp-src">No openly licensed photo yet: %s</p>' % esc(ph["why"])
+    h += '<p><a class="sp-newsp-link" href="recently-described">All recently described snakes</a></p>'
     h += ("<script>(function(){var s=document.currentScript.parentNode,u=s.getAttribute('data-until');"
           "if(u&&new Date().toISOString().slice(0,10)>=u)s.querySelector('.sp-newsp-tag').hidden=true})()</script></section>")
     return h

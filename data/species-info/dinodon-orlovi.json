@@ -1,0 +1,81 @@
+{
+  "id": "dinodon-orlovi",
+  "reviewed": "2026-12-25",
+  "status": "limited",
+  "authority": "Nguyen, Nguyen, Phan, Le, Nguyen, Murphy & Che, 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "A wolf snake described in September 2026 from the Langbian Plateau of southern Vietnam.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Head two-coloured: black in front and white behind; 17-23 light crossbands on the body and 11-13 on the tail.",
+        "src": [
+          "desc"
+        ],
+        "label": "Colour"
+      },
+      {
+        "text": "Dorsal scales in 17-17-15 rows, keeled at midbody and further back; 209-212 belly scales in males and 213-217 in females; 76 tail scales in males and 70 in the female; 8 upper lip scales, the 3rd to 5th touching the eye; cloacal plate single.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "size": [
+      {
+        "text": "Medium-sized: the largest known, an adult female, is 668 mm snout-vent length.",
+        "src": [
+          "desc"
+        ],
+        "label": "Known specimens"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Described from the Langbian Plateau, southern Vietnam.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Nguyen, Nguyen, Phan, Le, Nguyen, Murphy & Che (2026): “A new species of wolf snake (Squamata: Colubridae: *Dinodon*) from the Langbian Plateau, southern Vietnam”. Zootaxa 5884(1): 119-139 (published 25 September 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "It differs from the other *Dinodon* by at least 4.4% (COI) and 3.3% (cytochrome b).",
+        "src": [
+          "desc"
+        ],
+        "label": "Relationships"
+      },
+      {
+        "text": "Only the publisher's abstract could be read; habitat, behaviour, diet and reproduction are not given there and are unknown to SnakeList.",
+        "src": [
+          "desc"
+        ],
+        "label": "About this account"
+      }
+    ]
+  },
+  "sources": {
+    "desc": {
+      "title": "Nguyen, S.N., Nguyen, V.D.H., Phan, K.D., Le, M.V., Nguyen, L.T., Murphy, R.W. & Che, J. (2026). A new species of wolf snake (Squamata: Colubridae: Dinodon) from the Langbian Plateau, southern Vietnam. Zootaxa 5884(1): 119-139",
+      "publisher": "Zootaxa",
+      "url": "https://doi.org/10.11646/zootaxa.5884.1.5",
+      "year": 2026
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "id": "achalinus-fani",
+  "reviewed": "2026-12-25",
+  "status": "limited",
+  "authority": "Chen, Yu, Xie, Wu & Chen, 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "An odd-scaled snake described in December 2026 from Yangshuo, Guilin, Guangxi, China. Genetically it is the sister species of *Achalinus sheni*.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Dorsal scales in 22-23-21 rows, the four lowest rows smooth and getting larger towards the belly; one loreal scale; internasal suture longer than the prefrontal suture; cloacal plate entire and scales under the tail single (unpaired). Males have 183 belly scales and 66 under the tail.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Described from Yangshuo, Guilin, Guangxi, China.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Chen, Yu, Xie, Wu & Chen (2026): “A new species of *Achalinus* (Serpentes: Xenodermidae) from Guangxi, China”. Zootaxa 5911(2): 214-224 (published 2 December 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Its COI gene differs from all other *Achalinus* by 5.5-14.7%.",
+        "src": [
+          "desc"
+        ],
+        "label": "Relationships"
+      },
+      {
+        "text": "Only the publisher's abstract could be read; habitat, behaviour, diet and reproduction are not given there and are unknown to SnakeList.",
+        "src": [
+          "desc"
+        ],
+        "label": "About this account"
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "achalinus-sheni",
+      "text": "is its closest relative (sister species).",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Chen, H.-L., Yu, J.-Y., Xie, Y.-Y., Wu, Z.-J. & Chen, Z.-N. (2026). A new species of Achalinus (Serpentes: Xenodermidae) from Guangxi, China. Zootaxa 5911(2): 214-224",
+      "publisher": "Zootaxa",
+      "url": "https://doi.org/10.11646/zootaxa.5911.2.3",
+      "year": 2026
+    }
+  }
+}
