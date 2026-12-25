@@ -1,4 +1,4 @@
-// v6.98 icon set: favicon.svg (two drawings by size), favicon.ico, PNG sizes, apple-touch, the web app manifest's icons,
+// v6.98 icon set (drawings replaced by the D22-LOGO icon on 25 Dec, tools/icon_s.py): favicon.svg (four drawings by size), favicon.ico, PNG sizes, apple-touch, the web app manifest's icons,
 // the Christmas icons, and mock browser tabs / bookmarks / installed-app pictures for the eye.
 //   python3 tools/make_favicons.py && python3 tools/build-christmas.py && python3 build-site.py
 //   python3 /path/u8serve.py 9005 . &   node tests/favicons-v698.js [http://127.0.0.1:9005/] [screenshot-dir] [old-icons-dir]
@@ -40,12 +40,13 @@ const b64 = (f) => 'data:' + (f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith(
   const ico = fs.readFileSync(path.join(ROOT, 'favicon.ico')), cnt = ico.readUInt16LE(4), sz = [];
   for (let i = 0; i < cnt; i++) sz.push(ico[6 + i * 16] || 256);
   ok([16, 32, 48].every((n) => sz.includes(n)), 'favicon.ico holds 16, 32 and 48 (' + sz.join(', ') + ')');
-  // ---- favicon.svg: the small drawing at 40 px and under, the logo S above ----
-  for (const [n, want] of [[16, 'small'], [32, 'small'], [48, 'big'], [512, 'big']]) {
+  // ---- favicon.svg: one drawing per size (D22-LOGO, approved 25 Dec, tools/icon_s.py - the v6.98 icon had two: small <= 40 px,
+  //      logo S above; now four: t-x hand-placed pixels <= 20 px, t-s smooth S 21-40, t-m softer markings 41-100, t-b the logo S) ----
+  for (const [n, want] of [[16, 't-x'], [32, 't-s'], [48, 't-m'], [96, 't-m'], [192, 't-b'], [512, 't-b']]) {
     const q = await b.newPage({ viewport: { width: n, height: n } });
     await q.goto(HOST + 'favicon.svg');
-    const d = await q.evaluate(() => [getComputedStyle(document.querySelector('.t-s')).display, getComputedStyle(document.querySelector('.t-b')).display]);
-    ok(want === 'small' ? d[0] !== 'none' && d[1] === 'none' : d[0] === 'none' && d[1] !== 'none', `favicon.svg at ${n}px draws the ${want} S (${d.join('/')})`);
+    const d = await q.evaluate(() => ['t-x', 't-s', 't-m', 't-b'].filter((k) => { const e = document.querySelector('.' + k); return e && getComputedStyle(e).display !== 'none'; }));
+    ok(d.length === 1 && d[0] === want, `favicon.svg at ${n}px draws only its ${want} drawing (${d.join('/')})`);
     await q.close();
   }
   // ---- the manifest (the installed app's icon) ----

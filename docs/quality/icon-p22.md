@@ -1,6 +1,11 @@
-# D22-LOGO - the standalone S icon (favicon / app icon): PROPOSAL, not live
+# D22-LOGO - the standalone S icon (favicon / app icon)
 
-Status: **PROPOSAL - waiting for Eduardo's approval.** No file the live site uses was changed (favicon.svg,
+**25 Dec 2026: APPROVED by Eduardo and swapped in (helper branch, TESTED - NOT DEPLOYED) - see docs/quality/ui-approved-p25.md.**
+The durable way below was used: the generator is now `tools/icon_s.py` (called by tools/make_favicons.py and, for the Christmas icon,
+tools/build-christmas.py), and the pixel drawings are now `brand/snakelist-icon-16.txt` / `-16-xmas.txt`. Everything below is the
+original 22 Dec proposal write-up.
+
+Original status: PROPOSAL - waiting for Eduardo's approval. No file the live site uses was changed (favicon.svg,
 favicon.ico, app/*, christmas/*, the manifest and the wordmark logo are all untouched). Everything new is in
 `design/icon-p22/`; the previews are in `docs/evidence/icon-p22/`.
 

@@ -28,19 +28,19 @@
  ],
  "icons": [
   {
-   "src": "icon-192-b.png?v=b54a9627",
+   "src": "icon-192-b.png?v=14d9ea17",
    "sizes": "192x192",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-512-b.png?v=8f1a00a4",
+   "src": "icon-512-b.png?v=58082dee",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "any"
   },
   {
-   "src": "icon-maskable-512-b.png?v=2120c1b0",
+   "src": "icon-maskable-512-b.png?v=fae24765",
    "sizes": "512x512",
    "type": "image/png",
    "purpose": "maskable"

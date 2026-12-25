@@ -1375,11 +1375,11 @@
     {
      "id": "H10",
      "priority": "P2",
-     "status": "BLOCKED",
+     "status": "IMPLEMENTED, NOT VERIFIED",
      "title": "Selected tab: no giant oval, no underline, no glow, no jump",
-     "requirement": "Eduardo approves the proposal, then deploy.",
+     "requirement": "Deploy, then check the selected tab on the live site.",
      "files": "snakelist-synced.html",
-     "evidence": "Proposal waiting for Eduardo's approval.",
+     "evidence": "Approved by Eduardo 25 Dec; ported in ui-approved-p25 (helper branch, TESTED - NOT DEPLOYED): tests/ui-approved-p25.js 165/0; before/after docs/evidence/ui-approved-p25/cmp-tabs-*.jpg.",
      "rows": [
       "D22-TABS"
      ],
@@ -1388,11 +1388,11 @@
     {
      "id": "H11",
      "priority": "P2",
-     "status": "BLOCKED",
+     "status": "IMPLEMENTED, NOT VERIFIED",
      "title": "Dark-mode species cards slightly brighter",
-     "requirement": "Eduardo approves the proposal.",
+     "requirement": "Deploy, then check dark cards on the live site.",
      "files": "snakelist-synced.html",
-     "evidence": "Proposal waiting for approval.",
+     "evidence": "Approved by Eduardo 25 Dec; ported in ui-approved-p25 (TESTED - NOT DEPLOYED): card #2a7151, all text >= 4.5:1; docs/evidence/ui-approved-p25/cmp-cards-*.jpg.",
      "rows": [
       "D22-CARDS"
      ],
@@ -1573,11 +1573,11 @@
     {
      "id": "I11",
      "priority": "P2",
-     "status": "BLOCKED",
+     "status": "IMPLEMENTED, NOT VERIFIED",
      "title": "Favicon + standalone S icon sharp at small sizes",
-     "requirement": "Eduardo approves the proposal.",
+     "requirement": "Deploy, then check the live tab icon (light + dark browser, Christmas).",
      "files": "app/",
-     "evidence": "Proposal ready (D22-LOGO).",
+     "evidence": "Approved by Eduardo 25 Dec; p22 icons swapped in via tools/icon_s.py (TESTED - NOT DEPLOYED); favicons-v698 33/0; previews docs/evidence/ui-approved-p25/tabs-16px-1x.png.",
      "rows": [
       "D22-LOGO"
      ],
@@ -3039,11 +3039,11 @@
     {
      "id": "T02",
      "priority": "P2",
-     "status": "BLOCKED",
+     "status": "IMPLEMENTED, NOT VERIFIED",
      "title": "S icon / favicon sharp at 16-512 px",
-     "requirement": "Eduardo approves.",
+     "requirement": "Deploy, then check live.",
      "files": "app/",
-     "evidence": "Proposal ready.",
+     "evidence": "Approved 25 Dec; swapped in (ui-approved-p25, TESTED - NOT DEPLOYED).",
      "rows": [
       "D22-LOGO",
       "BR rows"
