@@ -1449,7 +1449,7 @@ html[data-sl-season="kings-day"] #sl-fest-banner.slf-t-kings { display: none; }
 
 /* Christmas Day (25 Dec 2026, owner: no clock on Christmas Day) */
 .sl-ev-b-xday { justify-content: center; gap: 4px; }
-.sl-ev-b-xd-big { font-family: var(--serif, Georgia, serif); font-weight: 700; font-size: 22px; line-height: 1.1; color: #b3262e; white-space: nowrap; }
+.sl-ev-b-xd-big { font-family: 'Fraunces', Georgia, serif; font-weight: 700; font-size: 22px; line-height: 1.1; color: #b3262e; white-space: nowrap; }
 html[data-sl-theme="dark"] .sl-ev-b-xd-big { color: #f0c76b; }
 @media (max-width: 760px) { .sl-ev-b-xd-big { font-size: 19px; } }
 
