@@ -11558,7 +11558,7 @@ html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p22a", P = null; // (p22: new sj.js / sj.css)
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p24", P = null; // (p22: new sj.js / sj.css; p24: Latest sightings strip)
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -31375,7 +31375,7 @@ window.SL_LIC = (function () {
     var queue = missing.filter(function (c) { return X[c.dataset.id] === undefined; }), done = 0;
     function next() {
       if (!queue.length || done >= 500) return;
-      if (document.hidden) { setTimeout(next, 5000); return; }
+      if (document.hidden || (window.SL_INAT_BUSY && window.SL_INAT_BUSY())) { setTimeout(next, 5000); return; } // (p24: waits while Sightings asks iNaturalist)
       var c = queue.shift();
       if (X[c.dataset.id] !== undefined || asked[c.dataset.id]) { setTimeout(next, 0); return; }
       done++;
@@ -34490,7 +34490,7 @@ window.SL_LIC = (function () {
 <script id="sl-map-p23">
 (function () {
   "use strict";
-  var D = document, W = window, V = "p23b"; // (lang-fix-p23b: latest.js / latest.css changed)
+  var D = document, W = window, V = "p24"; // (lang-fix-p23b: latest.js / latest.css changed; p24: inat.js changed)
   // ---------------------------------------------------------------- the phones' bottom sheet
   var Q = W.matchMedia ? W.matchMedia("(max-width: 767px) and (orientation: portrait)") : null;
   var cur = null, stack = []; // (one sheet shows at a time: one opened over another hides it until it closes)
