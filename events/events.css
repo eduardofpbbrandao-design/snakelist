@@ -1355,3 +1355,86 @@ html.sl-calm .sl-ev-bulbs .tw, html.sl-calm .sl-ev-bulbs-top .tw { animation: no
 .sl-ev-doors > .sl-ev-door.is-missed.is-earlier .leaf { filter: saturate(.75) brightness(.84); }
 .sl-ev-doors > .sl-ev-door.is-missed.is-earlier .st { background: rgba(255,255,255,.12); color: rgba(255,248,230,.92); box-shadow: inset 0 0 0 1px rgba(255,248,230,.32); font-weight: 600; }
 .sl-ev-key .k-earlier { opacity: .9; }
+
+/* =====================================================================================================================
+   season-p24 (Eduardo, 24 Dec 2026): the New Year box (26 Dec - 1 Jan) and the Three Kings box (2 - 6 Jan) - their own
+   identity, not a recoloured Christmas box: a night sky (deep navy / Kings blue), champagne gold, silver, warm ivory and
+   SnakeList's emerald as the one accent; the real SnakeList snake in its party hat / crown; calm, slowly twinkling stars
+   (no flashing; still with reduce motion). Same size as the Christmas box, so nothing on the page jumps on 26 December.
+   events/countdown.js seasonBannerHtml / seasonSky / seasonHeroHtml / seasonNav.
+   ===================================================================================================================== */
+.sl-ev-t-newyear { --ev-a: #172A55; --ev-b: #0B1631; --ev-c: #E2C98F; --ev-d: #2F8F62; --ev-ink: #FBF8F1; --sn-gold: #E2C98F; --sn-gold2: #F6E8C2; --sn-silver: #CDD6E2; --sn-acc: #2F8F62; }
+.sl-ev-t-kings { --ev-a: #1C2A66; --ev-b: #0C1539; --ev-c: #E9CB7E; --ev-d: #2F7D55; --ev-ink: #FFF7E6; --sn-gold: #E9CB7E; --sn-gold2: #FBEFCB; --sn-silver: #E9DFC8; --sn-acc: #2F7D55; }
+.sl-ev-banner.sl-ev-t-newyear, .sl-ev-banner.sl-ev-t-kings {
+  background: linear-gradient(162deg, var(--ev-a) 0%, #12214A 48%, var(--ev-b) 100%); border: 1px solid rgba(226,201,143,.34);
+  box-shadow: inset 0 1px 0 rgba(246,232,194,.32), 0 10px 26px rgba(8,16,40,.28); color: var(--ev-ink); }
+.sl-ev-banner.sl-ev-t-kings { background: linear-gradient(162deg, var(--ev-a) 0%, #15215A 50%, var(--ev-b) 100%); border-color: rgba(233,203,126,.4); }
+.sl-ev-banner.sl-ev-t-newyear:hover, .sl-ev-banner.sl-ev-t-kings:hover { border-color: rgba(246,232,194,.6); }
+.sl-ev-sky { position: absolute; inset: 0; z-index: 0; pointer-events: none; overflow: hidden; border-radius: inherit; }
+.sl-ev-sky-s { position: absolute; inset: 0; width: 100%; height: 100%; }
+.sl-ev-sky .tw { animation: sl-sn-tw 6s ease-in-out infinite; }
+@keyframes sl-sn-tw { 0%, 100% { opacity: .25; } 50% { opacity: .9; } }
+.sl-ev-banner.sl-ev-t-newyear > :not(.sl-ev-sky), .sl-ev-banner.sl-ev-t-kings > :not(.sl-ev-sky) { position: relative; z-index: 1; }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-b-art svg, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-art svg { filter: drop-shadow(0 3px 6px rgba(0,0,0,.45)); }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-b-txt small, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-txt small {
+  color: var(--sn-gold2); background: rgba(226,201,143,.1); box-shadow: inset 0 0 0 1px rgba(226,201,143,.55); letter-spacing: .14em; }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-b-txt b, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-txt b { color: var(--ev-ink); letter-spacing: .01em; text-shadow: 0 2px 12px rgba(0,0,0,.3); }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-b-txt em, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-txt em { color: var(--sn-silver); }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-b-lab, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-lab, .sl-ev-banner.sl-ev-t-newyear .sl-ev-b-when, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-when { color: rgba(220,228,238,.78); }
+.sl-ev-banner.sl-ev-t-kings .sl-ev-b-lab, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-when { color: rgba(240,230,205,.8); }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-g, .sl-ev-banner.sl-ev-t-kings .sl-ev-g {
+  background: linear-gradient(180deg, rgba(255,255,255,.09), rgba(5,10,30,.34)); border: 1px solid rgba(226,201,143,.3);
+  box-shadow: inset 0 1px 0 rgba(246,232,194,.28), 0 3px 8px rgba(0,0,0,.28); }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-dg i, .sl-ev-banner.sl-ev-t-kings .sl-ev-dg i, .sl-ev-season .sl-ev-dg i {
+  background: linear-gradient(180deg, #FFFBEF 25%, var(--sn-gold) 95%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-g small, .sl-ev-banner.sl-ev-t-kings .sl-ev-g small { color: var(--sn-silver); }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-b-go, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-go { background: var(--sn-acc); color: #FBF8F1; box-shadow: inset 0 0 0 1px rgba(246,232,194,.45), 0 3px 8px rgba(0,0,0,.3); }
+.sl-ev-banner.sl-ev-t-newyear .sl-ev-b-dense, .sl-ev-banner.sl-ev-t-kings .sl-ev-b-dense { color: var(--sn-gold2); }
+.sl-ev-banner.sl-ev-t-newyear:focus-visible, .sl-ev-banner.sl-ev-t-kings:focus-visible { outline-color: var(--sn-gold); }
+/* the greeting days (1 Jan, 6 Jan): the year / a crown in place of the clock */
+.sl-ev-b-greet { align-items: flex-start; }
+.sl-ev-b-big { display: inline-flex; align-items: center; font: 800 40px/1 "SL Outfit", "Inter", sans-serif; letter-spacing: .04em;
+  background: linear-gradient(180deg, #FFFBEF 20%, var(--sn-gold) 90%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sl-ev-b-big svg { width: 34px; height: 34px; color: var(--sn-gold); stroke: var(--sn-gold); }
+@media (min-width: 761px) {
+  .sl-ev-banner.sl-ev-t-newyear:not(.sl-ev-dense), .sl-ev-banner.sl-ev-t-kings:not(.sl-ev-dense) { min-height: 112px; padding-right: 200px; }
+  .sl-ev-banner.sl-ev-t-newyear:not(.sl-ev-dense) .sl-ev-b-go, .sl-ev-banner.sl-ev-t-kings:not(.sl-ev-dense) .sl-ev-b-go { position: absolute; right: 14px; top: 50%; margin: -17px 0 0; }
+}
+@media (min-width: 761px) and (max-width: 959px) { .sl-ev-banner.sl-ev-t-newyear:not(.sl-ev-dense), .sl-ev-banner.sl-ev-t-kings:not(.sl-ev-dense) { padding-right: 150px; } }
+@media (max-width: 760px) { .sl-ev-b-big { font-size: 30px; } .sl-ev-b-greet { flex-direction: row !important; align-items: center !important; } }
+/* the compact Christmas link under the box (one row: Cabin, Advent, a short note - or Replay / the Kings gifts on their day) */
+.sl-ev-xnav-season { align-items: center; }
+.sl-ev-xn.sl-ev-xn-ny { color: #1E2C52; background: rgba(250,251,255,.82); box-shadow: inset 0 0 0 1px rgba(30,44,82,.18); }
+.sl-ev-xn.sl-ev-xn-ny svg { color: #2F7D55; }
+.sl-ev-xn.sl-ev-xn-ny.is-feat { color: #2B2312; background: linear-gradient(180deg, #F7EBC8, #E5CB8C); box-shadow: inset 0 0 0 1px rgba(122,92,30,.35); }
+.sl-ev-xn.sl-ev-xn-ny.is-feat svg { color: #7A5A12; }
+@media (hover: hover) { .sl-ev-xn.sl-ev-xn-ny:hover { background: #fff; } .sl-ev-xn.sl-ev-xn-ny.is-feat:hover { background: linear-gradient(180deg, #FAF0D4, #E9D199); } }
+:root[data-sl-theme="dark"] .sl-ev-xn.sl-ev-xn-ny { color: #E6ECF5; background: rgba(18,30,60,.88); box-shadow: inset 0 0 0 1px rgba(226,201,143,.22); }
+:root[data-sl-theme="dark"] .sl-ev-xn.sl-ev-xn-ny svg { color: #8FD3AE; }
+:root[data-sl-theme="dark"] .sl-ev-xn.sl-ev-xn-ny.is-feat { color: #2B2312; background: linear-gradient(180deg, #F2E2B4, #D9BC78); }
+:root[data-sl-theme="dark"] .sl-ev-xn.sl-ev-xn-ny.is-feat svg { color: #6E500F; }
+.sl-ev-xn-note { font: 500 12.5px/1.3 "Inter", sans-serif; color: #55627A; padding: 0 4px; }
+:root[data-sl-theme="dark"] .sl-ev-xn-note { color: #AEB8C8; }
+@media (max-width: 560px) { .sl-ev-xnav-season { flex-wrap: wrap; } .sl-ev-xnav-season .sl-ev-xn { flex: 0 1 auto; } .sl-ev-xn-note { flex: 1 1 100%; font-size: 12px; padding: 0 2px; } }
+/* the Events window on those days */
+.sl-ev-hero.sl-ev-season { background: linear-gradient(170deg, var(--ev-a) 0%, #12214A 55%, var(--ev-b) 100%); border-color: rgba(226,201,143,.34); box-shadow: inset 0 1px 0 rgba(246,232,194,.32), 0 12px 30px rgba(8,16,40,.32); }
+.sl-ev-hero.sl-ev-season .sl-ev-sky-s { height: 100%; }
+.sl-ev-hero.sl-ev-season .sl-ev-tag { color: var(--sn-gold2); background: rgba(226,201,143,.1); box-shadow: inset 0 0 0 1px rgba(226,201,143,.55); letter-spacing: .14em; }
+.sl-ev-hero.sl-ev-season .sl-ev-g { background: linear-gradient(180deg, rgba(255,255,255,.08), rgba(5,10,30,.36)); border: 1px solid rgba(226,201,143,.3); }
+.sl-ev-hero.sl-ev-season .sl-ev-g small, .sl-ev-hero.sl-ev-season .sl-ev-for { color: var(--sn-silver); }
+.sl-ev-hero.sl-ev-season .sl-ev-hero-art svg { width: 100%; height: 100%; }
+.sl-ev-season-big { margin: 0 0 14px !important; font: 800 clamp(52px, 15vw, 84px)/1 "SL Outfit", "Inter", sans-serif; letter-spacing: .05em;
+  background: linear-gradient(180deg, #FFFBEF 20%, var(--sn-gold) 92%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.sl-ev-season-big svg { width: 56px; height: 56px; color: var(--sn-gold); }
+.sl-ev-season-acts { display: flex; flex-direction: column; align-items: center; gap: 10px; margin: 0 0 14px; }
+.sl-ev-cta.sl-ev-cta-season { margin: 0; min-height: 48px; font-size: 16.5px; color: #2B2312; background: linear-gradient(180deg, #F7EBC8, var(--sn-gold)); }
+.sl-ev-season-xm { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 8px; font: 500 13px/1.3 "Inter", sans-serif; color: rgba(230,236,245,.85); }
+.sl-ev-season-xm > span { flex: 1 1 100%; }
+.sl-ev-season .sl-ev-btn { color: #F3F6FB; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(226,201,143,.35); }
+@media (prefers-reduced-motion: reduce) { .sl-ev-sky .tw { animation: none; } }
+html.sl-calm .sl-ev-sky .tw { animation: none; }
+.sl-ev-sky-n { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+@media (max-width: 760px) { .sl-ev-banner .sl-ev-sky-s { display: none; } .sl-ev-banner .sl-ev-sky-n { display: block; } }
+.sl-ev-sky-h { display: none; position: absolute; inset: 0; width: 100%; height: 100%; }
+.sl-ev-hero .sl-ev-sky .sl-ev-sky-s, .sl-ev-hero .sl-ev-sky .sl-ev-sky-n { display: none !important; }
+.sl-ev-hero .sl-ev-sky .sl-ev-sky-h { display: block; }
