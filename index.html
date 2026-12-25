@@ -127,7 +127,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"81ec4b7dd8",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"1e2ce78105",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -9791,7 +9791,7 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
 /* half height: the strip only moves sideways - an upward swipe on it is the sheet's (it pulls the sheet up) */
 #country-panel.slm-sheet:not([data-sheet="expanded"]) #cp-list.cpc-on { touch-action: pan-x; }
 /* pulled up: a grid that scrolls up and down, one photo box and one card height for every card, the buttons on the same line */
-#country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on { --p25-ph: 112px; --p25-ch: 302px; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; grid-auto-columns: auto;
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on { --p25-ph: 112px; --p25-ch: 340px; grid-auto-flow: row; grid-template-columns: repeat(2, minmax(0, 1fr)); grid-template-rows: none; grid-auto-rows: auto; grid-auto-columns: auto;
   gap: 10px; align-content: start; overflow-x: hidden; overflow-y: auto; overscroll-behavior: contain; touch-action: pan-y; -webkit-overflow-scrolling: touch; padding: 2px 1px calc(16px + env(safe-area-inset-bottom)) !important; scrollbar-width: thin; }
 @media (min-width: 560px) { #country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
 #country-panel.slm-sheet[data-sheet="expanded"] #cp-list.cpc-on::-webkit-scrollbar { display: block; width: 4px; }
@@ -9804,7 +9804,10 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
 #country-panel.slm-sheet[data-sheet="expanded"] #cp-list .card:has(.sl-askph-w)::before { color: transparent; } /* (a short box: "Have a photo?" stays on it, the "No openly licensed photo yet" words make room) */
 #country-panel.slm-sheet[data-sheet="expanded"] #cp-list .card .sl-askph-w { padding-bottom: 6px; }
 #country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-name { font-size: 15px; line-height: 1.25; }
-#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-sci { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-sci { white-space: normal; overflow: hidden; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-sci.no-common { display: none; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-name { -webkit-line-clamp: 3; }
+#country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-top > div { min-width: 0; } /* (the name block shrinks to the card: a long name wraps and a long scientific name ends in "...", never cut at the card edge) */
 #country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card :is(.cpc-extra, .card-tags) { display: none; } /* (the states and tags are on the species page: two narrow cards a row keep the name, Show colours and the buttons) */
 #country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-bottom { flex-wrap: wrap; gap: 6px; }
 #country-panel.slm-sheet[data-sheet="expanded"] #cp-list .cpc-card .card-bottom .map-btn { order: 3; flex: 1 1 100%; justify-content: center; text-align: center; }
