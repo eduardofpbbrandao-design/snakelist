@@ -1093,11 +1093,84 @@
     var c = D.createElement("div"); c.className = "xm-corner " + side;
     var im = D.createElement("img"); im.src = asset("xmas-corner-" + side + ".svg"); im.alt = ""; im.decoding = "async"; im.draggable = false;
     c.appendChild(im);
-    (ART.bulbs && ART.bulbs[side] || []).forEach(function (p) {
-      var b = D.createElement("i"); b.className = "xm-bulb"; b.style.left = (p[0] * 100) + "%"; b.style.top = (p[1] * 100) + "%"; c.appendChild(b);
-    });
+    // D24-LIGHTS: the bulbs themselves are in the picture (clipped to the wire, some tucked behind the needles -
+    // tools/christmas_art.py); the page lays only a small soft halo over each glass, each on its own slow breathing
+    // (never in step, never flashing), dimmer where needles cover the bulb
+    (ART.bulbs && ART.bulbs[side] || []).forEach(function (p, i) { c.appendChild(halo(p[2] || 0, p[3], i + (side === "r" ? 50 : 0), p[0] * 100 + "%", p[1] * 100 + "%")); });
     return c;
   }
+  /* one bulb's halo: colour k (0 warm white, 1 soft gold, 2 muted red, 3 evergreen), dim when the bulb is behind needles.
+     Its breathing (xmas.css xm-tw) gets its own length and start from a fixed scramble of n, so no two bulbs keep in step and
+     every visit looks the same. Still (no animation) with reduced motion or the site's calm mode. */
+  function halo(k, behind, n, x, y) {
+    var b = D.createElement("i"), h = Math.imul(n + 1, 2654435761) >>> 0;
+    b.className = "xm-bulb xm-k" + k + (behind ? " xm-behind" : "");
+    b.style.left = x; b.style.top = y;
+    b.style.setProperty("--tw", (6.5 + (h % 600) / 100).toFixed(2) + "s");
+    b.style.setProperty("--tw0", "-" + ((h >>> 10) % 1200 / 100).toFixed(2) + "s");
+    return b;
+  }
+
+  /* ================= D24-LIGHTS: a string of lights along the top of the page =================
+     (25 Dec 2026, brief 06: "lights placed by a professional holiday decorator") One string draped across the top of the
+     app's page, in the empty band above its header (.sl-body's top padding): hooked at even intervals, sagging between
+     the hooks, a small bulb clipped on every ~24 px of wire - the same bulbs and colour run as the cover's pine corners.
+     It never covers a control or text (it stays in that band, at least 4 px above the header), never takes a click
+     (pointer-events: none), is drawn once (and again only when the page's width changes), and its halos only breathe
+     while the tab is visible and the string is on screen (offPause / xm-tabhidden). Gone with the decorations: it is only
+     ever made by this file, which loads only while they are on (?christmas=off, the event's end). */
+  var RUN = [0, 0, 1, 0, 2, 0, 0, 3, 0, 1, 0, 2];
+  var GC = [["#fffaf0", "#ffe7b0", "#c9a25a"], ["#fff3d6", "#f0c76c", "#a7762a"], ["#ffd9d2", "#c4535c", "#7a2230"], ["#e6f5dc", "#79ad78", "#2f5e3a"]];
+  var garlandEl = null, garlandW = 0;
+  function garland() {
+    if (XM.kind !== "xm-app") return;
+    var body = D.querySelector(".sl-body"), head = body && body.querySelector(":scope > .sl-header"); if (!head) return;
+    var band = parseFloat(getComputedStyle(body).paddingTop) || 0;
+    if (band < 24) { if (garlandEl) { garlandEl.remove(); garlandEl = null; garlandW = 0; } return; }   // no room above the header: no string
+    if (!garlandEl || !garlandEl.isConnected) {
+      garlandEl = D.createElement("div"); garlandEl.className = "xm-garland"; garlandEl.setAttribute("aria-hidden", "true"); garlandW = 0;
+      body.insertBefore(garlandEl, body.firstChild);
+    }
+    var W = Math.round(head.getBoundingClientRect().width); if (!W || W === garlandW) return;
+    garlandW = W;
+    var H = Math.min(24, band - 4), top = 2, sag = Math.min(9, H - 13);
+    // hooks: about every 150 px (120 on a phone), the string a little inside each end
+    var swags = Math.max(2, Math.round(W / (W < 600 ? 120 : 150))), x0 = 6, x1 = W - 6, sp = (x1 - x0) / swags;
+    var wire = "", bulbs = "", halos = D.createDocumentFragment(), seg, n = 0, run = 0, next = 14, rnd = 7;
+    function rr() { rnd = (Math.imul(rnd, 1103515245) + 12345) >>> 0; return (rnd >>> 8) / 16777216; }
+    for (seg = 0; seg < swags; seg++) {
+      var ax = x0 + seg * sp, bx = ax + sp, mx = (ax + bx) / 2, my = top + sag * 2;   // (a quadratic's lowest point is half its control's depth)
+      wire += (seg ? "" : "M" + ax.toFixed(1) + " " + top) + "Q" + mx.toFixed(1) + " " + my.toFixed(1) + " " + bx.toFixed(1) + " " + top;
+      bulbs += '<circle cx="' + bx.toFixed(1) + '" cy="' + top + '" r="1.3" fill="#b8963f"/>';   // the little gold hook
+      if (!seg) bulbs += '<circle cx="' + ax.toFixed(1) + '" cy="' + top + '" r="1.3" fill="#b8963f"/>';
+      var px = ax, py = top;
+      for (var i = 1; i <= 30; i++) {
+        var t = i / 30, u = 1 - t, qx = u * u * ax + 2 * u * t * mx + t * t * bx, qy = u * u * top + 2 * u * t * my + t * t * top;
+        var L = Math.hypot(qx - px, qy - py);
+        while (L > 0 && run + L >= next) {
+          var f = (next - run) / L, x = px + (qx - px) * f, y = py + (qy - py) * f;
+          var ang = Math.max(-25, Math.min(25, Math.atan2(qy - py, qx - px) * 57.3 * 0.35)) + (rr() - .5) * 16;   // hangs down, tilted a little by the wire
+          var k = RUN[n % RUN.length];
+          bulbs += '<g transform="translate(' + x.toFixed(1) + " " + y.toFixed(1) + ") rotate(" + ang.toFixed(1) + ')"><path d="M0 0V1.8" stroke="#1b2a20" stroke-width=".8"/>' +
+            '<rect x="-1.45" y="1.5" width="2.9" height="2.9" rx=".7" fill="#20352a"/><path d="M-1.9 4.2C-2.6 6.4-1.5 9.4 0 10.1C1.5 9.4 2.6 6.4 1.9 4.2Z" fill="url(#xm-gb' + k + ')"/>' +
+            '<ellipse cx="-.7" cy="6.1" rx=".42" ry="1.35" fill="#fff" opacity=".55"/></g>';
+          var ra = (ang + 90) / 57.3;
+          halos.appendChild(halo(k, 0, n + 100, (x + Math.cos(ra) * 7).toFixed(1) + "px", (y + Math.sin(ra) * 7).toFixed(1) + "px"));
+          n++; next += 24 + (rr() - .5) * 4;
+        }
+        run += L; px = qx; py = qy;
+      }
+    }
+    var defs = GC.map(function (c, i) { return '<radialGradient id="xm-gb' + i + '" cx=".5" cy=".62" r=".62"><stop offset="0" stop-color="' + c[0] + '"/><stop offset=".5" stop-color="' + c[1] + '"/><stop offset="1" stop-color="' + c[2] + '"/></radialGradient>'; }).join("");
+    garlandEl.style.setProperty("--band", band + "px");
+    garlandEl.innerHTML = '<svg width="' + W + '" height="' + H + '" viewBox="0 0 ' + W + " " + H + '" focusable="false"><defs>' + defs + '</defs><path d="' + wire + '" stroke="#16241b" stroke-width="1.1" fill="none" opacity=".8"/>' + bulbs + "</svg>";
+    garlandEl.appendChild(halos);
+  }
+  XM.garland = garland;
+  D.addEventListener("sl-intro-done", function () { requestAnimationFrame(garland); });
+  var gT = 0; window.addEventListener("resize", function () { clearTimeout(gT); gT = setTimeout(garland, 200); });
+  // a hidden tab breathes nothing (the browser mostly stops it anyway; this makes it certain)
+  D.addEventListener("visibilitychange", function () { D.documentElement.classList.toggle("xm-tabhidden", D.hidden); });
   // D19-OPENING (19 Dec 2026): ONE snow for the opening and the photo screen. The opening's cover makes it; the photo screen (under
   // the opening while it plays) makes none of its own and takes that same canvas when the opening ends - two snows used to fall
   // at once there, and at the end the opening's went away and the photo screen's (other flakes) showed: the snow "restarted".
@@ -1197,7 +1270,7 @@
     if (!("IntersectionObserver" in window)) return;
     var io = new IntersectionObserver(function (es) { es.forEach(function (e) { e.target.classList.toggle("xm-off", !e.isIntersecting); }); });
     var seen = typeof WeakSet === "function" ? new WeakSet() : null;
-    function scan() { if (!seen) return; [].forEach.call(D.querySelectorAll(".xm-deco, .xm-snowcap"), function (el) { if (!seen.has(el)) { seen.add(el); io.observe(el); } }); }
+    function scan() { if (!seen) return; [].forEach.call(D.querySelectorAll(".xm-deco, .xm-snowcap, .xm-garland"), function (el) { if (!seen.has(el)) { seen.add(el); io.observe(el); } }); }
     scan(); [1500, 4000, 9000].forEach(function (t) { setTimeout(scan, t); });
     D.addEventListener("sl-intro-done", function () { setTimeout(scan, 300); });
   }
@@ -1764,7 +1837,7 @@
 
   function start() {
     dressCover(); logo(); photoHat();
-    accents(); pill(); spIcons(); welcome(); sideSoon(); offPause(); // (v6.51: no festiveHover() - Eduardo asked for no rising colour on hover)
+    accents(); pill(); spIcons(); welcome(); sideSoon(); garland(); offPause(); // (v6.51: no festiveHover() - Eduardo asked for no rising colour on hover)
     if (XM.kind === "xm-app") { var n = 0; (function m() { if (!musicBtn() && n++ < 40) setTimeout(m, 250); })(); settingsHook(); }
   }
   if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", start); else start();
