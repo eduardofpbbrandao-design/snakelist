@@ -1441,3 +1441,8 @@ html.sl-calm .sl-ev-sky .tw { animation: none; }
 .sl-ev-xn.sl-ev-xn-ny b { color: #8A5A0E; }
 :root[data-sl-theme="dark"] .sl-ev-xn.sl-ev-xn-ny b { color: #F0CC7A; }
 @media (max-width: 560px) { .sl-ev-xnav-season .sl-ev-xn { flex: 1 1 auto; justify-content: center; min-width: 0; padding: 6px 9px; gap: 5px; } }
+/* (6 January: the Three Kings Day box carries the gifts and quiz - the festival's own slim banner would repeat it) */
+html[data-sl-season="kings-day"] #sl-fest-banner.slf-t-kings { display: none; }
+.sl-ev-archive { margin: 12px 0 4px; padding: 12px 14px; border-radius: 12px; background: rgba(30,44,82,.05); box-shadow: inset 0 0 0 1px rgba(30,44,82,.12); }
+.sl-ev-archive .sl-ev-h3 { margin-top: 0; }
+:root[data-sl-theme="dark"] .sl-ev-archive { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(226,201,143,.2); }

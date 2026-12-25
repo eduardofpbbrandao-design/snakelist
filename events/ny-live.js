@@ -211,6 +211,9 @@
     if (played || D.hidden || !ready()) { if (!played) timer = setTimeout(check, 1000); return; }
     if (!inWindow(t)) return;
     if (ls(SEEN) === "1") return;                                 // already celebrated on this device
+    // season-p24: the countdown's season moments (events/season.js via events/countdown.js EV.seasonFx) celebrate
+    // midnight and the 1 January visit for every visitor - this smaller show stands aside so nothing plays twice
+    if (W.SL_EVENTS && W.SL_EVENTS.seasonFx) return;
     play(-left < 10 * 60000 ? "midnight" : "visit");
   }
   D.addEventListener("visibilitychange", function () { if (!D.hidden) check(); });

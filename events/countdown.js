@@ -73,19 +73,17 @@
   function wall(y, md) { return EV.wallMs(y + "-" + md + "T00:00:00Z"); }
   EV.seasonStage = function (now) {
     if (now == null) now = EV.time.display();
-    var y = new Date(now + 14 * HR).getUTCFullYear();
-    for (var Y = y; Y >= y - 1; Y--) {
-      var x = { from: Y, year: Y + 1, xmas: wall(Y, "12-25"), ny: wall(Y + 1, "01-01"), d26: wall(Y, "12-26"), j2: wall(Y + 1, "01-02"), kings: wall(Y + 1, "01-06"), end: wall(Y + 1, "01-07") };
-      if (now >= x.d26 && now < x.end) {
-        x.stage = now < x.ny ? "ny-countdown" : now < x.j2 ? "ny-day" : now < x.kings ? "kings-countdown" : "kings-day";
-        return x;
-      }
-      if (Y === y) {
-        if (now >= x.xmas && now < x.d26) { x.stage = "xmas-day"; return x; }
-        if (now < x.xmas) { var p = wall(Y - 1, "01-07"); if (now >= p) { x.stage = now >= wall(Y, "11-01") ? "xmas-countdown" : "after"; x.prevEnd = p; return x; } }
-      }
+    var y = new Date(now + 14 * HR).getUTCFullYear(), x, Y;
+    function at(Y) { return { from: Y, year: Y + 1, xmas: wall(Y, "12-25"), ny: wall(Y + 1, "01-01"), d26: wall(Y, "12-26"), j2: wall(Y + 1, "01-02"), kings: wall(Y + 1, "01-06"), end: wall(Y + 1, "01-07") }; }
+    for (Y = y; Y >= y - 1; Y--) {
+      x = at(Y);
+      if (now >= x.d26 && now < x.end) { x.stage = now < x.ny ? "ny-countdown" : now < x.j2 ? "ny-day" : now < x.kings ? "kings-countdown" : "kings-day"; return x; }
     }
-    return { stage: "after", from: y, year: y + 1 };
+    x = at(y);
+    if (now >= x.xmas && now < x.d26) x.stage = "xmas-day";
+    else if (now < x.xmas && now >= wall(y, "11-01")) x.stage = "xmas-countdown";
+    else x.stage = "after";
+    return x;
   };
   // Christmas itself is still open (Cabin, decorations, Advent history) - the compact link under the New Year / Kings box
   function xmasLink() { return !window.SL_XMAS_OFF && !!(window.XM && window.XM.cabin) || !!(EV.advent && EV.advent.open); }
@@ -480,7 +478,11 @@
     if (!st) { if (B) { B.remove(); B = null; } if (W) { W.remove(); W = null; } return; }
     if (!B) {
       B = D.createElement("button"); B.type = "button"; B.id = "sl-ev-banner";
-      B.addEventListener("click", function () { EV.openCountdown(); });
+      B.addEventListener("click", function () {
+        // season-p24: the first time someone opens the New Year window (26-31 Dec), a short opening plays first (once)
+        var s0 = EV.countdownState();
+        if (s0 && s0.stage === "ny-countdown" && !seasonSeen("nyopen" + s0.season.year)) EV.seasonFx("opening"); else EV.openCountdown();
+      });
     }
     if (PUB) { if (pubWrap(tabs, st)) return; }
     else if (!B.isConnected) tabs.parentNode.insertBefore(B, tabs);
@@ -540,6 +542,15 @@
       if (sk !== xnKey) { xnKey = sk; XN.innerHTML = sh; }
       return;
     }
+    if (st.ev.pseudo && archived(st)) {
+      var ak = "a|" + archived(st);
+      if (!XN) xnEl();
+      if (XN.parentNode !== W) W.appendChild(XN);
+      if (XN.className !== "sl-ev-xnav sl-ev-xnav-season") { XN.className = "sl-ev-xnav sl-ev-xnav-season"; XN.setAttribute("aria-label", "Christmas archive"); }
+      if (ak !== xnKey) { xnKey = ak; XN.innerHTML = '<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="advent">' + ic("door", 15) + "<span>" + esc(archived(st)) + "</span></button>" +
+        '<span class="sl-ev-xn-note">Completed · your rewards and achievements are kept</span>'; }
+      return;
+    }
     var A = EV.advent, s = A && A.summary && A.summary(), on = st.ev.theme === "xmas" && !window.SL_XMAS_OFF && st.open && st.go && s && s.trusted && s.today >= 1;  // (v6.68: not with Christmas switched off)
     if (!on) { if (XN) { XN.remove(); XN = null; xnKey = ""; } return; }
     if (!XN) xnEl();
@@ -555,6 +566,15 @@
     XN.innerHTML = '<button type="button" class="sl-ev-xn' + (ready ? " is-hot" : "") + '" data-xnav="advent">' + ic("door", 15) + '<span class="xn-l">' + esc(adv) + '</span><span class="xn-s">' + esc(advS) + "</span></button>" +
       (T ? '<button type="button" class="sl-ev-xn' + (T.ready ? " is-hot" : "") + '" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>" : "") +
       (window.XM && XM.cabin ? '<button type="button" class="sl-ev-xn" data-xnav="cabin">' + ic("cabintree", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>" : "");
+  }
+  /* season-p24: after Three Kings Day the Christmas event is an ARCHIVE - for someone who took part (Advent progress in this
+     browser / account), a small way back to their Christmas history until the next Christmas countdown. Nothing can be
+     claimed there (the Advent Calendar's own rules), nothing is deleted. Returns the chip's words, or "". */
+  function archived(st) {
+    var x = EV.seasonStage(st.now), A = EV.advent, sm = A && A.summary ? A.summary() : null, xe = EV.event("xmas2026");
+    if (!x || x.stage !== "after" || !A || !A.open || !sm || !sm.covered || !xe) return "";
+    var y = new Date(EV.evMs(xe, "start")).getFullYear();
+    return "Christmas " + y + " archive · " + sm.covered + " of " + sm.total + " doors";
   }
   function xnEl() {
     XN = D.createElement("nav"); XN.className = "sl-ev-xnav"; XN.setAttribute("aria-label", "Christmas event");
@@ -701,6 +721,8 @@
     if (!PUB) h += insideHtml(st) + '<div class="sl-ev-row sl-ev-more">' +
       '<button type="button" class="sl-ev-btn" data-go="subscribe">' + ic("crown") + "Subscriber benefits</button>" +
       '<button type="button" class="sl-ev-btn" data-go="cursor">' + ic("cursor") + "Cursor customization</button></div>";
+    if (st && st.ev.pseudo && archived(st)) h += '<section class="sl-ev-archive"><h3 class="sl-ev-h3">' + esc(archived(st).split(" · ")[0]) + "</h3><p class=\"sl-ev-muted\">The Christmas event is complete. Everything you earned - rewards, achievements, opened doors and your Cabin's progress - stays yours. Nothing new can be claimed.</p>" +
+      '<button type="button" class="sl-ev-btn" data-go="advent">' + ic("door") + "Your Advent history</button></section>";
     var up = st && st.kind === "season" ? [] : EV.upcoming().filter(function (e) { return !st || e.id !== st.ev.id; });   // (season-p24: the New Year / Kings window has its own story; no stale "coming up" Christmas)
     if (up.length) h += '<h3 class="sl-ev-h3">Coming up</h3><ul class="sl-ev-list">' + up.map(function (e) {
       return '<li class="sl-ev-t-' + e.theme + '"><span>' + EV.art.event(e.theme) + "</span><span><b>" + esc(e.name) + "</b><small>" +
@@ -891,15 +913,18 @@
   };
   // the automatic moments are asked for only when one can be due (a few minutes before a celebrated midnight, or the
   // celebration day itself) - on every other day season.js is never fetched
+  function seasonSeen(k) { try { return EV.seasonPreview ? sessionStorage.getItem("sl-season-pv:seen:" + k) : localStorage.getItem("sl-season:seen:" + k); } catch (e) { return null; } }
   var sAsk = 0;
   function seasonAuto(st) {
     if (window.SL_SEASON || SLOAD || !st) return;
     var now = st.now, x = EV.seasonStage(now); if (!x) return;
     if (performance.now() - sAsk < 5000) return; sAsk = performance.now();
     var soon = function (t) { return t - now > 0 && t - now < 3 * MIN; };
-    var due = soon(x.ny) || soon(x.kings) || soon(x.xmas) || x.stage === "ny-day" || x.stage === "kings-day";
+    var due = soon(x.ny) || soon(x.kings) || soon(x.xmas) || (x.stage === "ny-day" && !seasonSeen("newyear" + x.year));
     if (due) EV.seasonFx("auto");
   }
+  // the season preview: ?season-preview=<stage> (events/season.js lists the stages; nothing is saved or awarded)
+  try { var spv = /[?&]season-preview=([a-z-]+)/.exec(location.search); if (spv) setTimeout(function () { EV.seasonFx("preview:" + spv[1]); }, 0); } catch (e) {}
 
   /* ---------------- ticking ---------------- */
   function tick() {
