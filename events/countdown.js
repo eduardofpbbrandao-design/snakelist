@@ -158,12 +158,20 @@
         while (s.scrollWidth > room && f > 7 && n++ < 8) { f -= 0.5; s.style.fontSize = f + "px"; } }
     });
   }
+  // (only for a language whose words can be too wide - the English ones fit even at 320 px - and only once the opening is over:
+  // reading a cell's width lays the page out, which during the opening is exactly what must not happen)
+  var fitted = false;
+  function fitSoon(root) {
+    if (!fitted && /^en\b/i.test(langCode())) return;
+    var go = function () { requestAnimationFrame(function () { fitted = true; fitUnits(root); }); };
+    if (window.__introDone) go(); else D.addEventListener("sl-intro-done", go, { once: true });
+  }
   function relabel() {
     [].forEach.call(D.querySelectorAll(".sl-ev-g[data-u] > small.sl-ev-u"), function (s) { var w = unitWord(s.parentNode.getAttribute("data-u")); if (s.textContent !== w) s.textContent = w; });
-    fitUnits();
+    fitSoon();
   }
   D.addEventListener("sl-lang-changed", function () { setTimeout(relabel, 0); });
-  var fitT = 0; window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(function () { fitUnits(); }, 200); });
+  var fitT = 0; window.addEventListener("resize", function () { clearTimeout(fitT); fitT = setTimeout(function () { fitSoon(); }, 200); });
   EV.fitUnits = fitUnits;
   function vals(ms) { var p = parts(ms); return { d: String(p.d), h: two(p.h), m: two(p.m), s: two(p.s) }; }
   function clockHtml(ms, cls) {
@@ -529,7 +537,7 @@
     setCls(B, "sl-ev-banner sl-ev-t-" + st.ev.theme + (st.open ? " sl-ev-is-open" : "") + heat(st.left) + (dn ? " sl-ev-dense" : ""));
     if (W) setCls(W, "sl-ev-pubwrap sl-ev-t-" + st.ev.theme + (dn ? " sl-ev-dense" : ""));
     var key = st.ev.id + "|" + st.phase + "|" + st.kind + "|" + st.label + "|" + st.door + "|" + !!st.go + "|" + (st.greeting || "") + "|" + (st.open && PUB && !st.go && st.kind !== "season" ? comingText(st) : "") + "|" + (st.stage || "");
-    if (key !== lastKey) { var keep = B.querySelector(".sl-ev-burst"); B.innerHTML = bannerHtml(st); if (keep) B.appendChild(keep); lastKey = key; requestAnimationFrame(function () { fitUnits(B); }); }
+    if (key !== lastKey) { var keep = B.querySelector(".sl-ev-burst"); B.innerHTML = bannerHtml(st); if (keep) B.appendChild(keep); lastKey = key; fitSoon(B); }
     else {
       setDigits(B, st.left);
       var dc = B.querySelector(".sl-ev-b-dense"), ct = compact(st.left); if (dc && dc.textContent !== ct) dc.textContent = ct;
@@ -778,7 +786,7 @@
   EV.openCountdown = function () {
     var st = EV.countdownState();
     P = EV.panel("sl-ev-cd", "Events", panelHtml(st), { cls: st ? "sl-ev-t-" + st.ev.theme : "", onClose: function () { P = null; } });
-    pKey = pkey(st); var P0 = P; setTimeout(function () { fitUnits(P0); }, 450);   // (after the panel's slide-in)
+    pKey = pkey(st); var P0 = P; setTimeout(function () { fitSoon(P0); }, 450);   // (after the panel's slide-in)
     P.addEventListener("click", function (e) {
       var g = e.target.closest("[data-go]"); if (!g) return;
       var w = g.getAttribute("data-go");
@@ -803,7 +811,7 @@
     if (key !== pKey && hero) {
       var fresh = D.createElement("div"); fresh.innerHTML = heroHtml(st); fresh = fresh.firstChild;
       fresh._evTarget = hero._evTarget; fresh._evDone = hero._evDone;
-      hero.replaceWith(fresh); hero = fresh; pKey = key; requestAnimationFrame(function () { fitUnits(fresh); });
+      hero.replaceWith(fresh); hero = fresh; pKey = key; fitSoon(fresh);
       [].slice.call(P.classList).forEach(function (c) { if (/^sl-ev-t-/.test(c)) P.classList.remove(c); });
       P.classList.add("sl-ev-t-" + st.ev.theme);
     } else if (hero) { setDigits(hero, st.left); setSr(hero, st); }
