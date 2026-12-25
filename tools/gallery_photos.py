@@ -25,13 +25,14 @@ already do for their main photo. Only the records are stored.
 Usage:
   python3 tools/gallery_photos.py fetch --cache <dir>     # slow: about one request a second (iNaturalist's guideline)
   python3 tools/gallery_photos.py build --cache <dir>     # writes data/gallery-photos.json, species-photos/gallery.json and the
-                                                         # counts block in snakelist-synced.html
+                                                         # app's blocks in snakelist-synced.html
+  python3 tools/gallery_photos.py blocks                  # only the app's blocks (counts, card photos), from gallery.json
 """
 import json, os, re, sys, time, urllib.request, urllib.parse, datetime
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 API = "https://api.inaturalist.org/v1/"
-UA = "SnakeList-gallery/1.0"
+UA = "generic-research-client/1.0"  # (a generic client name, photos-p24)
 MAX_TOTAL = 8          # photos per species shown in the gallery, the existing SnakeList photo included
 SERPENTES = 85553
 NOSHOW = {"686444096", "361861740", "469163756", "413023143", "446866738", "59701035", "393889698"}
@@ -172,6 +173,39 @@ def choose(c, n, primary=None):
     return sorted(pick, key=lambda r: order[id(r)])
 
 
+def app_blocks():
+    """the app's two small data blocks, from species-photos/gallery.json:
+    #sl-gallery-p24-counts  {id: number of photos} for every species with 2+ (so a card can say so before anything loads);
+    #sl-photos-p24-cards    {id: [pid, ext, photographer, licence (0 = CC0, 1 = CC BY), host?]} (photos-p24, 25 Dec 2026): the
+                            card photo of a species whose only verified photos are gallery photos - the first of them, the same
+                            photo its species page leads with - so the card and the page agree (before: "No openly licensed photo yet")"""
+    items, hidden = app_items()
+    gal = json.load(open(os.path.join(ROOT, "species-photos", "gallery.json"), encoding="utf-8"))["s"]
+    counts, cards = {}, {}
+    for sid, x in gal.items():
+        it = items.get(sid)
+        has1 = bool(it) and not str(it[2]).startswith("Illustration")
+        tot = (1 if has1 else 0) + len(x)
+        if tot > 1: counts[sid] = tot
+        if not has1 and x:
+            r = x[0]
+            cards[sid] = [r[0], r[1], r[4], r[5]] + ([r[9]] if len(r) > 9 and r[9] else [])
+    p = os.path.join(ROOT, "snakelist-synced.html")
+    s = open(p, encoding="utf-8").read()
+    for bid, val in (("sl-gallery-p24-counts", counts), ("sl-photos-p24-cards", cards)):
+        blk = '<script type="application/json" id="%s">' % bid + json.dumps(val, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("</", "<\\/") + "</script>"
+        if 'id="%s"' % bid in s:
+            s = re.sub(r'<script type="application/json" id="%s">.*?</script>' % bid, lambda m: blk, s, count=1, flags=re.S)
+        elif bid == "sl-photos-p24-cards":
+            # (right after #photo-index: the photo code that reads it runs while the page is still arriving)
+            m = re.search(r'<script type="application/json" id="photo-index">.*?</script>', s, re.S)
+            s = s[:m.end()] + "\n" + blk + s[m.end():]
+        else:
+            sys.exit("snakelist-synced.html has no %s block yet (add it next to #photo-index)" % bid)
+    open(p, "w", encoding="utf-8").write(s)
+    return counts, cards
+
+
 def build(cache):
     items, hidden = app_items()
     taxa = {t["name"].lower(): t for t in json.load(open(os.path.join(cache, "taxa.json")))}
@@ -203,18 +237,12 @@ def build(cache):
             "built": datetime.date.today().isoformat(), "max_per_species": MAX_TOTAL, "stats": stats}
     json.dump(dict(meta, species=out), open(os.path.join(ROOT, "data", "gallery-photos.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
     json.dump({"v": 1, "built": meta["built"], "s": compact}, open(os.path.join(ROOT, "species-photos", "gallery.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
-    # the app: how many photos each species with a card photo has (2+ only), so a card can say so before anything loads
-    p = os.path.join(ROOT, "snakelist-synced.html")
-    s = open(p, encoding="utf-8").read()
-    blk = '<script type="application/json" id="sl-gallery-p24-counts">' + json.dumps(counts, separators=(",", ":"), sort_keys=True) + "</script>"
-    if 'id="sl-gallery-p24-counts"' in s:
-        s = re.sub(r'<script type="application/json" id="sl-gallery-p24-counts">.*?</script>', lambda m: blk, s, count=1, flags=re.S)
-    else:
-        sys.exit("snakelist-synced.html has no sl-gallery-p24-counts block yet (add it next to #photo-index)")
-    open(p, "w", encoding="utf-8").write(s)
+    app_blocks()
     print(json.dumps(stats, indent=1))
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["blocks"]:
+        c, k = app_blocks(); print("counts: %d, card photos: %d" % (len(c), len(k))); sys.exit(0)
     if len(sys.argv) < 4 or sys.argv[2] != "--cache": sys.exit(__doc__)
     {"fetch": fetch, "build": build}[sys.argv[1]](sys.argv[3])
