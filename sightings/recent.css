@@ -56,6 +56,6 @@ html[data-sl-theme="dark"] .p25-rg { background: rgba(214, 240, 200, .14); color
 @media (max-width: 560px) { :is(#recent, .p25-sheet) .p25-obs .p25-b p { font-size: 12.5px; } :is(#recent, .p25-sheet) .p25-obs .p25-b p.p25-n { font-size: 15px; } }
 .p25-obs .p25-foot a, .p25-obs a.p25-orig { color: var(--link, var(--sl-primary-ink, #2b6a2a)); }
 html[data-sl-theme="dark"] .p25-obs .p25-foot a, html[data-sl-theme="dark"] .p25-obs a.p25-orig { color: var(--link, #a3d4b0); }
-.p25-obs .p25-ap { display: inline; margin: 0; padding: 0 6px; border-radius: 6px; -webkit-box-decoration-break: clone; box-decoration-break: clone; line-height: 1.7; }
+.p25-obs .p25-ap { display: inline-block; max-width: 100%; margin: 3px 0 0; padding: 1px 7px; border-radius: 8px; line-height: 1.35; }   /* one label, even when its words wrap (not three separate pills) */
 .p25-ph.p25-noph { height: auto; min-height: 36px; padding: 7px 10px; }
 .p25-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
