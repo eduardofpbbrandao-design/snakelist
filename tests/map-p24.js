@@ -294,18 +294,22 @@ const strip = (p) => p.evaluate(() => {
             await p.waitForTimeout(1200);
           }
           const S = await strip(p);
-          const c = S.c.filter((x) => x.top > 0);
+          // (D25-MAPSCROLL, Eduardo 25 Dec 2026: "when clicking a country in map it doesn't let you see more species by scrolling":
+          //  pulled up, the sheet's species are now a grid that scrolls up and down - 2 cards a row on phones - not a sideways row;
+          //  only the cards inside the list's box count there, as the next rows are built a little ahead of the scroll)
+          const c = S.c.filter((x) => x.top > 0 && (st === 'half' || x.cardB <= S.lb + 1));
           const phs = [...new Set(c.map((x) => Math.round(x.ph)))], tops = [...new Set(c.map((x) => x.top))], hs = [...new Set(c.map((x) => x.h))], bts = [...new Set(c.map((x) => x.btnTop))];
-          ok(S.on && c.length >= 3 && phs.length === 1 && tops.length === 1 && hs.length === 1, `H ${w} ${st}: ${c.length} cards in a row, one photo height (${phs}), one top (${tops}), one card height (${hs})`);
+          if (st === 'half') ok(S.on && c.length >= 3 && phs.length === 1 && tops.length === 1 && hs.length === 1, `H ${w} ${st}: ${c.length} cards in a row, one photo height (${phs}), one top (${tops}), one card height (${hs})`);
+          else ok(S.on && /^row/.test(S.flow) && c.length >= 2 && phs.length === 1 && hs.length === 1 && tops.length <= Math.ceil(c.length / 2), `H ${w} ${st}: a vertical grid (${S.flow}), ${c.length} whole cards 2 a row, one photo height (${phs}), ${tops.length} row tops (${tops}), one card height (${hs})`);
           ok(c.every((x) => x.clip <= 1) && bts.length === 1, `H ${w} ${st}: every card's buttons inside the card, at the same height (${bts})`);
           ok(c.every((x) => /cover/.test(x.bs)), `H ${w} ${st}: photos cropped to fill the box, never stretched (${c[0] && c[0].bs})`);
           ok(c.every((x) => x.cardB <= S.lb + 1 && x.btnB <= S.navTop), `H ${w} ${st}: cards end inside the sheet and above the bottom bar (list ${Math.round(S.lb)}, bar ${Math.round(S.navTop)})`);
           ok(c.some((x) => x.photo) && c.some((x) => !x.photo), `H ${w} ${st}: photo and no-photo cards line up together`);
           if (w !== 412) await shot(p, `${TAG}-sheet-photos-${w}-${st}${w === 360 ? '-dark' : ''}`);
         }
-        // the last card: scroll the strip to its end
-        await p.evaluate(() => { const L = document.getElementById('cp-list'); L.scrollLeft = L.scrollWidth; }); await p.waitForTimeout(1500);
-        const last = await p.evaluate(() => { const L = document.getElementById('cp-list'), r = L.getBoundingClientRect(), k = [...L.querySelectorAll(':scope > .cp-sp')], e = k[k.length - 1], er = e.getBoundingClientRect(), n = document.getElementById('sl-bnav').getBoundingClientRect(), bt = e.querySelector('.card-bottom'); return { n: k.length, inView: er.left >= r.left - 1 && er.right <= r.right + 1, bottom: (bt || e).getBoundingClientRect().bottom, nav: n.top }; });
+        // the last card: scroll the (pulled-up) list to its end - down since D25-MAPSCROLL (it was sideways)
+        await p.evaluate(() => { const L = document.getElementById('cp-list'); L.scrollLeft = L.scrollWidth; L.scrollTop = L.scrollHeight; }); await p.waitForTimeout(1500);
+        const last = await p.evaluate(() => { const L = document.getElementById('cp-list'), r = L.getBoundingClientRect(), k = [...L.querySelectorAll(':scope > .cp-sp')], e = k[k.length - 1], er = e.getBoundingClientRect(), n = document.getElementById('sl-bnav').getBoundingClientRect(), bt = e.querySelector('.card-bottom'); return { n: k.length, inView: er.left >= r.left - 1 && er.right <= r.right + 1 && er.top >= r.top - 1 && er.bottom <= r.bottom + 1, bottom: (bt || e).getBoundingClientRect().bottom, nav: n.top }; });
         ok(last.inView && last.bottom <= last.nav, `H ${w}: the last of ${last.n} cards scrolls fully into view, its buttons above the bar (${Math.round(last.bottom)} <= ${Math.round(last.nav)})`);
         ok(p.errs.length === 0, `H ${w}: no page errors (${p.errs.slice(0, 2).join(' | ')})`);
         await ctx.close();
