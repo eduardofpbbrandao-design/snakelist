@@ -512,6 +512,9 @@ html[data-sl-theme="dark"] #sj-nav button[aria-selected="true"] { background: va
   .sj-subnav button svg { width: 12px; height: 12px; }
 }
 @media (max-width: 360px) { .sj-subnav button svg { display: none; } .sj-subnav button { font-size: 12px; } }
+/* D24-NOOVERLAP (no-overlap-p24): a longer translated chip label ("Lista de vistos", German "Gesichtet-Liste") ran out of its chip on a
+   360 px phone: the words may now take two lines inside the chip (English still fits on one line, so it looks the same) */
+@media (max-width: 560px) { .sj-subnav button { white-space: normal; text-align: center; line-height: 1.15; overflow-wrap: anywhere; } }
 /* 4. phones: the journal's numbers in one row (Sightings, Species, Countries); "with photos" and "needs ID" are in the
    Status line under them (they were two more tiles that left a gap in a 3 + 2 grid) */
 @media (max-width: 760px) { .sj-stats .sj-stat:nth-child(n+4) { display: none; } }
