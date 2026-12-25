@@ -20,7 +20,7 @@ const SHOTS = process.argv[2] || null;
 let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails++; process.exitCode = 1; } };
 const up = () => new Promise((res) => { const r = http.get(BASE + 'version.json', (x) => { x.resume(); res(true); }); r.on('error', () => res(false)); r.setTimeout(2000, () => { r.destroy(); res(false); }); });
-const SEED = { 'sl-consent': 'essential', 'sl-intro-done': '1', 'sl-tour-done': '1', 'sl-xmas-welcome-seen:xmas2026': '1' };
+const SEED = { 'sl-consent': 'essential', 'sl-intro-done': '1', 'sl-tour-done': '1', 'sl-xmas-welcome-seen:xmas2026': '1', 'sl-season:seen:xmas2027': '1', 'sl-season:seen:newyear2027': '1' };
 const PLUS = ['hearts', 'confetti', 'scales', 'stars', 'leaves'];
 
 async function open(b, o) {

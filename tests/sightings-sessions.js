@@ -37,7 +37,7 @@ async function open(b, vp, phone) {
     return r.abort();
   });
   await p.addInitScript(([st, old, px]) => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (!localStorage.getItem('sl-test-seeded')) {
       localStorage.setItem('sl-web-state', st); localStorage.setItem('sl-sj-records', old); localStorage.setItem('sl-sj-photo:SLO-OLD2-BBBB', JSON.stringify([px]));
@@ -306,7 +306,7 @@ function expected(R, X) {
       return r.abort();
     });
     await p.addInitScript(([old, x]) => {
-      ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+      ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
       localStorage.setItem('sl-consent', 'essential');
       if (!localStorage.getItem('sl-test-seeded')) {
         localStorage.setItem('sl-google', JSON.stringify({ name: 'Test Person', email: 'tester@example.invalid', picture: '' }));

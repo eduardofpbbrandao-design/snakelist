@@ -22,7 +22,7 @@ const PORT = process.env.PORT || 9303, BASE = 'http://127.0.0.1:' + PORT + '/', 
 const VIDEO = process.env.VIDEO, OUT = process.argv[2] || null, QUICK = !!process.env.QUICK;
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SEEN = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SEEN = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const TESTQ = 'classvideo-test=1&cv-src=__cv/test.mp4';
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 const shot = async (p, name, o) => { if (OUT) await p.screenshot(Object.assign({ path: path.join(OUT, name), type: 'jpeg', quality: 80 }, o || {})); };

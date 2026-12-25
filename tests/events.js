@@ -46,7 +46,7 @@ async function open(b, o) {
   }, o.seed || null);
   if (o.returning) await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1'));
     // (a returning visitor has seen the Christmas welcome pop-up - tests/launch-dec1.js does the same; it would sit over the clicks here)
-    localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); });
+    localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); localStorage.setItem('sl-season:seen:xmas2027', '1'); localStorage.setItem('sl-season:seen:newyear2027', '1'); });
   if (o.initScript) await p.addInitScript(o.initScript);
   if (o.time) await p.clock.install({ time: o.time });
   await p.goto(HOST + 'index.html' + (o.query == null ? '?preview=events' : o.query), { waitUntil: 'load', timeout: 120000 });

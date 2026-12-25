@@ -15,7 +15,7 @@ const path = require('path');
 const PORT = process.env.PORT || 9245, BASE = 'http://127.0.0.1:' + PORT + '/';
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else fails++; };
-const SKIP = ['sl-intro-done', 'sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-done', 'sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const LABELS = ['Medically significant venom', 'Can cause injury', 'Generally low risk', 'Insufficient information', 'Extinct'];
 const strip = h => h.replace(/<sup[\s\S]*?<\/sup>/g, '').replace(/<[^>]+>/g, ' ').replace(/&ndash;/g, '-').replace(/&rsquo;|&#x27;|&#39;/g, "'")
   .replace(/&ldquo;|&rdquo;/g, '"').replace(/&amp;/g, '&').replace(/&[a-z]+;/g, ' ').replace(/\s+/g, ' ').trim();

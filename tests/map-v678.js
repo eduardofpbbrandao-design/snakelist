@@ -20,7 +20,7 @@ async function open(browser, phone, theme) {
   p.on('pageerror', e => errs.push(String(e)));
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
   await p.addInitScript(th => {
-    ['sl-intro-done', 'sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-map-guide-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
+    ['sl-intro-done', 'sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-map-guide-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach(k => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-theme', th); localStorage.setItem('sl-clip-at', String(Date.now()));
   }, theme);
   await p.goto(BASE + PAGE + '?tab=map', { waitUntil: 'load', timeout: 120000 });

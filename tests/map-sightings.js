@@ -113,7 +113,7 @@ async function route(r) {
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route(/^https?:\/\/(?!localhost)/, route);
     await p.addInitScript(th => {
-      localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-tour-seen', '1'); localStorage.setItem('sl-news-off', '1'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
+      localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-tour-seen', '1'); localStorage.setItem('sl-news-off', '1'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); localStorage.setItem('sl-season:seen:xmas2027', '1'); localStorage.setItem('sl-season:seen:newyear2027', '1');
       if (th) localStorage.setItem('sl-theme', th);
       // the Cameras layer's storage, mocked (Firebase can't be reached here): the real fields
       window.SL_CAM_API = { list: () => Promise.resolve([

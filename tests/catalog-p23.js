@@ -17,7 +17,7 @@ const ROOT = path.join(__dirname, '..');
 const BASE = 'http://127.0.0.1:' + (process.env.PORT || 9601) + '/';
 const PAGE = process.env.PAGE || 'index.html';
 let fails = 0, passes = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const CAT = JSON.parse(fs.readFileSync(path.join(ROOT, 'data/catalog/catalog.json'), 'utf8'));
 
 // [query, id it must find, what kind of name it is]

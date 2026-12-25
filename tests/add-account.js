@@ -105,7 +105,7 @@ const diffKeys = (a, b) => Object.keys(Object.assign({}, a, b)).filter((k) => (a
   });
   await p.addInitScript((seed) => {
     ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1'));
-    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
+    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); localStorage.setItem('sl-season:seen:xmas2027', '1'); localStorage.setItem('sl-season:seen:newyear2027', '1');
     if (!localStorage.getItem('sl-test-seeded')) { Object.keys(seed).forEach((k) => localStorage.setItem(k, seed[k])); localStorage.setItem('sl-test-seeded', '1'); }
   }, SEED);
   const ready = async () => {

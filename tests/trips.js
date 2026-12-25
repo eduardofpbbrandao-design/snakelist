@@ -29,7 +29,7 @@ async function open(b, vp, phone) {
     return r.abort();
   });
   await p.addInitScript((old) => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (!localStorage.getItem('sl-test-seeded')) { localStorage.setItem('sl-sj-records', old); localStorage.setItem('sl-test-seeded', '1'); }
   }, JSON.stringify(OLD));

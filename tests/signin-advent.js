@@ -65,7 +65,7 @@ async function open(b, mode, signedIn) {
   await p.addInitScript(([signedIn, token]) => {
     if (sessionStorage.getItem('seeded')) return; sessionStorage.setItem('seeded', '1');
     ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1'));
-    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
+    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); localStorage.setItem('sl-season:seen:xmas2027', '1'); localStorage.setItem('sl-season:seen:newyear2027', '1');
     // door 1 opened on this device earlier today, before the account was connected
     localStorage.setItem('sl-ev-advent:xmas2026:local', JSON.stringify({ doors: { 1: { at: Date.parse('2026-12-01T08:00:00Z'), via: 'day', run: 1, ahead: 0, bonus: false } }, earned: 0, earnedUsed: 0, subUsed: 0 }));
     if (signedIn) { // signed in with Google on an earlier visit (the header shows "Eduardo"); the Google key still fresh

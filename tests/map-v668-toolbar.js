@@ -25,7 +25,7 @@ async function open(browser, opts) {
   p.on('pageerror', e => errs.push(String(e)));
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
   await p.addInitScript(o => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach(k => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-clip-at', String(Date.now()));
     if (o.theme) localStorage.setItem('sl-theme', o.theme);
   }, opts);

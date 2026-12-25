@@ -40,7 +40,7 @@ async function open(browser, vp, theme) {
   const ctx = await browser.newContext({ viewport: vp, deviceScaleFactor: 1, hasTouch: phone, isMobile: phone });
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, route);
-  await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1'); });
+  await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027']) localStorage.setItem(k, '1'); });
   await p.goto(BASE + PAGE + '?tab=map', { waitUntil: 'load' });
   await p.waitForFunction(() => window.SL_MAP_GEO_DONE, null, { timeout: 120000 });
   if (theme) await p.evaluate(th => document.documentElement.setAttribute('data-sl-theme', th), theme);

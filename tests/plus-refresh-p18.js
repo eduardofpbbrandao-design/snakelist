@@ -7,7 +7,7 @@ const BASE = (process.env.BASE || "http://127.0.0.1:8990") + "/";
     const ctx = await b.newContext({ viewport: { width: w, height: h }, hasTouch: phone, isMobile: phone });
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
-    await p.addInitScript(() => { for (const k of ['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k,'1'); localStorage.setItem('sl-consent','essential'); });
+    await p.addInitScript(() => { for (const k of ['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027']) localStorage.setItem(k,'1'); localStorage.setItem('sl-consent','essential'); });
     const open = () => p.evaluate(() => { const P = document.getElementById('sl-plus-page'); return !!P && !P.hidden; });
     const chk = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + w + ': ' + m); if (!c) fails++; };
     await p.goto(BASE + 'index.html#plus', { waitUntil: 'load' }); await p.waitForTimeout(5000);

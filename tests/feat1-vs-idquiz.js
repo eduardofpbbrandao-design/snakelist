@@ -37,7 +37,7 @@ async function open(b, vp, url, o) {
   p.on('request', (r) => { if (/\/features\//.test(r.url())) p.feat.push(r.url()); });
   await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
   await p.addInitScript((o) => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (o.theme) localStorage.setItem('sl-theme', o.theme);
     if (o.ts) localStorage.setItem('sl-text-size', String(o.ts));

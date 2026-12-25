@@ -13,7 +13,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const PORT = process.env.PORT || 9422, BASE = 'http://localhost:' + PORT + '/', PAGE = process.env.PAGE || 'index.html';
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SEED = () => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); };
+const SEED = () => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); };
 async function open(b, w, h, touch, q) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: touch, hasTouch: touch });
   const p = await ctx.newPage(); p.errs = [];

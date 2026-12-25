@@ -15,7 +15,7 @@ const fs = require('fs');
 const PORT = process.env.PORT || 9211, BASE = 'http://127.0.0.1:' + PORT + '/';
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else fails++; };
-const SKIP = ['sl-intro-done', 'sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-done', 'sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const ATROX = 'western-diamond-backed-rattlesnake-crotalus-atrox', ID = 'crotalus-atrox';
 const PAGES = { atrox: ATROX, bivittatus: 'burmese-python-python-bivittatus', caninus: 'emerald-tree-boa-corallus-caninus',
   natrix: 'grass-snake-natrix-natrix', blind: 'guinea-blind-snake-afrotyphlops-liberiensis', pro: 'green-tree-python-morelia-viridis' };

@@ -80,7 +80,7 @@ async function route(r) {
     const p = await ctx.newPage(); const errs = []; p.on('pageerror', e => errs.push(e.message));
     p.on('requestfailed', rq => { if (/points\/\d+/.test(rq.url())) M.aborted.push(rq.url()); });
     await p.route(/^https?:\/\/(?!localhost)/, route);
-    await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
+    await p.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach(k => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
     await p.goto(BASE + 'index.html?tab=map' + (preview ? '&preview=' + preview : '&preview=sightings-off'), { waitUntil: 'load' });
     await p.waitForFunction(() => window.SL_MAP_GEO_DONE, null, { timeout: 90000 });
     await p.waitForTimeout(800);

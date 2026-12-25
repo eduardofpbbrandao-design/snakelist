@@ -27,7 +27,7 @@ async function open(b, vp, opts) {
   p.on('dialog', d => d.accept());
   await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, r => r.abort());
   await p.addInitScript(([st, seed]) => {
-    ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach(k => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (st && !localStorage.getItem('sl-fp-seeded')) {
       localStorage.setItem('sl-web-state', st); localStorage.setItem('sl-fp-seeded', '1');

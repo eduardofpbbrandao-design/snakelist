@@ -27,7 +27,7 @@ async function open(b, vp, st, opt) {
   opt = opt || {};
   const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, isMobile: !!vp.m, hasTouch: !!vp.m, userAgent: opt.ua || undefined, colorScheme: opt.dark ? 'dark' : 'light' });
   await ctx.addInitScript((o) => {
-    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1');
+    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027']) localStorage.setItem(k, '1');
     localStorage.setItem('sl-consent', 'essential');
     if (o.dark) { localStorage.setItem('sl-theme', 'dark'); localStorage.setItem('theme', 'dark'); }
     if (o.lang) localStorage.setItem('sl-lang', o.lang);

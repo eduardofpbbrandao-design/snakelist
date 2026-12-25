@@ -81,7 +81,7 @@ const list = (s) => (s || '').split('|').filter(Boolean);
   try {
     for (const vp of [{ width: 1366, height: 900 }, { width: 390, height: 844, phone: true }]) {
       const ctx = await b.newContext({ viewport: { width: vp.width, height: vp.height }, isMobile: !!vp.phone, hasTouch: !!vp.phone });
-      await ctx.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
+      await ctx.addInitScript(() => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
       const p = await ctx.newPage();
       p.on('pageerror', (e) => errs.push(String(e))); p.on('console', (m) => { if (m.type() === 'error' && !/Failed to load resource|ERR_|net::/.test(m.text())) errs.push(m.text()); });
       await p.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 180000 });

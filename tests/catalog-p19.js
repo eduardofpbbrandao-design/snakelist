@@ -22,7 +22,7 @@ const SP = N.species;
 const added = Object.keys(SP).filter((k) => SP[k].added);
 const renamed = Object.keys(SP).filter((k) => (SP[k].formerly || []).length);
 const merged = Object.keys(ALIAS).filter((k) => SP[ALIAS[k]] && (SP[ALIAS[k]].merged || []).length); // (the merges of this round)
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 
 async function open(b, pre) {
   const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } });

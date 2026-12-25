@@ -53,7 +53,7 @@ ok(Object.keys(T).every((id) => cardAttr(id, 'data-introduced')), 'every introdu
 ok(!/class="tag tag-inv"[^>]*>Invasive<\/span>/.test(app), 'no card has a bare "Invasive" tag');
 
 // ---- 2. the app
-const LS = { 'sl-intro-seen': '1', 'sl-tour-done': '1', 'sl-tour-seen': '1', 'sl-news-off': '1', 'sl-level-seen': '1', 'sl-xmas-welcome-seen:xmas2026': '1', 'sl-consent': 'essential' };
+const LS = { 'sl-intro-seen': '1', 'sl-tour-done': '1', 'sl-tour-seen': '1', 'sl-news-off': '1', 'sl-level-seen': '1', 'sl-xmas-welcome-seen:xmas2026': '1', 'sl-season:seen:xmas2027': '1', 'sl-season:seen:newyear2027': '1', 'sl-consent': 'essential' };
 async function open(b, vp, url) {
   const phone = vp.width < 600;
   const ctx = await b.newContext({ viewport: vp, deviceScaleFactor: 1, hasTouch: phone, isMobile: phone });

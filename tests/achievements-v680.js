@@ -18,7 +18,7 @@ let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails++; process.exitCode = 1; } };
 const T = (d) => new Date('2026-12-0' + d + 'T10:00:00').getTime();
 const doors = {}; for (let d = 1; d <= 4; d++) doors[d] = { at: T(d), via: 'day' };
-const BASIC = { 'sl-consent': 'essential', 'sl-intro-done': '1', 'sl-intro-seen': '1', 'sl-tour-done': '1', 'sl-tour-seen': '1', 'sl-news-off': '1', 'sl-level-seen': '1', 'sl-xmas-welcome-seen:xmas2026': '1' };
+const BASIC = { 'sl-consent': 'essential', 'sl-intro-done': '1', 'sl-intro-seen': '1', 'sl-tour-done': '1', 'sl-tour-seen': '1', 'sl-news-off': '1', 'sl-level-seen': '1', 'sl-xmas-welcome-seen:xmas2026': '1', 'sl-season:seen:xmas2027': '1', 'sl-season:seen:newyear2027': '1' };
 const OLD_DATES = { 1: '2024-03-01T09:00:00Z', 25: '2024-09-09T09:00:00Z', sp5: '2024-04-01T09:00:00Z', rec1: '', q1: '2025-01-02T10:00:00Z', xSerp: '2026-11-30T10:00:00Z', fam10: '' };
 const OLD = Object.assign({}, BASIC, {
   'sl-web-state': JSON.stringify({ done: ['boa-constrictor', 'python-regius', 'natrix-natrix'], wish: [], follow: [], notes: { 'boa-constrictor': { iso: '2024-05-12', where: 'Tortuguero, Costa Rica' } } }),

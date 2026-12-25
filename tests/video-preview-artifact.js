@@ -2,7 +2,7 @@
 // Build into <dir>, serve it (u8serve.py <port> <dir>), then: node tests/video-preview-artifact.js http://127.0.0.1:<port>/ <screenshot dir> [1 = expect the control | 0 = build without the option] [prefix]
 const { chromium, devices } = require('/opt/node22/lib/node_modules/playwright');
 const [base, ev, expect = '1', prefix = 'after'] = process.argv.slice(2);
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) fails++; };
 async function run(b, name, ctxOpts, fresh) {

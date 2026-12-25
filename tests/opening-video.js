@@ -48,7 +48,7 @@ async function open(b, o) {
   await p.addInitScript(([seed]) => {
     if (sessionStorage.getItem('ov-seeded')) return; sessionStorage.setItem('ov-seeded', '1');
     localStorage.clear();
-    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     Object.keys(seed || {}).forEach((k) => localStorage.setItem(k, typeof seed[k] === 'number' && seed[k] < 0 ? String(Date.now() + seed[k]) : String(seed[k])));
   }, [o.seed || {}]);

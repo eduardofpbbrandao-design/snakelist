@@ -81,7 +81,7 @@ async function lum(b, buf) { // share of near-white pixels and mean brightness o
       p.on('pageerror', (e) => errs.push(e.message));
       p.on('request', (r) => { if (isVideo(r.url())) vids.push(r.url()); });
       await p.route(OFFSITE, (r) => r.abort());
-      await p.addInitScript((dark) => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+      await p.addInitScript((dark) => { ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
         localStorage.setItem('sl-consent', 'essential'); if (dark) localStorage.setItem('sl-theme', 'dark'); }, dark);
       await p.goto(BASE + 'index.html', { waitUntil: 'load', timeout: 180000 });
       await p.waitForFunction(() => window.__introDone && document.querySelector('#grid .card'), null, { timeout: 120000 });

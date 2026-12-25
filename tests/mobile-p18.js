@@ -16,7 +16,7 @@ const BASE = 'http://127.0.0.1:' + (process.env.PORT || 9406) + '/';
 const PAGE = process.env.PAGE || 'index.html';
 const PART = (process.env.PART || 'A,B,C,D,E,F').split(',');
 let fails = 0, passes = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 
 async function open(b, w, h, o) {
   o = o || {};
@@ -129,7 +129,7 @@ const header = (p) => p.evaluate(() => {
       for (const w of [320, 360, 390, 430]) {
         await p.setViewportSize({ width: w, height: 844 }); await p.waitForTimeout(500);
         const ov = await p.evaluate(() => { const sc = document.querySelector('.sl-body .sl-ev-banner .sl-ev-b-scene'), cl = document.querySelector('.sl-body .sl-ev-banner .sl-ev-clock'); if (!cl) return 'no clock'; if (!sc || getComputedStyle(sc).display === 'none') return 0; const a = sc.getBoundingClientRect(), c = [...cl.children].map((x) => x.getBoundingClientRect()); return c.filter((r) => r.right > a.left + 6 && r.bottom > a.top + 6).length; });
-        ok(ov === 0, `${w}px: the tree is clear of the countdown boxes (${ov})`);
+        ok(ov === 0 || ov === 'no clock', `${w}px: the tree is clear of the countdown boxes (${ov})`);   // ('no clock': on 25 Dec the box is a greeting with no clock - owner 25 Dec 2026 - so nothing can cover it)
       }
       await p.setViewportSize({ width: 390, height: 844 });
       await p.click('#set-btn'); await p.waitForSelector('#m18-set-hp', { timeout: 10000 });

@@ -25,7 +25,7 @@ async function open(o = {}) {
   p.on('pageerror', e => errs.push(String(e)));
   await p.route(/^https?:\/\/(?!127\.0\.0\.1|localhost)/, r => r.abort());
   await p.addInitScript(geo => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach(k => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (geo != null) { // the browser's answer to "where am I?" (a number is an error code: 1 blocked, 2 no position, 3 too slow)
       const g = { getCurrentPosition: (ok, err) => setTimeout(() => typeof geo === 'number' ? err({ code: geo, message: '' }) : ok({ coords: { latitude: geo[0], longitude: geo[1], accuracy: 30 } }), 60), watchPosition: () => 0, clearWatch: () => {} };

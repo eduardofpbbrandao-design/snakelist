@@ -31,7 +31,7 @@ const PART = (process.env.PART || 'A,B,C,D,E,F,G,H,I,J,K').split(',');
 const SHOTS = process.argv[2] || '';
 const TAG = process.env.TAG || 'after';
 let fails = 0, passes = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const PT = { lisbon: [38.7234, -9.1393, 'Lisboa'], porto: [41.1496, -8.6110, 'Porto'], coimbra: [40.2056, -8.4196, 'Coimbra'], faro: [37.0194, -7.9304, 'Faro'],
   covilha: [40.2806, -7.5045, 'Castelo Branco'], guarda: [40.5373, -7.2676, 'Guarda'] };

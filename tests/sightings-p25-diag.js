@@ -17,7 +17,7 @@ async function ctxFor(b, vp, lang, geo) {
   const ctx = await b.newContext({ viewport: { width: vp.w, height: vp.h }, isMobile: !!vp.m, hasTouch: !!vp.m,
     permissions: geo ? ['geolocation'] : [], geolocation: geo || undefined });
   await ctx.addInitScript((lang) => {
-    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1');
+    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027']) localStorage.setItem(k, '1');
     localStorage.setItem('sl-consent', 'essential'); if (lang) localStorage.setItem('sl-lang', lang);
   }, lang);
   const p = await ctx.newPage(); p.inat = []; p.errs = [];

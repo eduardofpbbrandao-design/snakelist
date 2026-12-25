@@ -30,7 +30,7 @@ async function open(b, vp, o) {
   await p.addInitScript(([o]) => {
     if (sessionStorage.getItem('hs-seeded')) return; sessionStorage.setItem('hs-seeded', '1');
     localStorage.clear(); localStorage.setItem('sl-consent', 'essential');
-    if (!o.fresh) ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    if (!o.fresh) ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     if (o.dark) localStorage.setItem('snakelist.theme', 'dark');
     Object.keys(o.ls || {}).forEach((k) => localStorage.setItem(k, o.ls[k]));
   }, [o]);

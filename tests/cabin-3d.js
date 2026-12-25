@@ -43,7 +43,7 @@ async function open(b, vp, o) {
   });
   await p.addInitScript((a) => {
     window.XM_CABIN_QUALITY = 0; window.XM_CABIN_STEP = 150;
-    ['sl-intro-seen', 'sl-intro-done', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-intro-done', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-clip-at', String(Date.now()));
     if (a.sounds) localStorage.setItem('sl-sounds', a.sounds);
     if (a.seed && !sessionStorage.getItem('seeded')) { Object.keys(a.seed).forEach((k) => localStorage.setItem(k, a.seed[k])); sessionStorage.setItem('seeded', '1'); }

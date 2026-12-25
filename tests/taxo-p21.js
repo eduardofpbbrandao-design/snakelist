@@ -85,7 +85,7 @@ const JARGON = /\b(unsure|listed for review|D19|p20|p21|taxo-p21|helper|RDB)\b/;
       const seed = { done: RENAMED.slice(0, 9), wish: RENAMED.slice(9), follow: RENAMED.slice(0, 5), notes: { 'lycodon-muelleri': { iso: '2026-05-01', when: '1 May 2026', where: 'Test place' } } };
       await ctx.addInitScript((seed) => {
         if (sessionStorage.getItem('t-init')) return; sessionStorage.setItem('t-init', '1');
-        ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential');
+        ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential');
         localStorage.setItem('sl-web-state', JSON.stringify(seed));
         localStorage.setItem('sl-ach-seen', JSON.stringify(['t1'])); localStorage.setItem('sl-ach-dates', JSON.stringify({ t1: '2026-12-01' })); localStorage.setItem('sl-follow-meta', JSON.stringify({ 'lycodon-muelleri': { fav: 1 }, 'vipera-transcaucasiana': { fav: 1 } }));
       }, seed);

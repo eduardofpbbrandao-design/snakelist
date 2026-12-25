@@ -15,7 +15,7 @@ const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails
   await ctx.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort()).catch(() => {});
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message));
   await p.addInitScript(() => { if (sessionStorage.getItem('pg')) return; sessionStorage.setItem('pg', '1'); localStorage.clear();
-    ['sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
+    ['sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); });
   await p.goto(BASE, { waitUntil: 'commit', timeout: 120000 });
   await p.waitForFunction(() => window.SL_canPrompt && window.SL_whenQuiet && window.SL_INTRO_TL && window.SL_INTRO_TL.marks.in, null, { timeout: 60000 });
   const during = await p.evaluate(() => { window.__pgShown = 0; window.SL_whenQuiet(() => { window.__pgShown = performance.now(); }); return { can: window.SL_canPrompt(), quiet: window.SL_quietNow(true), done: !!window.__introDone }; });

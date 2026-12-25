@@ -15,7 +15,7 @@ const TYPES = { '.html': 'text/html; charset=utf-8', '.js': 'application/javascr
 const DAY = 864e5, T0 = Date.parse('2026-12-01T00:00:00Z'), NOW = T0 + 8 * DAY + 12 * 3600e3;   // 9 December, 12:00 UTC
 const AKEY = 'sl-ev-advent:xmas2026:local';
 const door = (d) => ({ at: T0 + (d - 1) * DAY + 3600e3, via: 'day', run: d, ahead: 0, bonus: false });
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 
 async function context(b, opt) {
   const ctx = await b.newContext(opt || { viewport: { width: 1280, height: 900 } });

@@ -40,7 +40,7 @@ async function open(b, o) {
   });
   await p.addInitScript((a) => {
     if (sessionStorage.getItem('t-init')) return; sessionStorage.setItem('t-init', '1');
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential'); if (a.ny) localStorage.setItem('sl-art-preview-newyear', '1');
   }, { ny: o.ny !== false });
   await p.clock.install({ time: new Date(o.time || '2026-12-29T18:00:00Z') });

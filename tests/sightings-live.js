@@ -4,7 +4,7 @@ async function pick(p, sel, q){ await p.fill(sel,q); await p.waitForTimeout(500)
 (async()=>{ const b=await chromium.launch();
  for (const [tag,opts] of [['desktop',{viewport:{width:1366,height:900}}],['phone',{...devices['iPhone 13']}]]) {
  const c=await b.newContext(opts); const p=await c.newPage(); const errs=[]; p.on('pageerror',e=>errs.push(e.message));
- await p.addInitScript(()=>{for(const k of ['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026'])localStorage.setItem(k,'1');localStorage.setItem('sl-consent','essential');});
+ await p.addInitScript(()=>{for(const k of ['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'])localStorage.setItem(k,'1');localStorage.setItem('sl-consent','essential');});
  const load=async()=>{ await p.goto('https://snakelist.com/?t='+Date.now(),{waitUntil:'load',timeout:180000}); await p.waitForFunction(()=>window.__introDone&&document.querySelector('#grid .card'),null,{timeout:150000}); await p.evaluate(()=>{const i=document.getElementById('intro'); if(i) i.remove();}); await p.waitForTimeout(800); };
  const toS=async()=>{ await p.evaluate(()=>document.getElementById('tab-sightings').scrollIntoView({block:'center'})); await p.click('#tab-sightings'); await p.waitForFunction(()=>window.SL_SJ&&SL_SJ.ready&&document.querySelector('#sj-root .sj-wrap'),null,{timeout:60000}); await p.waitForTimeout(500); };
  await load(); ok(await p.evaluate(()=>document.querySelector('.sl-ver').textContent.trim()==='v7.03'), tag+': live site is v7.03');

@@ -42,7 +42,7 @@ const EXPECT = {
   'indotyphlops-orlovi': { fam: 'Typhlopidae', venom: 0, countries: ['Vietnam'], photo: false },
 };
 const get = (u) => new Promise((res) => http.get(u, (r) => { let b = ''; r.on('data', (d) => b += d); r.on('end', () => res({ code: r.statusCode, body: b })); }).on('error', () => res({ code: 0, body: '' })));
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 
 (async () => {
   ok(ADDED.length === Object.keys(EXPECT).length && ADDED.every((x) => EXPECT[x.id]), 'data/new-species.json: the ' + ADDED.length + ' species added on 25 Dec are the 10 checked ones');

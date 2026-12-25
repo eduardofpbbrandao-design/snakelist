@@ -170,7 +170,7 @@ const speciesFile = (href) => 'species/' + href + (href.endsWith('.html') ? '' :
     await ctx.close();
   }
   // the app: one family / category filter offers its own page, the filter itself unchanged
-  const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+  const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
   for (const [q, href, label] of [['fam=Viperidae', 'species/family/viperidae', 'Explore Viperidae'], ['f=chip-venom', 'species/category/venomous-snakes', 'Explore venomous snakes'],
     ['f=chip-dg-medical', 'species/category/medically-significant-venomous-snakes', 'Explore snakes with medically significant venom'], ['', '', '']]) {
     const ctx = await b.newContext({ viewport: { width: 1366, height: 900 } });

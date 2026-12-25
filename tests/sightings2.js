@@ -71,7 +71,7 @@ async function open(b, vp, preview) {
   p.on('dialog', d => d.accept());
   await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, route);
   await p.addInitScript(([st]) => {
-    ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach(k => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach(k => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (!localStorage.getItem('sl-t2-seeded')) { localStorage.setItem('sl-web-state', st); localStorage.setItem('sl-t2-seeded', '1'); }
   }, [JSON.stringify(STATE)]);

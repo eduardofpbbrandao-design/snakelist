@@ -58,7 +58,7 @@ async function open(b, o) {
   if (!o.keep) await p.addInitScript(([seen]) => {
     if (sessionStorage.getItem('of-seeded')) return; sessionStorage.setItem('of-seeded', '1');
     localStorage.clear();
-    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     // (I3: a first visit now starts with the opening clip - tests/opening-video.js checks that; here the opening itself is checked,
     // as a first visit sees it when the clip can't play: "a clip was just seen" keeps it away)

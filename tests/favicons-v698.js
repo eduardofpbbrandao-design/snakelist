@@ -9,7 +9,7 @@ const SHOTS = process.argv[3], OLD = process.argv[4];
 const ROOT = path.join(__dirname, '..');
 let pass = 0, fail = 0;
 const ok = (c, m) => { if (c) { pass++; console.log('PASS', m); } else { fail++; console.log('FAIL', m); } };
-const flags = () => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); };
+const flags = () => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); };
 // a picture's own size (fetched, then decoded from its bytes - the same for SVG, PNG and ICO)
 const LOAD = async (u) => { try { const r = await fetch(u); if (!r.ok) return null; const im = new Image(); im.src = URL.createObjectURL(await r.blob()); await im.decode(); return [im.naturalWidth, im.naturalHeight]; } catch (e) { return null; } };
 const b64 = (f) => 'data:' + (f.endsWith('.svg') ? 'image/svg+xml' : f.endsWith('.ico') ? 'image/x-icon' : 'image/png') + ';base64,' + fs.readFileSync(f).toString('base64');

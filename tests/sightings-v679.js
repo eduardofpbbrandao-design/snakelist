@@ -33,7 +33,7 @@ async function open(b, vp, opts) {
   });
   if (opts.blockSj) await p.route(/sightings\/sj\.js/, (r) => r.abort());
   await p.addInitScript((a) => {
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (a.dark) localStorage.setItem('snakelist.theme', 'dark');
     if (!localStorage.getItem('sl-test-seeded')) { localStorage.setItem('sl-web-state', a.st); localStorage.setItem('sl-test-seeded', '1'); }

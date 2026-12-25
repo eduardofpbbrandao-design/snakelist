@@ -51,7 +51,7 @@ async function open(b, vp, opts) {
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message)); p.errs = errs;
   await p.route(/.*/, route);
   await p.addInitScript(([dark, seen]) => {
-    ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-seen', 'sl-tour-done', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     if (dark) localStorage.setItem('snakelist.theme', 'dark');
     if (seen && !localStorage.getItem('sl-nf-seeded')) { localStorage.setItem('sl-web-state', JSON.stringify({ done: seen, wish: [], follow: [], notes: {} })); localStorage.setItem('sl-nf-seeded', '1'); }

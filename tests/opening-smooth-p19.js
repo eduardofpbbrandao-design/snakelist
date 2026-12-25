@@ -67,7 +67,7 @@ async function runCase(b, name, o) {
   const p = await ctx.newPage(); const errs = []; p.on('pageerror', (e) => errs.push(e.message.slice(0, 200)));
   await p.addInitScript(([seen, theme]) => {
     if (sessionStorage.getItem('p19-seeded')) return; sessionStorage.setItem('p19-seeded', '1');
-    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
     localStorage.setItem('sl-clip-at', String(Date.now())); // (no opening clip: the opening itself is checked)
     if (seen) localStorage.setItem('sl-intro-seen', '1');

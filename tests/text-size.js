@@ -31,7 +31,7 @@ async function open(b, dev, theme, size, page) {
   await p.addInitScript(([t, s]) => {
     if (sessionStorage.getItem('ts-seeded')) return; sessionStorage.setItem('ts-seeded', '1');
     ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-level-seen', 'sl-news-off'].forEach((k) => localStorage.setItem(k, '1'));
-    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
+    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); localStorage.setItem('sl-season:seen:xmas2027', '1'); localStorage.setItem('sl-season:seen:newyear2027', '1');
     localStorage.setItem('snakelist.theme', t);
     if (s && s !== 100) localStorage.setItem('sl-text-size', String(s)); else localStorage.removeItem('sl-text-size');
   }, [theme, size]);

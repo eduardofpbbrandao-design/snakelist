@@ -4,7 +4,7 @@
 const { chromium } = require(process.env.PLAYWRIGHT || '/opt/node22/lib/node_modules/playwright');
 const BASE = (process.env.BASE || 'http://127.0.0.1:9255').replace(/\/$/, '');
 const ARGS = ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'];
-const SEEN = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SEEN = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 let fails = 0; const ok = (m, c, info) => { console.log((c ? 'PASS ' : 'FAIL ') + m + (info ? ' :: ' + info : '')); if (!c) { fails++; process.exitCode = 1; } };
 async function page(br, ctxOpts) {
   const ctx = await br.newContext(ctxOpts); const pg = await ctx.newPage(); pg.setDefaultTimeout(240000);
