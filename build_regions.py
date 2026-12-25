@@ -709,7 +709,8 @@ def region_page(r, L, G, P, ctx):
     url = B.SITE + "species/region/" + r["key"]
     crumbs = [("Countries", "../#by-country"), (r["country"], "../country/" + cslug)]
     ld = ld_json("Snakes of %s" % T, url, lead, L, [("Countries", B.SITE + "species/#by-country"), (r["country"], B.SITE + "species/country/" + cslug)])
-    return PAGE.format(title=esc(title), desc=esc(lead), url=url, img=og_img(L), ld=ld, crumbs=crumbs_html(crumbs), h1="Snakes of " + esc(T),
+    return PAGE.format(hero=place_hero("region", r["key"], "%s, %s" % (T, r["country"])),
+                       title=esc(title), desc=esc(lead), url=url, img=og_img(L), ld=ld, crumbs=crumbs_html(crumbs), h1="Snakes of " + esc(T),
                        sub=esc(a_type(r)[:1].upper() + a_type(r)[1:]), lead=esc(lead),
                        stats=stats_html(rows, "At a glance: unique living species recorded in %s" % T),
                        cta=('<a class="cy-btn sl-cb sl-cb-more" href="../../?map=%s">View on SnakeList map</a>' % esc(quote(r["name"]))), about=about, toc=toc(S, order),
@@ -768,12 +769,45 @@ def city_page(city, r, L, P, ctx):
     sub = ("A %s of %s" % (esc(t), esc(city["country"])) if own else "A city in %s, %s" % (esc(T), esc(city["country"]))) + " &middot; %.2f&deg;%s, %.2f&deg;%s" % (abs(city["lat"]), "N" if city["lat"] >= 0 else "S", abs(city["lon"]), "E" if city["lon"] >= 0 else "W")
     rows = [("No data", "confirmed in the city"), (nf(n), "recorded in the %s" % t)]
     if P: rows.append((nf(len(P)), "possible (%s-level)" % land_word(r["country"])))
-    return PAGE.format(title=esc(title), desc=esc(lead), url=url, img=og_img(L), ld=ld, crumbs=crumbs_html(crumbs),
+    return PAGE.format(hero=place_hero("city", city["page"], "%s, %s" % (cn, city["country"])),
+                       title=esc(title), desc=esc(lead), url=url, img=og_img(L), ld=ld, crumbs=crumbs_html(crumbs),
                        h1="Snakes around " + esc(cn), sub=sub, lead=esc(lead), stats=stats_html(rows, "What is known: unique living species, by evidence level"),
                        cta='<a class="cy-btn sl-cb sl-cb-more" href="../region/%s">All about %s</a>' % (r["key"], esc(T)), about=about,
                        toc=toc(S, order, {"district": "In the %s" % t}), body=sections_html(S, order),
                        robots="index,follow,max-image-preview:large" if n >= MIN_INDEX else "noindex,follow",
                        site_head=B.site_header("../../", "species"), site_foot=B.site_footer("../../", "Every photo belongs to its photographer and is used under the Creative Commons licence they chose, credited with it."), author=B.AUTHOR)
+
+
+# ---- (p24) a real photo of the place at the top of every country, region and city page ------------------
+# data/place-photos.json (tools/place_photos.py): Wikidata's own image of the place, on Wikimedia Commons, freely
+# licensed (public domain, CC0, CC BY, CC BY-SA), with its author, licence and source for the credit line. A place
+# with no suitable photo of its own shows the photo of the place it is in, labelled so ("Photo: Portugal").
+PLACE_PHOTOS = [None]
+
+
+def place_hero(kind, slug, where, rel="../../"):
+    if PLACE_PHOTOS[0] is None:
+        p = os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "place-photos.json")
+        PLACE_PHOTOS[0] = json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    e = PLACE_PHOTOS[0].get("%s/%s" % (kind, slug))
+    here = os.path.dirname(os.path.abspath(__file__))
+    # only once the photo files are in species-photos/place (tools/place_photos.py images): never a broken image
+    if not e or not all(os.path.exists(os.path.join(here, "species-photos", e["file"] + x)) for x in (".webp", "-m.webp")): return ""
+    src = rel + "species-photos/" + e["file"]
+    if e["own"] and e.get("shows"):  # a park, mountain or the capital of the place
+        alt = "A view of %s (photo from Wikimedia Commons)" % e["shows"]
+        label = "Photo: %s" % e["shows"]
+    elif e["own"]:
+        alt = "A view of %s (photo from Wikimedia Commons)" % where
+        label = "Photo of %s" % where.split(",")[0]
+    else:
+        alt = "A view of %s (photo from Wikimedia Commons; no photo of %s itself was found)" % (e.get("shows") or e["of"], where.split(",")[0])
+        label = "Photo: %s" % (e.get("shows") or e["of"])
+    lic = ('<a href="%s" rel="license noopener" target="_blank">%s</a>' % (esc(e["licence_url"]), esc(e["licence"]))) if e.get("licence_url") else esc(e["licence"])
+    return ('<figure class="pl-hero%s"><picture><source media="(max-width:700px)" srcset="%s-m.webp" width="640" height="256">'
+            '<img src="%s.webp" width="%d" height="%d" alt="%s" decoding="async" fetchpriority="high"></picture>'
+            '<figcaption><span class="pl-what">%s</span> &middot; %s &middot; %s &middot; <a href="%s" rel="noopener" target="_blank">Wikimedia Commons</a></figcaption></figure>\n') % (
+        "" if e["own"] else " pl-fb", src, src, e["w"], e["h"], esc(alt), esc(label), esc(e["author"]), lic, esc(e["source"]))
 
 
 def og_img(L):
@@ -830,7 +864,7 @@ PAGE = """<!doctype html>
 {site_head}
 <main class="cy-main" id="main">
 <nav class="cy-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">SnakeList</a></li><li><a href="../">Species</a></li>{crumbs}<li aria-current="page">{h1}</li></ol></nav>
-<header class="cy-head">
+{hero}<header class="cy-head">
 <div class="cy-htext"><h1>{h1}</h1><p class="rg-sub">{sub}</p><p class="cy-lead">{lead}</p></div>
 {stats}
 <p class="cy-cta">{cta}</p>
@@ -843,7 +877,11 @@ PAGE = """<!doctype html>
 </body></html>
 """
 
-REGION_CSS = """.rg-sub{margin:4px 0 0;color:var(--muted);font-size:15px}
+REGION_CSS = """.pl-hero{margin:0 0 12px;border-radius:18px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.pl-hero picture,.pl-hero img{display:block;width:100%}.pl-hero img{height:auto;aspect-ratio:5/2;max-height:340px;object-fit:cover}
+.pl-hero figcaption{padding:6px 12px 7px;font-size:12.5px;line-height:1.4;color:var(--muted);overflow-wrap:anywhere}
+.pl-hero figcaption a{color:inherit}.pl-what{font-weight:600;color:var(--text)}
+.rg-sub{margin:4px 0 0;color:var(--muted);font-size:15px}
 .rg-toc{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;margin:16px 0 0;padding:6px 0;position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
 .rg-toc::-webkit-scrollbar{display:none}.rg-toc a{flex:none;padding:5px 12px;border-radius:999px;font-size:14px;font-weight:600;text-decoration:none;color:var(--muted)}
 .rg-toc a:hover,.rg-toc a:focus-visible{background:var(--tag);color:var(--link)}
