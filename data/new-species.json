@@ -1,7 +1,7 @@
 {
- "_about": "Snake (Serpentes) species described as new (sp. nov.) with first public availability between 2025-12-04 and 2026-12-04. Candidates were gathered from The Reptile Database advanced search (snakes, years 2025 and 2026), the Species New to Science (novataxa) blog feed Nov 2025-Dec 2026, Crossref keyword searches, and a Crossref sweep of all articles since 2025-11-01 in ~80 herpetological/zoological journals (Zootaxa, ZooKeys, ZSE, Herpetozoa, Vertebrate Zoology, Evolutionary Systematics, Taprobanica, Russ. J. Herpetol., Asian Herpetol. Res., ZRDC, Zool. Res., J. Nat. Hist., Syst. Biodiv., PeerJ, Ecol. Evol., Diversity, Animals, Taxonomy, ZJLS, MPE, ODE, Contrib. Zool., Herpetologica, J. Herpetol., Ichthyol. Herpetol., SAJH, Zoologia, Zool. Scripta, BDJ, EJT, JoTT, Amphibia-Reptilia, JVP, Hist. Biol., Pap. Palaeontol., etc.). Each date was read from the publisher's article page or article XML/PDF (Pensoft epub date, Magnolia Press dc.date.issued, PLOS 'Published', Taprobanica 'Published date', RJH dc.date.issued, ZRDC PDF 'Online'); where the publisher page could not be read by script (SciEngine, Springer, Brill, MDPI, T&F) the publisher's own Crossref deposit date was used and flagged. 'described' = online/first availability date. Taxonomy checked against The Reptile Database species pages; species not yet there are flagged. SnakeList check: grep of data-id values in snakelist-synced.html plus species/ file names (none of these species present). Photos are only CC-licensed figures from the original papers. Only species confirmed by BOTH the original publication and The Reptile Database are in \"species\"; the rest wait in \"pending\" until the Reptile Database lists them.",
- "_pipeline": "Only the entries under \"species\" become SnakeList cards and species pages (\"pending\", \"fossil\", \"unverified\" and \"excluded\" are information only). A species counts as new while today is before 'described' + 12 months (worked out at run time). Cards show the scientific name when 'name' is null (commonName is not used on cards). type/venomous/continents left out are taken from SnakeList's own cards of the same genus (else family); provinces SnakeList does not know are dropped. photo.file is SnakeList's own resized copy of the figure (shown on the species page with credit + licence; typeSpecimen true labels it 'Type specimen'); photo.cardCrop [x0,y0,x1,y1] (fractions of the figure) marks a live-animal photo that is also the card photo. After editing run: python3 tools/new_species.py && python3 build-site.py",
- "checked": "2026-12-04",
+ "_about": "Snake (Serpentes) species described as new (sp. nov.) with first public availability between 2025-12-04 and 2026-12-04. Candidates were gathered from The Reptile Database advanced search (snakes, years 2025 and 2026), the Species New to Science (novataxa) blog feed Nov 2025-Dec 2026, Crossref keyword searches, and a Crossref sweep of all articles since 2025-11-01 in ~80 herpetological/zoological journals (Zootaxa, ZooKeys, ZSE, Herpetozoa, Vertebrate Zoology, Evolutionary Systematics, Taprobanica, Russ. J. Herpetol., Asian Herpetol. Res., ZRDC, Zool. Res., J. Nat. Hist., Syst. Biodiv., PeerJ, Ecol. Evol., Diversity, Animals, Taxonomy, ZJLS, MPE, ODE, Contrib. Zool., Herpetologica, J. Herpetol., Ichthyol. Herpetol., SAJH, Zoologia, Zool. Scripta, BDJ, EJT, JoTT, Amphibia-Reptilia, JVP, Hist. Biol., Pap. Palaeontol., etc.). Each date was read from the publisher's article page or article XML/PDF (Pensoft epub date, Magnolia Press dc.date.issued, PLOS 'Published', Taprobanica 'Published date', RJH dc.date.issued, ZRDC PDF 'Online'); where the publisher page could not be read by script (SciEngine, Springer, Brill, MDPI, T&F) the publisher's own Crossref deposit date was used and flagged. 'described' = online/first availability date. Taxonomy checked against The Reptile Database species pages; species not yet there are flagged. SnakeList check: grep of data-id values in snakelist-synced.html plus species/ file names (none of these species present). Photos are only CC-licensed figures from the original papers. Until 24 Dec 2026 only species confirmed by BOTH the original publication and The Reptile Database were added; since 25 Dec a checked original description is enough (see _decision_2026_12_25). Entries added 25 Dec extend the window to descriptions published up to 2026-12-03.",
+ "_pipeline": "Only the entries under \"species\" become SnakeList cards and species pages (\"pending\", \"fossil\", \"unverified\" and \"excluded\" are information only). A species counts as new while today is before 'described' + 12 months (worked out at run time). Cards show the scientific name when 'name' is null (commonName is not used on cards). type/venomous/continents left out are taken from SnakeList's own cards of the same genus (else family); provinces SnakeList does not know are dropped. photo.file is SnakeList's own resized copy of the figure (shown on the species page with credit + licence; typeSpecimen true labels it 'Type specimen'); photo.cardCrop [x0,y0,x1,y1] (fractions of the figure) marks a live-animal photo that is also the card photo. After editing run: python3 tools/new_species.py && python3 build-site.py Since 25 Dec 2026 (Eduardo's request to add genuinely missing species after verifying them) an entry needs a checked peer-reviewed original description, not a Reptile Database listing: taxonomy.inReptileDatabase false makes its page say 'Described <year> - not yet in The Reptile Database' with the citation (details in _decision_2026_12_25). Each new entry also gets a reviewed account in data/species-info/<id>.json written only from its description, so its page is complete and indexable.",
+ "checked": "2026-12-25",
  "window": {
   "from": "2025-12-04",
   "to": "2026-12-04"
@@ -73,7 +73,8 @@
    },
    "splitFrom": null,
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "lycodon-trifasciatus",
@@ -118,7 +119,8 @@
    },
    "splitFrom": "Lycodon aulicus (Sri Lankan wolf snakes previously all called L. aulicus; SnakeList id lycodon-aulicus)",
    "notes": "Authority per Reptile Database: 'Amarasinghe, Aththanagoda, Ranasinghe, Vogel & Karunarathna in Amarasinghe et al. 2026'. Same paper designates a neotype for L. aulicus (not a new species).",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "dinodon-nuiongensis",
@@ -165,7 +167,8 @@
    },
    "splitFrom": null,
    "notes": "Described in Dinodon (treated as a genus separate from Lycodon by the authors and Reptile Database). SnakeList has no Dinodon genus (uses Lycodon), so SnakeList may want lycodon-nuiongensis as a synonym id.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "dasypeltis-albigularis",
@@ -220,7 +223,8 @@
    },
    "splitFrom": null,
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "ovophis-langbianus",
@@ -284,7 +288,8 @@
    },
    "splitFrom": "Ovophis tonkinensis species complex (sister to O. tonkinensis; SnakeList id ovophis-tonkinensis)",
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "lielaphis-slashi",
@@ -332,7 +337,8 @@
    },
    "splitFrom": "Specimens previously identified as Stegonotus parvus (Ruane et al. 2017); SnakeList has stegonotus-parvus and no Lielaphis genus yet",
    "notes": "Genus Lielaphis (resurrected for part of Stegonotus) is not used in SnakeList.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "hebius-yangi",
@@ -394,7 +400,8 @@
    },
    "splitFrom": "Hebius atemporalis complex (SnakeList id hebius-atemporalis)",
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "nanlingophis-nvwa",
@@ -442,7 +449,8 @@
    },
    "splitFrom": null,
    "notes": "New genus (Nanlingophis) and species; family per paper Dipsadidae (Reptile Database: Colubridae, Dipsadinae).",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "gloydius-nepalensis",
@@ -505,7 +513,8 @@
    },
    "splitFrom": "Gloydius himalayanus (SnakeList id gloydius-himalayanus) - populations in Pakistan and Nepal formerly under G. himalayanus now belong to these new species, so its SnakeList range is likely too wide.",
    "notes": "Provinces given as in the paper (current Nepali provinces); SnakeList uses old zone names (e.g. 'NP:Karnali Zone', 'NP:Dhaulagiri Zone'), so mapping is needed.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "gloydius-hindukushensis",
@@ -568,7 +577,8 @@
    },
    "splitFrom": "Gloydius himalayanus (SnakeList id gloydius-himalayanus) - populations in Pakistan and Nepal formerly under G. himalayanus now belong to these new species, so its SnakeList range is likely too wide.",
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "gloydius-hazarensis",
@@ -627,7 +637,8 @@
    },
    "splitFrom": "Gloydius himalayanus (SnakeList id gloydius-himalayanus) - populations in Pakistan and Nepal formerly under G. himalayanus now belong to these new species, so its SnakeList range is likely too wide.",
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "trachischium-lalremsangai",
@@ -691,7 +702,8 @@
    },
    "splitFrom": null,
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "calamaria-hunanensis",
@@ -740,7 +752,8 @@
    "notes": "ZooBank LSID printed in PDF but only partly readable (begins 9F07FA8D-91D9-44B4-AEE4-B537). Single specimen known. Reptile Database gives the authority as 'Zhang, Zhu, Guo & Shi in Zhang et al. 2026'. Reptile Database cites pages 1-12; publisher gives 13-24.",
    "flags": [
     "two online dates on publisher site (2026-04-24 meta vs 2026-05-12 PDF)"
-   ]
+   ],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "ovophis-medogensis",
@@ -789,7 +802,8 @@
    "notes": null,
    "flags": [
     "date verified via publisher Crossref deposit, not readable publisher page"
-   ]
+   ],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "plagiopholis-yangi",
@@ -845,7 +859,8 @@
    },
    "splitFrom": null,
    "notes": "Known from a single specimen. Family per paper: Pseudoxenodontinae (SnakeList files Plagiopholis under Colubridae).",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "calamaria-incredibilis",
@@ -907,7 +922,8 @@
    },
    "splitFrom": null,
    "notes": "Member of the C. pavimentata species complex.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "fordonia-hoani",
@@ -952,7 +968,8 @@
    },
    "splitFrom": "Fordonia leucobalia (SnakeList id fordonia-leucobalia; Vietnamese coastal populations now F. hoani, so that species' Vietnam range may need review)",
    "notes": "Provinces not taken from the paper text (only abstract accessible); RJH access status shown as 'Open Access Subscription or Fee Access'.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "calamaria-similis",
@@ -1015,7 +1032,8 @@
    },
    "splitFrom": "Calamaria pavimentata (southern Chinese records formerly referred to C. pavimentata)",
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "calamaria-garoensis",
@@ -1062,7 +1080,8 @@
    },
    "splitFrom": "Calamaria pavimentata (Garo Hills specimens formerly referred to the 'C. pavimentata' concept used for the region)",
    "notes": "Licence of Taprobanica article not stated on the landing page.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "opisthotropis-hanseli",
@@ -1109,7 +1128,8 @@
    },
    "splitFrom": null,
    "notes": "Same paper transfers Opisthotropis typica to Hydrablabes (H. typicus comb. nov.) - a genus change, not a new species.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "chironius-xaraes",
@@ -1159,7 +1179,8 @@
    "notes": "Abstract cites a ZooBank publication LSID but it is truncated in Crossref (begins D1DC); not recorded.",
    "flags": [
     "date from publisher Crossref deposit (page blocked)"
-   ]
+   ],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "achalinus-mirabilis",
@@ -1221,7 +1242,8 @@
    },
    "splitFrom": null,
    "notes": "Reptile Database lists the 12 paper authors as authority; the paper's heading gives 8 names (used here).",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "herpetoreas-yadongensis",
@@ -1270,7 +1292,8 @@
    "notes": null,
    "flags": [
     "date verified via publisher Crossref deposit, not readable publisher page"
-   ]
+   ],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "philodryas-pseudomamba",
@@ -1364,7 +1387,8 @@
    "alsoListedAs": {
     "name": "Pseudablabes pseudomamba",
     "source": "The Reptile Database"
-   }
+   },
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "trimeresurus-liqibini",
@@ -1426,7 +1450,8 @@
    },
    "splitFrom": null,
    "notes": null,
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "trimeresurus-lii",
@@ -1488,7 +1513,8 @@
    },
    "splitFrom": "Western Sichuan populations previously treated as Trimeresurus stejnegeri (stejnegeri) (Zhao 2003, cited in the paper's synonymy)",
    "notes": "Reptile Database lists the 11 paper authors as authority; the paper's heading gives 'Cai, Liu, Liang, Wang & Ding'.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "hebius-malnatei",
@@ -1551,7 +1577,8 @@
    },
    "splitFrom": "Hebius atemporalis (Chinese populations previously referred to H. atemporalis)",
    "notes": "Reptile Database lists the full 11-author list as authority; the paper's nomenclatural heading gives 'Li, Nguyen, Huang, Poyarkov, David, Li & Ren'.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "hebius-ngoclinhensis",
@@ -1598,7 +1625,8 @@
    },
    "splitFrom": "Specimens previously identified as Hebius khasiensis (Guo et al. 2014; Takeuchi et al. 2018 per Reptile Database)",
    "notes": "Family as used in paper: Natricidae.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "calamaria-mizoramensis",
@@ -1645,7 +1673,8 @@
    },
    "splitFrom": "Calamaria pavimentata (Indian records previously referred to C. pavimentata, e.g. Lalremsanga et al. 2011)",
    "notes": "Family as used in paper: Calamariidae (SnakeList/Reptile Database: Colubridae, Calamariinae).",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
   },
   {
    "id": "yakacoatl-tlalli",
@@ -1702,7 +1731,682 @@
    },
    "splitFrom": null,
    "notes": "New genus (Yakacoatl) and species. Preserved holotype only; no live photo in the paper.",
-   "flags": []
+   "flags": [],
+   "addedToSnakeList": "2026-12-04"
+  },
+  {
+   "id": "lycodon-penrissenensis",
+   "sci": "Lycodon penrissenensis",
+   "authority": "Fukuyama & Nishikawa, 2026",
+   "commonName": null,
+   "commonNameSource": null,
+   "family": "Colubridae",
+   "type": "Colubrid",
+   "venomous": false,
+   "venomSource": "Lycodon (wolf snakes) are non-venomous colubrids; the description does not discuss venom - SnakeList's other Lycodon species are non-venomous.",
+   "described": "2026-10-30",
+   "describedOnline": "2026-10-30",
+   "describedIssue": "SALAMANDRA 62(4): 275-286",
+   "dateSource": "Salamandra article page and PDF: publication date 30 October 2026",
+   "publication": {
+    "title": "A revision of Lycodon tristrigatus (Serpentes: Colubridae) in Borneo, with the description of a new species from Gunung Penrissen, Sarawak",
+    "authors": "I. Fukuyama, M.Y. Hossman, C.H. Kaliang, K. Nishikawa",
+    "journal": "SALAMANDRA",
+    "volumePages": "62(4): 275-286",
+    "doi": null,
+    "url": "https://salamandra-journal.org/volumes/volume-62-2026/issue-62-4/a-revision-of-lycodon-tristrigatus-serpentes-colubridae-in-borneo-with-the-description-of-a-new-species-from-gunung-penrissen-sarawak",
+    "pdf": "https://salamandra-journal.org/images/salamandra/articles/2026/62-4/SAL-2026-62-4-275.pdf",
+    "openAccess": true,
+    "licence": "(c) 2026 DGHT (free to read; no open licence for reuse)"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://salamandra-journal.org/images/salamandra/articles/2026/62-4/SAL-2026-62-4-275.pdf",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": "https://zoobank.org/4F8EC75A-14AA-449C-A7EC-F96F60F7D5B9",
+   "countries": [
+    "Malaysia"
+   ],
+   "provinces": [
+    "MY:Sarawak"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Gunung Penrissen, Padawan, Kuching, Sarawak, Malaysia, 1,035 m.",
+   "distribution": "Known only from Gunung Penrissen, Kuching Division, Sarawak (Malaysian Borneo).",
+   "identification": "A slender wolf snake, dark brown with 78-86 narrow pale olive-green crossbands and yellowish worm-like markings on the top of its head - the markings that tell it apart from the Three-banded Bridled Snake (Lycodon tristrigatus). 15 rows of scales at midbody; 203-205 keeled belly scales.",
+   "adultLength": "two adult females: 320 and 428 mm snout-vent length (440 and 593 mm total length)",
+   "habitat": "Primary forest and forest edge at about 1,000-1,035 m; one was found at night on a plant about 50 cm above the ground, the other under a pile of dead branches.",
+   "photo": {
+    "status": "none",
+    "why": "The only photos of it in life are Figure 4 of the original description (SALAMANDRA, (c) DGHT, no open licence). No openly licensed photo found on iNaturalist (no taxon yet); Wikimedia Commons could not be searched on 24-25 Dec 2026 (its search was rate-limited) - to re-check."
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name or as a synonym. The Gunung Penrissen population was earlier reported as Dryocalamus subannulatus (Das et al. 2016) and Dryocalamus tristrigatus (Fukuyama et al. 2025); SnakeList's lycodon-tristrigatus card stays the species of the rest of Borneo (Brunei, Indonesia, Malaysia), so its range is unchanged."
+   },
+   "splitFrom": "Lycodon tristrigatus (SnakeList id lycodon-tristrigatus) - the Gunung Penrissen population only; the paper leaves open whether L. tristrigatus also occurs on Gunung Penrissen.",
+   "notes": "Authority as printed in the paper: 'Lycodon penrissenensis Fukuyama & Nishikawa sp. n.' (in Fukuyama, Hossman, Kaliang & Nishikawa 2026). No DOI printed.",
+   "flags": [],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "gloydius-shambhala",
+   "sci": "Gloydius shambhala",
+   "authority": "Yong, Dong, Huang, Liu, Li, Chen, Cui, Chen, Ren & Zhu, 2026",
+   "commonName": "Shambhala Plateau Viper",
+   "commonNameSource": "proposed in the original description",
+   "family": "Viperidae",
+   "type": "Pit Viper",
+   "venomous": true,
+   "venomSource": "A pit viper (Viperidae: Crotalinae), as stated in the description's title; all pit vipers are front-fanged venomous snakes. No bite reports.",
+   "described": "2026-12-03",
+   "describedOnline": "2026-12-03",
+   "describedIssue": "Animals 16(23): 3870",
+   "dateSource": "MDPI article page: published 3 December 2026 (Crossref published date 2026-12-03)",
+   "publication": {
+    "title": "A New Species of the Genus Gloydius Hoge & Romano-Hoge, 1981 (Squamata, Viperidae, Crotalinae) from the Hengduan Mountains Region, Southwestern China",
+    "authors": "Y. Yong, J. Dong, J. Huang, X. Liu, C. Li, Y. Chen, Z. Cui, Z. Chen, J.-L. Ren, G. Zhu",
+    "journal": "Animals",
+    "volumePages": "16(23): 3870",
+    "doi": "10.3390/ani16233870",
+    "url": "https://doi.org/10.3390/ani16233870",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.3390/ani16233870",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": "https://zoobank.org/urn:lsid:zoobank.org:pub:D1728DE5-A41A-4628-BAC4-56D46B538E53",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Sichuan"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Xiangbala Town, Xiangcheng County, Garze Tibetan Autonomous Prefecture, Sichuan, China, 4,150 m.",
+   "distribution": "Known only from its type locality in Xiangcheng County, western Sichuan (Hengduan Mountains, a tributary of the Jinsha River). The authors think it probably also lives in the high grasslands of the Jinsha River, but its wider range is unknown.",
+   "identification": "A brown to brownish-yellow mountain pit viper with dumbbell-shaped dark blotches, a thick black figure-of-eight mark on top of the head and a broad reddish-brown stripe behind each eye edged above and below with thick black lines. Matte, keeled scales in 21 rows at midbody.",
+   "adultLength": "holotype (adult male) 520 mm total length (445 mm snout-vent)",
+   "habitat": "Alpine meadow, shrubland and rocky slopes above 4,000 m; the only specimen was found freshly killed on a road at 4,150 m.",
+   "photo": {
+    "imageUrl": "https://mdpi-res.com/animals/animals-16-03870/article_deploy/html/images/animals-16-03870-g006.png",
+    "pageUrl": "https://doi.org/10.3390/ani16233870",
+    "figure": "Figure 6 C-E (field photographs of the holotype)",
+    "credit": "Yong et al. 2026, Animals, Fig. 6 C-E (photos Yujia Yong)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": false,
+    "label": "Holotype, photographed where it was found freshly road-killed",
+    "file": "species-photos/new-species/gloydius-shambhala.webp",
+    "pageCrop": [
+     0.557,
+     0.0,
+     1.0,
+     1.0
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name or as a synonym; its closest relative Gloydius huangi (gloydius-huangi, Tibet) is a separate species. The paper takes no populations away from other species."
+   },
+   "splitFrom": null,
+   "notes": "Known from a single road-killed adult male. Gloydius alticola was described the same day from neighbouring Daocheng County; neither paper compares the two species.",
+   "flags": [],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "dendrelaphis-beddomei",
+   "sci": "Dendrelaphis beddomei",
+   "authority": "Ganesh, Poornaprajna, Mallik & Vogel, 2026",
+   "commonName": "Beddome's Bronzeback",
+   "commonNameSource": "suggested in the original description",
+   "family": "Colubridae",
+   "type": "Colubrid",
+   "venomous": false,
+   "venomSource": "Bronzebacks (Dendrelaphis) are non-venomous colubrids; the description does not discuss venom - SnakeList's other Dendrelaphis species are non-venomous.",
+   "described": "2026-11-12",
+   "describedOnline": "2026-11-12",
+   "describedIssue": "Taprobanica 15(2): 388-399, pls. 49-52",
+   "dateSource": "Taprobanica PDF: 'Published: 12 November 2026'",
+   "publication": {
+    "title": "A new species of Dendrelaphis (Serpentes: Colubridae) from the Western Ghats, related to D. grandoculis, with a revised identification key to southern Indian species",
+    "authors": "S.R. Ganesh, S.N. Poornaprajna, A.K. Mallik, G. Vogel",
+    "journal": "Taprobanica",
+    "volumePages": "15(2): 388-399",
+    "doi": "10.47605/tapro.v15i2.436",
+    "url": "https://doi.org/10.47605/tapro.v15i2.436",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.47605/tapro.v15i2.436",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": "https://zoobank.org/urn:lsid:zoobank.org:act:4D3E0734-3AB8-4278-9493-306A6B9BFDC1",
+   "countries": [
+    "India"
+   ],
+   "provinces": [
+    "IN:Karnataka",
+    "IN:Kerala"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Sullia, Dakshina Kannada district, Karnataka, India, 160 m.",
+   "distribution": "Endemic to the Western Ghats of India south of the Goa Gap: from Vithura (Agasthyamalai Hills, Kerala) north to Vibhuti Falls (Uttara Kannada, Karnataka), at 44-1,038 m, mostly below 300 m. It appears to be absent from Tamil Nadu.",
+   "identification": "A slender, agile tree snake with a red tongue, a bluish tinge on the side of the head, often a white stripe or row of spots low on each side and sometimes bold black blotches on the back. Up to 168 pairs of scales under its very long tail.",
+   "adultLength": "holotype (adult male) 1,120 mm total length (705 mm snout-vent)",
+   "habitat": "Moist deciduous and semi-evergreen forest, secondary and gallery forest, and plantations (rubber, areca nut) and farmland, mostly at low elevations.",
+   "photo": {
+    "pdf": "https://www.taprobanica.org/~file/~dl/2026/11/11/436_dendrelaphis_beddomei_taprobanica_15_2_2026_ganesh_etal_388_399-3c546-3349_1564.pdf?b2188634--",
+    "pdfPage": 12,
+    "pageUrl": "https://doi.org/10.47605/tapro.v15i2.436",
+    "figure": "Plate 52, Figure 5B (live adult from Agumbe)",
+    "credit": "Ganesh et al. 2026, Taprobanica, Plate 52, Fig. 5B",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": false,
+    "alive": true,
+    "label": "In life (an uncollected adult from Agumbe, Karnataka)",
+    "file": "species-photos/new-species/dendrelaphis-beddomei.webp",
+    "pageCrop": [
+     0.124,
+     0.207,
+     0.626,
+     0.455
+    ],
+    "cardCrop": [
+     0.166,
+     0.232,
+     0.626,
+     0.455
+    ],
+    "notUsed": "Panel A of the same plate is (c) Medha Hebbar and is not used."
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name. It was previously confused with the Southern Bronzeback, Dendrelaphis grandoculis (dendrelaphis-grandoculis), which stays a separate species in the Western Ghats; both live in India (Karnataka and Kerala), so no country changes. The paper says D. grandoculis in Goa is unverified (one Goa record was a misidentified D. chairecacos) - SnakeList's grandoculis card lists Goa; left as it is and noted for review."
+   },
+   "splitFrom": "Dendrelaphis grandoculis sensu lato (SnakeList id dendrelaphis-grandoculis) - records of red-tongued, white-striped low-elevation bronzebacks formerly identified as D. grandoculis.",
+   "notes": "Holotype and paratype were road-killed adult males (BNHS 3784, 3785). The authors suggest it would qualify as Near Threatened; it has not been assessed by the IUCN.",
+   "flags": [],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "gloydius-alticola",
+   "sci": "Gloydius alticola",
+   "authority": "Tan, Liu, Jiang, Liu, Lyu & Guo, 2026",
+   "commonName": "Daocheng Pit Viper",
+   "commonNameSource": "suggested in the original description",
+   "family": "Viperidae",
+   "type": "Pit Viper",
+   "venomous": true,
+   "venomSource": "A pit viper (Viperidae: Crotalinae), as stated in the description; all pit vipers are front-fanged venomous snakes. No bite reports.",
+   "described": "2026-12-03",
+   "describedOnline": "2026-12-03",
+   "describedIssue": "Zoosystematics and Evolution 102(6): 1405-1423",
+   "dateSource": "Pensoft / Crossref: published 2026-12-03",
+   "publication": {
+    "title": "A new high-elevation pit viper of the genus Gloydius Hoge & Romano-Hoge, 1981 (Serpentes, Viperidae) from the Hengduan Mountains of western China",
+    "authors": "S. Tan, F. Liu, Y. Jiang, Q. Liu, B. Lyu, P. Guo",
+    "journal": "Zoosystematics and Evolution",
+    "volumePages": "102(6): 1405-1423",
+    "doi": "10.3897/zse.102.216575",
+    "url": "https://doi.org/10.3897/zse.102.216575",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.3897/zse.102.216575",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": "https://zoobank.org/017AA58F-022D-4B8A-8E8D-34FD9534330D",
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Sichuan"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Daocheng County, Garze Tibetan Autonomous Prefecture, Sichuan, China, about 4,300 m.",
+   "distribution": "Known only from its type locality in Daocheng County, western Sichuan (Hengduan Mountains), at about 4,300 m.",
+   "identification": "A small light- to dark-brown mountain pit viper covered in minute brown speckles, with irregular black blotches on the throat (found in no other Gloydius of the Hengduan Mountains), no stripes along the sides and matte scales in 21 rows at midbody.",
+   "adultLength": "479-557 mm total length (four adults)",
+   "habitat": "Alpine marsh wetland beside streams with shrubs and scattered rocks, about 4,300 m; seen basking on rocks or beside shrubs in late morning.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1849312",
+    "pageUrl": "https://doi.org/10.3897/zse.102.216575.figure4",
+    "figure": "Figure 4 (holotype in life)",
+    "credit": "Tan et al. 2026, Zoosystematics and Evolution, Fig. 4",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/gloydius-alticola.webp",
+    "pageCrop": [
+     0.0,
+     0.0,
+     1.0,
+     0.465
+    ],
+    "cardCrop": [
+     0.03,
+     0.01,
+     1.0,
+     0.46
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name (tantilla-alticola is an unrelated species with the same epithet). The paper takes no populations away from other species."
+   },
+   "splitFrom": null,
+   "notes": "Live-bearing: two captive females gave birth to 6 and 7 young in August 2026. Gloydius shambhala was described the same day from neighbouring Xiangcheng County; neither paper compares the two species.",
+   "flags": [],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "trimeresurus-anantambanii",
+   "sci": "Trimeresurus anantambanii",
+   "authority": "Vogel, David, Gunalen, Gonggoli, Hamidy & Sidik, 2026",
+   "commonName": "Painted Bornean Pitviper",
+   "commonNameSource": "suggested in the original description",
+   "family": "Viperidae",
+   "type": "Pit Viper",
+   "venomous": true,
+   "venomSource": "Original description: 'this pitviper should be considered a dangerously venomous species. A bite by this species should require medical attention' (inferred by the authors from its size and its close relationship with Trimeresurus hageni; no bite reports).",
+   "described": "2026-11-25",
+   "describedOnline": "2026-11-25",
+   "describedIssue": "ZooKeys 1298: 207-231",
+   "dateSource": "Pensoft / Crossref: published 2026-11-25",
+   "publication": {
+    "title": "A new species of Trimeresurus (Parias) Lacepede, 1804 (Reptilia, Squamata, Viperidae) from Kalimantan, Borneo, Indonesia",
+    "authors": "G. Vogel, P. David, D. Gunalen, A.D. Gonggoli, A. Hamidy, I. Sidik",
+    "journal": "ZooKeys",
+    "volumePages": "1298: 207-231",
+    "doi": "10.3897/zookeys.1298.210643",
+    "url": "https://doi.org/10.3897/zookeys.1298.210643",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.3897/zookeys.1298.210643",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": "https://zoobank.org/6B2AFB43-3287-4D34-AE38-675B32D7199F",
+   "countries": [
+    "Indonesia"
+   ],
+   "provinces": [
+    "ID:Kalimantan (Borneo)"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Lowland rainforest near Putussibau, Kapuas Hulu Regency, West Kalimantan, Indonesia, about 250 m (the exact site is withheld by the authors to protect it from collectors).",
+   "distribution": "Endemic to Borneo; known only from the area of its type locality near Putussibau, upper Kapuas River, West Kalimantan, Indonesia.",
+   "identification": "A large, bright yellowish-green pit viper with many blackish-brown blotches across the back and on the sides, a long triangular head that narrows towards the snout, no pale stripe along the lower sides and a tail coloured like the body (not red).",
+   "adultLength": "holotype (adult female) 844 mm total length (719 mm snout-vent)",
+   "habitat": "Hills covered with lowland evergreen rainforest, about 250 m; largely arboreal.",
+   "photo": {
+    "imageUrl": "https://binary.pensoft.net/fig/1843773",
+    "pageUrl": "https://doi.org/10.3897/zookeys.1298.210643.figure3",
+    "figure": "Figure 3 (holotype in life)",
+    "credit": "Vogel et al. 2026, ZooKeys, Fig. 3 (photos Ari R. Flagle)",
+    "licence": "CC BY 4.0",
+    "isHolotypeOrTypeSeries": true,
+    "alive": true,
+    "file": "species-photos/new-species/trimeresurus-anantambanii.webp",
+    "pageCrop": [
+     0.0,
+     0.0,
+     1.0,
+     0.63
+    ],
+    "cardCrop": [
+     0.05,
+     0.0,
+     1.0,
+     0.63
+    ]
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name or as a synonym. It was published earlier as 'Trimeresurus sp. Kalimantan' (Vogel & David 2026); no SnakeList card uses that."
+   },
+   "splitFrom": null,
+   "notes": "Known from one adult female. The authors suggest it should be assessed as Vulnerable; it has not been assessed by the IUCN.",
+   "flags": [],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "achalinus-fani",
+   "sci": "Achalinus fani",
+   "authority": "Chen, Yu, Xie, Wu & Chen, 2026",
+   "commonName": null,
+   "commonNameSource": null,
+   "family": "Xenodermidae",
+   "type": "Other",
+   "venomous": false,
+   "venomSource": "Odd-scaled snakes (Achalinus, Xenodermidae) are non-venomous; SnakeList's other Achalinus species are non-venomous.",
+   "described": "2026-12-02",
+   "describedOnline": "2026-12-02",
+   "describedIssue": "Zootaxa 5911(2): 214-224",
+   "dateSource": "Magnolia Press article page: citation_date 2026/12/02",
+   "publication": {
+    "title": "A new species of Achalinus (Serpentes: Xenodermidae) from Guangxi, China",
+    "authors": "H.-L. Chen, J.-Y. Yu, Y.-Y. Xie, Z.-J. Wu, Z.-N. Chen",
+    "journal": "Zootaxa",
+    "volumePages": "5911(2): 214-224",
+    "doi": "10.11646/zootaxa.5911.2.3",
+    "url": "https://doi.org/10.11646/zootaxa.5911.2.3",
+    "openAccess": false,
+    "licence": "(c) 2026 Magnolia Press"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.11646/zootaxa.5911.2.3",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": null,
+   "countries": [
+    "China"
+   ],
+   "provinces": [
+    "CN:Guangxi"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Yangshuo, Guilin, Guangxi, China.",
+   "distribution": "Described from Yangshuo, Guilin, in Guangxi, China.",
+   "identification": "An odd-scaled snake with 22-23-21 rows of dorsal scales (the four lowest rows smooth and larger), a single loreal, undivided cloacal plate and single (unpaired) scales under the tail; males have 183 belly scales and 66 under the tail. Its closest relative is Achalinus sheni.",
+   "adultLength": null,
+   "habitat": null,
+   "photo": {
+    "status": "none",
+    "why": "The description's figures are (c) Magnolia Press; no openly licensed photo found on iNaturalist (no taxon yet); Wikimedia Commons search (25 Dec 2026): no files."
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name; its sister species Achalinus sheni (achalinus-sheni) is a separate card."
+   },
+   "splitFrom": null,
+   "factsFrom": "abstract",
+   "notes": "Full text not read (behind a paywall or blocked): every fact here is from the publisher's abstract and article page.",
+   "flags": [
+    "facts from abstract only"
+   ],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "dinodon-orlovi",
+   "sci": "Dinodon orlovi",
+   "authority": "Nguyen, Nguyen, Phan, Le, Nguyen, Murphy & Che, 2026",
+   "commonName": null,
+   "commonNameSource": null,
+   "family": "Colubridae",
+   "type": "Colubrid",
+   "venomous": false,
+   "venomSource": "Wolf snakes (Dinodon/Lycodon) are non-venomous colubrids; SnakeList's other Dinodon species are non-venomous.",
+   "described": "2026-09-25",
+   "describedOnline": "2026-09-25",
+   "describedIssue": "Zootaxa 5884(1): 119-139",
+   "dateSource": "Magnolia Press article page: citation_date 2026/09/25",
+   "publication": {
+    "title": "A new species of wolf snake (Squamata: Colubridae: Dinodon) from the Langbian Plateau, southern Vietnam",
+    "authors": "S.N. Nguyen, V.D.H. Nguyen, K.D. Phan, M.V. Le, L.T. Nguyen, R.W. Murphy, J. Che",
+    "journal": "Zootaxa",
+    "volumePages": "5884(1): 119-139",
+    "doi": "10.11646/zootaxa.5884.1.5",
+    "url": "https://doi.org/10.11646/zootaxa.5884.1.5",
+    "openAccess": false,
+    "licence": "(c) Magnolia Press"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.11646/zootaxa.5884.1.5",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": null,
+   "countries": [
+    "Vietnam"
+   ],
+   "provinces": [
+    "VN:Lâm Đồng"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Langbian Plateau, southern Vietnam.",
+   "distribution": "Described from the Langbian Plateau (Lam Dong, southern Vietnam).",
+   "identification": "A medium-sized wolf snake with a two-coloured head (black in front, white behind) and 17-23 light crossbands on the body and 11-13 on the tail; dorsal scales in 17-17-15 rows, keeled from midbody back.",
+   "adultLength": "largest known: adult female 668 mm snout-vent length",
+   "habitat": null,
+   "photo": {
+    "status": "none",
+    "why": "The description's figures are (c) Magnolia Press; no openly licensed photo found on iNaturalist (no taxon yet); Wikimedia Commons could not be searched on 24-25 Dec 2026 (its search was rate-limited) - to re-check."
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name (vipera-orlovi is an unrelated species with the same epithet)."
+   },
+   "splitFrom": null,
+   "factsFrom": "abstract",
+   "notes": "Full text not read (behind a paywall or blocked): every fact here is from the publisher's abstract and article page.",
+   "flags": [
+    "facts from abstract only"
+   ],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "calamaria-flavicollaris",
+   "sci": "Calamaria flavicollaris",
+   "authority": "Aksornneam, Rujirawan, Yodthong, Pawangkhanant, Sung & Aowphol, 2026",
+   "commonName": null,
+   "commonNameSource": null,
+   "family": "Colubridae",
+   "type": "Colubrid",
+   "venomous": false,
+   "venomSource": "Reed snakes (Calamaria) are non-venomous; SnakeList's other Calamaria species are non-venomous.",
+   "described": "2026-09-22",
+   "describedOnline": "2026-09-22",
+   "describedIssue": "Contributions to Zoology 95(4): 366-410",
+   "dateSource": "Crossref (Brill deposit): published 2026-09-22",
+   "publication": {
+    "title": "Integrative taxonomy reveals a new species of Calamaria (Squamata: Calamariidae) from the Tenasserim Range, Western Thailand",
+    "authors": "A. Aksornneam, A. Rujirawan, S. Yodthong, P. Pawangkhanant, Y.-H. Sung, A. Aowphol",
+    "journal": "Contributions to Zoology",
+    "volumePages": "95(4): 366-410",
+    "doi": "10.1163/18759866-bja10102",
+    "url": "https://doi.org/10.1163/18759866-bja10102",
+    "openAccess": true,
+    "licence": "CC BY 4.0"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.1163/18759866-bja10102",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": null,
+   "countries": [
+    "Thailand"
+   ],
+   "provinces": [
+    "TH:Ratchaburi"
+   ],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": "Tenasserim Range, Ratchaburi Province, western Thailand.",
+   "distribution": "Described from the Tenasserim Range in Ratchaburi Province, western Thailand.",
+   "identification": "A small reed snake, dark brown above with eleven dark lengthwise stripes, yellow below, with a dark collar followed by a yellow ring on the neck; a very short pointed tail (4.5% of its length), 180 belly scales and 13 pairs under the tail.",
+   "adultLength": null,
+   "habitat": null,
+   "photo": {
+    "status": "none",
+    "why": "The article is CC BY 4.0, but the publisher's site refused our requests (HTTP 403), so its figures could not be checked; no photo on iNaturalist (no taxon yet); Wikimedia Commons could not be searched on 24-25 Dec 2026 (its search was rate-limited) - to re-check."
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name."
+   },
+   "splitFrom": null,
+   "factsFrom": "abstract",
+   "notes": "Full text not read (behind a paywall or blocked): every fact here is from the publisher's abstract and article page. The paper places Calamaria in the family Calamariidae; SnakeList keeps Calamaria in Colubridae like its other reed snakes.",
+   "flags": [
+    "facts from abstract only"
+   ],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "ovophis-orlovi",
+   "sci": "Ovophis orlovi",
+   "authority": "Idiiatullina, Ustinova, Bragin, Le, Xu, Zhang, Pawangkhanant, Ananjeva, David, Vogel, Nguyen & Poyarkov, 2026",
+   "commonName": null,
+   "commonNameSource": null,
+   "family": "Viperidae",
+   "type": "Pit Viper",
+   "venomous": true,
+   "venomSource": "A mountain pitviper (Viperidae); all pit vipers are front-fanged venomous snakes. No bite reports.",
+   "described": "2026-10-05",
+   "describedOnline": "2026-10-05",
+   "describedIssue": "Russian Journal of Herpetology 33(3): 178-196",
+   "dateSource": "Russian Journal of Herpetology article page: citation_date 2026/10/05",
+   "publication": {
+    "title": "An Overlooked Mountain Pitviper from the Montane Regions of Central Vietnam and Southern Laos (Serpentes: Viperidae: Ovophis)",
+    "authors": "S.S. Idiiatullina, D.A. Ustinova, A.M. Bragin, S.X. Le, X. Yuhao, Z. Tierui, P. Pawangkhanant, N.B. Ananjeva, P. David, G. Vogel, T.V. Nguyen, N.A. Poyarkov",
+    "journal": "Russian Journal of Herpetology",
+    "volumePages": "33(3): 178-196",
+    "doi": "10.30906/1026-2296-2026-33-3-178-196",
+    "url": "https://doi.org/10.30906/1026-2296-2026-33-3-178-196",
+    "openAccess": false,
+    "licence": "(c) 2026 Russian Journal of Herpetology"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.30906/1026-2296-2026-33-3-178-196",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": null,
+   "countries": [
+    "Vietnam",
+    "Laos"
+   ],
+   "provinces": [],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": null,
+   "distribution": "Montane evergreen forests of the Kon Tum-Gia Lai Plateau in central Vietnam and nearby mountains of southern Laos, at about 900-1,400 m.",
+   "identification": "A mountain pitviper long confused with the Chinese Mountain Pit Viper (Ovophis monticola) and, less often, O. convictus; its closest relative is O. anitae. The abstract does not list its colours.",
+   "adultLength": null,
+   "habitat": "Montane evergreen forest, about 900-1,400 m.",
+   "photo": {
+    "status": "none",
+    "why": "The description's figures are (c) Russian Journal of Herpetology; the full text could not be downloaded; no photo on iNaturalist (no taxon yet); Wikimedia Commons could not be searched on 24-25 Dec 2026 (its search was rate-limited) - to re-check."
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name. Populations in central Vietnam and southern Laos were previously identified as O. monticola or O. convictus; SnakeList's ovophis-monticola card lists Vietnam and Laos - left unchanged because the abstract does not say O. monticola is absent from those countries (noted for review)."
+   },
+   "splitFrom": "Ovophis monticola / O. convictus (as identified before) - central Vietnamese and southern Lao populations.",
+   "factsFrom": "abstract",
+   "notes": "Full text not read (behind a paywall or blocked): every fact here is from the publisher's abstract and article page.",
+   "flags": [
+    "facts from abstract only"
+   ],
+   "addedToSnakeList": "2026-12-25"
+  },
+  {
+   "id": "indotyphlops-orlovi",
+   "sci": "Indotyphlops orlovi",
+   "authority": "Vu et al., 2026",
+   "commonName": null,
+   "commonNameSource": null,
+   "family": "Typhlopidae",
+   "type": "Other",
+   "venomous": false,
+   "venomSource": "Blind snakes (Typhlopidae) are non-venomous.",
+   "described": "2026-10-05",
+   "describedOnline": "2026-10-05",
+   "describedIssue": "Russian Journal of Herpetology 33(3): 239-248",
+   "dateSource": "Russian Journal of Herpetology article page: citation_date 2026/10/05",
+   "publication": {
+    "title": "A New Species of the Blindsnake Genus Indotyphlops (Reptilia: Squamata: Serpentes: Typhlopidae) from Vietnam",
+    "authors": "M.B. Vu, T.T. Nguyen, Y.B. Pham, Van Tran Thi Thuy, T. Ziegler",
+    "journal": "Russian Journal of Herpetology",
+    "volumePages": "33(3): 239-248",
+    "doi": "10.30906/1026-2296-2026-33-3-239-248",
+    "url": "https://doi.org/10.30906/1026-2296-2026-33-3-239-248",
+    "openAccess": false,
+    "licence": "(c) 2026 Russian Journal of Herpetology"
+   },
+   "taxonomy": {
+    "source": "Original description (peer-reviewed); not yet in The Reptile Database",
+    "url": "https://doi.org/10.30906/1026-2296-2026-33-3-239-248",
+    "inReptileDatabase": false,
+    "reptileDatabaseChecked": "2026-12-24"
+   },
+   "zoobank": null,
+   "countries": [
+    "Vietnam"
+   ],
+   "provinces": [],
+   "continents": [
+    "Asia"
+   ],
+   "typeLocality": null,
+   "distribution": "Described from the Central Highlands of Vietnam.",
+   "identification": "A small blind snake (about 14 cm long) with 18 rows of scales all along the body, four upper lip scales, one preocular and paired scales in front of the vent. Its closest relatives are Indotyphlops albiceps and the Brahminy blind snake (I. braminus).",
+   "adultLength": "139.7-143 mm total length (133.5-136.7 mm snout-vent)",
+   "habitat": null,
+   "photo": {
+    "status": "none",
+    "why": "The description's figures are (c) Russian Journal of Herpetology; the full text could not be downloaded; no photo on iNaturalist (no taxon yet); Wikimedia Commons search (25 Dec 2026): no files."
+   },
+   "inSnakeList": {
+    "value": false,
+    "matchingId": null,
+    "checked": "No card under this name."
+   },
+   "splitFrom": null,
+   "factsFrom": "abstract",
+   "notes": "Full text not read (behind a paywall or blocked): every fact here is from the publisher's abstract and article page. Authority given as 'Vu et al.' because the order of one co-author's names could not be checked.",
+   "flags": [
+    "facts from abstract only"
+   ],
+   "addedToSnakeList": "2026-12-25"
   }
  ],
  "fossil": [
@@ -1906,64 +2610,12 @@
  ],
  "pending": [
   {
-   "sci": "Gloydius shambhala",
-   "described": "2026-12-03",
-   "doi": "10.3390/ani16233870",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Gloydius alticola",
-   "described": "2026-12-03",
-   "doi": "10.3897/zse.102.216575",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Achalinus fani",
-   "described": "2026-12-02",
-   "doi": "10.11646/zootaxa.5911.2.3",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Trimeresurus anantambanii",
-   "described": "2026-11-25",
-   "doi": "10.3897/zookeys.1298.210643",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Dendrelaphis beddomei",
-   "described": "2026-11-12",
-   "doi": "10.47605/tapro.v15i2.436",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Ovophis orlovi",
-   "described": "2026-10-05",
-   "doi": "10.30906/1026-2296-2026-33-3-178-196",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Indotyphlops orlovi",
-   "described": "2026-10-05",
-   "doi": "10.30906/1026-2296-2026-33-3-239-248",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Dinodon orlovi",
-   "described": "2026-09-25",
-   "doi": "10.11646/zootaxa.5884.1.5",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
-   "sci": "Calamaria flavicollaris",
-   "described": "2026-09-22",
-   "doi": "10.1163/18759866-bja10102",
-   "why": "Not yet in The Reptile Database (second taxonomic source)"
-  },
-  {
    "sci": "Trimeresurus hongheensis",
    "described": "2025-12-05",
    "doi": "10.24272/j.issn.2097-3772.2025.022",
-   "why": "Reptile Database lists its status as unclear (ZooBank registration question)"
+   "why": "Already in SnakeList as trimeresurus-hongheensis (card added with the 19 Dec 2026 Reptile Database reconciliation); the Reptile Database lists it, flagging its availability (ZooBank registration) as unclear. Nothing to add.",
+   "resolved": "already-in-snakelist"
   }
- ]
+ ],
+ "_decision_2026_12_25": "Eduardo asked (24 Dec 2026) to add genuinely missing species after verifying them. A peer-reviewed original description is a primary taxonomic source, so a species whose original description has been read and checked (journal, authors, date, type locality, diagnosis, distribution) is now added even when The Reptile Database does not list it yet. Such entries have taxonomy.inReptileDatabase false and their pages say 'Described <year> - not yet in The Reptile Database' with the citation. 'factsFrom': 'abstract' marks entries whose full text could not be read (paywall / blocked): only the publisher's abstract and article page were used. 'addedToSnakeList' is the date the card was added (2026-12-04 for the first 30, from the git history). Added 25 Dec: Lycodon penrissenensis, Gloydius shambhala, Dendrelaphis beddomei, Gloydius alticola, Trimeresurus anantambanii (full text read); Achalinus fani, Dinodon orlovi, Calamaria flavicollaris, Ovophis orlovi, Indotyphlops orlovi (abstract only). Trimeresurus hongheensis was already a card. photo.pdf + photo.pdfPage: the figure is taken from that page of the article PDF (largest image); photo.label replaces the default caption; photo.status 'none' + why records why there is no photo."
 }

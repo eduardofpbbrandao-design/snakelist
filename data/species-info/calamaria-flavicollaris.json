@@ -1,0 +1,72 @@
+{
+  "id": "calamaria-flavicollaris",
+  "reviewed": "2026-12-25",
+  "status": "limited",
+  "authority": "Aksornneam, Rujirawan, Yodthong, Pawangkhanant, Sung & Aowphol, 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "A reed snake described in September 2026 from the Tenasserim Range in Ratchaburi Province, western Thailand.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Dark brown above with eleven dark lengthwise stripes; yellow below with a line of dark flecks under the tail; a dark collar followed by a yellow ring on the neck.",
+        "src": [
+          "desc"
+        ],
+        "label": "Colour"
+      },
+      {
+        "text": "Four upper lip scales (2nd and 3rd touching the eye); five lower lip scales; 180 belly scales; 13 divided scales under the tail; cloacal plate single; tail very short (4.5% of the total length) and pointed.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Described from the Tenasserim Range, Ratchaburi Province, western Thailand.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Aksornneam, Rujirawan, Yodthong, Pawangkhanant, Sung & Aowphol (2026): “Integrative taxonomy reveals a new species of *Calamaria* (Squamata: Calamariidae) from the Tenasserim Range, Western Thailand”. Contributions to Zoology 95(4): 366-410 (published 22 September 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "The paper places *Calamaria* in the family Calamariidae; SnakeList keeps it in Colubridae with its other reed snakes.",
+        "src": [
+          "desc"
+        ],
+        "label": "Family"
+      },
+      {
+        "text": "Only the publisher's abstract could be read; habitat, behaviour, diet and reproduction are not given there and are unknown to SnakeList.",
+        "src": [
+          "desc"
+        ],
+        "label": "About this account"
+      }
+    ]
+  },
+  "sources": {
+    "desc": {
+      "title": "Aksornneam, A., Rujirawan, A., Yodthong, S., Pawangkhanant, P., Sung, Y.-H. & Aowphol, A. (2026). Integrative taxonomy reveals a new species of Calamaria (Squamata: Calamariidae) from the Tenasserim Range, Western Thailand. Contributions to Zoology 95(4): 366-410",
+      "publisher": "Contributions to Zoology 95(4): 366-410",
+      "url": "https://doi.org/10.1163/18759866-bja10102",
+      "year": 2026
+    }
+  }
+}

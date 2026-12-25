@@ -1,0 +1,205 @@
+{
+  "id": "dendrelaphis-beddomei",
+  "reviewed": "2026-12-25",
+  "status": "rich",
+  "authority": "Ganesh, Poornaprajna, Mallik & Vogel, 2026",
+  "facts": {
+    "diet": {
+      "text": "Tree frogs",
+      "src": [
+        "desc"
+      ]
+    },
+    "reproduction": {
+      "text": "Lays eggs (nine in one female)",
+      "src": [
+        "desc"
+      ]
+    },
+    "activity": {
+      "text": "Active by day",
+      "src": [
+        "desc"
+      ]
+    }
+  },
+  "sections": {
+    "overview": [
+      {
+        "text": "A bronzeback tree snake of the Western Ghats of India, described in November 2026. It had long been confused with the Southern Bronzeback (*Dendrelaphis grandoculis*). It lives mainly on the low, wet western slopes and is often seen in plantations. The authors suggested the English name Beddome's bronzeback.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Red tongue (black or dark grey in *D. grandoculis*, blue in most other bronzebacks of the region).",
+        "src": [
+          "desc"
+        ],
+        "label": "Tongue"
+      },
+      {
+        "text": "Bluish tinge on the side of the head; no black stripe behind the eye; one loreal scale on each side.",
+        "src": [
+          "desc"
+        ],
+        "label": "Head"
+      },
+      {
+        "text": "Often a white stripe or row of white spots low along each side, and sometimes bold black blotches on the back.",
+        "src": [
+          "desc"
+        ],
+        "label": "Body"
+      },
+      {
+        "text": "15 rows of scales at midbody; up to 168 pairs of scales under its very long tail (fewer than 133 in *D. grandoculis*).",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "size": [
+      {
+        "text": "The holotype, an adult male, is 1,120 mm long: 705 mm snout-vent length and a 415 mm tail (37% of its length).",
+        "src": [
+          "desc"
+        ],
+        "label": "Holotype"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Endemic to the Western Ghats of India south of the Goa Gap: recorded (mostly from iNaturalist photos checked by the authors) from Vithura in the Agasthyamalai Hills (Kerala) north to Vibhuti Falls in Uttara Kannada (Karnataka). Found from 44 m to 1,038 m, but 60% of records are below 300 m. It appears to be absent from Tamil Nadu.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "habitat": [
+      {
+        "text": "Moist deciduous and semi-evergreen forest, rather open and thinly wooded places such as secondary and gallery forest, and farmland and plantations (rubber and areca nut). Recorded in protected areas including Neyyar, Idukki, Thattekad, Chimmony and Peechi-Vazhany (Kerala) and Someshwara, Mookambika and Sharavathy (Karnataka).",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "behaviour": [
+      {
+        "text": "An agile, heat-loving tree snake, active by day in vegetation.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "diet": [
+      {
+        "text": "Recorded eating tree frogs (rhacophorids), including a Malabar gliding frog.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "reproduction": [
+      {
+        "text": "Lays eggs: a road-killed gravid female from Agumbe held nine eggs in early March.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "conservation": [
+      {
+        "text": "Not assessed by the IUCN. The authors suggest it likely qualifies as Near Threatened; it is killed on roads (both type specimens were road-kills).",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Ganesh, Poornaprajna, Mallik & Vogel (2026): “A new species of *Dendrelaphis* (Serpentes: Colubridae) from the Western Ghats, related to *D. grandoculis*, with a revised identification key to southern Indian species”. Taprobanica 15(2): 388-399 (published 12 November 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Sullia, Dakshina Kannada district, Karnataka, India, 160 m.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type locality"
+      },
+      {
+        "text": "Holotype BNHS 3784 and paratype BNHS 3785, both adult males found road-killed in January 2012.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type specimens"
+      },
+      {
+        "text": "Named after Col. Richard Henry Beddome (1830-1911), who studied the reptiles of the Western Ghats and visited Sullia in 1870.",
+        "src": [
+          "desc"
+        ],
+        "label": "Name"
+      },
+      {
+        "text": "Reported as *Dendrelaphis grandoculis* by Kalki & Giri (2020) and Kalki et al. (2020).",
+        "src": [
+          "desc"
+        ],
+        "label": "Earlier names"
+      }
+    ]
+  },
+  "recognise": [
+    {
+      "text": "Red tongue.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "White stripe or spots low on each side.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Bluish tinge on the side of the head.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "similar": [
+    {
+      "id": "dendrelaphis-grandoculis",
+      "text": "has a black tongue, no white stripe along the sides, three black stripes under the tail and fewer than 133 pairs of tail scales; it lives in dense evergreen forest mostly above 500 m (both occur at Agumbe).",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "id": "dendrelaphis-tristis",
+      "text": "has a blue tongue, a black stripe behind the eye and a yellow stripe along the middle of the back.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Ganesh, S.R., Poornaprajna, S.N., Mallik, A.K. & Vogel, G. (2026). A new species of Dendrelaphis (Serpentes: Colubridae) from the Western Ghats, related to D. grandoculis, with a revised identification key to southern Indian species. Taprobanica 15(2): 388-399",
+      "publisher": "Taprobanica",
+      "url": "https://doi.org/10.47605/tapro.v15i2.436",
+      "year": 2026
+    }
+  }
+}

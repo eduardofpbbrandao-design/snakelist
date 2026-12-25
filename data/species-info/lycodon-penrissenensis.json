@@ -1,0 +1,154 @@
+{
+  "id": "lycodon-penrissenensis",
+  "reviewed": "2026-12-25",
+  "status": "rich",
+  "authority": "Fukuyama & Nishikawa, 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "A wolf snake described in 2026 from Gunung Penrissen in western Sarawak, Malaysian Borneo. It was split from the Three-banded Bridled Snake (*Lycodon tristrigatus*) after genetic and body studies showed the Gunung Penrissen population is a separate lineage. Only two specimens are known.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Dark brown with 78-86 narrow pale olive-green crossbands with dark speckles; the crossbands widen low on the sides and fade on the tail.",
+        "src": [
+          "desc"
+        ],
+        "label": "Colour"
+      },
+      {
+        "text": "Head dark brown with yellowish scale edges and yellowish worm-like (vermiform or vermiculate) markings on the crown - a feature no related species has.",
+        "src": [
+          "desc"
+        ],
+        "label": "Head"
+      },
+      {
+        "text": "15 rows of scales at midbody; undivided cloacal plate; 203-205 belly scales, each with a strong keel at the sides; 98-105 paired scales under the tail (females); no preocular scale and two postoculars; pupil slightly vertically elliptical.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "size": [
+      {
+        "text": "Holotype (adult female): 320 mm snout-vent length and 120 mm tail (about 44 cm in all). Paratype (adult female): 428 mm snout-vent length and 165 mm tail (about 59 cm). The tail is 27-28% of the total length.",
+        "src": [
+          "desc"
+        ],
+        "label": "Known specimens"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Known only from Gunung Penrissen, Kuching Division, Sarawak, Malaysia (Borneo).",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "habitat": [
+      {
+        "text": "Primary forest and forest edge at about 1,000-1,035 m. The holotype was found at night on a herbaceous plant about 50 cm above the ground; the paratype under a pile of dead branches at the forest edge in the late afternoon.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "behaviour": [
+      {
+        "text": "The authors think it is probably arboreal, like the other species of its group; nothing else is known about its behaviour.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Fukuyama, Hossman, Kaliang & Nishikawa (2026): “A revision of *Lycodon tristrigatus* (Serpentes: Colubridae) in Borneo, with the description of a new species from Gunung Penrissen, Sarawak”. SALAMANDRA 62(4): 275-286 (published 30 October 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Gunung Penrissen, Padawan, Kuching, Sarawak, Malaysia, at 1,035 m.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type locality"
+      },
+      {
+        "text": "Holotype SRC 00890, an adult female collected on 1 January 2019; paratype SFC-GRB-01225, an adult female from the same place.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type specimens"
+      },
+      {
+        "text": "Named after Gunung Penrissen, the mountain where it lives.",
+        "src": [
+          "desc"
+        ],
+        "label": "Name"
+      },
+      {
+        "text": "Earlier reported from Gunung Penrissen as *Dryocalamus subannulatus* (Das et al. 2016) and as *Dryocalamus tristrigatus* (Fukuyama et al. 2025).",
+        "src": [
+          "desc"
+        ],
+        "label": "Earlier names for this population"
+      }
+    ]
+  },
+  "recognise": [
+    {
+      "text": "Narrow pale olive-green crossbands on a dark brown body.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Yellowish worm-like markings on top of the head.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Only on Gunung Penrissen, Sarawak.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "similar": [
+    {
+      "id": "lycodon-tristrigatus",
+      "text": "has a shorter tail (22.7-25.4% of its length in females), more belly scales (213-234) and no worm-like markings on the crown.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "id": "lycodon-subannulatus",
+      "text": "has a preocular scale, more belly scales (217-245) and no discrete worm-like crown markings.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Fukuyama, I., Hossman, M.Y., Kaliang, C.H. & Nishikawa, K. (2026). A revision of Lycodon tristrigatus (Serpentes: Colubridae) in Borneo, with the description of a new species from Gunung Penrissen, Sarawak. SALAMANDRA 62(4): 275-286",
+      "publisher": "SALAMANDRA (Deutsche Gesellschaft für Herpetologie und Terrarienkunde)",
+      "url": "https://salamandra-journal.org/images/salamandra/articles/2026/62-4/SAL-2026-62-4-275.pdf",
+      "year": 2026
+    }
+  }
+}

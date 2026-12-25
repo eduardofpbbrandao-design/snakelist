@@ -1,0 +1,147 @@
+{
+  "id": "gloydius-shambhala",
+  "reviewed": "2026-12-25",
+  "status": "rich",
+  "authority": "Yong, Dong, Huang, Liu, Li, Chen, Cui, Chen, Ren & Zhu, 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "A high-mountain pit viper described in December 2026 from Xiangcheng County in the Hengduan Mountains of western Sichuan, China. It is known from a single adult male found freshly killed on a road at 4,150 m. Its closest relative is the Lancang Plateau Viper (*Gloydius huangi*). The authors proposed the English name Shambhala Plateau Viper.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "identification": [
+      {
+        "text": "Brown to brownish-yellow above with many irregular, roughly dumbbell-shaped blotches that are black at the edge and brown in the centre; towards the tail they become solid black rings separated by narrow cream rings.",
+        "src": [
+          "desc"
+        ],
+        "label": "Colour"
+      },
+      {
+        "text": "A thick black figure-of-eight mark on top of the head; a broad reddish-brown stripe behind each eye, edged above and below by thick black lines, running back to about the sixth belly scale; head scales densely covered in tiny reddish-brown or blackish-brown dots.",
+        "src": [
+          "desc"
+        ],
+        "label": "Head"
+      },
+      {
+        "text": "Matte, keeled scales in 21-21-15 rows (all but the outermost row strongly keeled); 151 belly scales and 37 paired scales under the tail; cloacal plate entire.",
+        "src": [
+          "desc"
+        ],
+        "label": "Scales"
+      }
+    ],
+    "size": [
+      {
+        "text": "The only known specimen, an adult male, is 520 mm long (445 mm snout-vent length, 75 mm tail).",
+        "src": [
+          "desc"
+        ],
+        "label": "Holotype"
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Known only from its type locality, Xiangbala Town, Xiangcheng County, Garze Tibetan Autonomous Prefecture, Sichuan, China. The authors think it probably also lives in the high grasslands along the Jinsha River, but its wider range is unknown.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "habitat": [
+      {
+        "text": "High-elevation (over 4,000 m) alpine shrubland, dwarf shrubs, alpine grassland and conifers with boulder scree and meltwater gullies, in a harsh cold climate with a very short growing season. The authors expect it in alpine meadows and on rocky slopes.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "behaviour": [
+      {
+        "text": "Its activity pattern is unknown; the specimen was found on a paved road at 10:30 in the morning in July.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Yong et al. (2026): “A New Species of the Genus *Gloydius* Hoge & Romano-Hoge, 1981 (Squamata, Viperidae, Crotalinae) from the Hengduan Mountains Region, Southwestern China”. Animals 16(23): 3870 (published 3 December 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Xiangbala Town, Xiangcheng County, Garze Tibetan Autonomous Prefecture, Sichuan, China, 4,150 m.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type locality"
+      },
+      {
+        "text": "Holotype ZGX619, an adult male collected on 16 July 2025.",
+        "src": [
+          "desc"
+        ],
+        "label": "Type specimen"
+      },
+      {
+        "text": "From Shambhala, the pure land of Tibetan Buddhist scriptures; Xiangcheng is traditionally regarded as lying within the land of the Shambhala legend.",
+        "src": [
+          "desc"
+        ],
+        "label": "Name"
+      },
+      {
+        "text": "It is the sister species of *Gloydius huangi* (mean genetic distance 4.0% in cytochrome b and 3.3% in ND4), in the *Gloydius strauchi* group.",
+        "src": [
+          "desc"
+        ],
+        "label": "Relationships"
+      }
+    ]
+  },
+  "recognise": [
+    {
+      "text": "Black figure-of-eight mark on top of the head.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Broad reddish-brown eye stripe edged with thick black lines.",
+      "src": [
+        "desc"
+      ]
+    },
+    {
+      "text": "Above 4,000 m in western Sichuan.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "similar": [
+    {
+      "id": "gloydius-huangi",
+      "text": "has more belly scales (158-174) and tail scales (42-43), and its eye stripe lacks the thick black upper border.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Yong, Y., Dong, J., Huang, J., Liu, X., Li, C., Chen, Y., Cui, Z., Chen, Z., Ren, J.-L. & Zhu, G. (2026). A New Species of the Genus Gloydius Hoge & Romano-Hoge, 1981 (Squamata, Viperidae, Crotalinae) from the Hengduan Mountains Region, Southwestern China. Animals 16(23): 3870",
+      "publisher": "Animals (MDPI)",
+      "url": "https://doi.org/10.3390/ani16233870",
+      "year": 2026
+    }
+  }
+}

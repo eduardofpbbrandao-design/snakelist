@@ -106,9 +106,9 @@ async function search(p, q) {
       ok((await vis()) === 15, label + ': Colubridae shows 15 names before See more');
       const btn = q.locator('#f-colubridae .sx-more');
       const t0 = (await btn.textContent()).trim();
-      ok(/^See more \(2,289\)$/.test(t0), label + ': button reads "' + t0 + '"');
+      ok(/^See more \(2,293\)$/.test(t0), label + ': button reads "' + t0 + '"');
       await btn.click(); await q.waitForTimeout(200);
-      ok((await vis()) === 2304 && (await btn.textContent()).trim() === 'See less' && (await btn.getAttribute('aria-expanded')) === 'true', label + ': See more shows all 2,304 Colubridae, the button says See less');
+      ok((await vis()) === 2308 && (await btn.textContent()).trim() === 'See less' && (await btn.getAttribute('aria-expanded')) === 'true', label + ': See more shows all 2,308 Colubridae (2,304 + 4 added 25 Dec, D24-NEWSPECIES), the button says See less');
       await btn.click(); await q.waitForTimeout(200);
       ok((await vis()) === 15 && (await btn.textContent()).trim() === t0, label + ': See less folds it back');
       const small = await q.evaluate(() => { const s = document.getElementById('f-cyclocoridae'); return { li: s.querySelectorAll('li').length, btn: !!s.querySelector('.sx-more') }; });

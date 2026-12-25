@@ -1,0 +1,73 @@
+{
+  "id": "ovophis-orlovi",
+  "reviewed": "2026-12-25",
+  "status": "limited",
+  "authority": "Idiiatullina, Ustinova, Bragin, Le, Xu, Zhang, Pawangkhanant, Ananjeva, David, Vogel, Nguyen & Poyarkov, 2026",
+  "sections": {
+    "overview": [
+      {
+        "text": "A mountain pitviper of central Vietnam and southern Laos described in October 2026. It had long been confused with the Chinese Mountain Pit Viper (*Ovophis monticola*) and, less often, *O. convictus*; its closest relative is *O. anitae*.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "distribution": [
+      {
+        "text": "Montane evergreen forests of the Kon Tum-Gia Lai Plateau in central Vietnam and adjacent montane areas of southern Laos, at about 900-1,400 m.",
+        "src": [
+          "desc"
+        ],
+        "label": "Native"
+      }
+    ],
+    "habitat": [
+      {
+        "text": "Montane evergreen forest at about 900-1,400 m.",
+        "src": [
+          "desc"
+        ]
+      }
+    ],
+    "taxonomy": [
+      {
+        "text": "Idiiatullina et al. (2026): “An Overlooked Mountain Pitviper from the Montane Regions of Central Vietnam and Southern Laos (Serpentes: Viperidae: *Ovophis*)”. Russian Journal of Herpetology 33(3): 178-196 (published 5 October 2026).",
+        "src": [
+          "desc"
+        ],
+        "label": "Original description"
+      },
+      {
+        "text": "Sister species of *Ovophis anitae*, 8.0% different in cytochrome b; populations previously identified as *O. monticola* or *O. convictus* belong to it.",
+        "src": [
+          "desc"
+        ],
+        "label": "Relationships"
+      },
+      {
+        "text": "Only the publisher's abstract could be read; its appearance, size, diet and reproduction are not given there and are unknown to SnakeList.",
+        "src": [
+          "desc"
+        ],
+        "label": "About this account"
+      }
+    ]
+  },
+  "similar": [
+    {
+      "id": "ovophis-monticola",
+      "text": "was long confused with it.",
+      "src": [
+        "desc"
+      ]
+    }
+  ],
+  "sources": {
+    "desc": {
+      "title": "Idiiatullina, S.S. et al. (2026). An Overlooked Mountain Pitviper from the Montane Regions of Central Vietnam and Southern Laos (Serpentes: Viperidae: Ovophis). Russian Journal of Herpetology 33(3): 178-196",
+      "publisher": "Russian Journal of Herpetology 33(3): 178-196",
+      "url": "https://doi.org/10.30906/1026-2296-2026-33-3-178-196",
+      "year": 2026
+    }
+  }
+}

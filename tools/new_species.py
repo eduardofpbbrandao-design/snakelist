@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """New species and the checklist's newer filters: one command after editing data/new-species.json.
 
-  python3 tools/new_species.py [--photos [--refresh-photos]] [--json data/new-species.json] [--app snakelist-synced.html] [--dry-run]
+  python3 tools/new_species.py [--photos [--refresh-photos] [--only id,id]] [--json data/new-species.json] [--app snakelist-synced.html] [--dry-run]
   python3 build-site.py            (then, as always: index.html, the species pages, sitemap)
 
 What it does, idempotently (running it twice changes nothing the second time):
@@ -206,10 +206,21 @@ def photos(species, refresh=False):
     tmp = tempfile.mkdtemp(prefix="newsp-photos-"); rows, crops = [], {}
     for sp in species:
         ph = sp.get("photo") or {}
-        if not (ph.get("imageUrl") and ph.get("file") and ph.get("credit") and ph.get("licence")): continue
+        if not ((ph.get("imageUrl") or (ph.get("pdf") and ph.get("pdfPage"))) and ph.get("file") and ph.get("credit") and ph.get("licence")): continue
         raw = os.path.join(tmp, sp["id"] + ".img"); out = os.path.join(ROOT, ph["file"])
         if ph.get("cardCrop") or refresh or not os.path.exists(out):
-            r = subprocess.run(["curl", "-sSfL", "--max-time", "60", "-o", raw, ph["imageUrl"]])
+            if ph.get("imageUrl"):
+                r = subprocess.run(["curl", "-sSfL", "--max-time", "60", "-o", raw, ph["imageUrl"]])
+            else:  # a figure printed in the article PDF (e.g. Taprobanica): the largest image on page pdfPage
+                pdf = os.path.join(tmp, sp["id"] + ".pdf")
+                r = subprocess.run(["curl", "-sSfL", "--max-time", "120", "-o", pdf, ph["pdf"]])
+                if not r.returncode:
+                    r = subprocess.run(["pdfimages", "-j", "-f", str(ph["pdfPage"]), "-l", str(ph["pdfPage"]), pdf, os.path.join(tmp, sp["id"] + "-pg")])
+                    imgs = sorted(glob.glob(os.path.join(tmp, sp["id"] + "-pg*")), key=os.path.getsize)
+                    if r.returncode or not imgs: r = subprocess.CompletedProcess([], 1)
+                    else: os.replace(imgs[-1], raw)
+                    for f in glob.glob(os.path.join(tmp, sp["id"] + "-pg*")) + [pdf]:
+                        if os.path.exists(f): os.remove(f)
             if r.returncode: print("  photo of %s: download failed - skipped" % sp["id"]); continue
         if refresh or not os.path.exists(out):
             im = Image.open(raw).convert("RGB")
@@ -221,7 +232,7 @@ def photos(species, refresh=False):
             print("  saved " + ph["file"])
         if ph.get("cardCrop") and not ph.get("typeSpecimen"):
             rows.append({"scientific_name": sp["sci"], "action": "add", "file": raw, "width": "", "height": "", "credit": ph["credit"],
-                         "license": ph["licence"], "license_url": "", "source": ph.get("pageUrl") or ph["imageUrl"], "reason": "new species"})
+                         "license": ph["licence"], "license_url": "", "source": ph.get("pageUrl") or ph.get("imageUrl") or ph.get("pdf"), "reason": "new species"})
             crops[sp["sci"]] = ph["cardCrop"]
     if rows:
         with open(os.path.join(tmp, "photo_changes.csv"), "w", newline="", encoding="utf-8") as f:
@@ -240,6 +251,7 @@ def main():
     ap.add_argument("--dry-run", action="store_true")
     ap.add_argument("--photos", action="store_true", help="also download the entries' photos (species page copy + live-animal card photo)")
     ap.add_argument("--refresh-photos", action="store_true", help="with --photos: remake the species-page copies too")
+    ap.add_argument("--only", default="", help="with --photos: only these ids (comma-separated), so other species' photos are not re-imported")
     a = ap.parse_args()
     s = open(a.app, encoding="utf-8").read()
     doc = json.load(open(a.json, encoding="utf-8"))
@@ -281,7 +293,9 @@ def main():
     with open(os.path.join(ROOT, "data", "adult-length.json"), "w", encoding="utf-8") as f:
         json.dump(build_adult_length.build(), f, ensure_ascii=False, indent=1); f.write("\n")
     with open(a.app, "w", encoding="utf-8") as f: f.write(s)
-    if a.photos: photos(species, a.refresh_photos)
+    if a.photos:
+        only = {x.strip() for x in a.only.split(",") if x.strip()}
+        photos([sp for sp in species if not only or sp.get("id") in only], a.refresh_photos)
     print("wrote " + os.path.relpath(a.app, ROOT) + " - now run: python3 build-site.py")
 
 

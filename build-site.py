@@ -395,7 +395,7 @@ def _kind(u):
     r = u[len(SITE):]
     if re.match(r"species/(family|genus)/", r): return "families"
     if re.match(r"species/(country|region|city|prov)/", r): return "places"
-    if r.startswith("species/") and "/" not in r[8:] and r not in ("species/", "species/photo-credits.html"):
+    if r.startswith("species/") and "/" not in r[8:] and r not in ("species/", "species/photo-credits.html", "species/recently-described"):
         return "extinct" if u in build_species.PAGE_GONE else "species"
     return "pages"
 SITEMAPS = {k: [] for k in ("pages", "species", "extinct", "families", "places")}
