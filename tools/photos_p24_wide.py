@@ -290,6 +290,7 @@ def apply(cache, g24):
     rev = json.load(open(os.path.join(ROOT, "data", "photos-p24-review.json"), encoding="utf-8"))
     rejected = {int(k) for k in rev["reject"]}
     looked = {int(k) for k in rev["looked_at"]}
+    wm_rejected = GP.rejected()
     cand = candidates(cache, g24)
     sdec_f = os.path.join(cache, "syn-decisions.json")
     sdec = json.load(open(sdec_f)) if os.path.exists(sdec_f) else {}
@@ -300,6 +301,7 @@ def apply(cache, g24):
     added_sp, added_ph = 0, 0
     for sid in sorted(cand):
         ok = GP.choose([r for r in cand[sid] if r["pid"] in looked and r["pid"] not in rejected], 4)
+        ok = [r for r in ok if r["pid"] not in wm_rejected]   # photos-p24-watermark review (data/photos-p24-watermark-review.json)
         if not ok: continue
         recs = []
         for r in ok:

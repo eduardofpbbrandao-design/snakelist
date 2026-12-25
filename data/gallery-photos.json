@@ -74,33 +74,6 @@
 "name": "Acrantophis dumerili",
 "photos": [
 {
-"by": "Julien Renoult",
-"ext": "jpg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 9474695,
-"pid": 12893774,
-"w": 2048
-},
-{
-"by": "martin ingemansson",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 257891018,
-"pid": 462634705,
-"w": 1536
-},
-{
-"by": "Michael A. Alcorn",
-"ext": "jpeg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 10829327,
-"pid": 15174391,
-"w": 2048
-},
-{
 "by": "Louis Imbeau",
 "ext": "jpg",
 "h": 2048,
@@ -207,15 +180,6 @@
 "Juvenile"
 ],
 "w": 2048
-},
-{
-"by": "Ryan van Huyssteen",
-"ext": "jpg",
-"h": 1000,
-"lic": "cc-by",
-"obs": 11003530,
-"pid": 15506653,
-"w": 736
 },
 {
 "by": "Ryan van Huyssteen",
@@ -456,24 +420,6 @@
 }
 ],
 "taxon": 912622
-},
-"agkistrodon-howardgloydi": {
-"name": "Agkistrodon howardgloydi",
-"photos": [
-{
-"by": "Olvin Wilfredo Oyuela",
-"ext": "jpg",
-"h": 720,
-"lic": "cc0",
-"obs": 289675297,
-"pid": 521031390,
-"tags": [
-"Adult"
-],
-"w": 960
-}
-],
-"taxon": 497678
 },
 "agkistrodon-laticinctus": {
 "name": "Agkistrodon laticinctus",
@@ -969,30 +915,6 @@
 "name": "Ahaetulla malabarica",
 "photos": [
 {
-"by": "Ashwin Viswanathan",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 326921862,
-"pid": 592185495,
-"tags": [
-"Adult"
-],
-"w": 1536
-},
-{
-"by": "Jigu",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 326760196,
-"pid": 591863104,
-"tags": [
-"Adult"
-],
-"w": 1536
-},
-{
 "by": "Ahirbudhnyan M",
 "ext": "jpg",
 "h": 1152,
@@ -1173,30 +1095,6 @@
 "w": 2048
 },
 {
-"by": "Ronith Urs",
-"ext": "jpg",
-"h": 1153,
-"lic": "cc-by",
-"obs": 289741499,
-"pid": 521161058,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Ashwin Viswanathan",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 97101700,
-"pid": 161417360,
-"tags": [
-"Adult"
-],
-"w": 1536
-},
-{
 "by": "Chayant Gonsalves",
 "ext": "jpeg",
 "h": 2048,
@@ -1258,24 +1156,6 @@
 "Adult"
 ],
 "w": 967
-},
-{
-"by": "Tom Ferguson",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 168956167,
-"pid": 292873906,
-"w": 1536
-},
-{
-"by": "Gerard Chartier",
-"ext": "jpg",
-"h": 1200,
-"lic": "cc-by",
-"obs": 63553287,
-"pid": 102013840,
-"w": 1200
 },
 {
 "by": "Rohit Naniwadekar",
@@ -2386,24 +2266,6 @@
 ],
 "taxon": 27817
 },
-"atractus-tartarus": {
-"name": "Atractus tartarus",
-"photos": [
-{
-"by": "Jean Martins",
-"ext": "jpg",
-"h": 720,
-"lic": "cc-by",
-"obs": 65085180,
-"pid": 104733233,
-"tags": [
-"Adult"
-],
-"w": 1280
-}
-],
-"taxon": 539386
-},
 "atractus-trihedrurus": {
 "name": "Atractus trihedrurus",
 "photos": [
@@ -2470,15 +2332,6 @@
 "w": 2048
 },
 {
-"by": "Siva Naturewild",
-"ext": "jpeg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 260146727,
-"pid": 467127622,
-"w": 2048
-},
-{
 "by": "Malavika B",
 "ext": "jpeg",
 "h": 2048,
@@ -2486,18 +2339,6 @@
 "obs": 254269031,
 "pid": 455406100,
 "w": 1536
-},
-{
-"by": "Sundar Lakshmanan",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 417425198,
-"pid": 768913944,
-"tags": [
-"Adult"
-],
-"w": 2048
 },
 {
 "by": "@dineshphotography7797",
@@ -2781,15 +2622,6 @@
 "Juvenile"
 ],
 "w": 1536
-},
-{
-"by": "Martin Jung",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 152063498,
-"pid": 262459432,
-"w": 1152
 }
 ],
 "taxon": 30851
@@ -2982,24 +2814,6 @@
 "obs": 37899913,
 "pid": 60152330,
 "w": 1200
-},
-{
-"by": "Nogga_Eugene",
-"ext": "jpg",
-"h": 1133,
-"lic": "cc0",
-"obs": 344470760,
-"pid": 627646154,
-"w": 1512
-},
-{
-"by": "Margaret Bonner",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 406798665,
-"pid": 747454547,
-"w": 1152
 }
 ],
 "taxon": 30857
@@ -3043,25 +2857,6 @@
 "boa-constrictor": {
 "name": "Boa constrictor",
 "photos": [
-{
-"by": "Hugo Hulsberg",
-"ext": "jpeg",
-"h": 1365,
-"lic": "cc0",
-"obs": 63777678,
-"pid": 102416341,
-"ssp": "Boa constrictor occidentalis",
-"w": 2048
-},
-{
-"by": "André M. Rodeguero Stefanuto",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 343734155,
-"pid": 716066142,
-"w": 1263
-},
 {
 "by": "Mario Barroso",
 "ext": "jpg",
@@ -5914,15 +5709,6 @@
 "w": 2048
 },
 {
-"by": "MIMI",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 379072357,
-"pid": 693364860,
-"w": 1536
-},
-{
 "by": "高山田鼠",
 "ext": "jpg",
 "h": 1152,
@@ -6006,15 +5792,6 @@
 "cacophis-squamulosus": {
 "name": "Cacophis squamulosus",
 "photos": [
-{
-"by": "Luke Quinane",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 36877544,
-"pid": 58367568,
-"w": 1536
-},
 {
 "by": "Royce",
 "ext": "jpg",
@@ -6369,15 +6146,6 @@
 "calloselasma-rhodostoma": {
 "name": "Calloselasma rhodostoma",
 "photos": [
-{
-"by": "Navapol Komanasin",
-"ext": "jpg",
-"h": 1152,
-"lic": "cc-by",
-"obs": 321573088,
-"pid": 581588224,
-"w": 2048
-},
 {
 "by": "Michal Maňas",
 "ext": "jpg",
@@ -6789,27 +6557,6 @@
 "name": "Cerastes cerastes",
 "photos": [
 {
-"by": "Mourad Harzallah",
-"ext": "jpeg",
-"h": 1387,
-"lic": "cc-by",
-"obs": 146680310,
-"pid": 252237198,
-"w": 2048
-},
-{
-"by": "Alexander Pohle",
-"ext": "jpeg",
-"h": 1189,
-"lic": "cc-by",
-"obs": 248079521,
-"pid": 443191300,
-"tags": [
-"Adult"
-],
-"w": 1340
-},
-{
 "by": "Alexander Pohle",
 "ext": "jpg",
 "h": 2048,
@@ -7042,21 +6789,6 @@
 }
 ],
 "taxon": 145989
-},
-"cerrophidion-tzotzilorum": {
-"name": "Cerrophidion tzotzilorum",
-"photos": [
-{
-"by": "Arturo Benavides Mendoza",
-"ext": "jpeg",
-"h": 1531,
-"lic": "cc-by",
-"obs": 121482301,
-"pid": 205570775,
-"w": 2048
-}
-],
-"taxon": 30805
 },
 "charina-bottae": {
 "name": "Charina bottae",
@@ -7699,15 +7431,6 @@
 "name": "Chironius quadricarinatus",
 "photos": [
 {
-"by": "Pablo Cauã da Silva Toledo",
-"ext": "jpeg",
-"h": 1492,
-"lic": "cc-by",
-"obs": 184537904,
-"pid": 322136687,
-"w": 1990
-},
-{
 "by": "Henrique Nogueira",
 "ext": "jpg",
 "h": 1365,
@@ -7733,27 +7456,6 @@
 "Adult"
 ],
 "w": 1361
-},
-{
-"by": "spirit69",
-"ext": "jpg",
-"h": 1356,
-"lic": "cc0",
-"obs": 419716656,
-"pid": 773556847,
-"w": 2048
-},
-{
-"by": "Frank Dietze",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 151427935,
-"pid": 261272801,
-"tags": [
-"Adult"
-],
-"w": 2048
 },
 {
 "by": "Paul Prior",
@@ -7790,24 +7492,6 @@
 }
 ],
 "taxon": 27249
-},
-"chironius-septentrionalis": {
-"name": "Chironius septentrionalis",
-"photos": [
-{
-"by": "Luis Ángel Niño Barreat",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 157219617,
-"pid": 271864184,
-"tags": [
-"Adult"
-],
-"w": 2048
-}
-],
-"taxon": 27245
 },
 "chironius-spixii": {
 "name": "Chironius spixii",
@@ -8846,15 +8530,6 @@
 "w": 2048
 },
 {
-"by": "Joshua Zupan",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 66925756,
-"pid": 108004209,
-"w": 1536
-},
-{
 "by": "Shaun Case",
 "ext": "jpeg",
 "h": 1542,
@@ -9077,30 +8752,6 @@
 }
 ],
 "taxon": 32085
-},
-"coronelaps-lepidus": {
-"name": "Coronelaps lepidus",
-"photos": [
-{
-"by": "Luciana Vetel Cruz",
-"ext": "jpg",
-"h": 1675,
-"lic": "cc-by",
-"obs": 260746376,
-"pid": 468324959,
-"w": 1675
-},
-{
-"by": "B. Phalan",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 188554325,
-"pid": 330037609,
-"w": 2048
-}
-],
-"taxon": 539505
 },
 "coronella-austriaca": {
 "name": "Coronella austriaca",
@@ -9561,18 +9212,6 @@
 "obs": 227512128,
 "pid": 403616359,
 "w": 2048
-},
-{
-"by": "Riyan Konkath",
-"ext": "jpg",
-"h": 944,
-"lic": "cc-by",
-"obs": 279760712,
-"pid": 502398341,
-"tags": [
-"Adult"
-],
-"w": 1860
 },
 {
 "by": "Tejas M",
@@ -10404,19 +10043,6 @@
 "name": "Crotalus lepidus",
 "photos": [
 {
-"by": "William",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 372076626,
-"pid": 679868545,
-"ssp": "Crotalus lepidus klauberi",
-"tags": [
-"Adult"
-],
-"w": 1536
-},
-{
 "by": "Jo Roberts",
 "ext": "jpeg",
 "h": 1147,
@@ -10428,32 +10054,6 @@
 "Adult"
 ],
 "w": 981
-},
-{
-"by": "Matthew Lumsden",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 390333046,
-"pid": 715095978,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Rodolfo Maximiliano Gutiérrez-Sánchez",
-"ext": "jpg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 298997596,
-"pid": 538614746,
-"ssp": "Crotalus lepidus klauberi",
-"tags": [
-"Adult",
-"Male"
-],
-"w": 2048
 },
 {
 "by": "naiad_lad",
@@ -11061,18 +10661,6 @@
 "name": "Crotalus stephensi",
 "photos": [
 {
-"by": "Matt Berger",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 47576204,
-"pid": 75460313,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "Amelia Tauber",
 "ext": "jpg",
 "h": 2048,
@@ -11335,15 +10923,6 @@
 "Juvenile"
 ],
 "w": 2048
-},
-{
-"by": "Laura Gaudette",
-"ext": "jpeg",
-"h": 1795,
-"lic": "cc-by",
-"obs": 89522746,
-"pid": 147843330,
-"w": 1578
 }
 ],
 "taxon": 30705
@@ -11351,18 +10930,6 @@
 "crotaphopeltis-hotamboeia": {
 "name": "Crotaphopeltis hotamboeia",
 "photos": [
-{
-"by": "Sunčana Bradley",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 37025397,
-"pid": 58626490,
-"tags": [
-"Juvenile"
-],
-"w": 1536
-},
 {
 "by": "Martyn Drabik-Hamshare",
 "ext": "jpg",
@@ -11725,15 +11292,6 @@
 {
 "by": "Mahmood",
 "ext": "jpg",
-"h": 1334,
-"lic": "cc-by",
-"obs": 58155759,
-"pid": 92823438,
-"w": 750
-},
-{
-"by": "Mahmood",
-"ext": "jpg",
 "h": 2048,
 "lic": "cc-by",
 "obs": 57034233,
@@ -11777,19 +11335,6 @@
 "w": 1080
 },
 {
-"by": "Chayant Gonsalves",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 142485094,
-"pid": 244286056,
-"tags": [
-"Adult",
-"Male"
-],
-"w": 1535
-},
-{
 "by": "phiroza",
 "ext": "jpg",
 "h": 2048,
@@ -11803,24 +11348,6 @@
 }
 ],
 "taxon": 30687
-},
-"daboia-siamensis": {
-"name": "Daboia siamensis",
-"photos": [
-{
-"by": "chiuluan",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 205066808,
-"pid": 362542529,
-"tags": [
-"Adult"
-],
-"w": 2048
-}
-],
-"taxon": 145768
 },
 "dasypeltis-confusa": {
 "name": "Dasypeltis confusa",
@@ -12076,15 +11603,6 @@
 "name": "Demansia torquata",
 "photos": [
 {
-"by": "quirino",
-"ext": "jpg",
-"h": 1258,
-"lic": "cc-by",
-"obs": 337447214,
-"pid": 613439189,
-"w": 2048
-},
-{
 "by": "Andrew Harvey",
 "ext": "jpg",
 "h": 1536,
@@ -12186,24 +11704,6 @@
 ],
 "taxon": 99181
 },
-"dendrelaphis-bifrenalis": {
-"name": "Dendrelaphis bifrenalis",
-"photos": [
-{
-"by": "@dineshphotography7797",
-"ext": "jpg",
-"h": 1152,
-"lic": "cc-by",
-"obs": 249774544,
-"pid": 446563406,
-"tags": [
-"Adult"
-],
-"w": 2048
-}
-],
-"taxon": 26712
-},
 "dendrelaphis-calligaster": {
 "name": "Dendrelaphis calligaster",
 "photos": [
@@ -12226,33 +11726,12 @@
 "name": "Dendrelaphis caudolineatus",
 "photos": [
 {
-"by": "datadan",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 36252249,
-"pid": 57282831,
-"w": 2048
-},
-{
 "by": "lunarjade",
 "ext": "jpeg",
 "h": 1480,
 "lic": "cc-by",
 "obs": 136991141,
 "pid": 233888382,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "lunarjade",
-"ext": "jpeg",
-"h": 1474,
-"lic": "cc-by",
-"obs": 186427509,
-"pid": 325793722,
 "tags": [
 "Adult"
 ],
@@ -13185,21 +12664,6 @@
 ],
 "taxon": 30405
 },
-"dendroaspis-viridis": {
-"name": "Dendroaspis viridis",
-"photos": [
-{
-"by": "Andreas Schneider",
-"ext": "jpg",
-"h": 976,
-"lic": "cc-by",
-"obs": 102713621,
-"pid": 171759354,
-"w": 1606
-}
-],
-"taxon": 30407
-},
 "dendrophidion-apharocybe": {
 "name": "Dendrophidion apharocybe",
 "photos": [
@@ -13611,15 +13075,6 @@
 "dipsas-mikanii": {
 "name": "Dipsas mikanii",
 "photos": [
-{
-"by": "Guilherme Siniciato Terra Garbino",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 248247917,
-"pid": 443527039,
-"w": 1536
-},
 {
 "by": "Rodrigo Silva Pinto Jorge",
 "ext": "jpeg",
@@ -14794,18 +14249,6 @@
 "name": "Echis leucogaster",
 "photos": [
 {
-"by": "Lennart Hudel",
-"ext": "jpg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 411137701,
-"pid": 756280123,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "spellecchias",
 "ext": "jpg",
 "h": 2048,
@@ -15105,27 +14548,6 @@
 "w": 2048
 },
 {
-"by": "Kim, Hyun-tae",
-"ext": "jpg",
-"h": 900,
-"lic": "cc-by",
-"obs": 2089269,
-"pid": 2500021,
-"w": 1600
-},
-{
-"by": "Alexander A. Fomichev",
-"ext": "jpg",
-"h": 1390,
-"lic": "cc-by",
-"obs": 67129013,
-"pid": 108380661,
-"tags": [
-"Juvenile"
-],
-"w": 2048
-},
-{
 "by": "Yaroslav Andrianov",
 "ext": "jpg",
 "h": 1371,
@@ -15144,15 +14566,6 @@
 "lic": "cc-by",
 "obs": 408909286,
 "pid": 751738941,
-"w": 2048
-},
-{
-"by": "Alexander A. Fomichev",
-"ext": "jpg",
-"h": 1407,
-"lic": "cc-by",
-"obs": 39958506,
-"pid": 63450698,
 "w": 2048
 },
 {
@@ -15565,24 +14978,6 @@
 }
 ],
 "taxon": 558884
-},
-"elaphe-urartica": {
-"name": "Elaphe urartica",
-"photos": [
-{
-"by": "RandomObserver",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 151648593,
-"pid": 261686695,
-"tags": [
-"Adult"
-],
-"w": 1152
-}
-],
-"taxon": 965955
 },
 "elapognathus-coronatus": {
 "name": "Elapognathus coronatus",
@@ -16897,18 +16292,6 @@
 "name": "Eryx conicus",
 "photos": [
 {
-"by": "Chayant Gonsalves",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 134958890,
-"pid": 230128492,
-"tags": [
-"Juvenile"
-],
-"w": 1536
-},
-{
 "by": "Karthik Thrikkadeeri",
 "ext": "jpeg",
 "h": 2048,
@@ -17665,15 +17048,6 @@
 "name": "Fordonia leucobalia",
 "photos": [
 {
-"by": "Max Tibby",
-"ext": "jpeg",
-"h": 956,
-"lic": "cc0",
-"obs": 172654588,
-"pid": 299751905,
-"w": 2048
-},
-{
 "by": "Andrew Parker",
 "ext": "jpg",
 "h": 991,
@@ -17711,18 +17085,6 @@
 "obs": 386147002,
 "pid": 706993256,
 "w": 1929
-},
-{
-"by": "Navapol Komanasin",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 49225570,
-"pid": 78138111,
-"tags": [
-"Adult"
-],
-"w": 1152
 },
 {
 "by": "Navapol Komanasin",
@@ -17862,15 +17224,6 @@
 "fowlea-unicolor": {
 "name": "Fowlea unicolor",
 "photos": [
-{
-"by": "wilmotsenaratne",
-"ext": "jpg",
-"h": 1367,
-"lic": "cc0",
-"obs": 380944881,
-"pid": 696988952,
-"w": 2048
-},
 {
 "by": "Gajananan Niranjanan",
 "ext": "jpeg",
@@ -18132,15 +17485,6 @@
 "w": 1536
 },
 {
-"by": "りなべる",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 243073082,
-"pid": 433395259,
-"w": 1536
-},
-{
 "by": "げっとり",
 "ext": "jpg",
 "h": 2048,
@@ -18394,30 +17738,6 @@
 ],
 "round": "photos-p24",
 "taxon": 1659857
-},
-"gloydius-ussuriensis": {
-"name": "Gloydius ussuriensis",
-"photos": [
-{
-"by": "Kim, Hyun-tae",
-"ext": "jpg",
-"h": 506,
-"lic": "cc-by",
-"obs": 4674825,
-"pid": 5663857,
-"w": 900
-},
-{
-"by": "oonharn",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 223320008,
-"pid": 395682968,
-"w": 1536
-}
-],
-"taxon": 31056
 },
 "gongylosoma-baliodeira": {
 "name": "Gongylosoma baliodeira",
@@ -19032,18 +18352,6 @@
 "name": "Helicops angulatus",
 "photos": [
 {
-"by": "Ferhat Gundogdu",
-"ext": "jpeg",
-"h": 1214,
-"lic": "cc0",
-"obs": 58389503,
-"pid": 93217880,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "EstebanMH",
 "ext": "jpg",
 "h": 1365,
@@ -19200,18 +18508,6 @@
 "w": 827
 },
 {
-"by": "M. quinquenervia",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 249133200,
-"pid": 445290286,
-"tags": [
-"Juvenile"
-],
-"w": 1152
-},
-{
 "by": "Alex Baumgartner",
 "ext": "jpeg",
 "h": 966,
@@ -19282,15 +18578,6 @@
 "obs": 265637503,
 "pid": 477166941,
 "w": 2048
-},
-{
-"by": "Johannes",
-"ext": "jpeg",
-"h": 1920,
-"lic": "cc0",
-"obs": 194056732,
-"pid": 341006343,
-"w": 1080
 },
 {
 "by": "Diego González Dopico",
@@ -19384,18 +18671,6 @@
 "lic": "cc-by",
 "obs": 229719505,
 "pid": 407796885,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Jagdish Singh Negi",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 123550993,
-"pid": 209822028,
 "tags": [
 "Adult"
 ],
@@ -20134,30 +19409,6 @@
 "name": "Hydrophis curtus",
 "photos": [
 {
-"by": "Ashwin Viswanathan",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 187211284,
-"pid": 327344592,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Светлана Царахова",
-"ext": "jpg",
-"h": 722,
-"lic": "cc0",
-"obs": 198689573,
-"pid": 350251401,
-"tags": [
-"Adult"
-],
-"w": 1280
-},
-{
 "by": "elawrey",
 "ext": "jpeg",
 "h": 1365,
@@ -20172,69 +19423,9 @@
 ],
 "taxon": 200386
 },
-"hydrophis-cyanocinctus": {
-"name": "Hydrophis cyanocinctus",
-"photos": [
-{
-"by": "evannazareth",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 32455812,
-"pid": 50907365,
-"tags": [
-"Juvenile"
-],
-"w": 2048
-}
-],
-"taxon": 35223
-},
-"hydrophis-elegans": {
-"name": "Hydrophis elegans",
-"photos": [
-{
-"by": "sue_sargent65",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 351425536,
-"pid": 641313886,
-"tags": [
-"Juvenile"
-],
-"w": 2048
-}
-],
-"taxon": 35222
-},
 "hydrophis-lapemoides": {
 "name": "Hydrophis lapemoides",
 "photos": [
-{
-"by": "Theo Busschau",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 152523940,
-"pid": 263311619,
-"tags": [
-"Adult"
-],
-"w": 1542
-},
-{
-"by": "Arabella Willing",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 319406068,
-"pid": 577370265,
-"tags": [
-"Adult"
-],
-"w": 1536
-},
 {
 "by": "Robin White",
 "ext": "jpg",
@@ -20244,18 +19435,6 @@
 "pid": 124463257,
 "tags": [
 "Adult"
-],
-"w": 2048
-},
-{
-"by": "Анна Митрошенкова",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 195063878,
-"pid": 343059921,
-"tags": [
-"Juvenile"
 ],
 "w": 2048
 },
@@ -20340,18 +19519,6 @@
 "hydrophis-schistosus": {
 "name": "Hydrophis schistosus",
 "photos": [
-{
-"by": "Shaunak Modi",
-"ext": "jpg",
-"h": 1920,
-"lic": "cc-by",
-"obs": 12261061,
-"pid": 17630616,
-"tags": [
-"Adult"
-],
-"w": 1280
-},
 {
 "by": "Shaunak Modi",
 "ext": "jpg",
@@ -21177,30 +20344,6 @@
 "w": 1536
 },
 {
-"by": "velodrome",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 225136215,
-"pid": 399119664,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Irene",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 216894367,
-"pid": 383631360,
-"tags": [
-"Juvenile"
-],
-"w": 1667
-},
-{
 "by": "Garth Harwood",
 "ext": "jpeg",
 "h": 2048,
@@ -21831,18 +20974,6 @@
 "name": "Lampropeltis polyzona",
 "photos": [
 {
-"by": "Adriana García Ramírez",
-"ext": "jpg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 101422609,
-"pid": 169375816,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "nmoorhatch",
 "ext": "jpg",
 "h": 1536,
@@ -21871,18 +21002,6 @@
 "obs": 18938412,
 "pid": 29032322,
 "w": 2048
-},
-{
-"by": "Ricardo Betancourt Sánchez",
-"ext": "jpeg",
-"h": 1080,
-"lic": "cc-by",
-"obs": 214570821,
-"pid": 379279365,
-"tags": [
-"Adult"
-],
-"w": 1620
 }
 ],
 "taxon": 515420
@@ -22121,18 +21240,6 @@
 "lampropeltis-triangulum": {
 "name": "Lampropeltis triangulum",
 "photos": [
-{
-"by": "Chelsea Carroll",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 265361615,
-"pid": 476634131,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
 {
 "by": "Ira Gershenhorn",
 "ext": "jpeg",
@@ -22478,18 +21585,6 @@
 "Adult"
 ],
 "w": 2048
-},
-{
-"by": "Renato Moraes",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 126429507,
-"pid": 214515881,
-"tags": [
-"Adult"
-],
-"w": 1536
 }
 ],
 "taxon": 29718
@@ -22645,30 +21740,6 @@
 "name": "Leptodeira ornata",
 "photos": [
 {
-"by": "Matthew Lumsden",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 227437942,
-"pid": 403481924,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Oliver Power",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 348388213,
-"pid": 635372007,
-"tags": [
-"Juvenile"
-],
-"w": 1534
-},
-{
 "by": "Evan Feusi",
 "ext": "jpg",
 "h": 1536,
@@ -22691,18 +21762,6 @@
 "Adult"
 ],
 "w": 1998
-},
-{
-"by": "maggiegrady",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 247697282,
-"pid": 442658671,
-"tags": [
-"Adult"
-],
-"w": 1536
 },
 {
 "by": "Ismael Cortés Casanova",
@@ -23165,21 +22224,6 @@
 ],
 "taxon": 29705
 },
-"leptophis-nebulosus": {
-"name": "Leptophis nebulosus",
-"photos": [
-{
-"by": "Patrick Leary",
-"ext": "jpg",
-"h": 1364,
-"lic": "cc-by",
-"obs": 406896546,
-"pid": 747646848,
-"w": 2048
-}
-],
-"taxon": 29704
-},
 "leptophis-occidentalis": {
 "name": "Leptophis occidentalis",
 "photos": [
@@ -23483,34 +22527,6 @@
 ],
 "round": "photos-p24",
 "taxon": 29683
-},
-"liodytes-alleni": {
-"name": "Liodytes alleni",
-"photos": [
-{
-"by": "Kevin Anderson",
-"ext": "jpg",
-"h": 1379,
-"lic": "cc-by",
-"obs": 267921437,
-"pid": 481528973,
-"w": 1353
-},
-{
-"by": "Andrew Durso",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 348995480,
-"pid": 636572659,
-"tags": [
-"Adult",
-"Male"
-],
-"w": 2048
-}
-],
-"taxon": 539892
 },
 "liodytes-pygaea": {
 "name": "Seminatrix pygaea",
@@ -24612,15 +23628,6 @@
 "w": 1024
 },
 {
-"by": "Kim Gordon",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 92134010,
-"pid": 152500405,
-"w": 1536
-},
-{
 "by": "Jared Zachary Herman",
 "ext": "jpg",
 "h": 2048,
@@ -24672,18 +23679,6 @@
 "obs": 156262056,
 "pid": 270191484,
 "w": 1530
-},
-{
-"by": "Martyn Drabik-Hamshare",
-"ext": "jpeg",
-"h": 685,
-"lic": "cc0",
-"obs": 61882166,
-"pid": 99076454,
-"tags": [
-"Adult"
-],
-"w": 1024
 },
 {
 "by": "katuchka",
@@ -25364,18 +24359,6 @@
 "name": "Malpolon monspessulanus",
 "photos": [
 {
-"by": "Louis Aureglia",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 283152959,
-"pid": 508749601,
-"tags": [
-"Adult"
-],
-"w": 1536
-},
-{
 "by": "Diego González Dopico",
 "ext": "jpg",
 "h": 1365,
@@ -25400,19 +24383,6 @@
 "w": 2048
 },
 {
-"by": "Samuel GUIRAUDOU",
-"ext": "jpeg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 152522391,
-"pid": 263306130,
-"tags": [
-"Adult",
-"Male"
-],
-"w": 2048
-},
-{
 "by": "eloise kerroux",
 "ext": "jpg",
 "h": 1536,
@@ -25424,29 +24394,6 @@
 "Female"
 ],
 "w": 2048
-},
-{
-"by": "Samuel GUIRAUDOU",
-"ext": "jpeg",
-"h": 1718,
-"lic": "cc-by",
-"obs": 118003021,
-"pid": 199332026,
-"ssp": "Malpolon monspessulanus monspessulanus",
-"tags": [
-"Adult",
-"Male"
-],
-"w": 1620
-},
-{
-"by": "michael_martinez64",
-"ext": "jpg",
-"h": 1080,
-"lic": "cc0",
-"obs": 359448828,
-"pid": 655827225,
-"w": 1616
 }
 ],
 "taxon": 29449
@@ -25697,18 +24644,6 @@
 "name": "Masticophis mentovarius",
 "photos": [
 {
-"by": "José Javier Barrios Flores",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 224465103,
-"pid": 397835094,
-"tags": [
-"Adult"
-],
-"w": 1535
-},
-{
 "by": "Medardo_Arreortua",
 "ext": "jpg",
 "h": 1536,
@@ -25737,18 +24672,6 @@
 "Juvenile"
 ],
 "w": 2048
-},
-{
-"by": "Galilea _Tovar",
-"ext": "jpeg",
-"h": 1599,
-"lic": "cc-by",
-"obs": 228821173,
-"pid": 406102816,
-"tags": [
-"Juvenile"
-],
-"w": 899
 },
 {
 "by": "Norma Piedra",
@@ -26110,21 +25033,6 @@
 }
 ],
 "taxon": 29395
-},
-"mastigodryas-bruesi": {
-"name": "Mastigodryas bruesi",
-"photos": [
-{
-"by": "Zoya Buckmire",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 255508748,
-"pid": 457894537,
-"w": 2048
-}
-],
-"taxon": 29394
 },
 "mastigodryas-melanolomus": {
 "name": "Mastigodryas melanolomus",
@@ -27290,23 +26198,6 @@
 ],
 "taxon": 734634
 },
-"miralia-alternans": {
-"name": "Miralia alternans",
-"photos": [
-{
-"by": "Teguh",
-"check": "looked at: live snake (not annotated)",
-"ext": "jpg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 346860328,
-"pid": 632338163,
-"w": 2048
-}
-],
-"round": "photos-p24",
-"taxon": 539991
-},
 "mixcoatlus-melanurus": {
 "name": "Mixcoatlus melanurus",
 "photos": [
@@ -27474,19 +26365,6 @@
 "Adult"
 ],
 "w": 1536
-},
-{
-"by": "Isaiah Findley",
-"ext": "jpeg",
-"h": 979,
-"lic": "cc0",
-"obs": 95519511,
-"pid": 158587866,
-"ssp": "Morelia spilota mcdowelli",
-"tags": [
-"Juvenile"
-],
-"w": 770
 },
 {
 "by": "Shelomi Doyle",
@@ -28043,39 +26921,6 @@
 ],
 "taxon": 30487
 },
-"naja-peroescobari": {
-"name": "Naja peroescobari",
-"photos": [
-{
-"by": "David Pereira",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 311562913,
-"pid": 562441620,
-"w": 1638
-}
-],
-"taxon": 606504
-},
-"naja-philippinensis": {
-"name": "Naja philippinensis",
-"photos": [
-{
-"by": "Forest Botial-Jarvis",
-"ext": "jpg",
-"h": 677,
-"lic": "cc-by",
-"obs": 149892603,
-"pid": 258362561,
-"tags": [
-"Adult"
-],
-"w": 1228
-}
-],
-"taxon": 73875
-},
 "naja-samarensis": {
 "name": "Naja samarensis",
 "photos": [
@@ -28107,18 +26952,6 @@
 "name": "Naja siamensis",
 "photos": [
 {
-"by": "Tom Marshall",
-"ext": "jpg",
-"h": 1977,
-"lic": "cc-by",
-"obs": 85729054,
-"pid": 141104787,
-"tags": [
-"Juvenile"
-],
-"w": 1483
-},
-{
 "by": "Navapol Komanasin",
 "ext": "jpg",
 "h": 720,
@@ -28129,18 +26962,6 @@
 "Adult"
 ],
 "w": 1080
-},
-{
-"by": "Navapol Komanasin",
-"ext": "jpeg",
-"h": 1152,
-"lic": "cc-by",
-"obs": 10349462,
-"pid": 14353209,
-"tags": [
-"Adult"
-],
-"w": 2048
 }
 ],
 "taxon": 106450
@@ -28414,24 +27235,6 @@
 "name": "Natrix maura",
 "photos": [
 {
-"by": "Diego González Dopico",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 223306259,
-"pid": 395656095,
-"w": 1536
-},
-{
-"by": "ManOnEarth",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 196419332,
-"pid": 345807677,
-"w": 2048
-},
-{
 "by": "harry beaman",
 "ext": "jpg",
 "h": 1365,
@@ -28525,18 +27328,6 @@
 "w": 2048
 },
 {
-"by": "Dmitry Pietrow",
-"ext": "jpeg",
-"h": 1152,
-"lic": "cc-by",
-"obs": 112379648,
-"pid": 189814790,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "Philip Schaffer",
 "ext": "jpg",
 "h": 1365,
@@ -28604,18 +27395,6 @@
 "w": 2048
 },
 {
-"by": "KsenoSnake",
-"ext": "jpg",
-"h": 1365,
-"lic": "cc0",
-"obs": 409491956,
-"pid": 752928394,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "carnifex",
 "ext": "jpeg",
 "h": 645,
@@ -28626,18 +27405,6 @@
 "Juvenile"
 ],
 "w": 800
-},
-{
-"by": "SteveM4560",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 182782263,
-"pid": 318759653,
-"tags": [
-"Adult"
-],
-"w": 2048
 },
 {
 "by": "Matteo Bellucci",
@@ -29151,18 +27918,6 @@
 "name": "Nerodia sipedon",
 "photos": [
 {
-"by": "Alex Stach",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 315360966,
-"pid": 569682807,
-"tags": [
-"Juvenile"
-],
-"w": 1536
-},
-{
 "by": "David Weisenbeck",
 "ext": "jpg",
 "h": 1216,
@@ -29177,18 +27932,6 @@
 {
 "by": "Michael J. Papay",
 "ext": "jpg",
-"h": 1280,
-"lic": "cc-by",
-"obs": 282433824,
-"pid": 507423766,
-"tags": [
-"Adult"
-],
-"w": 768
-},
-{
-"by": "Michael J. Papay",
-"ext": "jpg",
 "h": 960,
 "lic": "cc-by",
 "obs": 281319500,
@@ -29197,15 +27940,6 @@
 "Adult"
 ],
 "w": 1280
-},
-{
-"by": "orionid",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 244125952,
-"pid": 435429882,
-"w": 1536
 },
 {
 "by": "Jennifer Styrsky",
@@ -29239,18 +27973,6 @@
 "nerodia-taxispilota": {
 "name": "Nerodia taxispilota",
 "photos": [
-{
-"by": "Matthew Lumsden",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 189315827,
-"pid": 331603035,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
 {
 "by": "Luiz Puodzius",
 "ext": "jpeg",
@@ -29304,30 +28026,6 @@
 "Adult"
 ],
 "w": 2048
-},
-{
-"by": "David Weisenbeck",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 49338928,
-"pid": 78320721,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Matthew Lumsden",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 208120205,
-"pid": 368196842,
-"tags": [
-"Juvenile"
-],
-"w": 1536
 }
 ],
 "taxon": 29304
@@ -29789,30 +28487,6 @@
 "name": "Oligodon fasciolatus",
 "photos": [
 {
-"by": "Navapol Komanasin",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 75986045,
-"pid": 124330186,
-"tags": [
-"Adult"
-],
-"w": 1152
-},
-{
-"by": "Navapol Komanasin",
-"ext": "jpg",
-"h": 892,
-"lic": "cc-by",
-"obs": 40060691,
-"pid": 63623788,
-"tags": [
-"Adult"
-],
-"w": 1836
-},
-{
 "by": "Utain Pummarin",
 "ext": "jpg",
 "h": 2048,
@@ -29832,15 +28506,6 @@
 "Adult"
 ],
 "w": 2048
-},
-{
-"by": "Shahar \"Dawn\" Or",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 310116783,
-"pid": 559670341,
-"w": 1152
 },
 {
 "by": "bernhard_hiller",
@@ -30092,15 +28757,6 @@
 "name": "Oocatochus rufodorsatus",
 "photos": [
 {
-"by": "Kim, Hyun-tae",
-"ext": "jpg",
-"h": 506,
-"lic": "cc-by",
-"obs": 3404426,
-"pid": 3940328,
-"w": 900
-},
-{
 "by": "Robyn Perkins",
 "ext": "jpg",
 "h": 939,
@@ -30118,16 +28774,6 @@
 "opheodrys-aestivus": {
 "name": "Opheodrys aestivus",
 "photos": [
-{
-"by": "Joseph McPhail",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 52143535,
-"pid": 82874579,
-"ssp": "Opheodrys aestivus aestivus",
-"w": 1536
-},
 {
 "by": "Michael J. Papay",
 "ext": "jpg",
@@ -30147,33 +28793,12 @@
 "w": 1536
 },
 {
-"by": "Sean Golden",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 284482620,
-"pid": 511271012,
-"w": 2048
-},
-{
 "by": "brendanboyd",
 "ext": "jpg",
 "h": 2048,
 "lic": "cc-by",
 "obs": 133456200,
 "pid": 227324609,
-"w": 1536
-},
-{
-"by": "Michael Burdsall",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 165003011,
-"pid": 285564953,
-"tags": [
-"Adult"
-],
 "w": 1536
 },
 {
@@ -30402,18 +29027,6 @@
 "name": "Ophiophagus kaalinga",
 "photos": [
 {
-"by": "Siddarth Machado",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 57533154,
-"pid": 91777896,
-"tags": [
-"Adult"
-],
-"w": 1229
-},
-{
 "by": "Ahirbudhnyan M",
 "ext": "jpg",
 "h": 2048,
@@ -30435,15 +29048,6 @@
 "w": 2048
 },
 {
-"by": "Akshay",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc0",
-"obs": 291273237,
-"pid": 524050868,
-"w": 2048
-},
-{
 "by": "Ramit Singal",
 "ext": "jpg",
 "h": 768,
@@ -30454,18 +29058,6 @@
 "Adult"
 ],
 "w": 1366
-},
-{
-"by": "Vijay Karthick",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 234519004,
-"pid": 416928767,
-"tags": [
-"Adult"
-],
-"w": 1536
 },
 {
 "by": "Joel correa",
@@ -30991,54 +29583,6 @@
 ],
 "taxon": 1286330
 },
-"oxybelis-potosiensis": {
-"name": "Oxybelis potosiensis",
-"photos": [
-{
-"by": "Glynn Morris",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 108129512,
-"pid": 181996066,
-"tags": [
-"Adult"
-],
-"w": 1638
-},
-{
-"by": "Douglas Caro Lopez",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 181220543,
-"pid": 315805120,
-"w": 1536
-},
-{
-"by": "Sebastián de Jesús Herrera Buenfil",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 47486125,
-"pid": 75319050,
-"w": 1152
-},
-{
-"by": "Kelin Guerra",
-"ext": "jpeg",
-"h": 1143,
-"lic": "cc-by",
-"obs": 233590905,
-"pid": 415147067,
-"tags": [
-"Adult"
-],
-"w": 1860
-}
-],
-"taxon": 1286332
-},
 "oxyrhopus-clathratus": {
 "name": "Oxyrhopus clathratus",
 "photos": [
@@ -31493,24 +30037,6 @@
 ],
 "taxon": 29157
 },
-"oxyrhopus-vanidicus": {
-"name": "Oxyrhopus vanidicus",
-"photos": [
-{
-"by": "Ferhat Gundogdu",
-"ext": "jpeg",
-"h": 1326,
-"lic": "cc0",
-"obs": 71755459,
-"pid": 116873929,
-"tags": [
-"Adult"
-],
-"w": 2048
-}
-],
-"taxon": 108120
-},
 "oxyuranus-microlepidotus": {
 "name": "Oxyuranus microlepidotus",
 "photos": [
@@ -31533,18 +30059,6 @@
 "name": "Pantherophis alleghaniensis",
 "photos": [
 {
-"by": "Katja Schulz",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 11041253,
-"pid": 15579254,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "Whitney Mattila",
 "ext": "jpg",
 "h": 1989,
@@ -31555,18 +30069,6 @@
 "Adult"
 ],
 "w": 2048
-},
-{
-"by": "Ken Kneidel",
-"ext": "jpg",
-"h": 1320,
-"lic": "cc0",
-"obs": 25578902,
-"pid": 39634857,
-"tags": [
-"Adult"
-],
-"w": 1760
 },
 {
 "by": "Andrew Durso",
@@ -32386,15 +30888,6 @@
 "name": "Phalotris lemniscatus",
 "photos": [
 {
-"by": "Ana Kiara Acosta Olivar",
-"ext": "jpg",
-"h": 2000,
-"lic": "cc-by",
-"obs": 393355117,
-"pid": 720988555,
-"w": 1500
-},
-{
 "by": "Agustina Medina",
 "ext": "jpeg",
 "h": 1159,
@@ -32571,27 +31064,6 @@
 "name": "Philodryas nattereri",
 "photos": [
 {
-"by": "Jonas Victor Morais Antunes",
-"ext": "jpg",
-"h": 1152,
-"lic": "cc-by",
-"obs": 69071531,
-"pid": 111995833,
-"w": 2048
-},
-{
-"by": "Jean Martins",
-"ext": "jpeg",
-"h": 1542,
-"lic": "cc-by",
-"obs": 142452829,
-"pid": 244225558,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "Marcello Mastroianni Albuquerque Araújo",
 "ext": "jpg",
 "h": 2048,
@@ -32614,39 +31086,6 @@
 "Adult"
 ],
 "w": 2048
-},
-{
-"by": "Marcello Mastroianni Albuquerque Araújo",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 371369439,
-"pid": 678510907,
-"tags": [
-"Juvenile"
-],
-"w": 1536
-},
-{
-"by": "B. Phalan",
-"ext": "jpeg",
-"h": 1078,
-"lic": "cc-by",
-"obs": 19271260,
-"pid": 30422494,
-"w": 1614
-},
-{
-"by": "Alison Guedes",
-"ext": "jpeg",
-"h": 1958,
-"lic": "cc-by",
-"obs": 259388101,
-"pid": 465618093,
-"tags": [
-"Adult"
-],
-"w": 1080
 }
 ],
 "taxon": 29104
@@ -32654,24 +31093,6 @@
 "philodryas-olfersii": {
 "name": "Philodryas olfersii",
 "photos": [
-{
-"by": "Helio Lourencini",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 69934655,
-"pid": 113593960,
-"w": 2048
-},
-{
-"by": "Lucas Lopes",
-"ext": "jpg",
-"h": 1204,
-"lic": "cc-by",
-"obs": 333364307,
-"pid": 605144102,
-"w": 2048
-},
 {
 "by": "B. Phalan",
 "ext": "jpg",
@@ -32762,39 +31183,6 @@
 }
 ],
 "taxon": 109288
-},
-"philodryas-trilineata": {
-"name": "Philodryas trilineata",
-"photos": [
-{
-"by": "Guillermo Debandi",
-"ext": "jpeg",
-"h": 945,
-"lic": "cc-by",
-"obs": 270603596,
-"pid": 486676547,
-"tags": [
-"Adult"
-],
-"w": 2048
-}
-],
-"taxon": 29100
-},
-"philodryas-varia": {
-"name": "Philodryas varia",
-"photos": [
-{
-"by": "Tomás Tamagno",
-"ext": "jpeg",
-"h": 757,
-"lic": "cc-by",
-"obs": 107517069,
-"pid": 180846746,
-"w": 1600
-}
-],
-"taxon": 29098
 },
 "philothamnus-dorsalis": {
 "name": "Philothamnus dorsalis",
@@ -32951,29 +31339,11 @@
 "ext": "jpeg",
 "h": 1536,
 "lic": "cc-by",
-"obs": 95772105,
-"pid": 159032407,
-"w": 2048
-},
-{
-"by": "Shaun Swanepoel",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
 "obs": 262252087,
 "pid": 471141317,
 "tags": [
 "Adult"
 ],
-"w": 2048
-},
-{
-"by": "Justin Ponder",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 117839471,
-"pid": 199048050,
 "w": 2048
 },
 {
@@ -33099,24 +31469,6 @@
 ],
 "taxon": 29073
 },
-"philothamnus-thomensis": {
-"name": "Philothamnus thomensis",
-"photos": [
-{
-"by": "William Stephens",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 259774654,
-"pid": 466393257,
-"tags": [
-"Adult"
-],
-"w": 1536
-}
-],
-"taxon": 29072
-},
 "phisalixella-arctifasciata": {
 "name": "Phisalixella arctifasciata",
 "photos": [
@@ -33150,15 +31502,6 @@
 "w": 2048
 },
 {
-"by": "portioid",
-"ext": "jpeg",
-"h": 1476,
-"lic": "cc-by",
-"obs": 255309968,
-"pid": 457515605,
-"w": 1556
-},
-{
 "by": "reagan peschke",
 "ext": "jpg",
 "h": 2048,
@@ -33173,18 +31516,6 @@
 "phrynonax-polylepis": {
 "name": "Phrynonax sexcarinatus",
 "photos": [
-{
-"by": "Ferhat Gundogdu",
-"ext": "jpeg",
-"h": 2006,
-"lic": "cc0",
-"obs": 85485467,
-"pid": 140657095,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
 {
 "by": "Christoph Moning",
 "ext": "jpeg",
@@ -33205,18 +31536,6 @@
 "Adult"
 ],
 "w": 1536
-},
-{
-"by": "Kathy Richardson",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 234454263,
-"pid": 416803214,
-"tags": [
-"Adult"
-],
-"w": 1234
 }
 ],
 "taxon": 1474118
@@ -34038,15 +32357,6 @@
 "name": "Protobothrops elegans",
 "photos": [
 {
-"by": "林正文",
-"ext": "jpg",
-"h": 1365,
-"lic": "cc-by",
-"obs": 291551134,
-"pid": 524562980,
-"w": 2048
-},
-{
 "by": "Stefan Curth",
 "ext": "jpeg",
 "h": 1847,
@@ -34075,21 +32385,6 @@
 }
 ],
 "taxon": 68347
-},
-"protobothrops-flavoviridis": {
-"name": "Protobothrops flavoviridis",
-"photos": [
-{
-"by": "Takaaki Hattori",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 249635739,
-"pid": 446286084,
-"w": 2048
-}
-],
-"taxon": 31001
 },
 "protobothrops-jerdonii": {
 "name": "Protobothrops jerdonii",
@@ -34217,24 +32512,6 @@
 }
 ],
 "taxon": 30996
-},
-"psammodynastes-pictus": {
-"name": "Psammodynastes pictus",
-"photos": [
-{
-"by": "lunarjade",
-"ext": "jpeg",
-"h": 1469,
-"lic": "cc-by",
-"obs": 137613985,
-"pid": 235065815,
-"tags": [
-"Adult"
-],
-"w": 2048
-}
-],
-"taxon": 28998
 },
 "psammodynastes-pulverulentus": {
 "name": "Psammodynastes pulverulentus",
@@ -34527,30 +32804,6 @@
 "name": "Psammophis notostictus",
 "photos": [
 {
-"by": "Diana Studer",
-"ext": "jpg",
-"h": 1074,
-"lic": "cc-by",
-"obs": 20996653,
-"pid": 32428017,
-"tags": [
-"Adult"
-],
-"w": 919
-},
-{
-"by": "Shaun Swanepoel",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 182975488,
-"pid": 319120983,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "Matt Berger",
 "ext": "jpg",
 "h": 2048,
@@ -34575,18 +32828,6 @@
 "lic": "cc-by",
 "obs": 319401395,
 "pid": 577360817,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Martyn Drabik-Hamshare",
-"ext": "jpg",
-"h": 1412,
-"lic": "cc0",
-"obs": 329334843,
-"pid": 596955894,
 "tags": [
 "Adult"
 ],
@@ -34707,15 +32948,6 @@
 "w": 2048
 },
 {
-"by": "Alex G",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 279912548,
-"pid": 502690058,
-"w": 1152
-},
-{
 "by": "Arabella Willing",
 "ext": "jpg",
 "h": 1365,
@@ -34733,15 +32965,6 @@
 "psammophis-subtaeniatus": {
 "name": "Psammophis subtaeniatus",
 "photos": [
-{
-"by": "Mahomed Desai",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 41347821,
-"pid": 65586345,
-"w": 2048
-},
 {
 "by": "Ryan van Huyssteen",
 "ext": "jpg",
@@ -35117,19 +33340,6 @@
 "name": "Pseudechis porphyriacus",
 "photos": [
 {
-"by": "Carl Ramirez",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 184967747,
-"pid": 322956673,
-"tags": [
-"Adult",
-"Male"
-],
-"w": 2048
-},
-{
 "by": "Jesse de Vries",
 "ext": "jpg",
 "h": 1365,
@@ -35158,18 +33368,6 @@
 "obs": 56393708,
 "pid": 89868079,
 "w": 800
-},
-{
-"by": "Carl Ramirez",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 319645668,
-"pid": 577828410,
-"tags": [
-"Juvenile"
-],
-"w": 2048
 },
 {
 "by": "Vicki Archer",
@@ -35215,25 +33413,6 @@
 }
 ],
 "taxon": 558937
-},
-"pseudoboa-neuwiedii": {
-"name": "Pseudoboa neuwiedii",
-"photos": [
-{
-"by": "Dayson Moran",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 287294865,
-"pid": 516567716,
-"tags": [
-"Adult",
-"Female"
-],
-"w": 1536
-}
-],
-"taxon": 28946
 },
 "pseudoboa-nigra": {
 "name": "Pseudoboa nigra",
@@ -35306,18 +33485,6 @@
 "obs": 192357048,
 "pid": 337662801,
 "w": 1080
-},
-{
-"by": "Mohammad Amin Ghaffari",
-"ext": "jpg",
-"h": 960,
-"lic": "cc-by",
-"obs": 143577975,
-"pid": 246258085,
-"tags": [
-"Juvenile"
-],
-"w": 1280
 }
 ],
 "taxon": 30992
@@ -35408,15 +33575,6 @@
 "name": "Pseudonaja textilis",
 "photos": [
 {
-"by": "Oliver Spnović",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 185095426,
-"pid": 323206572,
-"w": 1536
-},
-{
 "by": "Paul Whitington",
 "ext": "jpg",
 "h": 1536,
@@ -35435,18 +33593,6 @@
 "w": 2048
 },
 {
-"by": "Sockrosma",
-"ext": "jpeg",
-"h": 1179,
-"lic": "cc-by",
-"obs": 232020052,
-"pid": 412158001,
-"tags": [
-"Adult"
-],
-"w": 1179
-},
-{
 "by": "warwick_t",
 "ext": "jpg",
 "h": 600,
@@ -35454,15 +33600,6 @@
 "obs": 8514369,
 "pid": 11364590,
 "w": 800
-},
-{
-"by": "Rosalie Lawrence",
-"ext": "jpeg",
-"h": 1258,
-"lic": "cc-by",
-"obs": 252846040,
-"pid": 452668550,
-"w": 1778
 },
 {
 "by": "prymer",
@@ -35593,18 +33730,6 @@
 {
 "by": "Hazel Chang",
 "ext": "jpeg",
-"h": 719,
-"lic": "cc-by",
-"obs": 63550105,
-"pid": 102008207,
-"tags": [
-"Adult"
-],
-"w": 1280
-},
-{
-"by": "Hazel Chang",
-"ext": "jpeg",
 "h": 1478,
 "lic": "cc-by",
 "obs": 63618165,
@@ -35727,18 +33852,6 @@
 "obs": 63370610,
 "pid": 101690454,
 "w": 892
-},
-{
-"by": "Navapol Komanasin",
-"ext": "jpg",
-"h": 1080,
-"lic": "cc-by",
-"obs": 48219433,
-"pid": 76499495,
-"tags": [
-"Adult"
-],
-"w": 1920
 },
 {
 "by": "Aditia Pratama",
@@ -36364,15 +34477,6 @@
 "name": "Regina grahamii",
 "photos": [
 {
-"by": "Chris Stahl",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 349618573,
-"pid": 637800269,
-"w": 1536
-},
-{
 "by": "evangrimes",
 "ext": "jpg",
 "h": 1365,
@@ -36758,33 +34862,6 @@
 ],
 "taxon": 28845
 },
-"rhabdophis-flaviceps": {
-"name": "Rhabdophis flaviceps",
-"photos": [
-{
-"by": "Justin Philbois",
-"check": "looked at: live snake (not annotated)",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc0",
-"obs": 233646293,
-"pid": 415200594,
-"w": 2048
-},
-{
-"by": "Justin Philbois",
-"check": "looked at: live snake (not annotated)",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc0",
-"obs": 233520709,
-"pid": 415009859,
-"w": 2048
-}
-],
-"round": "photos-p24",
-"taxon": 1218633
-},
 "rhabdophis-helleri": {
 "name": "Rhabdophis helleri",
 "photos": [
@@ -36872,30 +34949,6 @@
 "rhabdophis-himalayanus": {
 "name": "Rhabdophis himalayanus",
 "photos": [
-{
-"by": "Ronith Urs",
-"ext": "jpeg",
-"h": 1152,
-"lic": "cc-by",
-"obs": 170855841,
-"pid": 296712758,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Jigu",
-"ext": "jpg",
-"h": 1867,
-"lic": "cc-by",
-"obs": 282325923,
-"pid": 507234848,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
 {
 "by": "Max Tibby",
 "ext": "jpg",
@@ -36989,15 +35042,6 @@
 "rhabdophis-plumbicolor": {
 "name": "Rhabdophis plumbicolor",
 "photos": [
-{
-"by": "Khushal Sharma",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 416659535,
-"pid": 767380427,
-"w": 1152
-},
 {
 "by": "Aadi Kulkarni",
 "ext": "jpg",
@@ -37189,23 +35233,6 @@
 }
 ],
 "taxon": 28829
-},
-"rhachidelus-brazili": {
-"name": "Rhachidelus brazili",
-"photos": [
-{
-"by": "Márcia Martins",
-"check": "looked at: live snake (not annotated)",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 327172386,
-"pid": 592674264,
-"w": 1536
-}
-],
-"round": "photos-p24",
-"taxon": 146403
 },
 "rhadinaea-decorata": {
 "name": "Rhadinaea decorata",
@@ -37552,21 +35579,6 @@
 "round": "photos-p24",
 "taxon": 32386
 },
-"rhinophis-philippinus": {
-"name": "Rhinophis philippinus",
-"photos": [
-{
-"by": "evaladyman",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 404639470,
-"pid": 743123790,
-"w": 1536
-}
-],
-"taxon": 32384
-},
 "rhinotyphlops-lalandei": {
 "name": "Rhinotyphlops lalandei",
 "photos": [
@@ -37903,21 +35915,6 @@
 ],
 "taxon": 1304726
 },
-"salvadora-mexicana": {
-"name": "Salvadora mexicana",
-"photos": [
-{
-"by": "nasua",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 211617519,
-"pid": 374089566,
-"w": 1600
-}
-],
-"taxon": 28740
-},
 "sanzinia-madagascariensis": {
 "name": "Sanzinia madagascariensis",
 "photos": [
@@ -38247,18 +36244,6 @@
 "Adult"
 ],
 "w": 1600
-},
-{
-"by": "Riyan Konkath",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 332004397,
-"pid": 602420565,
-"tags": [
-"Adult"
-],
-"w": 1152
 },
 {
 "by": "Chayant Gonsalves",
@@ -39619,18 +37604,6 @@
 "name": "Dibernardia affinis",
 "photos": [
 {
-"by": "Marcello Mastroianni Albuquerque Araújo",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 383774396,
-"pid": 702439178,
-"tags": [
-"Adult"
-],
-"w": 1153
-},
-{
 "by": "Pedro Henrique Maloso Ramos",
 "ext": "jpg",
 "h": 1449,
@@ -40329,51 +38302,6 @@
 "round": "photos-p24",
 "taxon": 1439380
 },
-"thamnodynastes-nattereri": {
-"name": "Dryophylax nattereri",
-"photos": [
-{
-"by": "Victor Hugo B. Galvão",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 253900206,
-"pid": 454683289,
-"w": 1152
-}
-],
-"taxon": 1439445
-},
-"thamnodynastes-pallidus": {
-"name": "Thamnodynastes pallidus",
-"photos": [
-{
-"by": "B. Phalan",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 99721642,
-"pid": 166300195,
-"tags": [
-"Adult"
-],
-"w": 1536
-},
-{
-"by": "Marcello Mastroianni Albuquerque Araújo",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 371037296,
-"pid": 677889602,
-"tags": [
-"Adult"
-],
-"w": 1536
-}
-],
-"taxon": 28437
-},
 "thamnodynastes-phoenix": {
 "name": "Dryophylax phoenix",
 "photos": [
@@ -40999,15 +38927,6 @@
 "w": 1536
 },
 {
-"by": "Spencer Hurt",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 221727362,
-"pid": 392685106,
-"w": 2048
-},
-{
 "by": "Michael Warner",
 "ext": "jpg",
 "h": 1356,
@@ -41048,21 +38967,6 @@
 }
 ],
 "taxon": 28398
-},
-"thamnophis-eques": {
-"name": "Thamnophis eques",
-"photos": [
-{
-"by": "Frieda Guerrero",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 137974780,
-"pid": 235741752,
-"w": 1536
-}
-],
-"taxon": 28406
 },
 "thamnophis-errans": {
 "name": "Thamnophis errans",
@@ -41354,15 +39258,6 @@
 "name": "Thamnophis ordinoides",
 "photos": [
 {
-"by": "Corvi Zeman",
-"ext": "jpeg",
-"h": 1368,
-"lic": "cc-by",
-"obs": 45519562,
-"pid": 72180698,
-"w": 2048
-},
-{
 "by": "Matt D'Agrosa",
 "ext": "jpeg",
 "h": 1536,
@@ -41378,18 +39273,6 @@
 "lic": "cc0",
 "obs": 269162691,
 "pid": 483917316,
-"w": 1536
-},
-{
-"by": "Corvi Zeman",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 81087328,
-"pid": 132961836,
-"tags": [
-"Adult"
-],
 "w": 1536
 },
 {
@@ -41441,15 +39324,6 @@
 "name": "Thamnophis proximus",
 "photos": [
 {
-"by": "GayleIsTired",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 193832192,
-"pid": 340554508,
-"w": 2048
-},
-{
 "by": "Joey Santore",
 "ext": "jpeg",
 "h": 1080,
@@ -41493,18 +39367,6 @@
 "w": 1934
 },
 {
-"by": "Nathan May",
-"ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 252316792,
-"pid": 451654051,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
 "by": "Michelle W. （鍾偉瑋）",
 "ext": "jpeg",
 "h": 1492,
@@ -41523,18 +39385,6 @@
 "thamnophis-radix": {
 "name": "Thamnophis radix",
 "photos": [
-{
-"by": "ayden",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 405115735,
-"pid": 744065381,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
 {
 "by": "Brian Dickerson",
 "ext": "jpg",
@@ -41970,21 +39820,6 @@
 ],
 "taxon": 28304
 },
-"tretanorhinus-nigroluteus": {
-"name": "Tretanorhinus nigroluteus",
-"photos": [
-{
-"by": "Emily Turteltaub Nelson",
-"ext": "jpeg",
-"h": 1367,
-"lic": "cc-by",
-"obs": 269287024,
-"pid": 484161957,
-"w": 2048
-}
-],
-"taxon": 28285
-},
 "trilepida-dimidiata": {
 "name": "Trilepida dimidiata",
 "photos": [
@@ -42141,24 +39976,6 @@
 }
 ],
 "taxon": 146506
-},
-"trimeresurus-andersonii": {
-"name": "Trimeresurus andersonii",
-"photos": [
-{
-"by": "Suhas Saya",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 421398855,
-"pid": 776989248,
-"tags": [
-"Adult"
-],
-"w": 2048
-}
-],
-"taxon": 30958
 },
 "trimeresurus-cardamomensis": {
 "name": "Trimeresurus cardamomensis",
@@ -43166,25 +40983,6 @@
 "w": 1461
 },
 {
-"by": "James H",
-"ext": "jpg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 224558381,
-"pid": 398020641,
-"ssp": "Tropidonophis mairii mairii",
-"w": 2048
-},
-{
-"by": "Richard Fuller",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc0",
-"obs": 166772359,
-"pid": 288830993,
-"w": 1536
-},
-{
 "by": "Richard Fuller",
 "ext": "jpeg",
 "h": 1365,
@@ -43581,15 +41379,6 @@
 "name": "Vipera aspis",
 "photos": [
 {
-"by": "Lennart Hudel",
-"ext": "jpg",
-"h": 853,
-"lic": "cc-by",
-"obs": 15201077,
-"pid": 22738427,
-"w": 1280
-},
-{
 "by": "Valentin Moser",
 "ext": "jpeg",
 "h": 1536,
@@ -43620,16 +41409,6 @@
 "Adult"
 ],
 "w": 844
-},
-{
-"by": "Lorenzo De Luca",
-"ext": "jpg",
-"h": 1290,
-"lic": "cc-by",
-"obs": 388168915,
-"pid": 710893141,
-"ssp": "Vipera aspis francisciredi",
-"w": 1669
 },
 {
 "by": "euqirneto",
@@ -43846,15 +41625,6 @@
 "name": "Vipera lotievi",
 "photos": [
 {
-"by": "Dmitrii Ignatev",
-"ext": "jpeg",
-"h": 1254,
-"lic": "cc-by",
-"obs": 227528674,
-"pid": 403651426,
-"w": 1254
-},
-{
 "by": "Дауд Арсанукаев",
 "ext": "jpeg",
 "h": 2048,
@@ -43989,24 +41759,6 @@
 "tags": [
 "Adult"
 ],
-"w": 2048
-},
-{
-"by": "Nikolay Martyanov",
-"ext": "jpeg",
-"h": 2048,
-"lic": "cc0",
-"obs": 94359596,
-"pid": 156516382,
-"w": 1150
-},
-{
-"by": "Oleksandr Shynder",
-"ext": "jpg",
-"h": 1510,
-"lic": "cc-by",
-"obs": 325887468,
-"pid": 590119305,
 "w": 2048
 },
 {
@@ -44399,18 +42151,6 @@
 {
 "by": "lunarjade",
 "ext": "jpeg",
-"h": 1462,
-"lic": "cc-by",
-"obs": 139510784,
-"pid": 238631114,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "lunarjade",
-"ext": "jpeg",
 "h": 1471,
 "lic": "cc-by",
 "obs": 176223336,
@@ -44503,27 +42243,6 @@
 "xenodon-merremii": {
 "name": "Xenodon merremii",
 "photos": [
-{
-"by": "Sebastián Gómez Barboza Silveira",
-"ext": "jpeg",
-"h": 1528,
-"lic": "cc0",
-"obs": 213165116,
-"pid": 376711168,
-"tags": [
-"Juvenile"
-],
-"w": 2048
-},
-{
-"by": "Carlos Eduardo Santos Feitosa",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 373933071,
-"pid": 683426038,
-"w": 1542
-},
 {
 "by": "Sebastián Gómez Barboza Silveira",
 "ext": "jpeg",
@@ -44798,30 +42517,6 @@
 {
 "by": "Utain Pummarin",
 "ext": "jpeg",
-"h": 1536,
-"lic": "cc-by",
-"obs": 31038128,
-"pid": 48535540,
-"tags": [
-"Adult"
-],
-"w": 2048
-},
-{
-"by": "Navapol Komanasin",
-"ext": "jpg",
-"h": 1152,
-"lic": "cc-by",
-"obs": 385163268,
-"pid": 705119976,
-"tags": [
-"Juvenile"
-],
-"w": 2048
-},
-{
-"by": "Utain Pummarin",
-"ext": "jpeg",
 "h": 2048,
 "lic": "cc-by",
 "obs": 256878634,
@@ -44877,15 +42572,6 @@
 "name": "Xerotyphlops vermicularis",
 "photos": [
 {
-"by": "franciscodocampo",
-"ext": "jpg",
-"h": 1600,
-"lic": "cc-by",
-"obs": 27959338,
-"pid": 43550065,
-"w": 1200
-},
-{
 "by": "Marco Sommer",
 "ext": "jpg",
 "h": 1152,
@@ -44901,18 +42587,6 @@
 "lic": "cc-by",
 "obs": 376903230,
 "pid": 689173085,
-"w": 1536
-},
-{
-"by": "Матвей Матвеев",
-"ext": "jpg",
-"h": 2048,
-"lic": "cc-by",
-"obs": 369447106,
-"pid": 674843960,
-"tags": [
-"Juvenile"
-],
 "w": 1536
 },
 {
@@ -45023,19 +42697,6 @@
 "zamenis-longissimus": {
 "name": "Zamenis longissimus",
 "photos": [
-{
-"by": "Balkan Mega",
-"ext": "jpg",
-"h": 1518,
-"lic": "cc-by",
-"obs": 175635854,
-"pid": 306237139,
-"tags": [
-"Adult",
-"Female"
-],
-"w": 2024
-},
 {
 "by": "SteveM4560",
 "ext": "jpg",
@@ -45282,5 +42943,10 @@
 },
 "new_photos": 3424,
 "species_with_new": 937
+},
+"watermark_review": {
+"file": "data/photos-p24-watermark-review.json",
+"how": "every lead photo looked at on contact sheets; rejected photos are left out by tools/gallery_photos.py and tools/photos_p24_wide.py",
+"rejected": 198
 }
 }

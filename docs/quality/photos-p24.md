@@ -157,6 +157,19 @@ screenshots changed (+17 KB); evidence screenshots and contact sheets about 4 MB
 `species-photos/gallery.json` +16 KB, `data/photo-coverage-p24.json` 107 KB, `data/photos-p24-review.json` 20 KB; app and
 `index.html` +22 KB each (`#sl-photos-p24-cards`); `species/photo-credits.html` 0.66 MB -> 1.98 MB (3,614 gallery rows).
 
+## Watermark review of the lead photos (photos-p24-watermark, 25 Dec 2026, row `D24-PHOTOS-WATERMARK`)
+
+The live card of Gloyd's Moccasin (iNaturalist photo 521031390) carried a large yellow photographer watermark: gallery-p24 never
+looked at its photos. Every lead photo was then looked at on contact sheets (1,672 photos: the card photo of all 286 species in
+`#sl-photos-p24-cards` with every photo of the 157 gallery-p24 card species, the first gallery photo of the other 780 species, and all
+remaining photos of each species whose lead failed). 198 rejected, each with its reason, in `data/photos-p24-watermark-review.json`:
+139 snake not clearly visible, 27 another subject fills the photo, 16 dead or not clearly alive, 15 watermark or text, 1 possible
+preserved specimen (36 photos with a small faint corner mark were kept and are listed under `noted`). Gallery 3,614 -> 3,416 photos;
+59 species lead with their next reviewed photo; 12 species lost their only photo and show "No openly licensed photo yet"; app cards
+with a photo 2,137 -> 2,125. `tools/gallery_photos.py review|build|blocks` and `tools/photos_p24_wide.py apply` leave rejected photos
+out, and the rejected ids join the NOSHOW lists of the app and of `species/sp.js`, so the live iNaturalist look-up cannot show them.
+Evidence: `docs/evidence/photos-p24-watermark/`.
+
 ## Files
 
 `tools/photos_p24_wide.py` (new), `tools/photo_coverage_p24.py` (new), `tools/gallery_photos.py` (`blocks`, generic client name),

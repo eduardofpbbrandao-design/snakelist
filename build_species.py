@@ -734,7 +734,13 @@ def build(app):
     # gallery-p24: the species photo gallery (tools/gallery_p24_page.js / .css)
     _g24d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")
     G24_JS = "\n" + open(os.path.join(_g24d, "gallery_p24_page.js"), encoding="utf-8").read()
-    open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS + G24_JS)  # v7.04 pages: the list buttons + video
+    # photos-p24-watermark (25 Dec 2026): the photos rejected when looked at (data/photos-p24-watermark-review.json) join NOSHOW,
+    # so a no-photo page's live iNaturalist look-up never brings one back (e.g. the watermarked Gloyd's Moccasin photo)
+    _nos = ["686444096", "361861740", "469163756", "413023143", "446866738", "59701035", "393889698"]
+    try: _nos += sorted(json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "photos-p24-watermark-review.json"), encoding="utf-8"))["reject"], key=int)
+    except (OSError, ValueError, KeyError): pass
+    _js = JS.replace("__NOSHOW__", json.dumps({k: 1 for k in _nos}))
+    open(OUT + "/sp.js", "w").write(APP_BACK_JS + _js + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS + G24_JS)  # v7.04 pages: the list buttons + video
     open(OUT + "/sv.css", "w").write(theme_css(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS + P18_CSS)))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
     if os.path.isfile(OUT + "/pro.css"):  # (the hand-made new-design species pages' styles: the same theme rules, rewritten in place once)
         _pc = open(OUT + "/pro.css", encoding="utf-8").read(); _pc2 = theme_css(_pc)
@@ -4574,7 +4580,7 @@ J(API+'taxa?per_page=10&is_active=true&q='+encodeURIComponent(sci)).then(functio
 var t=d&&(d.results||[]).filter(function(x){return (x.name||'').toLowerCase()===sci.toLowerCase()})[0];
 return (t?J(API+'observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license='+LIC+'&taxon_id='+t.id):Promise.resolve(null)).then(function(o){
 // (photos SnakeList took out on purpose - eating, dead or hurt - are never found again: NOSHOW, tools/photo-audit.md)
-var NOSHOW={"686444096": 1, "361861740": 1, "469163756": 1, "413023143": 1, "446866738": 1, "59701035": 1, "393889698": 1};var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&okLic(x.photos[0].license_code)&&!NOSHOW[x.photos[0].id]})[0];
+var NOSHOW=__NOSHOW__;var r=o&&(o.results||[]).filter(function(x){return x.photos&&x.photos[0]&&okLic(x.photos[0].license_code)&&!NOSHOW[x.photos[0].id]})[0];
 if(r&&show(r.photos[0].url.replace('/square.','/medium.'),cred(r.photos[0],r.user&&(r.user.name||r.user.login),r.uri||'https://www.inaturalist.org/observations/'+r.id),'iNaturalist'))return true;
 // photo pass (Nov 2026): no fallback to iNaturalist's species photo or Wikipedia's picture - for rare species those were
 // often a dead or preserved (museum) snake; an honest "no photo" is better than a dead snake

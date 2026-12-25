@@ -29,6 +29,10 @@ Usage:
   (photos-p24: a build rewrites the two gallery files from this cache alone - run tools/photos_p24_wide.py apply again after it,
    or the 190 photos of the wider search are lost)
   python3 tools/gallery_photos.py blocks                  # only the app's blocks (counts, card photos), from gallery.json
+  python3 tools/gallery_photos.py review                  # takes the photos rejected in data/photos-p24-watermark-review.json
+                                                         # out of both gallery files, then writes the blocks
+  (photos-p24-watermark, 25 Dec 2026: every lead photo was looked at; build, blocks, review and photos_p24_wide.py apply all
+   leave out the photos rejected there - a watermark, a dead snake, a snake that can't be made out, another subject)
 """
 import json, os, re, sys, time, urllib.request, urllib.parse, datetime
 
@@ -41,6 +45,41 @@ NOSHOW = {"686444096", "361861740", "469163756", "413023143", "446866738", "5970
 LIFE = {2: "Adult", 8: "Juvenile"}
 SEX = {10: "Female", 11: "Male"}
 BAD_EVIDENCE = {25, 26, 27, 28, 30, 31, 23, 32, 29, 35}   # scat, track, bone, molt, egg, hair, feather, leafmine, gall, construction
+
+
+REVIEW_FILE = os.path.join(ROOT, "data", "photos-p24-watermark-review.json")
+
+
+def rejected():
+    """photo ids rejected when looked at (photos-p24-watermark): never shown, whatever a build or merge picks"""
+    if not os.path.exists(REVIEW_FILE): return set()
+    return {int(k) for k in json.load(open(REVIEW_FILE, encoding="utf-8")).get("reject", {})}
+
+
+def apply_review():
+    """take the rejected photos out of data/gallery-photos.json and species-photos/gallery.json (the order of the rest is kept, so
+    a species whose first photo was rejected now leads with its next photo); a species left with none is dropped from both"""
+    rej = rejected()
+    gp_f = os.path.join(ROOT, "data", "gallery-photos.json")
+    comp_f = os.path.join(ROOT, "species-photos", "gallery.json")
+    data = json.load(open(gp_f, encoding="utf-8"))
+    comp = json.load(open(comp_f, encoding="utf-8"))
+    gone = 0
+    for sid in list(data["species"]):
+        v = data["species"][sid]
+        keep = [r for r in v["photos"] if int(r["pid"]) not in rej]
+        gone += len(v["photos"]) - len(keep)
+        if keep: v["photos"] = keep
+        else: del data["species"][sid]
+    for sid in list(comp["s"]):
+        keep = [r for r in comp["s"][sid] if int(r[0]) not in rej]
+        if keep: comp["s"][sid] = keep
+        else: del comp["s"][sid]
+    data["watermark_review"] = {"file": "data/photos-p24-watermark-review.json", "rejected": len(rej),
+                                "how": "every lead photo looked at on contact sheets; rejected photos are left out by tools/gallery_photos.py and tools/photos_p24_wide.py"}
+    json.dump(data, open(gp_f, "w", encoding="utf-8"), ensure_ascii=False, indent=0, sort_keys=True)
+    json.dump(comp, open(comp_f, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"), sort_keys=True)
+    return gone
 
 
 def get(url, tries=4):
@@ -183,8 +222,10 @@ def app_blocks():
                             photo its species page leads with - so the card and the page agree (before: "No openly licensed photo yet")"""
     items, hidden = app_items()
     gal = json.load(open(os.path.join(ROOT, "species-photos", "gallery.json"), encoding="utf-8"))["s"]
+    rej = rejected()
     counts, cards = {}, {}
     for sid, x in gal.items():
+        x = [r for r in x if int(r[0]) not in rej]   # (photos-p24-watermark: a rejected photo is never a card photo)
         it = items.get(sid)
         has1 = bool(it) and not str(it[2]).startswith("Illustration")
         tot = (1 if has1 else 0) + len(x)
@@ -194,13 +235,17 @@ def app_blocks():
             cards[sid] = [r[0], r[1], r[4], r[5]] + ([r[9]] if len(r) > 9 and r[9] else [])
     p = os.path.join(ROOT, "snakelist-synced.html")
     s = open(p, encoding="utf-8").read()
-    for bid, val in (("sl-gallery-p24-counts", counts), ("sl-photos-p24-cards", cards)):
+    # (photos-p24-watermark: the rejected photo ids, so the app's live photo look-up never finds them again either - read into its NOSHOW)
+    for bid, val in (("sl-gallery-p24-counts", counts), ("sl-photos-p24-cards", cards), ("sl-photos-p24-reject", sorted(rej))):
         blk = '<script type="application/json" id="%s">' % bid + json.dumps(val, ensure_ascii=False, separators=(",", ":"), sort_keys=True).replace("</", "<\\/") + "</script>"
         if 'id="%s"' % bid in s:
             s = re.sub(r'<script type="application/json" id="%s">.*?</script>' % bid, lambda m: blk, s, count=1, flags=re.S)
         elif bid == "sl-photos-p24-cards":
             # (right after #photo-index: the photo code that reads it runs while the page is still arriving)
             m = re.search(r'<script type="application/json" id="photo-index">.*?</script>', s, re.S)
+            s = s[:m.end()] + "\n" + blk + s[m.end():]
+        elif bid == "sl-photos-p24-reject":
+            m = re.search(r'<script type="application/json" id="sl-photos-p24-cards">.*?</script>', s, re.S)
             s = s[:m.end()] + "\n" + blk + s[m.end():]
         else:
             sys.exit("snakelist-synced.html has no %s block yet (add it next to #photo-index)" % bid)
@@ -210,6 +255,7 @@ def app_blocks():
 
 def build(cache):
     items, hidden = app_items()
+    rej = rejected()
     taxa = {t["name"].lower(): t for t in json.load(open(os.path.join(cache, "taxa.json")))}
     out, compact, counts = {}, {}, {}
     stats = {"species_with_new": 0, "new_photos": 0, "before": {"0": 0, "1": 0, "2+": 0}, "after": {"0": 0, "1": 0, "2+": 0}}
@@ -227,6 +273,7 @@ def build(cache):
             if os.path.exists(f):
                 prim = {"by": str(it[2]).rpartition(", ")[0] or str(it[2]), "pid": int(skip)} if skip.isdigit() else None
                 new = choose(candidates(sid, t["id"], json.load(open(f)), skip), MAX_TOTAL - (1 if has1 else 0), prim)
+                new = [r for r in new if r["pid"] not in rej]   # photos-p24-watermark: rejected when looked at
         tot = (1 if has1 else 0) + len(new)
         stats["after"]["0" if tot == 0 else "1" if tot == 1 else "2+"] += 1
         if not new: continue
@@ -244,6 +291,8 @@ def build(cache):
 
 
 if __name__ == "__main__":
+    if sys.argv[1:2] == ["review"]:
+        g = apply_review(); c, k = app_blocks(); print("photos taken out: %d; counts: %d, card photos: %d" % (g, len(c), len(k))); sys.exit(0)
     if sys.argv[1:2] == ["blocks"]:
         c, k = app_blocks(); print("counts: %d, card photos: %d" % (len(c), len(k))); sys.exit(0)
     if len(sys.argv) < 4 or sys.argv[2] != "--cache": sys.exit(__doc__)

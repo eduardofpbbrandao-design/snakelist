@@ -56,8 +56,8 @@
    "countries": 211
   },
   "sitemaps": {
-   "indexable": 4284,
-   "noindex": 317
+   "indexable": 4283,
+   "noindex": 318
   },
   "3d": {
    "profiles": 4601
@@ -257,7 +257,7 @@
    "check": "sitemaps",
    "msg": "species pages kept out of search engines (noindex, not in a sitemap): fewer than two sourced, species-specific sections and no photo - the page itself works and the species is in every list (docs/quality/seo-species-p24.md)",
    "species": [
-    "303 living, 14 extinct/fossil"
+    "304 living, 14 extinct/fossil"
    ]
   },
   {
