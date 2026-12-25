@@ -49,7 +49,7 @@ const fileOf = (u) => { let r = u.slice(SITE.length) || 'index.html'; if (r.ends
     if (/^species\/genus\//.test(r)) return k !== 'genera';  // D24-SEOPAGES: genera have their own sitemap
     if (/^species\/category\//.test(r)) return k !== 'categories';  // D24-SEOPAGES
     if (/^species\/(country|region|city)\//.test(r)) return k !== 'places';
-    if (/^species\/[^/]+$/.test(r) && r !== 'species/photo-credits.html') {
+    if (/^species\/[^/]+$/.test(r) && r !== 'species/photo-credits.html' && r !== 'species/recently-described') {  // (seo-species-p24: a list page, in sitemap-pages)
       const t = rd(fileOf(u)).slice(0, 120000), gone = /<p class="sp-fossil-flag">/.test(t);
       return gone !== (k === 'extinct') || (!gone && k !== 'species');
     }
@@ -78,7 +78,7 @@ const fileOf = (u) => { let r = u.slice(SITE.length) || 'index.html'; if (r.ends
   // ------------------------------------------------------------ every species page
   const SP = path.join(ROOT, 'species'), pages = [], stubs = [];
   for (const f of fs.readdirSync(SP)) {
-    if (!f.endsWith('.html') || f === 'index.html' || f === 'photo-credits.html') continue;
+    if (!f.endsWith('.html') || f === 'index.html' || f === 'photo-credits.html' || f === 'recently-described.html') continue;  // (list pages, checked below)
     const t = fs.readFileSync(path.join(SP, f), 'utf8');
     (/http-equiv="refresh"/.test(t.slice(0, 1500)) ? stubs : pages).push([f, t]);
   }
@@ -108,6 +108,12 @@ const fileOf = (u) => { let r = u.slice(SITE.length) || 'index.html'; if (r.ends
   ok(!dups(seen.d).length && !seen.d.null, 'every species page has its own meta description ' + dups(seen.d).slice(0, 3).map(([, v]) => v.join('+')).join(' | '));
   ok(!e.canon.length, 'every species page is canonical to its own extension-less URL ' + e.canon.slice(0, 5).join(' '));
   ok(!e.ld.length, 'JSON-LD parses on every species page ' + e.ld.slice(0, 5).join(' | '));
+  { // seo-species-p24: the Recently described list page - its BreadcrumbList = its visible breadcrumb
+    const t = rd('species/recently-described.html'), nav = /<nav class="sp-crumbs"[^>]*>([\s\S]*?)<\/nav>/.exec(t);
+    const vis = nav ? nav[1].split('&rsaquo;').map((s) => unesc(s.replace(/<[^>]+>/g, '').trim())) : [];
+    let bc = null; try { bc = [...t.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].flatMap((m) => [].concat(JSON.parse(m[1]))).find((x) => x['@type'] === 'BreadcrumbList'); } catch (x) { bc = null; }
+    ok(bc && JSON.stringify(bc.itemListElement.map((x) => x.name)) === JSON.stringify(vis) && vis.length === 3, 'Recently described: BreadcrumbList = the visible breadcrumb ' + JSON.stringify(vis));
+  }
   ok(!e.crumb.length, 'BreadcrumbList = the visible breadcrumb (SnakeList > All species > family > genus > species) ' + e.crumb.slice(0, 3).join(' | '));
   ok(!e.logo.length, 'no Taxon / 3DModel uses the SnakeList logo as the snake\'s picture ' + e.logo.slice(0, 5).join(' '));
   ok(imgMeta === withPhoto - pages.filter(([, t]) => /<figure class="sp-photo fg-ph/.test(t) && !/rel="license/.test(t)).length && imgMeta > 1500,
@@ -134,7 +140,13 @@ const fileOf = (u) => { let r = u.slice(SITE.length) || 'index.html'; if (r.ends
   const rob = rd('robots.txt');
   ok(/Sitemap: https:\/\/snakelist\.com\/sitemap\.xml\n/.test(rob) && /User-agent: \*\nAllow: \//.test(rob), 'robots.txt allows crawling and names the sitemap index');
   const dis = [...new Set([...rob.matchAll(/Disallow: (\S+)/g)].map((m) => m[1]))];
-  ok(JSON.stringify(dis.sort()) === JSON.stringify(['/design/', '/snakelist-synced.html', '/tools/']), 'robots.txt keeps out only the app source file and developer folders: ' + dis.join(' '));
+  // seo-species-p24: robots.txt also keeps the project notes (CLAUDE.md, SETUP.md, the checklists), docs/, tests/, firebase/ and
+  // the raw taxonomy data out of crawling. Those files are still public on GitHub Pages (robots.txt does not hide them); whether to
+  // remove them from the site is the owner's decision, so the test checks that nothing public-facing is disallowed instead.
+  const PUBLIC = ['/', '/species/', '/about-snakes/', '/about.html', '/about-snakelist.html', '/install.html', '/privacy.html', '/terms.html', '/support/', '/species-photos/', '/sitemap.xml', '/index.html'];
+  const DEV = /^\/(design|tools|tests|docs|firebase|data\/taxonomy|data\/fossil-catalog)\/$|^\/(snakelist-synced\.html|CLAUDE\.md|SETUP\.md|SNAKELIST_IMPROVEMENT_MASTER_CHECKLIST\.md|SNAKELIST_MASTER_CHECKLIST\.md|VIDEO_CHECKLIST\.md)$/;
+  ok(dis.every((d) => DEV.test(d)) && ['/design/', '/snakelist-synced.html', '/tools/'].every((d) => dis.includes(d)) && !PUBLIC.some((u) => dis.some((d) => u === d || (d.endsWith('/') && u.startsWith(d)))),
+    'robots.txt keeps out only the app source, developer folders and project notes - no public page: ' + dis.join(' '));
   ok(!all.some((u) => dis.some((d) => u.slice(SITE.length - 1).startsWith(d))), 'no sitemap URL is disallowed in robots.txt');
   console.log(fails ? fails + ' FAILED' : 'ALL PASSED');
 })();

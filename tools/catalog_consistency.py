@@ -115,6 +115,13 @@ def main():
     acc_rep = json.load(open(J("data/species-accounts-report.json"), encoding="utf-8"))
     not_ready = acc_rep.get("not_ready", {})
 
+    def indexable(pn):
+        """seo-species-p24: what the built page itself says (robots meta), not the account report: a page with a limited
+        account can be indexable (build_species.py, LIMITED_COUNTS)"""
+        try: head = open(J("species/%s.html" % pn), encoding="utf-8").read(8000)
+        except OSError: return False
+        return '<meta name="robots" content="noindex' not in head
+
     def photo_of(i):
         p = P.get(i)
         if not p: return "none"
@@ -141,7 +148,7 @@ def main():
                         "status": c["status"], "authority": (r or {}).get("authority") or nm.get("authority") or auth.get(i) or (fossil_rows.get(i) or {}).get("authority") or "",
                         "synonyms": older, "merged_ids": sorted(o for o, to in alias.items() if to == i),
                         "references": refs, "page": "species/" + page_name(c), "photo": photo_of(i), "verification": ver,
-                        "indexable": page_name(c) not in not_ready and i not in not_ready})
+                        "indexable": indexable(page_name(c))})
     R["catalog"] = {"rows": len(catalog), "living_on_rdb": sum(1 for x in catalog if x["status"] == "living" and x["verification"] == "rdb"),
                     "living_flagged": sum(1 for x in catalog if x["status"] == "living" and not x["verification"] == "rdb")}
 
@@ -302,8 +309,8 @@ def main():
     noidx = [c for c in cards if page_name(c) not in in_sm]
     sm_extra = sorted(h for h in in_sm if h not in want)
     if sm_extra: F("sitemaps", "sitemap species URLs that are no card", sm_extra)
-    N("sitemaps", "species pages kept out of search engines (noindex, not in a sitemap) until their sourced account is ready - "
-      "the page itself works and the species is in every list (data/species-accounts-report.json, docs/quality/thinpages-p19.md)",
+    N("sitemaps", "species pages kept out of search engines (noindex, not in a sitemap): fewer than two sourced, species-specific "
+      "sections and no photo - the page itself works and the species is in every list (docs/quality/seo-species-p24.md)",
       ["%d living, %d extinct/fossil" % (sum(1 for c in noidx if c["status"] == "living"), sum(1 for c in noidx if c["status"] != "living"))])
     R["sitemaps"] = {"indexable": len(in_sm), "noindex": len(noidx)}
 
