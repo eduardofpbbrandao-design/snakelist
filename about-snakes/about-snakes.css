@@ -44,7 +44,13 @@ h4 { font-size: 18px; font-weight: 600; margin: 0 0 6px; }
 /* header + footer: the same as the species pages */
 .as-top { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 8px 16px; max-width: 1200px; margin: 0 auto; padding: 14px 24px; }
 .as-brand { display: inline-flex; align-items: center; gap: 9px; font: 700 24px/1 Fraunces, Georgia, serif; color: #58b351; }
-.as-brand img { width: 32px; height: 32px; border-radius: 8px; display: block; }
+/* D24-LOGO: the header shows the real SnakeList wordmark (light or dark drawing for the page's theme) */
+img.sl-wm { display: block; height: 44px; width: auto; max-width: min(190px, 46vw); object-fit: contain; object-position: left center; border-radius: 0; margin: -6px 0 -4px -4px; }
+img.sl-wm-d { display: none; }
+:root[data-theme="dark"] img.sl-wm-l { display: none; }
+:root[data-theme="dark"] img.sl-wm-d { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) img.sl-wm-l { display: none; } :root:not([data-theme="light"]) img.sl-wm-d { display: block; } }
+@media (max-width: 560px) { img.sl-wm { height: 38px; } }
 .as-top nav { display: flex; flex-wrap: wrap; gap: 4px 18px; font-size: 14.5px; }
 .as-top nav a { color: var(--muted); padding: 6px 0; }
 .as-top nav a:hover, .as-top nav a[aria-current] { color: var(--link); }

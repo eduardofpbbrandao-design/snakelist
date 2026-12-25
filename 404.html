@@ -23,7 +23,9 @@ html, body { margin: 0; }
 body { background: var(--bg); color: var(--text); font: 16px/1.55 Inter, system-ui, -apple-system, "Segoe UI", sans-serif; min-height: 100vh; display: flex; flex-direction: column; }
 a { color: var(--link); }
 .top { display: flex; align-items: center; gap: 10px; padding: 18px max(16px, calc((100% - 760px) / 2)); text-decoration: none; color: var(--head); font: 700 22px/1 Fraunces, Georgia, serif; }
-.top img { width: 34px; height: 34px; }
+.top img.sl-wm { display: block; height: 44px; width: auto; max-width: min(190px, 46vw); object-fit: contain; margin: -6px 0 -4px -4px; }
+.top img.sl-wm-d { display: none; } :root[data-theme="dark"] .top img.sl-wm-l { display: none; } :root[data-theme="dark"] .top img.sl-wm-d { display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-theme="light"]) .top img.sl-wm-l { display: none; } :root:not([data-theme="light"]) .top img.sl-wm-d { display: block; } }
 main { flex: 1; width: 100%; max-width: 760px; margin: 0 auto; padding: 8px 16px 40px; }
 .card { background: var(--card); border: 1px solid var(--line); border-radius: 22px; box-shadow: var(--shadow); padding: clamp(22px, 5vw, 40px); }
 .eyebrow { margin: 0 0 6px; font: 600 12px/1.2 Inter, sans-serif; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
@@ -58,7 +60,7 @@ code { font: 13px/1.4 ui-monospace, Menlo, monospace; background: var(--chip); p
 </style>
 </head>
 <body>
-<a class="top" href="/"><img src="/favicon.svg" alt="" width="34" height="34"><span translate="no" class="notranslate">SnakeList</span></a>
+<a class="top" href="/"><img class="sl-wm sl-wm-l" src="/species/logo-light.svg" width="553" height="136" alt="SnakeList" loading="lazy" decoding="async"><img class="sl-wm sl-wm-d" src="/species/logo-dark.svg" width="553" height="136" alt="SnakeList" loading="lazy" decoding="async"></a>
 <main>
   <div class="card">
     <p class="eyebrow">Error 404 &middot; page not found</p>

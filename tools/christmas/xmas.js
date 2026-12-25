@@ -782,7 +782,7 @@
      when the device changes between day and night. The link, its address and its words for screen readers stay. */
   function bgDark(el) {
     // the app says which it is (Settings > Appearance): that decides; elsewhere the colour behind the logo does
-    var th = D.documentElement.getAttribute("data-sl-theme"); if (th === "dark" || th === "light") return th === "dark";
+    var th = D.documentElement.getAttribute("data-sl-theme") || D.documentElement.getAttribute("data-theme"); if (th === "dark" || th === "light") return th === "dark";   // (D24: the website pages' data-theme too)
     if (XM.kind === "xm-app") return !!(window.matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);   // (its page colour is a picture over a dark base)
     for (var e = el; e && e.nodeType === 1; e = e.parentElement) {
       var m = /rgba?\(([\d.]+),\s*([\d.]+),\s*([\d.]+)(?:,\s*([\d.]+))?/.exec(getComputedStyle(e).backgroundColor || "");
@@ -800,6 +800,10 @@
     var app = XM.kind === "xm-app";
     // (and the footers' "SnakeList · made by ..." - Eduardo: "this logo of snakelist isn't the current one")
     [].slice.call(D.querySelectorAll(app ? "#sl-foot > a:first-child" : ".site-logo, .sl-brand, .as-brand, .sl-flogo, .as-flogo, .site-foot a.brand")).forEach(function (a) {
+      // (D24-LOGO, 24 Dec 2026) a header that already shows the real wordmark (img.sl-wm: the light and the dark drawing, the page's
+      // theme showing one of them) gets the Christmas drawing of the same kind - its own CSS keeps the right one for the theme
+      var own = a.querySelectorAll("img.sl-wm");
+      if (own.length) { [].forEach.call(own, function (im) { var lg = /logo-(light|dark)\.svg/.exec(im.getAttribute("src") || ""); if (lg && !im.dataset.xm) { im.dataset.xm = "1"; im.src = asset("xmas-logo-" + lg[1] + ".svg"); } }); return; }
       if (app || /flogo|brand/.test(a.className) && !/sl-brand|as-brand/.test(a.className)) a.classList.add("xm-wm-sm");
       if (a.querySelector("img.xm-wm")) return wmPick(a);
       [].slice.call(a.childNodes).forEach(function (n) {

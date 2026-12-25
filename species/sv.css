@@ -1,6 +1,6 @@
-/* SnakeList species pages (v6.98): cards with a contents list. Colours: sp.css's own tokens plus one emerald accent. */
+/*sl-theme-css*//* SnakeList species pages (v6.98): cards with a contents list. Colours: sp.css's own tokens plus one emerald accent. */
 body.sp-fg{--sv-em:#11734f;--sv-em-soft:#e2f2e8;--sv-warm:#fff1d6;--sv-warm-ink:#6b4500;--sv-warm-line:#ecd08f}
-@media (prefers-color-scheme:dark){body.sp-fg{--sv-em:#7fd9ad;--sv-em-soft:rgba(127,217,173,.13);--sv-warm:#45340f;--sv-warm-ink:#ffe2a6;--sv-warm-line:#7a6128}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) body.sp-fg{--sv-em:#7fd9ad;--sv-em-soft:rgba(127,217,173,.13);--sv-warm:#45340f;--sv-warm-ink:#ffe2a6;--sv-warm-line:#7a6128}}:where(:root[data-theme=dark]) body.sp-fg{--sv-em:#7fd9ad;--sv-em-soft:rgba(127,217,173,.13);--sv-warm:#45340f;--sv-warm-ink:#ffe2a6;--sv-warm-line:#7a6128}
 .sv-layout{display:grid;grid-template-columns:214px minmax(0,1fr);gap:26px;align-items:start;margin-top:26px}
 .sv-toc{position:sticky;top:14px;max-height:calc(100vh - 28px);overflow:auto;padding:14px 8px 12px;border:1px solid var(--line);border-radius:18px;background:var(--card);scrollbar-width:thin}
 .sv-toc::before{content:"On this page";display:block;padding:0 12px 8px;font:700 11.5px/1.3 Inter,system-ui,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
@@ -33,7 +33,7 @@ body.sp-fg .sv-venom p{margin:0;max-width:none}
 .sv-venom-hi{background:#fde6de;border-color:#efb7a5;color:#6b1f0c}
 .sv-venom-mid{background:var(--sv-warm);border-color:var(--sv-warm-line);color:var(--sv-warm-ink)}
 .sv-venom-lo{background:var(--sv-em-soft);color:var(--text)}
-@media (prefers-color-scheme:dark){.sv-venom-hi{background:#4a1f16;border-color:#8a3a28;color:#ffd8cc}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sv-venom-hi{background:#4a1f16;border-color:#8a3a28;color:#ffd8cc}}:where(:root[data-theme=dark]) .sv-venom-hi{background:#4a1f16;border-color:#8a3a28;color:#ffd8cc}
 .sv-3d{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 8px;padding:16px 18px;border-radius:16px;background:linear-gradient(135deg,#1f5a3a,#133b28);color:#e6f4ea}
 body.sp-fg .sv-3d p{margin:0 0 6px;color:#e6f4ea}body.sp-fg .sv-3d .sp-note{margin:0;color:#bfdccb}
 .sv-3d .sv-open3d{flex:none}
@@ -87,13 +87,14 @@ html.js .sx-toc .sv-toclist,html:not(.js) .sx-toc .sv-toclist{position:static;di
 .sx-toc .sv-toclist a[aria-current]{background:var(--sv-em);border-color:var(--sv-em);color:#fff}
 body.sp-fg .sx-layout .sv-secs .sp-sec{scroll-margin-top:58px}
 }
-@media (max-width:999px) and (prefers-color-scheme:dark){.sx-toc .sv-toclist a[aria-current]{color:#0e2f1e}}
+@media (max-width:999px) and (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) .sx-toc .sv-toclist a[aria-current]{color:#0e2f1e}}@media (max-width:999px){:where(:root[data-theme=dark]) .sx-toc .sv-toclist a[aria-current]{color:#0e2f1e}}
 @media (min-width:640px) and (max-width:999px){.sx-toc.sv-toc{margin:0 0 14px}}
 /* ---- v7.06 Danger to humans (#danger): a calm category badge, the species' reason, then the facts ---- */
 body{--dg-low:#e5efe7;--dg-low-ink:#2c5a40;--dg-low-line:#bcd6c3;--dg-inj:#fff0d2;--dg-inj-ink:#704600;--dg-inj-line:#e8c97f;
 --dg-med:#fbe2d9;--dg-med-ink:#8a2a14;--dg-med-line:#eab09d;--dg-unk:#eceeec;--dg-unk-ink:#4a534d;--dg-unk-line:#cdd4cf}
-@media (prefers-color-scheme:dark){body{--dg-low:rgba(127,217,173,.14);--dg-low-ink:#c4f0d4;--dg-low-line:rgba(127,217,173,.4);--dg-inj:#45340f;--dg-inj-ink:#ffe2a6;--dg-inj-line:#7a6128;
---dg-med:#4d2118;--dg-med-ink:#ffd5c8;--dg-med-line:#8a3a28;--dg-unk:rgba(255,255,255,.08);--dg-unk-ink:#dfe8e1;--dg-unk-line:rgba(255,255,255,.25)}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) body{--dg-low:rgba(127,217,173,.14);--dg-low-ink:#c4f0d4;--dg-low-line:rgba(127,217,173,.4);--dg-inj:#45340f;--dg-inj-ink:#ffe2a6;--dg-inj-line:#7a6128;
+--dg-med:#4d2118;--dg-med-ink:#ffd5c8;--dg-med-line:#8a3a28;--dg-unk:rgba(255,255,255,.08);--dg-unk-ink:#dfe8e1;--dg-unk-line:rgba(255,255,255,.25)}}:where(:root[data-theme=dark]) body{--dg-low:rgba(127,217,173,.14);--dg-low-ink:#c4f0d4;--dg-low-line:rgba(127,217,173,.4);--dg-inj:#45340f;--dg-inj-ink:#ffe2a6;--dg-inj-line:#7a6128;
+--dg-med:#4d2118;--dg-med-ink:#ffd5c8;--dg-med-line:#8a3a28;--dg-unk:rgba(255,255,255,.08);--dg-unk-ink:#dfe8e1;--dg-unk-line:rgba(255,255,255,.25)}
 .dg-head{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:0 0 12px}
 .dg-badge{display:inline-flex;align-items:center;gap:8px;padding:7px 14px 7px 12px;border:1px solid;border-radius:999px;font:700 15px/1.2 Inter,system-ui,sans-serif;white-space:nowrap}
 .dg-badge::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:currentColor}
@@ -119,7 +120,7 @@ a.dg-kf:hover{text-decoration:underline}
 /* ---- p18 species pages (18 Dec): premium field-guide layout. Only body.p18 (the living + fossil species pages built by
    PAGE; the pro pages and the country/family/genus pages are unchanged). Fonts and palette are SnakeList's own. ---- */
 body.p18{--p18-ink:#1d2a22;--p18-soft:#46584c;--p18-h:#1b5434;--p18-chip:#e8f2e3;--p18-chip-line:#cfe2c7}
-@media (prefers-color-scheme:dark){body.p18{--p18-ink:#e9f2eb;--p18-soft:#c3d8c9;--p18-h:#e3f6dc;--p18-chip:rgba(255,255,255,.08);--p18-chip-line:rgba(255,255,255,.2)}}
+@media (prefers-color-scheme:dark){:where(:root:not([data-theme=light])) body.p18{--p18-ink:#e9f2eb;--p18-soft:#c3d8c9;--p18-h:#e3f6dc;--p18-chip:rgba(255,255,255,.08);--p18-chip-line:rgba(255,255,255,.2)}}:where(:root[data-theme=dark]) body.p18{--p18-ink:#e9f2eb;--p18-soft:#c3d8c9;--p18-h:#e3f6dc;--p18-chip:rgba(255,255,255,.08);--p18-chip-line:rgba(255,255,255,.2)}
 /* hero: photo and title are one panel; the photo fills its half (no floating picture with empty space above and below) */
 @media (min-width:900px){
 body.p18 .fg-split,body.p18 .fg-none,body.p18 .fg-fossil,body.p18 .fg-wide{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);grid-template-areas:'photo title';align-items:stretch;
