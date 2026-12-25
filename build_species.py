@@ -1809,7 +1809,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # tools/gallery_p24_page.js (in sp.js) turns the hero photo into a gallery. A species with no built-in photo but verified
         # gallery photos now leads with the first of them instead of "No openly licensed photo yet".
         gx = G24.get(c["id"]) if not c["fossil"] and not c["extinct"] else None
-        g_lead, gstrip, g_io = 0, "", None
+        g_lead, gstrip, g_io, g_credit = 0, "", None, ""
         if gx and not photo and not p:
             r0 = gx[0]
             _h = ("https://%s/photos/" % r0[9]) if len(r0) > 9 else "https://inaturalist-open-data.s3.amazonaws.com/photos/"
@@ -1817,6 +1817,9 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             _lic = ('<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>' if r0[5] else
                     '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0 1.0</a>')
             hero_cls, g_lead = "fg-wide", 1
+            # photos-p24: the page's photo credit line (Sources) names this photo too, instead of "No openly licensed photo yet."
+            g_credit = 'Photo: %s &middot; <a href="https://www.inaturalist.org/photos/%d" rel="noopener">iNaturalist</a> &middot; %s &middot; cropped and resized. <a href="photo-credits.html#%s">All photo credits</a>.' % (
+                esc(r0[4] or "iNaturalist user"), r0[0], _lic, esc(c["id"]))
             ph = ('<figure class="sp-photo fg-ph g24-lead"><img src="%s" srcset="%s 500w, %s 1024w" sizes="(min-width:1140px) 1088px, 100vw" alt="%s" width="%d" height="%d" fetchpriority="high" decoding="async">'
                   '<figcaption>Photo: %s &middot; <a href="https://www.inaturalist.org/photos/%d" rel="noopener">iNaturalist</a> &middot; %s &middot; Cropped</figcaption></figure>') % (
                 esc(_u("medium")), esc(_u("medium")), esc(_u("large")), esc("Photo of %s" % ((nm + " (" + sci + ")") if not c["is_sci"] else sci)),
@@ -2621,7 +2624,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                            "video_html": video_html(VIDEOS[c["id"]], label) if VIDEOS.get(c["id"]) else "",
                            "yours_html": yours_html(c["id"], sci, bool(c["extinct"])),
                            "danger_fn": danger_pro_fn(c, info),  # v7.06 danger helper: the #danger section (tools/species_pro.py)
-                           "photo_credit": ('%s and resized. <a href="photo-credits.html#%s">All photo credits</a>.' % (photo_credit(_p), c["id"])) if photo and _p else "No openly licensed photo yet."}
+                           "photo_credit": ('%s and resized. <a href="photo-credits.html#%s">All photo credits</a>.' % (photo_credit(_p), c["id"])) if photo and _p else g_credit or "No openly licensed photo yet."}
                 page = (head + kw["site_head"] + "\n" + species_pro.render(pro_ctx) + "\n" + kw["site_foot"] +
                         '\n<script src="sp.js" defer></script><script src="wd.js" defer></script><script src="pro.js" defer></script>\n</body></html>\n')
         if page_name(c) in LIMITED_PAGES:  # seo-species-p24: indexable, but no ads (tools/add_adsense.py reads this)
@@ -2881,6 +2884,22 @@ def credits_page(cards, esc):
         lab, d = LICP.label(code, ver), LICP.deed(code, ver)
         rows.append('<tr id="%s"><td><a href="%s">%s</a></td><td>%s</td><td>%s</td><td>%s &middot; cropped</td></tr>' % (
             esc(c["id"]), page_name(c), esc(c["name"]), esc(who), ('<a href="%s" rel="license noopener">%s</a>' % (d, esc(lab))) if d else esc(lab), orig))
+    # photos-p24 (25 Dec 2026): the species' gallery photos (species-photos/gallery.json, tools/gallery_photos.py and
+    # tools/photos_p24_wide.py - iNaturalist, research grade, CC0 / CC BY) are credited here too, one row per photo. A species
+    # with no built-in photo leads with its first gallery photo (page hero and app card), so that row carries the species' id
+    # (the "all photo credits" links point at #<id>).
+    have_row = {c["id"] for c in cards if c.get("photo") and "Illustration" not in c["photo"][2]}
+    grows, gsp = [], 0
+    for c in sorted(cards, key=lambda x: x["name"].lower()):
+        gx = G24.get(c["id"]) if not c.get("fossil") and not c.get("extinct") else None
+        if not gx: continue
+        gsp += 1
+        for k, r in enumerate(gx):
+            lead = k == 0 and c["id"] not in have_row
+            lab, d = ("CC BY 4.0", "https://creativecommons.org/licenses/by/4.0/") if r[5] else ("CC0 1.0", "https://creativecommons.org/publicdomain/zero/1.0/")
+            grows.append('<tr id="%s"><td><a href="%s">%s</a>%s</td><td>%s</td><td><a href="%s" rel="license noopener">%s</a></td><td><a href="https://www.inaturalist.org/photos/%d" rel="noopener">iNaturalist photo</a> &middot; %s</td></tr>' % (
+                esc(c["id"]) if lead else "g%d" % r[0], page_name(c), esc(c["name"]), " &middot; %d of %d" % (k + 1, len(gx)) if len(gx) > 1 else "",
+                esc(r[4] or "iNaturalist user"), d, lab, r[0], "cropped on the card and page, resized in the gallery" if lead else "resized"))
     fam = json.loads(re.search(r'<script type="application/json" id="family-photos">(.*?)</script>', APP[0], re.S).group(1))
     frows = []
     for f, v in sorted(fam.items()):
@@ -2906,14 +2925,17 @@ def credits_page(cards, esc):
 <h2>Snake photos (%s)</h2>
 <p><label for="pc-q">Find a snake or photographer</label><br><input id="pc-q" class="pc-q" type="search" autocomplete="off"></p>
 <div class="pc-wrap"><table class="pc" id="pc-t"><thead><tr><th>Snake</th><th>Photographer</th><th>Licence</th><th>Photo</th></tr></thead><tbody>%s</tbody></table></div>
+<h2 id="gallery">Gallery photos (%s photos of %s snakes)</h2>
+<p>The extra photos in each snake&rsquo;s gallery (its species page and the app&rsquo;s photo viewer): research-grade iNaturalist observations whose photographer chose <b>CC0</b> or <b>CC BY</b> for that photo, matched to the species by iNaturalist taxon. They are shown from iNaturalist&rsquo;s own open-data copies, resized. A snake with no other photo leads with the first of them, on its card and its page.</p>
+<div class="pc-wrap"><table class="pc" id="pc-g"><thead><tr><th>Snake</th><th>Photographer</th><th>Licence</th><th>Photo</th></tr></thead><tbody>%s</tbody></table></div>
 <h2>Family pictures (%s)</h2>
 <div class="pc-wrap"><table class="pc"><thead><tr><th>Family</th><th>Photographer</th><th>Licence</th></tr></thead><tbody>%s</tbody></table></div>
 </main>
 %s
-<script>(function(){var q=document.getElementById('pc-q'),r=[].slice.call(document.querySelectorAll('#pc-t tbody tr')),t;r.forEach(function(e){e._t=e.textContent.toLowerCase()});
+<script>(function(){var q=document.getElementById('pc-q'),r=[].slice.call(document.querySelectorAll('#pc-t tbody tr, #pc-g tbody tr')),t;r.forEach(function(e){e._t=e.textContent.toLowerCase()});
 q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){var v=q.value.trim().toLowerCase();r.forEach(function(e){e.hidden=v&&e._t.indexOf(v)<0})},120)})})();</script>
 </body></html>
-""" % (SITE, site_header("../", "species"), "{:,}".format(len(HIDDEN_PHOTOS)), ill, "{:,}".format(len(rows)), "".join(rows), len(frows), "".join(frows), site_footer("../"))
+""" % (SITE, site_header("../", "species"), "{:,}".format(len(HIDDEN_PHOTOS)), ill, "{:,}".format(len(rows)), "".join(rows), "{:,}".format(len(grows)), "{:,}".format(gsp), "".join(grows), len(frows), "".join(frows), site_footer("../"))
     html = html.replace('<link rel="stylesheet" href="sp.css">', FONT_PRELOAD + '<link rel="stylesheet" href="sp.css">' + DS_HEAD, 1)  # (the design preview; v7.06 pages2: + font preload)
     open(OUT + "/photo-credits.html", "w", encoding="utf-8").write(html)
 

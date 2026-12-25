@@ -1,0 +1,563 @@
+{
+ "about": "photos-p24 (25 Dec 2026): every candidate photo found by tools/photos_p24_wide.py was looked at (contact sheets, docs/evidence/photos-p24/sheets/) before use. Kept: a clearly live snake, the whole animal or most of it visible, no watermark, not feeding. Rejected below, with the reason. The species itself is iNaturalist's research-grade identification, checked by taxon id.",
+ "looked_at": {
+  "105035503": "psammophylax-variabilis",
+  "114742744": "phalotris-tricolor",
+  "126268787": "sonora-mosaueri",
+  "128029679": "atractaspis-irregularis",
+  "12842505": "pseudoxyrhopus-quinquelineatus",
+  "12893130": "liopholidophis-rhadinaea",
+  "1354505": "erythrolamprus-jaegeri",
+  "13549957": "naja-annulata",
+  "1362805": "lycophidion-pygmaeum",
+  "13935937": "chilabothrus-strigilatus",
+  "13937119": "cubatyphlops-biminiensis",
+  "13937877": "cubatyphlops-biminiensis",
+  "1425736": "lycophidion-pygmaeum",
+  "142856093": "rhadinaea-taeniata",
+  "1486336": "rena-unguirostris",
+  "1501304": "dipsadoboa-shrevei",
+  "157593915": "erythrolamprus-jaegeri",
+  "15879913": "prosymna-frontalis",
+  "158816404": "oxyrhopus-fitzingeri",
+  "163907718": "xenodon-werneri",
+  "16456522": "rena-boettgeri",
+  "165176095": "micrurus-dumerilii",
+  "167134451": "erythrolamprus-jaegeri",
+  "170780733": "bothrops-brazili",
+  "172055117": "lycodonomorphus-laevissimus",
+  "175230931": "elapognathus-minor",
+  "176070322": "ficimia-publia",
+  "176470356": "oxyrhopus-erdisii",
+  "176724809": "bogertophis-subocularis",
+  "178919184": "dendrophidion-graciliverpa",
+  "179171125": "atractus-trihedrurus",
+  "179396306": "chironius-spixii",
+  "180870504": "xenodon-werneri",
+  "182495276": "ithycyphus-perineti",
+  "186742472": "ficimia-publia",
+  "188386523": "erythrolamprus-zweifeli",
+  "207770942": "micrurus-diutius",
+  "2093734": "boaedon-fradei",
+  "209691891": "rhadinaea-taeniata",
+  "214156160": "geagras-redimitus",
+  "215525040": "chironius-xaraes",
+  "2180101": "bogertophis-subocularis",
+  "218434831": "naja-samarensis",
+  "222809280": "crotalus-culminatus",
+  "227249161": "anilios-wiedii",
+  "229209601": "chironius-xaraes",
+  "23286384": "oxyrhopus-emberti",
+  "234364961": "lycodonomorphus-bicolor",
+  "235914969": "crotalus-transversus",
+  "2424122": "elapsoidea-nigra",
+  "245343820": "homalopsis-semizonata",
+  "247738916": "taeniophallus-poecilopogon",
+  "250245275": "psammophis-aegyptius",
+  "252606205": "liopholidophis-rhadinaea",
+  "25404364": "bamanophis-dorri",
+  "254561315": "echinanthera-undulata",
+  "25807113": "sibon-argus",
+  "258373367": "dendroaspis-jamesoni",
+  "259838024": "bothriechis-supraciliaris",
+  "260439151": "dendrelaphis-striolatus",
+  "260498563": "denisonia-maculata",
+  "260760336": "trilepida-dimidiata",
+  "262057863": "leptotyphlops-merkeri",
+  "263383939": "epictia-magnamaculata",
+  "263977347": "epictia-magnamaculata",
+  "26456101": "liopholidophis-rhadinaea",
+  "268345982": "bothriechis-supraciliaris",
+  "270925034": "naja-samarensis",
+  "283543899": "habrophallos-collaris",
+  "288901300": "leptotyphlops-kafubi",
+  "289819762": "sonora-mosaueri",
+  "290197929": "malayopython-timoriensis",
+  "292815879": "sonora-mosaueri",
+  "299308457": "rena-unguirostris",
+  "308449748": "atractus-modestus",
+  "309149310": "thamnophis-chrysocephalus",
+  "309911413": "mixcoatlus-melanurus",
+  "310418605": "geophis-dubius",
+  "311554343": "cubatyphlops-perimychus",
+  "31192452": "micrurus-dumerilii",
+  "31292089": "tropidophis-semicinctus",
+  "313223456": "atropoides-picadoi",
+  "318825808": "dendrelaphis-terrificus",
+  "32311225": "arizona-pacata",
+  "32344100": "chironius-spixii",
+  "324105662": "tantilla-moesta",
+  "328871080": "echinanthera-cephalomaculata",
+  "333836036": "atractus-latifrons",
+  "33554480": "chironius-spixii",
+  "336321394": "psammophylax-variabilis",
+  "336821650": "aparallactus-jacksonii",
+  "339843519": "lamprophis-fuscus",
+  "340268423": "dendrelaphis-terrificus",
+  "342260128": "thamnophis-unilabialis",
+  "342542827": "atropoides-picadoi",
+  "345939474": "hypsiscopus-plumbea",
+  "349444644": "rhinophis-oxyrhynchus",
+  "349592803": "atractus-potschi",
+  "349732350": "liotyphlops-bondensis",
+  "350083227": "thamnodynastes-lanei",
+  "350089396": "philodryas-mattogrossensis",
+  "350582169": "pseudalsophis-darwini",
+  "351398208": "bothriechis-supraciliaris",
+  "352199272": "micrurus-camilae",
+  "354792841": "xenodon-matogrossensis",
+  "355845281": "hypsiscopus-plumbea",
+  "355852282": "hypsiscopus-plumbea",
+  "356535214": "tantilla-moesta",
+  "358909629": "eirenis-persicus",
+  "360476679": "synophis-lasallei",
+  "363030135": "phalotris-nasutus",
+  "363645851": "psammophis-phillipsii",
+  "371056793": "micrurus-ephippifer",
+  "373819116": "dasypeltis-sahelensis",
+  "39011831": "chilabothrus-exsul",
+  "398616423": "xenocalamus-transvaalensis",
+  "399931749": "thamnophis-chrysocephalus",
+  "408844358": "demansia-calodera",
+  "409134071": "porthidium-yucatanicum",
+  "415009859": "rhabdophis-flaviceps",
+  "415200594": "rhabdophis-flaviceps",
+  "41593568": "erythrolamprus-lamonae",
+  "418412482": "sonora-mosaueri",
+  "422501446": "porthidium-yucatanicum",
+  "429514413": "chironius-xaraes",
+  "430573877": "thamnophis-sumichrasti",
+  "433719909": "micrurus-annellatus",
+  "43567965": "ophryacus-smaragdinus",
+  "436156191": "boiga-hoeseli",
+  "445728061": "phisalixella-arctifasciata",
+  "44673444": "rhadinaea-taeniata",
+  "451234599": "melanophidium-khairei",
+  "451583679": "echinanthera-undulata",
+  "452651772": "dasypeltis-confusa",
+  "452763852": "lamprophis-fuscus",
+  "455915041": "gloydius-stejnegeri",
+  "457920509": "atractaspis-fallax",
+  "458194767": "bothriechis-supraciliaris",
+  "459442609": "erythrolamprus-jaegeri",
+  "462630605": "epictia-australis",
+  "463202076": "naja-samarensis",
+  "464591754": "epictia-australis",
+  "466967550": "boaedon-mendesi",
+  "469714535": "eryx-muelleri",
+  "471892139": "dendrelaphis-striolatus",
+  "47197617": "micrurus-decoratus",
+  "473053148": "hydrophis-atriceps",
+  "474805994": "echinanthera-undulata",
+  "477730819": "anilios-pinguis",
+  "479815922": "eirenis-rothii",
+  "484739573": "myrrophis-bennettii",
+  "487753176": "micropechis-ikaheka",
+  "488583250": "tantilla-supracincta",
+  "489695402": "trilepida-joshuai",
+  "499913808": "ficimia-publia",
+  "499975207": "bogertophis-subocularis",
+  "503946361": "trimeresurus-honsonensis",
+  "50626530": "platyceps-gracilis",
+  "51202389": "limnophis-bangweolicus",
+  "53262263": "limnophis-bangweolicus",
+  "5371948": "crotalus-culminatus",
+  "543309635": "psammophis-indochinensis",
+  "543311081": "hypsiscopus-plumbea",
+  "543312117": "sibynophis-triangularis",
+  "54423861": "subsessor-bocourti",
+  "54612546": "trimerodytes-balteatus",
+  "550937879": "lycodonomorphus-bicolor",
+  "55234378": "lycodonomorphus-mlanjensis",
+  "554964": "melanophidium-khairei",
+  "556311598": "rhadinaea-taeniata",
+  "560602844": "lampropeltis-leonis",
+  "560714190": "lampropeltis-leonis",
+  "56400948": "erythrolamprus-sagittifer",
+  "56767527": "prosymna-frontalis",
+  "567962346": "arrhyton-vittatum",
+  "568756593": "thamnodynastes-lanei",
+  "576812075": "lycophidion-multimaculatum",
+  "582025603": "fordonia-hoani",
+  "582359270": "thamnophis-chrysocephalus",
+  "582724516": "calamaria-griswoldi",
+  "583239576": "subsessor-bocourti",
+  "585975939": "ninia-hudsoni",
+  "587242927": "porthidium-yucatanicum",
+  "587262045": "epictia-resetari",
+  "587380553": "dendroaspis-jamesoni",
+  "592674264": "rhachidelus-brazili",
+  "598456107": "lycophidion-ornatum",
+  "600253595": "lycodonomorphus-laevissimus",
+  "600769621": "lycodryas-gaimardi",
+  "60142145": "atractus-trihedrurus",
+  "602383720": "atractus-trihedrurus",
+  "602480366": "meizodon-coronatus",
+  "603007186": "ithycyphus-perineti",
+  "603094471": "aipysurus-duboisii",
+  "604250095": "liopholidophis-rhadinaea",
+  "609175813": "siphlophis-longicaudatus",
+  "611116528": "bothrops-fonsecai",
+  "618874880": "dendrelaphis-macrops",
+  "620672162": "rhadinaea-gaigeae",
+  "623345123": "ditypophis-vivax",
+  "624620715": "oxyrhopus-erdisii",
+  "627358496": "micrurus-dumerilii",
+  "629766908": "atractus-bocki",
+  "630078591": "ninia-hudsoni",
+  "632338163": "miralia-alternans",
+  "634864951": "geophis-latifrontalis",
+  "635914010": "geophis-latifrontalis",
+  "637263302": "crotalus-culminatus",
+  "641523904": "helicops-trivittatus",
+  "64510465": "pseudoxyrhopus-quinquelineatus",
+  "648169034": "epictia-australis",
+  "655176730": "liotyphlops-bondensis",
+  "674525344": "ithycyphus-perineti",
+  "68760750": "meizodon-semiornatus",
+  "701706738": "suta-gaikhorstorum",
+  "712481638": "langaha-pseudoalluaudi",
+  "721224853": "micrurus-diastema",
+  "722302265": "stegonotus-iridis",
+  "722801198": "prosymna-frontalis",
+  "724156471": "gloydius-rubromaculatus",
+  "737507955": "chironius-xaraes",
+  "738036338": "thamnophis-chrysocephalus",
+  "746014259": "bogertophis-subocularis",
+  "746729356": "ficimia-publia",
+  "747387593": "echis-borkini",
+  "748825478": "porthidium-yucatanicum",
+  "760760586": "protobothrops-himalayanus",
+  "767242024": "taeniophallus-poecilopogon",
+  "767584695": "psammophis-phillipsii",
+  "769483542": "thamnodynastes-lanei",
+  "770289056": "xenopeltis-hainanensis",
+  "770736993": "helicops-trivittatus",
+  "774512059": "lycophidion-pygmaeum",
+  "775294622": "opisthotropis-guangxiensis",
+  "777325033": "tropidophis-xanthogaster",
+  "79249309": "crotalus-culminatus",
+  "88310381": "dendroaspis-jamesoni",
+  "88845749": "leptophis-cupreus",
+  "9293445": "antillotyphlops-platycephalus",
+  "9615687": "erythrolamprus-zweifeli",
+  "9695949": "micrurus-dumerilii",
+  "97095431": "namibiana-gracilior",
+  "98066752": "chilabothrus-strigilatus",
+  "98218845": "erythrolamprus-breviceps",
+  "98342555": "lycodonomorphus-laevissimus"
+ },
+ "reject": {
+  "13549957": {
+   "species": "naja-annulata",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "13937119": {
+   "species": "cubatyphlops-biminiensis",
+   "why": "in a collecting tube - may be a preserved specimen"
+  },
+  "157593915": {
+   "species": "erythrolamprus-jaegeri",
+   "why": "laid out beside a scale bar - may be a collected specimen"
+  },
+  "15879913": {
+   "species": "prosymna-frontalis",
+   "why": "near-duplicate of another photo of the same snake"
+  },
+  "175230931": {
+   "species": "elapognathus-minor",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "176070322": {
+   "species": "ficimia-publia",
+   "why": "dead or very likely dead (covered in ants)"
+  },
+  "179171125": {
+   "species": "atractus-trihedrurus",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "186742472": {
+   "species": "ficimia-publia",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "207770942": {
+   "species": "micrurus-diutius",
+   "why": "dead or very likely dead (blood on a road)"
+  },
+  "2093734": {
+   "species": "boaedon-fradei",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "245343820": {
+   "species": "homalopsis-semizonata",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "250245275": {
+   "species": "psammophis-aegyptius",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "25404364": {
+   "species": "bamanophis-dorri",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "25807113": {
+   "species": "sibon-argus",
+   "why": "feeding / prey in the photo (SnakeList's rule: no eating photos)"
+  },
+  "260439151": {
+   "species": "dendrelaphis-striolatus",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "260498563": {
+   "species": "denisonia-maculata",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "270925034": {
+   "species": "naja-samarensis",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "310418605": {
+   "species": "geophis-dubius",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "324105662": {
+   "species": "tantilla-moesta",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "340268423": {
+   "species": "dendrelaphis-terrificus",
+   "why": "watermark or text printed on the photo"
+  },
+  "345939474": {
+   "species": "hypsiscopus-plumbea",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "349592803": {
+   "species": "atractus-potschi",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "350083227": {
+   "species": "thamnodynastes-lanei",
+   "why": "watermark or text printed on the photo"
+  },
+  "350089396": {
+   "species": "philodryas-mattogrossensis",
+   "why": "watermark or text printed on the photo; the snake is hidden, too small or too blurred to see"
+  },
+  "352199272": {
+   "species": "micrurus-camilae",
+   "why": "watermark or text printed on the photo"
+  },
+  "409134071": {
+   "species": "porthidium-yucatanicum",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "436156191": {
+   "species": "boiga-hoeseli",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "451234599": {
+   "species": "melanophidium-khairei",
+   "why": "the snake is hidden, too small or too blurred to see (on a road)"
+  },
+  "459442609": {
+   "species": "erythrolamprus-jaegeri",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "469714535": {
+   "species": "eryx-muelleri",
+   "why": "dead or very likely dead (crushed on a road)"
+  },
+  "47197617": {
+   "species": "micrurus-decoratus",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "499913808": {
+   "species": "ficimia-publia",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "53262263": {
+   "species": "limnophis-bangweolicus",
+   "why": "dull, clouded eye - may be a preserved specimen"
+  },
+  "54423861": {
+   "species": "subsessor-bocourti",
+   "why": "watermark or text printed on the photo; feeding / prey in the photo (SnakeList's rule: no eating photos)"
+  },
+  "54612546": {
+   "species": "trimerodytes-balteatus",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "556311598": {
+   "species": "rhadinaea-taeniata",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "56400948": {
+   "species": "erythrolamprus-sagittifer",
+   "why": "watermark or text printed on the photo"
+  },
+  "568756593": {
+   "species": "thamnodynastes-lanei",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "576812075": {
+   "species": "lycophidion-multimaculatum",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "582025603": {
+   "species": "fordonia-hoani",
+   "why": "dead or very likely dead"
+  },
+  "582359270": {
+   "species": "thamnophis-chrysocephalus",
+   "why": "watermark or text printed on the photo"
+  },
+  "598456107": {
+   "species": "lycophidion-ornatum",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "602383720": {
+   "species": "atractus-trihedrurus",
+   "why": "watermark or text printed on the photo (camera GPS stamp)"
+  },
+  "603094471": {
+   "species": "aipysurus-duboisii",
+   "why": "stranded on a beach (sea snake) - may be dead"
+  },
+  "611116528": {
+   "species": "bothrops-fonsecai",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "641523904": {
+   "species": "helicops-trivittatus",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "674525344": {
+   "species": "ithycyphus-perineti",
+   "why": "watermark or text printed on the photo; feeding / prey in the photo (SnakeList's rule: no eating photos)"
+  },
+  "712481638": {
+   "species": "langaha-pseudoalluaudi",
+   "why": "not clearly alive (lying limp / laid out / on a road)"
+  },
+  "722302265": {
+   "species": "stegonotus-iridis",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "724156471": {
+   "species": "gloydius-rubromaculatus",
+   "why": "watermark or text printed on the photo"
+  },
+  "747387593": {
+   "species": "echis-borkini",
+   "why": "the snake is hidden, too small or too blurred to see"
+  },
+  "760760586": {
+   "species": "protobothrops-himalayanus",
+   "why": "not clearly alive (lying limp / laid out / on a road) (hung over a stick)"
+  },
+  "770736993": {
+   "species": "helicops-trivittatus",
+   "why": "feeding / prey in the photo (SnakeList's rule: no eating photos) (held in a bird's bill)"
+  },
+  "79249309": {
+   "species": "crotalus-culminatus",
+   "why": "dead or very likely dead (hung on a stick)"
+  },
+  "88310381": {
+   "species": "dendroaspis-jamesoni",
+   "why": "scale close-up only (not a whole-snake view)"
+  }
+ },
+ "round2": "species whose first candidates were all rejected: their remaining candidates were looked at too (only Cubatyphlops biminiensis had one more; kept)",
+ "species_rejected": {
+  "aipysurus-duboisii": [
+   "stranded on a beach (sea snake) - may be dead"
+  ],
+  "atractus-potschi": [
+   "not clearly alive (lying limp / laid out / on a road)"
+  ],
+  "bamanophis-dorri": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "boaedon-fradei": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "boiga-hoeseli": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "bothrops-fonsecai": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "denisonia-maculata": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "echis-borkini": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "elapognathus-minor": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "erythrolamprus-sagittifer": [
+   "watermark or text printed on the photo"
+  ],
+  "eryx-muelleri": [
+   "dead or very likely dead (crushed on a road)"
+  ],
+  "fordonia-hoani": [
+   "dead or very likely dead"
+  ],
+  "geophis-dubius": [
+   "not clearly alive (lying limp / laid out / on a road)"
+  ],
+  "gloydius-rubromaculatus": [
+   "watermark or text printed on the photo"
+  ],
+  "helicops-trivittatus": [
+   "feeding / prey in the photo (SnakeList's rule: no eating photos) (held in a bird's bill)",
+   "not clearly alive (lying limp / laid out / on a road)"
+  ],
+  "homalopsis-semizonata": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "langaha-pseudoalluaudi": [
+   "not clearly alive (lying limp / laid out / on a road)"
+  ],
+  "lycophidion-multimaculatum": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "lycophidion-ornatum": [
+   "not clearly alive (lying limp / laid out / on a road)"
+  ],
+  "micrurus-camilae": [
+   "watermark or text printed on the photo"
+  ],
+  "micrurus-decoratus": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "micrurus-diutius": [
+   "dead or very likely dead (blood on a road)"
+  ],
+  "naja-annulata": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "philodryas-mattogrossensis": [
+   "watermark or text printed on the photo; the snake is hidden, too small or too blurred to see"
+  ],
+  "protobothrops-himalayanus": [
+   "not clearly alive (lying limp / laid out / on a road) (hung over a stick)"
+  ],
+  "psammophis-aegyptius": [
+   "not clearly alive (lying limp / laid out / on a road)"
+  ],
+  "sibon-argus": [
+   "feeding / prey in the photo (SnakeList's rule: no eating photos)"
+  ],
+  "stegonotus-iridis": [
+   "the snake is hidden, too small or too blurred to see"
+  ],
+  "trimerodytes-balteatus": [
+   "the snake is hidden, too small or too blurred to see"
+  ]
+ }
+}
