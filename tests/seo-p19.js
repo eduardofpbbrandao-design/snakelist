@@ -28,7 +28,7 @@ const fileOf = (u) => { let r = u.slice(SITE.length) || 'index.html'; if (r.ends
   const idx = rd('sitemap.xml');
   ok(/<sitemapindex xmlns="http:\/\/www\.sitemaps\.org\/schemas\/sitemap\/0\.9">/.test(idx) && xmlOk('sitemap.xml'), 'sitemap.xml is a valid sitemap index');
   const kids = [...idx.matchAll(/<sitemap><loc>https:\/\/snakelist\.com\/(sitemap-([a-z]+)\.xml)<\/loc><lastmod>(\d{4}-\d\d-\d\d)<\/lastmod><\/sitemap>/g)].map((m) => ({ f: m[1], kind: m[2], lm: m[3] }));
-  ok(['pages', 'species', 'extinct', 'families', 'places'].every((k) => kids.some((x) => x.kind === k)), 'index names the pages, species, extinct, families and places sitemaps (' + kids.map((x) => x.f).join(', ') + ')');
+  ok(['pages', 'species', 'extinct', 'families', 'genera', 'categories', 'places'].every((k) => kids.some((x) => x.kind === k)), 'index names the pages, species, extinct, families, genera, categories and places sitemaps (' + kids.map((x) => x.f).join(', ') + ')');
   const today = new Date().toISOString().slice(0, 10);
   const all = [], kindOf = {};
   for (const k of kids) {
@@ -45,7 +45,9 @@ const fileOf = (u) => { let r = u.slice(SITE.length) || 'index.html'; if (r.ends
   ok(!missingFile.length, 'every sitemap URL is a file in the site ' + missingFile.slice(0, 5).join(' '));
   const wrongKind = all.filter((u) => {
     const r = u.slice(SITE.length), k = kindOf[u];
-    if (/^species\/(family|genus)\//.test(r)) return k !== 'families';
+    if (/^species\/family\//.test(r)) return k !== 'families';
+    if (/^species\/genus\//.test(r)) return k !== 'genera';  // D24-SEOPAGES: genera have their own sitemap
+    if (/^species\/category\//.test(r)) return k !== 'categories';  // D24-SEOPAGES
     if (/^species\/(country|region|city)\//.test(r)) return k !== 'places';
     if (/^species\/[^/]+$/.test(r) && r !== 'species/photo-credits.html') {
       const t = rd(fileOf(u)).slice(0, 120000), gone = /<p class="sp-fossil-flag">/.test(t);

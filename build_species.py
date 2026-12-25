@@ -480,7 +480,15 @@ def checklist_facts(c, rel="../", has_hab=False):
     return ('<div class="sp-ftop">%s<button type="button" class="sp-fmore" aria-expanded="false" aria-controls="sp-fmore-list">See more</button></div>'
             '<dl class="sp-key sp-fkey" id="sp-fmore-list">%s</dl>' %
             ("".join('<span class="sp-ftag">%s</span>' % t for t in tags),
-             "".join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (' class="sp-fwide"' if k == "Habitats" else "", k, v) for k, v in rows)))
+             "".join('<div%s><dt>%s</dt><dd>%s</dd></div>' % (' class="sp-fwide"' if k == "Habitats" else "", k, v) for k, v in rows))) + p24_category_links(c, rel)
+
+
+# ==== D24-SEOPAGES (brief 07): links from a species page to its category pages (build_categories.py) ====
+def p24_category_links(c, rel="../"):
+    """the "Categories:" line under the key-fact tags: crawlable links to species/category/<slug> (rel: from the page to the site root)"""
+    import build_categories
+    return build_categories.species_links_html(c, rel[3:] if rel.startswith("../") else rel)
+# ==== D24-SEOPAGES end ====
 
 
 # data-seo: the countries a species' sourced "Published distribution" names, so a page can say which of them SnakeList has
@@ -2643,13 +2651,16 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
              '<form class="sx-box" id="sx-cf" role="search" action="#by-country" onsubmit="return false"><label for="sx-c">Snakes of a country</label><span class="sx-row">'
              '<input id="sx-c" list="sx-cl" enterkeyhint="go" autocomplete="off"></span>'
              '<datalist id="sx-cl">%s</datalist></form></div>') % "".join('<option value="%s">' % esc(n) for n, k in countries)
-    jump = ('<nav class="sx-jump" aria-label="Jump to"><a href="#by-country">By country</a><a href="#by-family">Families</a><a href="#az">A-Z by family</a><a href="recently-described">Recently described</a></nav>'
+    jump = ('<nav class="sx-jump" aria-label="Jump to"><a href="#by-country">By country</a><a href="#by-family">Families</a><a href="#az">A-Z by family</a><a href="recently-described">Recently described</a><a href="category/">Categories</a></nav>'
             '<nav class="sx-chips" aria-label="Families">%s</nav>') % "".join(
         '<a href="#%s">%s <small>%s</small></a>' % (fid(f), esc(f or "Other"), "{:,}".format(len(L))) for f, L in fams)
     hub_lists = ('<section id="by-country"><h2>Snakes by country</h2><ul class="sp-hubs">%s</ul></section>' % "".join(
         '<li><a href="country/%s">%s</a> <small>%s</small></li>' % (slugify(n), esc(n), "{:,}".format(k)) for n, k in countries) +
         '<section id="by-family"><h2>Snake families</h2><ul class="sp-hubs">%s</ul></section>' % "".join(
         '<li><a href="family/%s">%s</a> <small>%s</small></li>' % (slugify(f), esc(f), "{:,}".format(len(L))) for f, L in fams if f))
+    import build_categories  # D24-SEOPAGES: the category pages, one link each from the A-Z page
+    hub_lists += '<section id="by-category"><h2>Snake categories</h2><ul class="sp-hubs">%s</ul></section>' % "".join(
+        '<li><a href="category/%s">%s</a></li>' % (s0, esc(n0)) for s0, n0, d0 in build_categories.CATS)
     # D23-SEEMORE (23 Dec 2026, Eduardo: "each family should have a see more instead of showing hundreds of species or
     # thousands"): a family shows its first AZ_CLIP species (A-Z), then "See more (N)" opens the rest in place ("See less"
     # closes it). Every link stays in the HTML - only html.js hides the rest (.sp-clip/.sp-x, as the species pages' "See all"),

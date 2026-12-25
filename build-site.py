@@ -341,13 +341,14 @@ The app itself is one large interactive page. Every species also has its own sma
 
 ## Species
 - [All snake species A-Z]({SITE}species/): every species, by family, with links to each species page
-- [Sitemap]({SITE}sitemap.xml): a sitemap index - living species, extinct species, families and genera, places (countries, states and provinces, cities) and the other pages
+- [Sitemap]({SITE}sitemap.xml): a sitemap index - living species, extinct species, families, genera, snake categories, places (countries, states and provinces, cities) and the other pages
 - Species pages look like {SITE}species/coastal-taipan-oxyuranus-scutellatus (common name, then scientific name)
 
 ## Browse
 - Snakes by country: {SITE}species/country/<country> - e.g. [Snakes of Australia]({SITE}species/country/australia)
 - Snakes by family: {SITE}species/family/<family> - e.g. [Elapidae]({SITE}species/family/elapidae)
 - Snakes by genus: {SITE}species/genus/<genus> - e.g. [Oxyuranus]({SITE}species/genus/oxyuranus)
+- Snake categories: [{SITE}species/category/]({SITE}species/category/) - venomous, non-venomous, medically significant venom, constrictors, invasive and introduced, extinct and fossil snakes
 
 ## Learn
 - [All About Snakes]({SITE}about-snakes/) - an illustrated guide to snakes in general: evolution, anatomy, movement, senses, venom, snakebite first aid, feeding, reproduction, habitats, families, records, myths and conservation, with sources
@@ -363,6 +364,8 @@ The app itself is one large interactive page. Every species also has its own sma
 import build_species, datetime
 TODAY = datetime.date.today().isoformat()
 SPECIES_URLS = build_species.build(app)
+import build_categories  # D24-SEOPAGES: species/category/ (venomous, constrictors, fossil...), from the same cards
+SPECIES_URLS += build_categories.build(build_species)
 # the All About Snakes page (about-snakes/index.html) - built from tools/about-snakes/page.src.html after the species pages,
 # because it checks every species link and photo it uses
 import subprocess as _sp, sys as _sys
@@ -393,12 +396,14 @@ def lastmod(u):
 PAGE_URLS = [SITE, SITE + "install.html", SITE + "about-snakelist.html", SITE + "about.html", SITE + "privacy.html", SITE + "terms.html", SITE + "about-snakes/", SITE + "support/"]
 def _kind(u):
     r = u[len(SITE):]
-    if re.match(r"species/(family|genus)/", r): return "families"
+    if re.match(r"species/family/", r): return "families"
+    if re.match(r"species/genus/", r): return "genera"  # D24-SEOPAGES: genera in their own sitemap
+    if r.startswith("species/category/"): return "categories"  # D24-SEOPAGES
     if re.match(r"species/(country|region|city|prov)/", r): return "places"
     if r.startswith("species/") and "/" not in r[8:] and r not in ("species/", "species/photo-credits.html", "species/recently-described"):
         return "extinct" if u in build_species.PAGE_GONE else "species"
     return "pages"
-SITEMAPS = {k: [] for k in ("pages", "species", "extinct", "families", "places")}
+SITEMAPS = {k: [] for k in ("pages", "species", "extinct", "families", "genera", "categories", "places")}
 for u in dict.fromkeys(PAGE_URLS + SPECIES_URLS): SITEMAPS[_kind(u)].append(u)
 _lm = {}
 for _k, _L in SITEMAPS.items():
