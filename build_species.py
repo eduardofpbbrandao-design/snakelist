@@ -9,6 +9,11 @@ _sys_e.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "
 SITE = "https://snakelist.com/"
 FX_CSS = FX_JS = ""  # v5.78: filled in by build() from the app (the site-wide button hover)
 OUT = "species"
+# gallery-p24: each species' extra photos (tools/gallery_photos.py), {id: [[pid, ext, w, h, by, lic, obs, tags, ssp(, host)], ...]}
+try:
+    G24 = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "species-photos", "gallery.json"), encoding="utf-8"))["s"]
+except (OSError, ValueError, KeyError):
+    G24 = {}
 AUTHOR = "Eduardo Brandao"
 
 
@@ -687,13 +692,17 @@ def build(app):
                ".sp-istat .sp-ip{font-weight:700}.sp-istat .sp-iw{display:flex;flex-wrap:wrap;gap:4px 6px;margin:4px 0 2px}"
                ".sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}"
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
-    open(OUT + "/sp.css", "w").write(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS))  # v7.06 pages2: + Fraunces
+    G24_CSS = "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "gallery_p24_page.css"), encoding="utf-8").read()  # gallery-p24
+    open(OUT + "/sp.css", "w").write(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS) + G24_CSS)  # v7.06 pages2: + Fraunces
     # P17 (17 Dec 2026, rehearsal): in the app's Presentation mode (localStorage "sl-present", Settings > Presentation mode)
     # the cookie bar stays away on species pages too, so it never covers buttons in front of a class. No answer is stored:
     # without one, sl-consent.js keeps everything at its "denied" default.
     PRESENT_SP_JS = ('\n(function () { try { if (localStorage.getItem("sl-present") === "1") { var s = document.createElement("style");'
                      ' s.textContent = "#slc-bar{display:none!important}"; (document.head || document.documentElement).appendChild(s); } } catch (e) {} })();\n')
-    open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS)  # v7.04 pages: the list buttons + video
+    # gallery-p24: the species photo gallery (tools/gallery_p24_page.js / .css)
+    _g24d = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools")
+    G24_JS = "\n" + open(os.path.join(_g24d, "gallery_p24_page.js"), encoding="utf-8").read()
+    open(OUT + "/sp.js", "w").write(APP_BACK_JS + JS + build_regions.REAL_JS + "\n" + FX_JS + SX_ACT_JS + PRESENT_SP_JS + G24_JS)  # v7.04 pages: the list buttons + video
     open(OUT + "/sv.css", "w").write(fr_stack(SV_CSS + SX_SV_CSS + DANGER_CSS + P18_CSS))  # v6.98 species page layout (cards + contents list) + v7.04 grouped sections
     open(OUT + "/sv.js", "w").write(SV_JS + SX_SV_JS)
     # "Explore in 3D": the reviewed model profiles, next to the viewer (species/3d/viewer.js)
@@ -1738,6 +1747,27 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                   # v6.79 (Eduardo, 8 Dec): a button to send a photo to the creator (the page's Report form, filled in for this snake)
                   '<button type="button" class="fg-sendph" data-name="%s">Have a photo? Send it to SnakeList</button></div></figure>') % esc(label)
         if c["fossil"]: hero_cls = "fg-fossil"
+        # ---- gallery-p24 (24 Dec 2026, Eduardo: "Snakelist should let you see more than one photo."): the species' other real
+        # photos (species-photos/gallery.json, tools/gallery_photos.py: iNaturalist, research grade, CC0 / CC BY, annotated Alive,
+        # matched by taxon id). The page carries them as data (#g24-data) and an empty thumbnail row whose height is kept, and
+        # tools/gallery_p24_page.js (in sp.js) turns the hero photo into a gallery. A species with no built-in photo but verified
+        # gallery photos now leads with the first of them instead of "No openly licensed photo yet".
+        gx = G24.get(c["id"]) if not c["fossil"] and not c["extinct"] else None
+        g_lead, gstrip = 0, ""
+        if gx and not photo and not p:
+            r0 = gx[0]
+            _h = ("https://%s/photos/" % r0[9]) if len(r0) > 9 else "https://inaturalist-open-data.s3.amazonaws.com/photos/"
+            _u = lambda sz: "%s%d/%s.%s" % (_h, r0[0], sz, r0[1])
+            _lic = ('<a href="https://creativecommons.org/licenses/by/4.0/" rel="license noopener">CC BY 4.0</a>' if r0[5] else
+                    '<a href="https://creativecommons.org/publicdomain/zero/1.0/" rel="license noopener">CC0 1.0</a>')
+            hero_cls, g_lead = "fg-wide", 1
+            ph = ('<figure class="sp-photo fg-ph g24-lead"><img src="%s" srcset="%s 500w, %s 1024w" sizes="(min-width:1140px) 1088px, 100vw" alt="%s" width="%d" height="%d" fetchpriority="high" decoding="async">'
+                  '<figcaption>Photo: %s &middot; <a href="https://www.inaturalist.org/photos/%d" rel="noopener">iNaturalist</a> &middot; %s &middot; Cropped</figcaption></figure>') % (
+                esc(_u("medium")), esc(_u("medium")), esc(_u("large")), esc("Photo of %s" % ((nm + " (" + sci + ")") if not c["is_sci"] else sci)),
+                r0[2], r0[3], esc(r0[4] or "iNaturalist user"), r0[0], _lic)
+        if gx and (photo or g_lead) and len(gx) + (0 if g_lead else 1) >= 2:
+            gstrip = ('<script type="application/json" id="g24-data">%s</script><div class="g24-strip" aria-hidden="true"></div>' %
+                      json.dumps({"name": nm if not c["is_sci"] else sci, "sci": sci, "lead": g_lead, "x": gx}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
 
         # ---- the sections, in reading order ----
         def paras(key, h3=None):
@@ -2436,7 +2466,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             h1=esc(nm), sub=('<i>%s</i>%s' % (esc(sci), (' <span class="sp-auth">%s</span>' % esc(auth_short)) if auth else "")) if not c["is_sci"] else (esc(auth_short) if auth else ""),
             fossil_flag=('<p class="sp-fossil-flag">Extinct &middot; fossil snake%s</p>' % (" &middot; " + esc(c["died"][0]) if c["died"] else "")) if c["fossil"] else
                         ('<p class="sp-fossil-flag">%s</p>' % esc(c["extinct"].split(" - ")[0])) if c["extinct"] else "",
-            photo=ph, intro=intro_html, hero_cls=hero_cls, badges=hero_badges, famline=famline, keyfacts=keyfacts, qf_note=qf_note, filtfacts=checklist_facts(c, has_hab=bool(S.get("habitat"))), toc=toc, before=before, after=after,
+            photo=ph, gstrip=gstrip, intro=intro_html, hero_cls=hero_cls, badges=hero_badges, famline=famline, keyfacts=keyfacts, qf_note=qf_note, filtfacts=checklist_facts(c, has_hab=bool(S.get("habitat"))), toc=toc, before=before, after=after,
             actions=actions, actnote=actnote, range_h=dict((k, h) for k, h, _ in secs)["range"],
             pub=pub_html, obs=obs,
             where_h=("Country where the fossils were found" if len(c["countries"]) == 1 else "Countries where the fossils were found") if c["fossil"] else
@@ -3430,7 +3460,7 @@ PAGE = """<!doctype html>
 <div class="sp-title fg-card">{fossil_flag}{badges}<h1>{h1}</h1><p class="sp-sci">{sub}</p>{famline}
 <div class="sp-actions">{actions}{realbtn}</div>
 <p class="sp-actnote">{actnote}</p>
-</div></header>
+</div></header>{gstrip}
 <div class="fg-lead">{intro}</div>
 <section class="sp-keybox p18-qf" aria-labelledby="h-qf"><h2 class="fg-kh" id="h-qf">Quick facts</h2><dl class="sp-key fg-qf">{keyfacts}</dl>{qf_note}<div class="p18-filt"><span class="p18-filt-h">In the SnakeList checklist</span>{filtfacts}</div></section>
 {layout}
