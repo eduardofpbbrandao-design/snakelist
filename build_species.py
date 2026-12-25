@@ -4665,7 +4665,7 @@ def country_page(name, L, all_countries, invasive, esc, slug, kind="country"):
             '<a href="%s">%s</a>' % (slugify(t), esc(t)) for t in terr))
         bits.append("A species counts if it is recorded anywhere in the %s, so not every snake lives in every part of it." % land)
         about = '<section class="cy-about cy-about-note" aria-label="What the totals count"><p>%s</p></section>' % " ".join(bits)
-    return COUNTRY.format(about=about, title=esc(title), desc=esc(desc), url=url, img=img, ld=ld, name=esc(name), lead=esc(lead), stats=stats,
+    return COUNTRY.format(hero=build_regions.place_hero("country", slug, name) if kind == "country" else "", about=about, title=esc(title), desc=esc(desc), url=url, img=img, ld=ld, name=esc(name), lead=esc(lead), stats=stats,
                           h1=("<i>%s</i>" % esc(h1)) if kind == "genus" else esc(h1), crumbs=crumbs_html, jump=jump,
                           cta_href=esc(cta[0]), cta_label=cta[1], controls=controls, fgroups=fgroups, count=count, grid=grid, intro=intro_sec, overview=overview,
                           author=AUTHOR, big=" cy-big" if big else "", total=n,
@@ -4737,7 +4737,7 @@ COUNTRY = """<!doctype html>
 <main class="cy-main" id="main">
 <nav class="cy-crumbs" aria-label="Breadcrumb"><ol><li><a href="../../">SnakeList</a></li><li><a href="../">Species</a></li>{crumbs}<li aria-current="page">{h1}</li></ol>
 {jump}</nav>
-<header class="cy-head">
+{hero}<header class="cy-head">
 <div class="cy-htext"><h1>{h1}</h1><p class="cy-lead">{lead}</p></div>
 {stats}
 <p class="cy-cta"><a class="cy-btn sl-cb sl-cb-more" href="{cta_href}">{cta_label}</a></p>
