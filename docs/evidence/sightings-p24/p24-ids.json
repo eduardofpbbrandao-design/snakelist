@@ -1,0 +1,81 @@
+{
+ "when": "2026-12-25T00:33:02.971Z",
+ "strip": [
+  421658805,
+  421665774,
+  421644962,
+  421667031,
+  421605333,
+  421680411,
+  421579704,
+  421568767
+ ],
+ "dated": [
+  421674429,
+  421659653,
+  421646857,
+  421626082,
+  421596465,
+  421578882,
+  421542954,
+  421535211,
+  421534887,
+  421516452,
+  421514023,
+  421512576,
+  421510411,
+  421467663,
+  421438962,
+  421423379,
+  421421516,
+  421402153,
+  421402127,
+  421376234,
+  421365429,
+  421360496,
+  421356738,
+  421356716
+ ],
+ "near": [
+  419100403,
+  411651386,
+  410521451,
+  410146960,
+  407503665,
+  404505595,
+  403354217,
+  402925903
+ ],
+ "check": [
+  {
+   "id": 421644962,
+   "sci": "Pantherophis alleghaniensis",
+   "common": "Eastern/Central Ratsnake Complex",
+   "user": "dmitry1",
+   "observed_on": "2026-12-24",
+   "created_at": "2026-12-24T12:49:43-05:00",
+   "photo_licence": "cc-by",
+   "place": "Micanopy, FL, US"
+  },
+  {
+   "id": 421658805,
+   "sci": "Storeria dekayi",
+   "common": "DeKay's Brownsnake",
+   "user": "magicscientist",
+   "observed_on": "2026-12-24",
+   "created_at": "2026-12-24T14:48:48-05:00",
+   "photo_licence": "cc-by",
+   "place": "Sandy Spring Rd, Laurel, MD, US"
+  },
+  {
+   "id": 421665774,
+   "sci": "Coluber constrictor",
+   "common": "North American Racer",
+   "user": "rpoort",
+   "observed_on": "2026-12-24",
+   "created_at": "2026-12-24T15:50:27-05:00",
+   "photo_licence": "cc-by",
+   "place": "Hart Rd @ Conestoga Trl, North Fort Myers, FL 33917, USA"
+  }
+ ]
+}

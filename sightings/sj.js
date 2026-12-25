@@ -30,7 +30,7 @@
   if (W.SL_SJ && W.SL_SJ.ready) return;
   var KEY = "sl-sj-records", FKEY = "sl-sj-favs", FMETA = "sl-sj-fav-meta", PKEY = "sl-sj-photo:", SUBKEY = "sl-sj-sub";
   // Community sharing (v6.94) is in sightings/community.js; it shows "opens soon" by itself until the rules are deployed
-  var COMMUNITY_LIVE = false, CV = "702t", IV = "p23"; // (IV: sightings/inat.js + inat.css, p22; p23: helpers shared with the main map's Latest Sightings)
+  var COMMUNITY_LIVE = false, CV = "702t", IV = "p24"; // (IV: sightings/inat.js + inat.css, p22; p23: helpers shared with the main map's Latest Sightings)
   var MAX_PHOTOS = 4, PHOTO_PX = 1280, PHOTO_Q = 0.8;
   var INAT = "https://api.inaturalist.org/v1/", SNAKES = 85553;
 
@@ -842,6 +842,8 @@
       heartBtn("rec:" + r.id, r.species ? r.name : "this sighting") + "</article>";
   }
   function heartBtn(k, label) { var on = isFavS(k); return '<button type="button" class="sj-heart' + (on ? " on" : "") + '" data-act="fav" data-fav="' + esc(k) + '" aria-pressed="' + on + '" aria-label="' + (on ? "Remove " : "Add ") + esc(label) + (on ? " from" : " to") + ' favourite sightings">' + IC.heart + "</button>"; }
+  // p24: the "Latest snake sightings" strip (real iNaturalist observations, sightings/inat.js) under the journal's top
+  var LATEST = '<section class="sjl sji" id="sj-latest" aria-label="Latest snake sightings"><p class="sjc-loading" role="status">Loading the latest public snake sightings…</p></section>';
   function renderJournal() {
     importLegacy();
     var S = stats(), R = all();
@@ -853,7 +855,8 @@
       // P17 (mapsight): the empty journal has ONE clear Add action (the header's copy hides - sj-isempty) and says what a
       // sighting needs: the same three things the form asks for (species, date, place), the place kept private
       h = h.replace('<div class="sj-wrap sj-journal">', '<div class="sj-wrap sj-journal sj-isempty">');
-      h += '<div class="sj-empty">' + IC.snake + "<h3>No sightings yet</h3><p>Seen a snake - in the wild, in your garden, on a walk? Add it here with when and roughly where - one snake or many, of one species or several. A photo is nice, but you don't need one.</p>" +
+      // p24: on an empty journal the real public sightings come first, so the first screen of Sightings is never empty
+      h += LATEST + '<div class="sj-empty">' + IC.snake + "<h3>No sightings yet</h3><p>Seen a snake - in the wild, in your garden, on a walk? Add it here with when and roughly where - one snake or many, of one species or several. A photo is nice, but you don't need one.</p>" +
         '<ul class="sj-empty-needs" aria-label="What a sighting needs"><li>' + IC.snake + '<span><b>Which snake</b>or &ldquo;not sure&rdquo;</span></li><li>' + IC.cal + '<span><b>When</b>the day you saw it</span></li><li>' + IC.lock + '<span><b>Where</b>roughly - kept private</span></li></ul>' +
         '<button type="button" class="sj-btn sj-primary" data-act="add">' + IC.plus + 'Add your first sighting</button><p class="sj-muted sj-small">Going on a trip? <button type="button" class="sj-link" data-act="trip-new" data-live="1">Start a trip</button></p></div>';
     } else {
@@ -864,7 +867,7 @@
         (S.maxInSession && S.maxInSession.n > 1 && S.sessions > 1 ? "<span>Most in one outing <b>" + (S.maxInSession.est ? "≈ " : "") + S.maxInSession.n + "</b></span>" : "") +
         (S.countryList.length ? "<span>Countries <b>" + esc(S.countryList.slice(0, 4).join(", ")) + (S.countryList.length > 4 ? " +" + (S.countryList.length - 4) : "") + "</b></span>" : "") +
         "<span>Status <b>" + S.unverified + "</b> user-reported · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID" + (S.countryList.length ? "" : "<span class=\"sj-narrow\"> · <b>" + S.countries + "</b> " + (S.countries === 1 ? "country" : "countries") + "</span>") + "</span></p>"; // (phones show 3 tiles; the countries are in the line above)
-      h += numbersHTML(S) + yearCardHTML();
+      h += LATEST + numbersHTML(S) + yearCardHTML();
       h += '<section class="sj-mapcard sj-mapcard-s" aria-label="Your sightings on the map"><div class="sj-mapcard-h"><h3>' + IC.map + 'Your sightings on the map</h3><button type="button" class="sj-btn" data-sub-go="map">Open the map</button></div><p class="sj-maphint" id="sj-mini-hint"></p></section>';
       h += modesHTML() + '<div id="sj-jbody"></div>';
     }
@@ -872,6 +875,10 @@
     h += helpHTML() + "</div>";
     root.innerHTML = h;
     if (R.length || tripsAll().length) { paintMode(); miniMap(); }
+    // p24 (docs/quality/sightings-p24.md): the newest real public observations on the first screen of Sightings
+    loadInat().then(function (M) { var el = D.getElementById("sj-latest"); if (el && sub === "journal" && M.strip) M.strip(el); }, function () {
+      var el = D.getElementById("sj-latest"); if (el) el.innerHTML = '<p class="sj-none">The latest public sightings couldn\'t load - check your connection.</p>';
+    });
   }
   function paintGallery() {
     var gEl = D.getElementById("sj-gallery"); if (!gEl) return;

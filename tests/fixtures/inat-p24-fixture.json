@@ -1,0 +1,160 @@
+{
+ "_comment": "TEST FIXTURE for tests/sightings-p24.js ONLY - made-up records in iNaturalist's API v2 shape, used when the test runs offline. Never shown on the website; every name starts with 'TEST FIXTURE'.",
+ "total_results": 4,
+ "page": 1,
+ "per_page": 8,
+ "results": [
+  {
+   "id": 1000000001,
+   "uri": "https://www.inaturalist.org/observations/1000000001",
+   "quality_grade": "research",
+   "observed_on": "2026-12-20",
+   "created_at": "2026-12-23T10:00:00Z",
+   "place_guess": "Fixture Place A, Testland",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -84.0,
+     10.0
+    ]
+   },
+   "public_positional_accuracy": 10,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 1000900001,
+    "name": "Testus fixturus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Green Snake"
+   },
+   "user": {
+    "login": "fixture_user_a",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000800001,
+     "url": "https://static.inaturalist.org/photos/1000800001/square.jpg",
+     "license_code": "cc-by",
+     "attribution": "(c) fixture_user_a, some rights reserved (CC-BY)"
+    }
+   ]
+  },
+  {
+   "id": 1000000002,
+   "uri": "https://www.inaturalist.org/observations/1000000002",
+   "quality_grade": "needs_id",
+   "observed_on": "2026-12-21",
+   "created_at": "2026-12-21T09:00:00Z",
+   "place_guess": "Fixture Place B, Testland",
+   "obscured": true,
+   "geoprivacy": null,
+   "taxon_geoprivacy": "obscured",
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -84.0,
+     10.0
+    ]
+   },
+   "public_positional_accuracy": 28000,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 1000900002,
+    "name": "Testus obscurus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Hidden Viper"
+   },
+   "user": {
+    "login": "fixture_user_b",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000800002,
+     "url": "https://static.inaturalist.org/photos/1000800002/square.jpg",
+     "license_code": "cc0",
+     "attribution": "(c) fixture_user_b, some rights reserved (CC0)"
+    }
+   ]
+  },
+  {
+   "id": 1000000003,
+   "uri": "https://www.inaturalist.org/observations/1000000003",
+   "quality_grade": "research",
+   "observed_on": "2026-12-19",
+   "created_at": "2026-12-22T09:00:00Z",
+   "place_guess": "Fixture Place C, Testland",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -84.0,
+     10.0
+    ]
+   },
+   "public_positional_accuracy": 10,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 1000900003,
+    "name": "Testus noncommercialis",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE NC Boa"
+   },
+   "user": {
+    "login": "fixture_user_c",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000800003,
+     "url": "https://static.inaturalist.org/photos/1000800003/square.jpg",
+     "license_code": "cc-by-nc",
+     "attribution": "(c) fixture_user_c, some rights reserved (CC-BY-NC)"
+    }
+   ]
+  },
+  {
+   "id": 1000000004,
+   "uri": "https://www.inaturalist.org/observations/1000000004",
+   "quality_grade": "research",
+   "observed_on": "2026-12-18",
+   "created_at": "2026-12-18T12:00:00Z",
+   "place_guess": "Fixture Place D, Testland",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "geojson": {
+    "type": "Point",
+    "coordinates": [
+     -84.0,
+     10.0
+    ]
+   },
+   "public_positional_accuracy": 10,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 1000900004,
+    "name": "Testidae",
+    "rank": "family",
+    "preferred_common_name": "TEST FIXTURE Family-level"
+   },
+   "user": {
+    "login": "fixture_user_d",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000800004,
+     "url": "https://static.inaturalist.org/photos/1000800004/square.jpg",
+     "license_code": "cc-by",
+     "attribution": "(c) fixture_user_d, some rights reserved (CC-BY)"
+    }
+   ]
+  }
+ ]
+}

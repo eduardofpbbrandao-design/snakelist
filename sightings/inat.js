@@ -37,6 +37,8 @@
   var VIDEO_ON = false; // Wild Feed videos: OFF until Eduardo approves a video (see the quality doc for candidates)
   var FIELDS = "id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,public_positional_accuracy,license_code," +
     "taxon.id,taxon.name,taxon.rank,taxon.preferred_common_name,user.login,user.name,photos.id,photos.url,photos.license_code,photos.attribution";
+  // p24: the lists also ask for the upload time, so a card can say "observed" (the day the snake was seen) apart from "uploaded"
+  var FIELDS_L = FIELDS + ",created_at";
   var PER_LIST = 24, PER_MAP = 100, PER_FEED = 12, TTL = 15 * 60e3, GAP = 1000;
   // the biggest snake families on iNaturalist (taxon ids from /v1/taxa?parent_id=85553&rank=family, 22 Dec 2026)
   var FAMS = [[26504, "Colubridae", "Colubrids"], [30667, "Viperidae", "Vipers"], [30403, "Elapidae", "Elapids"], [32080, "Boidae", "Boas"],
@@ -103,9 +105,10 @@
     if (offlineBuild()) return "This copy of SnakeList can't reach iNaturalist (outside websites are blocked here). Open snakelist.com to see live observations.";
     if (e && e.status === 429 || e && e.message === "busy") return "iNaturalist is busy right now (too many requests). Wait a moment, then try again.";
     if (e && e.timeout) return "iNaturalist took too long to answer. Check your connection and try again.";
+    if (e && e.status >= 500) return "iNaturalist is temporarily unavailable (it answered with error " + e.status + "). No observations are shown rather than old or made-up ones. Try again in a moment.";
     if (e && e.status) return "iNaturalist answered with an error (" + e.status + "). Try again in a moment.";
     if (W.navigator && navigator.onLine === false) return "You're offline, so iNaturalist observations can't load. Your own sightings still work.";
-    return "iNaturalist observations couldn't load (no connection, or iNaturalist can't be reached). Try again.";
+    return "iNaturalist is temporarily unavailable: observations couldn't load (no connection, or iNaturalist can't be reached). Try again.";
   }
 
   // ------------------------------------------------------------------ SnakeList species for a scientific name
@@ -135,7 +138,7 @@
     return {
       id: o.id, url: "https://www.inaturalist.org/observations/" + o.id,
       sci: t.name || "", common: t.preferred_common_name || "", rank: rank, spl: spl, taxonId: t.id || 0,
-      grade: o.quality_grade || "", date: o.observed_on || "",
+      grade: o.quality_grade || "", date: o.observed_on || "", uploaded: localIso(o.created_at),
       // the observation's own licence decides how much of the place text is shown (as in the Sightings map since v6.98)
       place: licOk(o.license_code) ? parts.join(", ") : parts.slice(-2).join(", "),
       lat: c ? +c[1] : null, lng: c ? +c[0] : null, approx: approx, acc: o.public_positional_accuracy || 0,
@@ -144,6 +147,12 @@
       hadPhoto: (o.photos || []).length > 0,
       sl: sl ? sl.id : ""
     };
+  }
+  function localIso(t) { if (!t) return ""; try { var d = new Date(t); if (isNaN(d)) return ""; return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); } catch (e) { return ""; } }
+  function isoDaysAgo(n) { return localIso(Date.now() - n * 864e5); }
+  // p24: "Observed <day>" - and the upload day too when it is another day (the brief: observation date is not upload date)
+  function dateLine(o) {
+    return "Observed " + esc(dateText(o.date)) + (o.uploaded && o.date && o.uploaded !== o.date ? ' <small class="sji-up">· uploaded ' + esc(dateText(o.uploaded)) + "</small>" : "");
   }
   function creditName(att, fb) {
     var m = /^\(c\)\s*(.+?),\s*(some|no) rights reserved/i.exec(att || "");
@@ -188,7 +197,7 @@
   function keep(list) { list.forEach(function (o) { OBS[o.id] = o; }); return list; }
 
   // ------------------------------------------------------------------ the filters (shared by the three views)
-  var F = { place: null, taxon: null, grade: "any", fam: 0, all: false };
+  var F = { place: null, taxon: null, grade: "any", fam: 0, all: false, d1: "", d2: "" };
   try { var f0 = JSON.parse(ssGet("sl-sji-f") || "null"); if (f0 && typeof f0 === "object") F = Object.assign(F, f0); } catch (e) {}
   function saveF() { ssSet("sl-sji-f", JSON.stringify(F)); }
   function taxonParam() { return F.taxon ? F.taxon.id : F.fam || SNAKES; }
@@ -196,20 +205,26 @@
     var q = "taxon_id=" + taxonParam() + "&verifiable=true";
     if (F.grade === "research" || F.grade === "needs_id") q += "&quality_grade=" + F.grade;
     if (F.place) q += "&place_id=" + F.place.id;
+    // p24: observed between two days (iNaturalist's d1 / d2 = the observation date, not the upload date)
+    if (/^\d{4}-\d\d-\d\d$/.test(F.d1 || "")) q += "&d1=" + F.d1;
+    if (/^\d{4}-\d\d-\d\d$/.test(F.d2 || "")) q += "&d2=" + F.d2;
     return q;
   }
   function filterBar(view) {
     var famOpt = '<option value="">All snake families</option>' + FAMS.map(function (f) { return '<option value="' + f[0] + '"' + (+F.fam === f[0] ? " selected" : "") + ">" + esc(f[2] + " (" + f[1] + ")") + "</option>"; }).join("");
     var g = function (v, l) { return '<button type="button" data-ix="grade" data-v="' + v + '" aria-pressed="' + (F.grade === v) + '">' + l + "</button>"; };
     // phones: the filters fold under one "Filters" row (open by itself on wider screens), so the observations come first
-    var n = (F.place ? 1 : 0) + (F.taxon || F.fam ? 1 : 0) + (view !== "feed" && F.grade !== "any" ? 1 : 0) + (view === "community" && F.all ? 1 : 0);
+    var n = (F.place ? 1 : 0) + (F.d1 || F.d2 ? 1 : 0) + (F.taxon || F.fam ? 1 : 0) + (view !== "feed" && F.grade !== "any" ? 1 : 0) + (view === "community" && F.all ? 1 : 0);
     var open = W.innerWidth > 700 || fdOpen;
     return '<details class="sji-fd"' + (open ? " open" : "") + '><summary class="sji-fsum">' + I.search + "<span>Filters" + (n ? ' <b class="sji-fn">' + n + "</b>" : "") + "</span>" +
-      (n ? '<small>' + esc(filterWords().trim()) + "</small>" : "<small>Place, snake, family, ID</small>") + "</summary>" +
+      (n ? '<small>' + esc(filterWords().trim()) + "</small>" : "<small>Place, snake, family, date, ID</small>") + "</summary>" +
       '<div class="sji-filters" role="search" aria-label="Filter the observations">' +
       acBox("place", "Country, state or region", F.place ? F.place.name : "") +
       acBox("taxon", "Species, genus or family", F.taxon ? (F.taxon.common ? F.taxon.common + " (" + F.taxon.name + ")" : F.taxon.name) : "") +
       '<label class="sji-sel"><span class="sr-only">Family</span><select data-ix="fam" aria-label="Family"' + (F.taxon ? " disabled" : "") + ">" + famOpt + "</select></label>" +
+      '<div class="sji-dates" role="group" aria-label="Observation date"><label><span>Observed from</span><input type="date" data-ix="d1" value="' + esc(F.d1 || "") + '" max="' + isoDaysAgo(0) + '"></label>' +
+      '<label><span>to</span><input type="date" data-ix="d2" value="' + esc(F.d2 || "") + '" max="' + isoDaysAgo(0) + '"></label>' +
+      (F.d1 || F.d2 ? '<button type="button" class="sji-ac-x" data-ix="clear-dates" aria-label="Clear the dates">' + I.x + "</button>" : "") + "</div>" +
       (view === "feed" ? "" : '<div class="sji-seg" role="group" aria-label="Identification">' + g("any", "Any ID") + g("research", "Research Grade") + g("needs_id", "Needs ID") + "</div>") +
       (view === "community" ? '<label class="sji-check"><input type="checkbox" data-ix="all"' + (F.all ? " checked" : "") + '><span>Include observations whose photo can\'t be shown</span></label>' : "") +
       "</div></details>";
@@ -317,7 +332,7 @@
     CL.state = "loading"; CL.err = null;
     if (!CL.list.length) listEl.innerHTML = skeleton(W.innerWidth < 700 ? 2 : 6);
     paintMore(); paintCount();
-    api(V2 + "observations?" + key + (last ? "&id_below=" + last : "") + "&fields=" + FIELDS, "list").then(function (d) {
+    api(V2 + "observations?" + key + (last ? "&id_below=" + last : "") + "&fields=" + FIELDS_L, "list").then(function (d) {
       if (CL.key !== key) return;
       var L = keep((d.results || []).map(norm).filter(Boolean));
       if (!last) CL.total = d.total_results || 0; else CL.total = Math.max(CL.total, CL.list.length + (d.total_results || 0));
@@ -338,6 +353,7 @@
     var w = [];
     if (F.taxon) w.push("of " + (F.taxon.common || F.taxon.name)); else if (F.fam) { var f = FAMS.filter(function (x) { return x[0] === +F.fam; })[0]; if (f) w.push("of " + f[2].toLowerCase()); } else w.push("of snakes");
     if (F.place) w.push("in " + F.place.name);
+    if (F.d1 && F.d2) w.push("observed " + dateText(F.d1) + " - " + dateText(F.d2)); else if (F.d1) w.push("observed since " + dateText(F.d1)); else if (F.d2) w.push("observed until " + dateText(F.d2));
     if (F.grade !== "any") w.push("(" + GRADE[F.grade] + ")");
     return " " + w.join(" ");
   }
@@ -361,7 +377,7 @@
       '<span class="sji-badge in">iNaturalist</span></div>' +
       '<div class="sji-b"><h3 class="sji-name">' + esc(title(o)) + "</h3>" + sciLine(o) +
       (o.spl ? "" : '<p class="sji-note">Identified only to ' + esc(o.rank || "a group") + " level - the species isn't confirmed.</p>") +
-      '<ul class="sji-meta"><li>' + I.user + "<span>" + esc(o.user || "iNaturalist observer") + '</span></li><li>' + I.cal + "<span>" + esc(dateText(o.date)) + "</span></li><li>" + I.pin + "<span>" + placeLine(o) + "</span></li></ul>" +
+      '<ul class="sji-meta"><li>' + I.user + "<span>" + esc(o.user || "iNaturalist observer") + '</span></li><li>' + I.cal + "<span>" + dateLine(o) + "</span></li><li>" + I.pin + "<span>" + placeLine(o) + "</span></li></ul>" +
       '<div class="sji-chips">' + gradeChip(o) + "</div>" + credit(o) +
       '<div class="sji-acts">' + (o.sl ? '<button type="button" class="sj-btn sj-sm" data-ix="info" data-id="' + o.id + '">' + I.info + "See More Info</button>" : "") +
       (o.lat != null ? '<button type="button" class="sj-btn sj-sm" data-ix="onmap" data-id="' + o.id + '">' + I.map + "View on Map</button>" : "") +
@@ -452,7 +468,7 @@
     el.innerHTML = '<div class="sj-pop-h"><b><span class="sji-badge in">iNaturalist</span></b><button type="button" class="sj-pop-x" data-ix="popx" aria-label="Close">' + (IC.x || I.x) + "</button></div>" +
       '<div class="sji-pop1">' + (o.photo ? '<img src="' + esc(size(o.photo, "medium")) + '" alt="' + esc(title(o)) + '" class="sji-pop-img">' : phPlaceholder(o)) +
       '<h3 class="sji-name">' + esc(title(o)) + "</h3>" + sciLine(o) +
-      '<ul class="sji-meta"><li>' + I.user + "<span>" + esc(o.user || "iNaturalist observer") + "</span></li><li>" + I.cal + "<span>" + esc(dateText(o.date)) + "</span></li><li>" + I.pin + "<span>" + placeLine(o) + "</span></li></ul>" +
+      '<ul class="sji-meta"><li>' + I.user + "<span>" + esc(o.user || "iNaturalist observer") + "</span></li><li>" + I.cal + "<span>" + dateLine(o) + "</span></li><li>" + I.pin + "<span>" + placeLine(o) + "</span></li></ul>" +
       '<div class="sji-chips">' + gradeChip(o) + "</div>" + credit(o) +
       '<div class="sji-acts">' + (o.sl ? '<button type="button" class="sj-btn sj-sm" data-ix="info" data-id="' + o.id + '">' + I.info + "See More Info</button>" : "") +
       '<a class="sj-btn sj-sm sji-orig" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + I.ext + "Original observation</a></div></div>";
@@ -493,6 +509,8 @@
   function feedQuery() {
     var q = "taxon_id=" + taxonParam() + "&quality_grade=research&photos=true&photo_license=cc0,cc-by&per_page=" + PER_FEED;
     if (F.place) q += "&place_id=" + F.place.id;
+    if (/^\d{4}-\d\d-\d\d$/.test(F.d1 || "")) q += "&d1=" + F.d1;
+    if (/^\d{4}-\d\d-\d\d$/.test(F.d2 || "")) q += "&d2=" + F.d2;
     if (FD.mode === "recent") q += "&order_by=created_at&order=desc";
     else if (FD.mode === "featured") q += "&order_by=votes&order=desc";
     else q += "&order_by=random";
@@ -548,7 +566,7 @@
     return '<article class="sji-post" data-oid="' + o.id + '">' +
       '<figure class="sji-post-ph"><img src="' + esc(size(o.photo, "large")) + '" alt="' + esc(title(o) + (o.place ? ", photographed in " + o.place : "")) + '" loading="' + (FD.list.indexOf(o) < 2 ? "eager" : "lazy") + '" decoding="async"></figure>' +
       '<div class="sji-post-b"><div class="sji-post-t"><h3 class="sji-name">' + esc(title(o)) + "</h3>" + sciLine(o) + "</div>" +
-      '<p class="sji-cap">' + I.pin + "<span>" + placeLine(o) + " · " + esc(dateText(o.date)) + "</span></p>" +
+      '<p class="sji-cap">' + I.pin + "<span>" + placeLine(o) + " · observed " + esc(dateText(o.date)) + "</span></p>" +
       '<p class="sji-credit">Photo: ' + esc(o.photoBy) + " · " + (deed(o.photoLic) ? '<a href="' + deed(o.photoLic) + '" target="_blank" rel="noopener">' + esc(licLabel(o.photoLic)) + "</a>" : esc(licLabel(o.photoLic))) + ' · observed by ' + esc(o.user) + ' on <a href="' + esc(o.url) + '" target="_blank" rel="noopener">iNaturalist</a></p>' +
       '<div class="sji-acts">' +
       '<button type="button" class="sj-btn sj-sm sji-save' + (fav ? " on" : "") + '" data-ix="save" data-id="' + o.id + '" aria-pressed="' + fav + '">' + I.heart + '<span>' + (fav ? "Saved" : "Save") + "</span></button>" +
@@ -568,6 +586,100 @@
       var k = o.sci; if (k in M3) { if (M3[k]) b.hidden = false; return; }
       W.SL_3D_FOR(o.sci).then(function (id) { M3[k] = id || null; if (id) [].forEach.call(D.querySelectorAll(".sji-3d[hidden]"), function (x) { var ox = OBS[+x.getAttribute("data-id")]; if (ox && ox.sci === k) x.hidden = false; }); }, function () { M3[k] = null; });
     });
+  }
+
+  // ------------------------------------------------------------------ p24: "Latest snake sightings" on My Sightings
+  // (docs/quality/sightings-p24.md) Sightings opens on My Sightings, which showed only the visitor's own journal - an empty
+  // page on a first visit, with every real observation one tab away. This strip puts the newest real public observations
+  // (iNaturalist, photo licence CC0 / CC BY, observed in the last 14 days, worldwide) on that first screen, with Near me
+  // (the browser's position only after a tap, rounded to 0.1 degree, kept in memory only, a 50 km circle) and links to the
+  // three iNaturalist views. Same request queue, cache, wording, licence and privacy rules as the views above.
+  var ST = { mode: "world", near: null, nearErr: "", locating: false, list: [], total: 0, state: "", err: null, key: "", el: null };
+  var PER_STRIP = 8, STRIP_DAYS = 14;
+  function stripQuery() {
+    var q = "taxon_id=" + SNAKES + "&verifiable=true&photos=true&photo_license=cc0,cc-by&order_by=observed_on&order=desc&d2=" + isoDaysAgo(0) + "&per_page=" + PER_STRIP;
+    if (ST.mode === "near" && ST.near) q += "&lat=" + ST.near[0] + "&lng=" + ST.near[1] + "&radius=50";
+    else q += "&d1=" + isoDaysAgo(STRIP_DAYS);
+    return q;
+  }
+  function strip(el) {
+    if (!el) return;
+    ST.el = el;
+    if (!el.__sjl) { el.__sjl = 1; el.addEventListener("click", stripClick); }
+    if (ST.mode === "near" && !ST.near) { stripPaint(); return; }
+    var key = stripQuery();
+    if (ST.key === key && (ST.state === "ok" || ST.state === "loading")) { stripPaint(); return; }
+    ST.key = key; ST.state = "loading"; ST.err = null; ST.list = []; stripPaint();
+    api(V2 + "observations?" + key + "&fields=" + FIELDS_L, "strip").then(function (d) {
+      if (ST.key !== key) return;
+      ST.list = keep((d.results || []).map(norm).filter(Boolean)); ST.total = d.total_results || 0; ST.state = "ok"; stripPaint();
+    }, function (e) {
+      if (e && e.aborted) return;
+      if (ST.key !== key) return;
+      ST.state = "err"; ST.err = e; stripPaint();
+    });
+  }
+  function stripCard(o) {
+    var img = o.photo ? size(o.photo, "medium") : "";
+    return '<article class="sjl-card" role="listitem" data-oid="' + o.id + '">' +
+      '<a class="sjl-ph" href="' + esc(o.url) + '" target="_blank" rel="noopener" aria-label="' + esc(title(o)) + ' - open the original observation on iNaturalist">' +
+      (img ? '<img src="' + esc(img) + '" alt="' + esc(title(o) + (o.place ? ", " + o.place : "")) + '" loading="lazy" decoding="async">' : phPlaceholder(o)) +
+      '<span class="sji-badge in">iNaturalist</span></a>' +
+      '<div class="sjl-b"><h4 class="sji-name">' + esc(title(o)) + "</h4>" + sciLine(o) +
+      '<ul class="sji-meta"><li>' + I.cal + "<span>" + dateLine(o) + "</span></li><li>" + I.pin + "<span>" + placeLine(o) + "</span></li><li>" + I.user + "<span>" + esc(o.user || "iNaturalist observer") + "</span></li></ul>" +
+      '<div class="sji-chips">' + gradeChip(o) + "</div>" + credit(o) +
+      '<a class="sjl-orig" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + I.ext + "View original observation</a></div></article>";
+  }
+  function stripPaint() {
+    var el = ST.el; if (!el || !el.isConnected) return;
+    var seg = function (v, l) { return '<button type="button" data-sjl="' + v + '" aria-pressed="' + (ST.mode === v) + '">' + l + "</button>"; };
+    var body = "", line = "";
+    if (ST.mode === "near" && !ST.near) {
+      body = ST.locating ? '<p class="sjl-msg" role="status">Finding roughly where you are…</p>'
+        : stateBox(ST.nearErr ? "err" : "empty", ST.nearErr || "Near me uses your browser's location, only when you ask, rounded to about 11 km and not saved.", "");
+      if (!ST.locating) body += '<p class="sjl-msg"><button type="button" class="sj-btn sj-sm" data-sjl="locate">' + I.pin + "Use my location</button> " +
+        '<button type="button" class="sj-btn sj-sm" data-sjl="world">Show worldwide instead</button></p>';
+    } else if (ST.state === "loading") {
+      var sk = ""; for (var i = 0; i < 4; i++) sk += '<div class="sjl-card sji-skel" aria-hidden="true"><span class="sjl-ph"></span><span class="sjl-b"><span></span><span></span></span></div>';
+      body = '<div class="sjl-row">' + sk + "</div>"; line = "Loading real observations from iNaturalist…";
+    } else if (ST.state === "err") {
+      body = '<div class="sjl-errbox">' + stateBox("err", errText(ST.err), "") + '<button type="button" class="sj-btn sj-sm" data-sjl="retry">' + I.retry + "Try again</button></div>";
+    } else if (ST.state === "ok" && !ST.list.length) {
+      body = stateBox("empty", ST.mode === "near" ? "No public snake observations with an openly licensed photo within 50 km of you yet. Try Worldwide, or Explore Map for a wider area." : "No public snake observations with an openly licensed photo in the last " + STRIP_DAYS + " days - try Community Sightings for older ones.", "");
+    } else if (ST.state === "ok") {
+      body = '<div class="sjl-row" role="list">' + ST.list.map(stripCard).join("") + "</div>";
+      line = "The newest <b>" + num(ST.list.length) + "</b> of <b>" + num(ST.total) + "</b> public snake observations with an open-licence photo " +
+        (ST.mode === "near" ? "within 50 km of you (your position rounded to about 11 km, not saved)" : "observed in the last " + STRIP_DAYS + " days, worldwide") + ", by observation date.";
+    }
+    el.innerHTML = '<div class="sjl-head"><div><h3 class="sjl-h">' + I.leaf + "Latest snake sightings</h3><p class=\"sjl-sub\">Real public observations from iNaturalist - not SnakeList members, and never your private sightings.</p></div>" +
+      '<div class="sji-seg sjl-seg" role="group" aria-label="Where">' + seg("world", "Worldwide") + seg("near", "Near me") + "</div></div>" +
+      (line ? '<p class="sji-count sjl-count" aria-live="polite">' + line + "</p>" : "") + body +
+      '<div class="sjl-go"><button type="button" class="sj-btn sj-sm" data-sjl-go="community">All community sightings</button>' +
+      '<button type="button" class="sj-btn sj-sm" data-sjl-go="feed">Wild Feed</button>' +
+      '<button type="button" class="sj-btn sj-sm" data-sjl-go="explore">' + I.map + "Explore Map</button></div>";
+  }
+  function stripLocate() {
+    if (!W.navigator || !navigator.geolocation) { ST.nearErr = "This browser can't share a location. Use Worldwide, or search a place in Community Sightings."; stripPaint(); return; }
+    ST.locating = true; ST.nearErr = ""; stripPaint();
+    navigator.geolocation.getCurrentPosition(function (p) {
+      ST.locating = false;
+      ST.near = [Math.round(p.coords.latitude * 10) / 10, Math.round(p.coords.longitude * 10) / 10]; // (about 11 km: never the exact spot)
+      strip(ST.el);
+    }, function (er) {
+      ST.locating = false;
+      ST.nearErr = er && er.code === 1 ? "Location wasn't shared, so Near me can't work. Use Worldwide, or pick a place in Community Sightings." : "Your location couldn't be found just now. Try again, or use Worldwide.";
+      stripPaint();
+    }, { enableHighAccuracy: false, timeout: 15000, maximumAge: 600000 });
+  }
+  function stripClick(e) {
+    var b = e.target.closest && e.target.closest("[data-sjl],[data-sjl-go]"); if (!b) return;
+    var go = b.getAttribute("data-sjl-go");
+    if (go) { if (W.SL_SJ && W.SL_SJ.show) { W.SL_SJ.show(go, { push: true }); try { var n = D.getElementById("sj-nav"); if (n) n.scrollIntoView({ block: "start" }); } catch (x) {} } return; }
+    var k = b.getAttribute("data-sjl");
+    if (k === "world") { ST.mode = "world"; ST.nearErr = ""; strip(ST.el); }
+    else if (k === "near") { ST.mode = "near"; if (ST.near) strip(ST.el); else stripLocate(); }
+    else if (k === "locate") stripLocate();
+    else if (k === "retry") { ST.key = ""; strip(ST.el); }
   }
 
   // ------------------------------------------------------------------ events (on the Sightings root, only our [data-ix])
@@ -590,6 +702,11 @@
     var t = e.target, k = t.getAttribute && t.getAttribute("data-ix"); if (!k) return;
     if (k === "fam") { F.fam = +t.value || 0; saveF(); filtersChanged(false); }
     else if (k === "all") { F.all = !!t.checked; saveF(); filtersChanged(false); }
+    else if (k === "d1" || k === "d2") {
+      var v = /^\d{4}-\d\d-\d\d$/.test(t.value) ? t.value : "";
+      F[k] = v; if (F.d1 && F.d2 && F.d1 > F.d2) { var x = F.d1; F.d1 = F.d2; F.d2 = x; } // (the dates in the right order)
+      saveF(); filtersChanged(false);
+    }
     else if (k === "pick") { FD.pick = !!t.checked; lsSet("sl-sji-pick", FD.pick ? "1" : null); FD.key = ""; FD.list = []; renderFeed(); }
   }
   function filtersChanged(placeMoved) {
@@ -613,6 +730,7 @@
     else if (k === "pick-place" || k === "pick-taxon") pick(k.slice(5), +b.getAttribute("data-i"));
     else if (k === "clear-place") { F.place = null; saveF(); filtersChanged(false); }
     else if (k === "clear-taxon") { F.taxon = null; saveF(); filtersChanged(false); }
+    else if (k === "clear-dates") { F.d1 = ""; F.d2 = ""; saveF(); filtersChanged(false); }
     else if (k === "more") loadList(true);
     else if (k === "disc") { if (W.SL_SJ && W.SL_SJ.show) W.SL_SJ.show("discovered", { push: true }); }
     else if (k === "retry-list") { CL.key = ""; renderCommunity(); }
@@ -639,7 +757,10 @@
     else if (k === "3d" && o) { var mid = M3[o.sci]; if (mid && W.SL_3D_OPEN) W.SL_3D_OPEN(mid, b); }
   }
 
-  W.SL_SJI = { render: render, viewOnMap: viewOnMap, obs: function (id) { return OBS[id] || null; }, filters: function () { return JSON.parse(JSON.stringify(F)); },
+  // p24: other iNaturalist users on the page (the species cards' background photo finder) wait while these views are asking
+  // iNaturalist, so together they stay well under iNaturalist's request limit
+  W.SL_INAT_BUSY = function () { return Date.now() - lastAt < 60000; };
+  W.SL_SJI = { render: render, strip: strip, stripState: function () { return { mode: ST.mode, state: ST.state, n: ST.list.length, total: ST.total, key: ST.key }; }, viewOnMap: viewOnMap, obs: function (id) { return OBS[id] || null; }, filters: function () { return JSON.parse(JSON.stringify(F)); },
     mapState: function () { return { state: EM.state, n: EM.list.length, total: EM.total, hl: EM.hl, key: EM.key }; },
     mapObs: function () { return EM.list.filter(function (o) { return o.lat != null; }).map(function (o) { return { id: o.id, lat: o.lat, lng: o.lng, approx: o.approx }; }); }, VIDEO_ON: VIDEO_ON,
     _norm: norm,
