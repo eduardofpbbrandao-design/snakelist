@@ -38,11 +38,15 @@ async function open(b, tz, time, reduced) {
 }
 const leftMs = (p) => p.evaluate(() => SL_EVENTS.countdownState().left);
 const state = (p) => p.evaluate(() => {
-  const t = document.querySelector('.sl-ev-ten'), e = document.querySelector('.sl-ev-edge'), bn = document.getElementById('sl-ev-banner');
-  const r = t && t.getBoundingClientRect(), hit = r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
-  return { ten: !!t, n: t ? +t.querySelector('b').textContent : null, k: t ? t.querySelector('.sl-ev-ten-k').textContent : '',
+  // (season-p24: for Christmas Day, New Year and Three Kings Day the final ten is the season one - events/season.js .sn-ten,
+  // Eduardo's 24 Dec brief; other countdowns keep the v6.51 .sl-ev-ten. The checks read whichever is on the page.)
+  const sn = document.querySelector('.sn-ten'), t = sn || document.querySelector('.sl-ev-ten'), e = document.querySelector('.sl-ev-edge'), bn = document.getElementById('sl-ev-banner');
+  const ne = sn ? sn.querySelector('.sn-ten-n') : t;
+  const r = ne && ne.getBoundingClientRect(), hit = r && document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+  return { season: !!sn, darkening: !!sn && document.documentElement.classList.contains('sn-ten-on'),
+    ten: !!t, n: t ? +(sn ? ne : t.querySelector('b')).textContent : null, k: t ? t.querySelector(sn ? '.sn-ten-k' : '.sl-ev-ten-k').textContent : '',
     role: t && t.getAttribute('role'), live: t && t.getAttribute('aria-live'), pe: t && getComputedStyle(t).pointerEvents,
-    secs: Math.floor(SL_EVENTS.countdownState().left / 1000), geo: r ? [r.left, r.top, r.width, r.height, document.documentElement.clientWidth, document.documentElement.clientHeight].map(Math.round).join(',') : '', under: !!(hit && t && !t.contains(hit)), mid: r ? Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2) < 8 && Math.abs(r.top + r.height / 2 - document.documentElement.clientHeight / 2) < 8 : false,
+    secs: Math.floor(SL_EVENTS.countdownState().left / 1000), geo: r ? [r.left, r.top, r.width, r.height, document.documentElement.clientWidth, document.documentElement.clientHeight].map(Math.round).join(',') : '', under: !!(hit && t && !t.contains(hit)), mid: r ? Math.abs(r.left + r.width / 2 - document.documentElement.clientWidth / 2) < 8 && Math.abs(r.top + r.height / 2 - document.documentElement.clientHeight / 2) < (sn ? 40 : 8) : false   /* (season ten: its small label sits above the numeral) */,
     edge: !!(e && getComputedStyle(e).display !== 'none'), edgeAnim: e ? getComputedStyle(e).animationName : '',
     box: bn ? getComputedStyle(bn).animationName : '', flash: document.documentElement.classList.contains('sl-ev-final10'),
     banner: bn ? bn.textContent.replace(/\s+/g, ' ').slice(0, 80) : '' };
@@ -63,7 +67,8 @@ const state = (p) => p.evaluate(() => {
       ok(s.ten && s.n >= 8 && s.n <= 10 && s.mid, 'last ten seconds: a big ' + s.n + ' in the middle of the screen (' + s.k + ') ' + s.geo);
       ok(s.n === s.secs, 'the big number is the same as the countdown box\'s seconds (' + s.n + ' / ' + s.secs + ')');
       ok(s.role === 'status' && s.live === 'polite' && s.pe === 'none' && s.under, 'it is read out politely (role=status, aria-live=polite) and never takes clicks');
-      ok(s.flash && s.edge && s.edgeAnim === 'sl-ev-edge' && s.box === 'sl-ev-boxglow', 'SnakeList flashes: the screen\'s edges and the countdown box glow in time');
+      // (season-p24: the season ten replaces the v6.51 edge flashing with the night sky darkening toward midnight - no flashes)
+      ok(s.season ? (s.darkening && !s.edge) : (s.flash && s.edge && s.edgeAnim === 'sl-ev-edge' && s.box === 'sl-ev-boxglow'), s.season ? 'the season final ten: the screen darkens toward midnight, no flashing edges' : 'SnakeList flashes: the screen\'s edges and the countdown box glow in time');
       if (SHOTS && tz === 'Europe/Lisbon') await p.screenshot({ path: path.join(SHOTS, '3-after.png') });
       const seen = new Set([s.n]);
       for (let i = 0; i < 9; i++) { await p.clock.runFor(1000); await sleep(120); const x = await state(p); if (x.ten) seen.add(x.n); }

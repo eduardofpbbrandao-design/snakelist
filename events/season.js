@@ -159,7 +159,7 @@
     }
     E.count = function () { return E.sparks.length + E.rockets.length + E.flakes.length + E.motes.length + (E.morph ? E.morph.n : 0); };
     // snow (Christmas) and drifting gold motes (Three Kings)
-    E.snow = function (n) { for (var i = 0; i < n; i++) E.flakes.push({ x: Math.random() * w, y: Math.random() * h - h, r: 0.8 + Math.random() * 2.2, v: 18 + Math.random() * 36, s: Math.random() * 6.28 }); };
+    E.snow = function (n) { for (var i = 0; i < n; i++) E.flakes.push({ x: Math.random() * w, y: Math.random() * h, r: 0.8 + Math.random() * 2.2, v: 18 + Math.random() * 36, s: Math.random() * 6.28 }); };
     E.goldMotes = function (n) { for (var i = 0; i < n; i++) E.motes.push({ x: Math.random() * w, y: h * (0.2 + Math.random() * 0.8), r: 0.6 + Math.random() * 1.6, v: 8 + Math.random() * 16, s: Math.random() * 6.28, a: 0 }); };
     /* the morph: a glyph's pixels -> particles -> another glyph's pixels (rect = where the digit is on screen) */
     function glyph(ch, rect, font) {
@@ -228,6 +228,20 @@
         }
       }
       ctx.globalAlpha = 1; ctx.globalCompositeOperation = "source-over";
+      // Christmas: a string of warm lights along the top - each bulb breathes slowly (never a flash)
+      if (kind === "xmas") {
+        var nb = ph ? 9 : 16;
+        ctx.strokeStyle = "rgba(20,40,28,.9)"; ctx.lineWidth = 1.5; ctx.beginPath();
+        for (i = 0; i <= 40; i++) { var gx = w * i / 40, gy = h * 0.06 + Math.sin(i / 40 * Math.PI * (nb / 4)) * 0 + Math.abs(Math.sin(i / 40 * Math.PI * nb / 2)) * h * 0.035; if (i) ctx.lineTo(gx, gy); else ctx.moveTo(gx, gy); }
+        ctx.stroke();
+        ctx.globalCompositeOperation = "lighter";
+        for (i = 0; i < nb; i++) {
+          var bx = w * (i + 0.5) / nb, by = h * 0.06 + Math.abs(Math.sin((i + 0.5) / nb * Math.PI * nb / 2)) * h * 0.035 + 6, bc = ["#FFD98A", "#F7B26A", "#FFF1C9", "#E98A6A"][i % 4], ba = 0.55 + 0.35 * Math.sin(t * 0.9 + i * 1.7);
+          var bg2 = ctx.createRadialGradient(bx, by, 0, bx, by, 26); bg2.addColorStop(0, hexA(bc, 0.5 * ba)); bg2.addColorStop(1, hexA(bc, 0)); ctx.fillStyle = bg2; ctx.fillRect(bx - 26, by - 26, 52, 52);
+          ctx.fillStyle = hexA(bc, 0.6 + 0.4 * ba); ctx.beginPath(); ctx.arc(bx, by, 3.2, 0, 6.283); ctx.fill();
+        }
+        ctx.globalCompositeOperation = "source-over";
+      }
       // snow (Christmas)
       if (E.flakes.length) { ctx.fillStyle = "#FFFFFF";
         for (i = 0; i < E.flakes.length; i++) { var f = E.flakes[i]; f.y += f.v * dt; f.x += Math.sin(t * 0.8 + f.s) * 12 * dt; if (f.y > h + 4) { f.y = -6; f.x = Math.random() * w; } ctx.globalAlpha = 0.35 + f.r / 5; ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, 6.283); ctx.fill(); } }
@@ -346,7 +360,7 @@
       if (E) {
         if (fireRate > 0 && el >= nextFire && E.rockets.length < 5) { E.launch(); nextFire = el + (1 / fireRate) * (0.6 + Math.random() * 0.8); }
         E.camY = Math.min(1, el / 9);   // the slow tilt up, over the first nine seconds
-        E.step(Math.min(0.05, dms / 1000), el); FPS.push(performance.now());
+        var w0 = performance.now(); E.step(Math.min(0.05, dms / 1000), el); FPS.push(performance.now(), performance.now() - w0);
       }
       if (el >= END) { finish(false); return; }
       raf = requestAnimationFrame(frame);
@@ -392,14 +406,14 @@
   var TEN = null, tenN = -1;
   function tenKind(st) {
     if (!st || !(st.left > 0)) return "";
-    if (st.kind === "season" && st.stage === "ny-countdown") return "newyear";
+    if (st.kind === "season" && st.stage === "ny-countdown") return EV.newYear || otherShow() ? "" : "newyear";   // (the older New Year preview theme has its own 10 s)
     if (st.kind === "season" && st.stage === "kings-countdown") return "kings";
     var x = EV.seasonStage(st.now);
     if (x && x.stage === "xmas-countdown" && x.xmas && Math.abs(st.target - x.xmas) < 1000) return "xmas";
     return "";
   }
   function finalTen(st) {
-    var k = tenKind(st), n = st ? Math.ceil(st.left / SEC) : 99;
+    var k = tenKind(st), n = st ? Math.floor(st.left / SEC) : 99;   // (floor, like the box's own seconds - the two never disagree)
     if (!k || n > 10 || n < 1 || D.hidden || CUR) { if (TEN) { TEN.remove(); TEN = null; tenN = -1; H.classList.remove("sn-ten-on"); } return; }
     var b = busy();
     if (!TEN) {
@@ -433,7 +447,11 @@
   }
   function seenKey(kind) { var x = stage() || {}; return "seen:" + kind + (x.year || ""); }
   function mark(kind, v) { store.set(seenKey(kind), v || "done"); }
+  /* another New Year piece already playing (the older events/newyear.js preview theme, ny-live.js): never stack a second one -
+     the visitor has had their celebration, so it counts as seen (Replay still plays this one by choice) */
+  function otherShow() { return D.querySelector(".sl-ny-cel, .sl-ny-ten, .sl-nyl-layer"); }
   function start(kind, mode, done) {
+    if (mode !== "replay" && mode !== "preview" && (otherShow() || (kind === "newyear" && EV.newYear))) { if (kind === "newyear" && mode !== "opening") mark(kind, "done"); return null; }
     var b = busy();
     if (b && mode !== "replay" && mode !== "preview") { invite(kind, mode); return null; }
     if (kind === "newyear" && mode !== "opening") mark(kind, "started");
@@ -511,7 +529,8 @@
   }
 
   /* ---------------- FPS (for the performance check) ---------------- */
-  var FPS = { t: [], push: function (ts) { this.t.push(ts); if (this.t.length > 600) this.t.shift(); }, get: function (ms) { var e = this.t[this.t.length - 1], n = 0; for (var i = this.t.length - 1; i >= 0 && e - this.t[i] <= (ms || 2000); i--) n++; return n / ((ms || 2000) / 1000); }, reset: function () { this.t = []; } };
+  var FPS = { t: [], w: [], push: function (ts, work) { this.t.push(ts); this.w.push(work || 0); if (this.t.length > 600) { this.t.shift(); this.w.shift(); } },
+    work: function () { var a = this.w.slice().sort(function (x, y) { return x - y; }); return a.length ? { median: +a[a.length >> 1].toFixed(1), p95: +a[Math.floor(a.length * 0.95)].toFixed(1), n: a.length } : null; }, get: function (ms) { var e = this.t[this.t.length - 1], n = 0; for (var i = this.t.length - 1; i >= 0 && e - this.t[i] <= (ms || 2000); i--) n++; return n / ((ms || 2000) / 1000); }, reset: function () { this.t = []; this.w = []; } };
   var STATS = { played: 0, skipped: 0, last: "" };
 
   /* ---------------- API ---------------- */
@@ -524,7 +543,7 @@
       if (what.indexOf("preview:") === 0) return previewGo(what.slice(8));
     },
     // events/countdown.js's own big 10 ... 1 stands aside while this file shows the season's final ten seconds
-    ownsTen: function (st) { return autoOn && !!tenKind(st) && st.left <= 10.5 * SEC; },
+    ownsTen: function (st) { return autoOn && !!tenKind(st) && st.left < 11 * SEC; },
     play: play, start: start, busy: busy, stats: STATS, fps: FPS, preview: function () { return PV; },
     current: function () { return CUR; }, seen: function (k) { return store.get(seenKey(k || "newyear")); },
     stages: STAGES.map(function (s) { return s[0]; })

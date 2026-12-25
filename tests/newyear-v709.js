@@ -67,7 +67,8 @@ const info = (p) => p.evaluate(() => {
       ['2026-12-30T23:59:00Z', 'xmas', false, 'Christmas (30 Dec, last minute)'],
       ['2026-12-31T12:00:00Z', 'newyear', true, "New Year's Eve (31 Dec)"],
       ['2027-01-02T23:58:00Z', 'newyear', true, 'New Year (2 Jan, last minutes)'],
-      ['2027-01-03T12:00:00Z', '', false, 'normal (3 Jan)'],
+      // (season-p24: Christmas - decorations, Santa hat - now stays to the end of Three Kings Day, config.js decorUntil)
+      ['2027-01-03T12:00:00Z', 'xmas', false, 'Christmas still on (3 Jan)'],
       ['2027-01-06T12:00:00Z', 'kings', false, 'Three Kings (6 Jan) - untouched']
     ];
     for (const [t, mark, ny, name] of DAYS) {
@@ -82,6 +83,11 @@ const info = (p) => p.evaluate(() => {
       await ctx.close();
     }
 
+    // season-p24 (Eduardo 24 Dec brief): the midnight show, the box's zero burst and the 1 January first-visit card of ny-live.js
+    // stand aside when events/season.js is on the site - it plays the full 2026 -> 2027 celebration instead (one celebration,
+    // never two). Those behaviours are tested in tests/season-p24.js; sections 2-6 below only run on a copy without it.
+    if (fs.existsSync(path.join(ROOT, 'events', 'season.js'))) console.log('SKIP sections 2-6 (ny-live midnight show / burst / first-visit card): superseded by events/season.js - see tests/season-p24.js');
+    else {
     /* ---------------- 2. midnight with the page open ---------------- */
     {
       const { ctx, p } = await open(b, { time: '2026-12-31T23:59:45Z', name: 'midnight' });
@@ -207,6 +213,7 @@ const info = (p) => p.evaluate(() => {
       const u = await p.evaluate(() => location.search);
       ok(!/logo-date/.test(u), 'the override is taken out of the address');
       await ctx.close();
+    }
     }
   } catch (e) { ok(false, 'crashed: ' + (e && e.stack || e)); }
   await b.close();

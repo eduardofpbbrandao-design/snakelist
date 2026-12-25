@@ -104,7 +104,9 @@ async function headShot(p, file) {
       const a = (await headerInfo(p)).mark;
       await p.clock.runFor(95000);
       const c = (await headerInfo(p)).mark;
-      ok(a === '' && c === 'kings', 'the open page switches at Lisbon midnight by itself (' + a + ' -> ' + c + ')');
+      // (season-p24: Christmas - decorations, Santa-hat logo - now stays to the end of Three Kings Day (config.js decorUntil), so
+      // 5 January shows the Christmas logo, then Three Kings at midnight)
+      ok((a === '' || a === 'xmas') && c === 'kings', 'the open page switches at Lisbon midnight by itself (' + a + ' -> ' + c + ')');
       await ctx.close();
     }
 
