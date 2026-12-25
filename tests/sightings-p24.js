@@ -10,6 +10,10 @@
 //     3 of them are re-read from /v1/observations/<id> (name, observer, observed date).
 // Run: serve the repo (python3 build-site.py first), then
 //   PORT=<port> PAGE=index.html [REAL=1] node tests/sightings-p24.js [screenshot-dir]
+// Updated for p25b (25 Dec 2026, docs/requests/2026-12-25/10-mobile-map-scroll-and-qa-overhaul.md section 5: "Keep just two
+// main tabs: Explore ... My Sightings"): Sightings now opens on Explore, so these checks open My Sightings (where the "Latest
+// snake sightings" strip stays) with its tab or ?sj=journal; the strip's buttons lead to Explore > Feed / Map; the old
+// Community / Wild Feed tabs are Explore > Feed. The real checks are unchanged.
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const fs = require('fs'), path = require('path');
 const PORT = process.env.PORT || 9761, PAGE = process.env.PAGE || 'index.html', BASE = 'http://127.0.0.1:' + PORT + '/' + PAGE;
@@ -54,6 +58,8 @@ async function open(b, vp, url, st, geo) {
 }
 async function toSightings(p) {
   await p.evaluate(() => document.getElementById('tab-sightings').click());
+  await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.sub, null, { timeout: 30000 }).catch(() => {});
+  await p.evaluate(() => document.getElementById('sj-tab-mine').click()); // (p25b: Sightings opens on Explore)
   await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.sub && window.SL_SJ.sub() === 'journal', null, { timeout: 30000 }).catch(() => {});
 }
 const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.map((c) => ({ id: +c.dataset.oid, name: c.querySelector('.sji-name').textContent,
@@ -72,7 +78,7 @@ const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.ma
       await p.waitForSelector('#sj-latest .sjl-card[data-oid]', { timeout: 45000 }).catch(() => {});
       const cards = await stripCards(p);
       IDS.strip = cards.map((c) => c.id);
-      ok(cards.length >= (REAL ? 1 : 4), 'A1 My Sightings (the default) shows ' + cards.length + ' observation cards in "Latest snake sightings"');
+      ok(cards.length >= (REAL ? 1 : 4), 'A1 My Sightings shows ' + cards.length + ' observation cards in "Latest snake sightings"');
       ok(cards.length && cards.every((c) => c.link === 'https://www.inaturalist.org/observations/' + c.id && c.ph === c.link), 'A2 every card opens its own original iNaturalist observation');
       ok(cards.length && cards.every((c) => c.badge === 'iNaturalist' && c.meta.length === 3 && /^Observed /.test(c.meta[0]) && c.meta[2]), 'A3 every card: source badge, "Observed <date>", place, observer');
       ok(cards.every((c) => !c.img || /Photo: .+ · (CC0|CC BY 4\.0) · iNaturalist/.test(c.credit)), 'A4 every photo shown is CC0 / CC BY with its credit');
@@ -90,10 +96,11 @@ const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.ma
       ok(await p.evaluate(() => !!(window.SL_INAT_BUSY && window.SL_INAT_BUSY())), 'A12 the species cards\' background photo finder is told to wait (SL_INAT_BUSY) while Sightings asks iNaturalist');
       await p.evaluate(() => { const n = document.getElementById('sj-nav'); if (n) n.scrollIntoView({ block: 'start' }); });
       await sleep(600); await shot(p, 'mysightings-desk');
-      // the strip's buttons lead to the three views
-      await p.click('#sj-latest [data-sjl-go="community"]');
-      await p.waitForFunction(() => window.SL_SJ.sub() === 'community', null, { timeout: 10000 }).catch(() => {});
-      ok(await p.evaluate(() => window.SL_SJ.sub() === 'community'), 'A13 "All community sightings" opens Community Sightings');
+      // the strip's buttons lead to Explore's two views (p25b)
+      ok(await p.$$eval('#sj-latest [data-sjl-go]', (l) => l.map((x) => x.getAttribute('data-sjl-go')).join()) === 'feed,explore', 'A13a the strip links to Explore > Feed and Explore > Map');
+      await p.click('#sj-latest [data-sjl-go="feed"]');
+      await p.waitForFunction(() => window.SL_SJ.sub() === 'feed', null, { timeout: 10000 }).catch(() => {});
+      ok(await p.evaluate(() => window.SL_SJ.sub() === 'feed' && document.getElementById('sj-tab-explore').getAttribute('aria-selected') === 'true'), 'A13 "Explore the feed" opens Explore > Feed');
       await p.waitForSelector('.sji-card[data-oid]', { timeout: 45000 }).catch(() => {});
       // B. the date filter (observed from / to)
       const n0 = p.v2.length;
@@ -108,7 +115,7 @@ const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.ma
       const cnt = await p.$eval('#sji-count', (e) => e.textContent).catch(() => '');
       ok(/observed .+ - /.test(cnt), 'B2 the count line names the dates: "' + cnt.trim().slice(0, 150) + '"');
       if (REAL) {
-        const dates = await p.$$eval('.sji-card[data-oid]', (l) => l.map((c) => ({ id: +c.dataset.oid, t: c.querySelectorAll('.sji-meta li span')[1].textContent })));
+        const dates = await p.$$eval('.sji-card[data-oid]', (l) => l.map((c) => ({ id: +c.dataset.oid, t: c.querySelector('.sji-md span').textContent })));
         IDS.dated = dates.map((x) => x.id);
         const api = await (await fetch('https://api.inaturalist.org/v1/observations?id=' + IDS.dated.slice(0, 10).join(',') + '&per_page=10')).json();
         ok(api.results.length > 0 && api.results.every((o) => o.observed_on >= d1 && o.observed_on <= d2), 'B3 (real) the first ' + api.results.length + ' cards were all observed between the two dates');
@@ -122,7 +129,7 @@ const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.ma
     }
     // ---------------------------------------------------------------- C. Near me (phone, location granted)
     {
-      const { ctx, p } = await open(b, { w: 390, h: 844, m: 1 }, '?tab=sightings', st, { latitude: 38.7223, longitude: -9.1393 });
+      const { ctx, p } = await open(b, { w: 390, h: 844, m: 1 }, '?tab=sightings&sj=journal', st, { latitude: 38.7223, longitude: -9.1393 });
       await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.sub, null, { timeout: 30000 }).catch(() => {});
       await p.waitForSelector('#sj-latest [data-sjl="near"]', { timeout: 45000 });
       await p.evaluate(() => document.getElementById('sj-latest').scrollIntoView({ block: 'start' }));
@@ -144,25 +151,28 @@ const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.ma
     }
     // ---------------------------------------------------------------- D. Android-size phone: first screen + Wild Feed backdrop
     {
-      const { ctx, p } = await open(b, { w: 412, h: 915, m: 1 }, '?tab=sightings', st);
+      const { ctx, p } = await open(b, { w: 412, h: 915, m: 1 }, '?tab=sightings&sj=journal', st);
       await p.waitForSelector('#sj-latest .sjl-card[data-oid]', { timeout: 45000 }).catch(() => {});
       const top = await p.evaluate(() => { const c = document.querySelector('#sj-latest .sjl-card[data-oid]'); return c ? Math.round(c.getBoundingClientRect().top - document.getElementById('sj-nav').getBoundingClientRect().top) : -1; });
       ok(top > 0 && top < 700, 'D1 412x915: the first real observation card is ' + top + ' px under the Sightings tabs (on the first screen)');
       await p.evaluate(() => document.getElementById('sj-nav').scrollIntoView({ block: 'start' }));
       await sleep(500); await shot(p, 'mysightings-android');
-      await p.click('#sj-nav [data-sec="feed"]');
-      await p.waitForSelector('.sji-post .sji-post-ph', { timeout: 45000 }).catch(() => {});
-      const bg = await p.$eval('.sji-post .sji-post-ph', (e) => getComputedStyle(e).backgroundColor).catch(() => '');
+      // (p25b: the old Wild Feed is Explore > Feed's Discover; its photos fill a sage 4:3 frame)
+      await p.click('#sj-nav [data-sec="explore"]');
+      await p.waitForSelector('[data-ix="mode"][data-v="discover"]', { timeout: 45000 }).catch(() => {});
+      await p.click('[data-ix="mode"][data-v="discover"]');
+      await p.waitForSelector('.sji-card[data-oid] .sji-ph', { timeout: 45000 }).catch(() => {});
+      const bg = await p.$eval('.sji-card[data-oid] .sji-ph', (e) => getComputedStyle(e).backgroundColor).catch(() => '');
       const lum = (bg.match(/\d+/g) || [0, 0, 0]).slice(0, 3).map(Number).reduce((a, x) => a + x, 0) / 3;
-      ok(lum > 180, 'D2 Wild Feed: the space around a photo is soft sage, not a near-black panel (' + bg + ')');
-      ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'D3 412: no sideways page scroll on Wild Feed');
+      ok(lum > 180, 'D2 Explore > Feed (Discover): the frame behind a photo is soft sage, not a near-black panel (' + bg + ')');
+      ok(await p.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), 'D3 412: no sideways page scroll on the feed');
       await shot(p, 'feed-android');
       await ctx.close();
     }
     // ---------------------------------------------------------------- E. failure + empty states (fixture mode only: a real outage can't be ordered)
     if (!REAL) {
       st.mode = 'err';
-      const { ctx, p } = await open(b, { w: 390, h: 844, m: 1 }, '?tab=sightings', st);
+      const { ctx, p } = await open(b, { w: 390, h: 844, m: 1 }, '?tab=sightings&sj=journal', st);
       await p.waitForSelector('#sj-latest .sji-state.err', { timeout: 45000 }).catch(() => {});
       const msg = await p.$eval('#sj-latest .sji-state.err', (e) => e.textContent).catch(() => '');
       ok(/temporarily unavailable/.test(msg), 'E1 iNaturalist down (503): "' + msg.trim().slice(0, 110) + '"');
@@ -175,13 +185,13 @@ const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.ma
       // Community: the same error wording + Try again
       st.mode = 'err';
       await p.evaluate(() => sessionStorage.clear());
-      await p.click('#sj-nav [data-sec="community"]');
+      await p.click('#sj-nav [data-sec="explore"]'); // (p25b: the old Community list is Explore > Feed)
       await p.waitForSelector('#sji-list .sji-state.err', { timeout: 30000 }).catch(() => {});
       const m2 = await p.$eval('#sji-list .sji-state.err', (e) => e.textContent).catch(() => '');
       ok(/temporarily unavailable/.test(m2) && /Try again/.test(m2), 'E4 Community, iNaturalist down: "' + m2.trim().slice(0, 90) + '" + Try again');
       await ctx.close();
       st.mode = 'empty';
-      const o2 = await open(b, { w: 1366, h: 900 }, '?tab=sightings', st);
+      const o2 = await open(b, { w: 1366, h: 900 }, '?tab=sightings&sj=journal', st);
       await o2.p.waitForSelector('#sj-latest .sji-state.empty', { timeout: 45000 }).catch(() => {});
       const m3 = await o2.p.$eval('#sj-latest .sji-state.empty', (e) => e.textContent).catch(() => '');
       ok(/No public snake observations/.test(m3), 'E5 nothing found: an explanation, not a blank box ("' + m3.trim().slice(0, 80) + '")');

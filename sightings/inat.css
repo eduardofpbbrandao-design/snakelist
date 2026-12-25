@@ -288,3 +288,113 @@ html[data-sl-theme="dark"] #sj-root input[type="checkbox"]:checked, html[data-sl
 #sj-root .sji-dates input[type="date"] { border-radius: 8px; }
 /* sightings-p25 ui: the Explore map's markers and clusters (buttons) in Inter, not the browser's Arial */
 .sj-pins button, .lt-pins button { font-family: 'Inter', sans-serif; }
+
+/* ==== p25b sightings (25 Dec 2026, Eduardo: "Sightings must become simple and beautiful ... Within Explore, provide an easy
+   Feed/Map switch. Improve: observation card appearance, photo alignment, vertical feed, map controls, bottom sheets").
+   Explore = one header with a Feed / Map switch (a segmented control of rounded rectangles - no pill, no neon); the feed
+   is one vertical column of cards on phones, two on tablets, three on wide screens; every photo fills the same 4:3 frame
+   (cropped, never letterboxed); the actions sit in one even grid; the map has the observations in view beside it (below
+   it on phones) and its sheet stays inside the map. Natural greens, sage and cream from the design tokens. ==== */
+.sjx-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px 20px; }
+.sjx-head .sj-head-t { flex: 1 1 320px; min-width: 0; }
+.sjx-switch { display: inline-flex; flex: none; gap: 3px; padding: 3px; border-radius: 12px; border: 1px solid var(--border); background: var(--surface); }
+.sjx-switch button { display: inline-flex; align-items: center; justify-content: center; gap: 7px; min-width: 104px; min-height: 40px; padding: 7px 14px; border: 0; border-radius: 9px; background: none; color: var(--text-muted); font: 600 14px 'Inter', sans-serif; cursor: pointer; transition: background-color .15s ease, color .15s ease; }
+.sjx-switch button:hover { color: var(--text); background: var(--sl-primary-tint, rgba(63,125,67,.08)); }
+.sjx-switch button[aria-pressed="true"] { background: rgba(63,125,67,.14); color: var(--sl-primary-ink, #2f6b33); }
+.sjx-switch button[aria-pressed="true"] svg { color: var(--sl-primary, #3f7d43); }
+html[data-sl-theme="dark"] .sjx-switch button[aria-pressed="true"] { background: rgba(214,240,200,.14); color: #eaf7e1; }
+html[data-sl-theme="dark"] .sjx-switch button[aria-pressed="true"] svg { color: #b9e3a3; }
+.sjx-switch button:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { .sjx-switch button { transition: none; } }
+.sjx-modes { display: flex; width: max-content; max-width: 100%; }
+.sjx-honest { display: flex; gap: 9px; align-items: flex-start; margin: 0 0 12px; padding: 10px 13px; border-radius: 12px; border: 1px solid var(--border); background: rgba(183,131,44,.07); color: var(--text); font: 500 13.5px/1.5 'Inter', sans-serif; max-width: 760px; }
+.sjx-honest svg { flex: none; margin-top: 2px; color: #8a6a1f; }
+html[data-sl-theme="dark"] .sjx-honest { background: rgba(226,184,103,.08); } html[data-sl-theme="dark"] .sjx-honest svg { color: #e2b867; }
+
+/* the feed: 1 / 2 / 3 columns, cards of one height per row, photos aligned */
+.sjx .sji-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; align-items: stretch; }
+.sjx-card .sji-ph { aspect-ratio: 4 / 3; flex: none; }
+.sjx-card .sji-ph img { object-fit: cover; object-position: center; }
+.sjx-card .sji-noph { font-size: 12.5px; }
+.sjx-card .sji-b { gap: 7px; }
+.sjx-card .sji-name { overflow-wrap: anywhere; }
+.sjx-card .sji-acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; padding-top: 10px; }
+.sjx-card .sji-acts .sj-btn { justify-content: center; min-height: 38px; padding: 6px 8px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.sjx-card .sji-acts .sj-btn[hidden] { display: none; }
+.sjx-heart { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: rgba(255,255,255,.92); color: #2f5d3a; box-shadow: 0 1px 3px rgba(0,0,0,.2); cursor: pointer; }
+.sjx-heart:hover { background: #fff; }
+.sjx-heart.on { color: #a24b34; }
+.sjx-heart.on svg { fill: currentColor; }
+.sjx-heart:focus-visible { outline: 2px solid var(--sl-focus, #1f6f2a); outline-offset: 2px; }
+html[data-sl-theme="dark"] .sjx-heart { background: rgba(14,40,26,.9); color: #cfeccc; }
+html[data-sl-theme="dark"] .sjx-heart.on { color: #f0a58e; }
+.sji .sjx-card .sji-save.sjx-heart.on { border: 0; background: rgba(255,255,255,.95); }
+html[data-sl-theme="dark"] .sji .sjx-card .sji-save.sjx-heart.on { background: rgba(14,40,26,.92); }
+
+/* the map with the observations in view beside it */
+.sjx-maplay { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 16px; align-items: start; }
+.sjx-mapcol { min-width: 0; }
+.sjx-side { min-width: 0; border-radius: 14px; border: 1px solid var(--border); background: var(--surface); padding: 10px; box-sizing: border-box; max-height: 640px; overflow: auto; overscroll-behavior: contain; }
+.sjx-side-h { margin: 2px 4px 8px; font: 600 15px 'Inter', sans-serif; color: var(--text); display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
+.sjx-side-h small { font: 500 12px 'Inter', sans-serif; color: var(--text-muted); }
+.sjx-side-msg { margin: 4px; color: var(--text-muted); font: 500 13px/1.45 'Inter', sans-serif; }
+.sjx-rows { display: flex; flex-direction: column; gap: 2px; }
+.sjx-row { min-height: 56px; }
+.sjx-row.on { background: rgba(63,125,67,.13); }
+html[data-sl-theme="dark"] .sjx-row.on { background: rgba(214,240,200,.12); }
+.sjx-row small { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; display: block; max-width: 100%; }
+.sjx-row > span:last-child { min-width: 0; }
+.sjx-sideall { width: 100%; justify-content: center; margin-top: 8px; }
+/* the observation sheet inside the map: rounded, natural colours, its own scroll, never over the map's zoom buttons */
+.sji-mapbox .sji-pop { border-radius: 16px; overscroll-behavior: contain; }
+
+/* tablets: two columns; the list under the map */
+@media (max-width: 1100px) { .sjx .sji-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
+@media (max-width: 1023px) {
+  .sjx-maplay { grid-template-columns: minmax(0, 1fr); }
+  .sjx-side { max-height: none; overflow: visible; }
+  .sjx-rows { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4px 10px; }
+}
+/* phones: one vertical column; the switch spans the row; the sheet is a bottom sheet inside the map */
+@media (max-width: 700px) {
+  .sjx-head { gap: 10px; }
+  .sjx-head .sj-head-t { flex-basis: 100%; }
+  .sjx-switch { display: grid; grid-template-columns: 1fr 1fr; width: 100%; box-sizing: border-box; }
+  .sjx-switch button { min-width: 0; min-height: 42px; }
+  .sjx-modes { width: 100%; box-sizing: border-box; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); overflow: visible; }
+  .sjx-modes button { padding: 5px 4px; min-height: 38px; }
+  .sjx .sji-grid { grid-template-columns: minmax(0, 1fr); gap: 14px; }
+  .sjx-card .sji-acts { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .sjx-rows { grid-template-columns: minmax(0, 1fr); }
+  .sji-mapbox .sji-pop { left: 6px; right: 6px; bottom: 6px; width: auto; max-height: 58%; border-radius: 16px 16px 12px 12px; box-shadow: 0 -2px 14px rgba(24,48,28,.22); }
+  .sji-mapbox .sji-pop::before { content: ""; display: block; width: 38px; height: 4px; margin: 0 auto 4px; border-radius: 2px; background: var(--border); }
+  .sji-pop .sji-pop-img { height: 150px; }
+}
+@media (max-width: 360px) { .sjx-modes button { font-size: 12px; } .sjx-card .sji-acts { grid-template-columns: minmax(0, 1fr); } }
+/* p25b: source and Show on one row where there is room; a thumbnail without an open-licence photo shows a quiet photo icon */
+.sjx-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; margin: 0 0 12px; }
+.sjx-bar .sji-src, .sjx-bar .sjx-modes { margin: 0; }
+.sjx-row .sj-pop-ph.sjx-noph { display: grid; place-items: center; color: var(--text-muted); }
+.sjx-row .sj-pop-ph.sjx-noph svg { margin: 0; opacity: .55; }
+@media (max-width: 700px) {
+  .sjx-head { flex-wrap: nowrap; align-items: center; }
+  .sjx-head .sj-head-t { flex: 1 1 auto; }
+  .sjx-head .sj-lead { display: none; }
+  .sjx-switch { display: inline-grid; width: auto; flex: none; }
+  .sjx-switch button { min-width: 78px; padding: 6px 10px; }
+  .sjx-bar { gap: 8px; }
+  .sjx-bar .sji-src { width: 100%; }
+  .sjx-bar .sji-src button { min-height: 38px; }
+}
+@media (max-width: 359px) { .sjx-switch button { min-width: 0; padding: 6px 8px; gap: 5px; } .sjx-head .sj-h { font-size: 24px; } }
+@media (max-width: 700px) { .sji .sjx-head { flex-direction: row; align-items: center; justify-content: space-between; text-align: left; } .sjx-bar .sji-src button { white-space: nowrap; } }
+@media (max-width: 359px) { .sjx-lw { display: none; } }
+.sjx-ls { display: none; }
+@media (max-width: 359px) { .sjx-ls { display: inline; } }
+/* p25b: the map's zoom buttons, while the map is lent to Explore > Map: light sage-cream squares with a green icon (not the
+   dark slate of the full-screen map), big enough for a finger */
+.sji-mapbox .globe-stage.sj-lent .globe-zoom { gap: 6px; }
+.sji-mapbox .globe-stage.sj-lent .globe-zoom button { width: 40px; height: 40px; min-width: 40px; min-height: 40px; border-radius: 10px; background: rgba(251,253,248,.96); color: #2f5d3a; border: 1px solid rgba(63,125,67,.28); box-shadow: 0 1px 3px rgba(24,48,28,.18); backdrop-filter: none; }
+.sji-mapbox .globe-stage.sj-lent .globe-zoom button:hover { background: #fff; color: #1f4a2c; }
+html[data-sl-theme="dark"] .sji-mapbox .globe-stage.sj-lent .globe-zoom button { background: rgba(24,70,48,.94); color: #dff3d6; border-color: rgba(184,238,176,.3); }
+@media (pointer: coarse) { .sji-mapbox .globe-stage.sj-lent .globe-zoom button { width: 44px; height: 44px; min-width: 44px; min-height: 44px; } }
