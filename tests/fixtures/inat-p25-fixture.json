@@ -1,0 +1,274 @@
+{
+ "_comment": "TEST FIXTURE for tests/sightings-p25.js ONLY - made-up records in iNaturalist's API v2 shape, used when the test runs offline. Never shown on the website; every common name starts with 'TEST FIXTURE', every observer is fixture_*.",
+ "total_results": 321,
+ "page": 1,
+ "per_page": 8,
+ "results": [
+  {
+   "id": 1000000101,
+   "uri": "https://www.inaturalist.org/observations/1000000101",
+   "quality_grade": "research",
+   "observed_on": "2026-12-20",
+   "created_at": "2026-12-23T10:00:00Z",
+   "place_guess": "Fixture Street 12, Fixture Town, NSW, AU",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 35060,
+    "name": "Acanthophis antarcticus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Death Adder",
+    "ancestor_ids": [
+     48460,
+     1,
+     2,
+     355675,
+     26036,
+     85553,
+     35060
+    ]
+   },
+   "user": {
+    "login": "fixture_user_1",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000005101,
+     "url": "https://static.inaturalist.org/photos/1000005101/square.jpg",
+     "license_code": "cc-by",
+     "attribution": "(c) Fixture Photographer 1, some rights reserved (CC-BY)"
+    }
+   ]
+  },
+  {
+   "id": 1000000102,
+   "uri": "https://www.inaturalist.org/observations/1000000102",
+   "quality_grade": "research",
+   "observed_on": "2026-12-18",
+   "created_at": "2026-12-20T09:00:00Z",
+   "place_guess": "Secret Gully 3, Hidden Creek, Western Australia, AU",
+   "obscured": true,
+   "geoprivacy": null,
+   "taxon_geoprivacy": "obscured",
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 35060,
+    "name": "Acanthophis antarcticus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Death Adder",
+    "ancestor_ids": [
+     48460,
+     1,
+     2,
+     355675,
+     26036,
+     85553,
+     35060
+    ]
+   },
+   "user": {
+    "login": "fixture_user_2",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000005102,
+     "url": "https://static.inaturalist.org/photos/1000005102/square.jpg",
+     "license_code": "cc-by",
+     "attribution": "(c) Fixture Photographer 2, some rights reserved (CC-BY)"
+    }
+   ]
+  },
+  {
+   "id": 1000000103,
+   "uri": "https://www.inaturalist.org/observations/1000000103",
+   "quality_grade": "research",
+   "observed_on": "2026-12-17",
+   "created_at": "2026-12-23T10:00:00Z",
+   "place_guess": "Fixture Bay, QLD, AU",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 35060,
+    "name": "Acanthophis antarcticus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Death Adder",
+    "ancestor_ids": [
+     48460,
+     1,
+     2,
+     355675,
+     26036,
+     85553,
+     35060
+    ]
+   },
+   "user": {
+    "login": "fixture_user_3",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000005103,
+     "url": "https://static.inaturalist.org/photos/1000005103/square.jpg",
+     "license_code": "cc-by-nc",
+     "attribution": "(c) Fixture Photographer 3, some rights reserved (CC-BY-NC)"
+    }
+   ]
+  },
+  {
+   "id": 1000000104,
+   "uri": "https://www.inaturalist.org/observations/1000000104",
+   "quality_grade": "research",
+   "observed_on": "2026-12-16",
+   "created_at": "2026-12-16T22:00:00Z",
+   "place_guess": "Fixture Park, Victoria, AU",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 99999901,
+    "name": "Acanthophis antarcticus fixturus",
+    "rank": "subspecies",
+    "preferred_common_name": "TEST FIXTURE Death Adder ssp",
+    "ancestor_ids": [
+     48460,
+     1,
+     2,
+     355675,
+     26036,
+     85553,
+     35060,
+     35060
+    ]
+   },
+   "user": {
+    "login": "fixture_user_4",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000005104,
+     "url": "https://static.inaturalist.org/photos/1000005104/square.jpg",
+     "license_code": "cc0",
+     "attribution": "(c) Fixture Photographer 4, some rights reserved (CC0)"
+    }
+   ]
+  },
+  {
+   "id": 1000000105,
+   "uri": "https://www.inaturalist.org/observations/1000000105",
+   "quality_grade": "research",
+   "observed_on": "2026-12-15",
+   "created_at": "2026-12-23T10:00:00Z",
+   "place_guess": "Fixture Rock, AU",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 99999902,
+    "name": "Lacertus fixturus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Lizard (not a snake)",
+    "ancestor_ids": [
+     48460,
+     1,
+     2,
+     355675,
+     26036,
+     26039
+    ]
+   },
+   "user": {
+    "login": "fixture_user_5",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000005105,
+     "url": "https://static.inaturalist.org/photos/1000005105/square.jpg",
+     "license_code": "cc-by",
+     "attribution": "(c) Fixture Photographer 5, some rights reserved (CC-BY)"
+    }
+   ]
+  },
+  {
+   "id": 1000000106,
+   "uri": "https://www.inaturalist.org/observations/1000000106",
+   "quality_grade": "research",
+   "observed_on": "2026-12-14",
+   "created_at": "2026-12-23T10:00:00Z",
+   "place_guess": "Fixture Hill, AU",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 35061,
+    "name": "Acanthophis praelongus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Other Adder",
+    "ancestor_ids": [
+     48460,
+     1,
+     2,
+     355675,
+     26036,
+     85553,
+     35061
+    ]
+   },
+   "user": {
+    "login": "fixture_user_6",
+    "name": ""
+   },
+   "photos": [
+    {
+     "id": 1000005106,
+     "url": "https://static.inaturalist.org/photos/1000005106/square.jpg",
+     "license_code": "cc-by",
+     "attribution": "(c) Fixture Photographer 6, some rights reserved (CC-BY)"
+    }
+   ]
+  },
+  {
+   "id": 1000000107,
+   "uri": "https://www.inaturalist.org/observations/1000000107",
+   "quality_grade": "research",
+   "observed_on": "2026-12-13",
+   "created_at": "2026-12-23T10:00:00Z",
+   "place_guess": "Fixture Plain, SA, AU",
+   "obscured": false,
+   "geoprivacy": null,
+   "taxon_geoprivacy": null,
+   "license_code": "cc-by",
+   "taxon": {
+    "id": 35060,
+    "name": "Acanthophis antarcticus",
+    "rank": "species",
+    "preferred_common_name": "TEST FIXTURE Death Adder",
+    "ancestor_ids": [
+     48460,
+     1,
+     2,
+     355675,
+     26036,
+     85553,
+     35060
+    ]
+   },
+   "user": {
+    "login": "fixture_user_7",
+    "name": ""
+   },
+   "photos": []
+  }
+ ]
+}

@@ -1,0 +1,952 @@
+{
+ "base": "https://snakelist.com/",
+ "at": "2026-12-25T12:18:39.826Z",
+ "rows": [
+  {
+   "place": "App > Sightings > My Sightings (Latest snake sightings)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&photos=true&photo_license=cc0,cc-by&order_by=observed_on&order=desc&d2=2026-12-25&per_page=8&d1=2026-12-11&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geop",
+     "s": 200,
+     "n": 8,
+     "tot": 196
+    }
+   ],
+   "pageErrors": [],
+   "shown": 8,
+   "ids": [
+    421738930,
+    421712647,
+    421696215
+   ],
+   "text": "Latest snake sightings Real public observations from iNaturalist - not SnakeList members, and never your private sightings. Worldwide Near me The newest 8 of 19"
+  },
+  {
+   "place": "App > Sightings > Community",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=created_at&order=desc&per_page=24&photos=true&photo_license=cc0,cc-by&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geoj",
+     "s": 200,
+     "n": 24,
+     "tot": 129164
+    }
+   ],
+   "pageErrors": [],
+   "shown": 24,
+   "ids": [
+    421745872,
+    421738930,
+    421720983
+   ],
+   "text": "Showing the latest 24 of 129,164 public photo observations of snakes."
+  },
+  {
+   "place": "App > Sightings > Explore Map",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 3,
+   "obsRequests": 3,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-90&nelat=85&nelng=90&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,",
+     "s": "failed net::ERR_ABORTED"
+    },
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-90&nelat=85&nelng=90&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,",
+     "s": 200,
+     "n": 100,
+     "tot": 1219230
+    },
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,public_positional_accuracy,lic",
+     "s": 200,
+     "n": 100,
+     "tot": 2290143
+    }
+   ],
+   "pageErrors": [],
+   "shown": 40,
+   "ids": [],
+   "text": ""
+  },
+  {
+   "place": "App > Sightings > Wild Feed",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&quality_grade=research&photos=true&photo_license=cc0,cc-by&per_page=12&order_by=random&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,publ",
+     "s": 200,
+     "n": 12,
+     "tot": 124512
+    }
+   ],
+   "pageErrors": [],
+   "shown": 12,
+   "ids": [
+    270629347,
+    160955126,
+    53032
+   ],
+   "text": ""
+  },
+  {
+   "place": "App > Map > Latest (Worldwide)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,public_pos",
+     "s": 200,
+     "n": 30,
+     "tot": 2029
+    }
+   ],
+   "pageErrors": [],
+   "shown": 30,
+   "ids": [
+    421746145,
+    421742737,
+    421742400
+   ],
+   "total": 2029,
+   "text": "Latest snake sightings Worldwide Near me 24 hours 7 days 30 days Custom By Observed date Upload time Observed date Only with an open-licence photo Showing the n"
+  },
+  {
+   "place": "App > Map > Latest (Near me, Lisbon)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&lat=38.7&lng=-9.1&radius=50&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_g",
+     "s": 200,
+     "n": 7,
+     "tot": 7
+    }
+   ],
+   "pageErrors": [],
+   "shown": 7,
+   "ids": [
+    421633549,
+    421633505,
+    421633481
+   ],
+   "total": 7,
+   "text": "Latest snake sightings Worldwide Near me 24 hours 7 days 30 days Custom By Observed date Upload time Observed date Only with an open-licence photo Showing the n"
+  },
+  {
+   "place": "App > species card > See more info (?)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 4,
+   "obsRequests": 2,
+   "requests": [
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Liotyphlops%20taylori",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=797709",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    },
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Polemon%20ater",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=889753",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    }
+   ],
+   "pageErrors": [],
+   "shown": 0,
+   "text": ""
+  },
+  {
+   "place": "Species page (Common Death Adder)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "Species page (Ball Python)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "Country page (Portugal)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "State page (Texas)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "City page (Lisbon)",
+   "dev": "desk",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "App > Sightings > My Sightings (Latest snake sightings)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&photos=true&photo_license=cc0,cc-by&order_by=observed_on&order=desc&d2=2026-12-25&per_page=8&d1=2026-12-11&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geop",
+     "s": 200,
+     "n": 8,
+     "tot": 196
+    }
+   ],
+   "pageErrors": [],
+   "shown": 8,
+   "ids": [
+    421738930,
+    421712647,
+    421696215
+   ],
+   "text": "Latest snake sightings Real public observations from iNaturalist - not SnakeList members, and never your private sightings. Worldwide Near me The newest 8 of 19"
+  },
+  {
+   "place": "App > Sightings > Community",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=created_at&order=desc&per_page=24&photos=true&photo_license=cc0,cc-by&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geoj",
+     "s": 200,
+     "n": 24,
+     "tot": 129164
+    }
+   ],
+   "pageErrors": [],
+   "shown": 24,
+   "ids": [
+    421745872,
+    421738930,
+    421720983
+   ],
+   "text": "Showing the latest 24 of 129,164 public photo observations of snakes."
+  },
+  {
+   "place": "App > Sightings > Explore Map",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 2,
+   "obsRequests": 2,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-130.776&nelat=85&nelng=130.776&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_g",
+     "s": "failed net::ERR_ABORTED"
+    },
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-64.337&nelat=85&nelng=64.337&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geo",
+     "s": 200,
+     "n": 100,
+     "tot": 323564
+    }
+   ],
+   "pageErrors": [],
+   "shown": 21,
+   "ids": [],
+   "text": ""
+  },
+  {
+   "place": "App > Sightings > Wild Feed",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&quality_grade=research&photos=true&photo_license=cc0,cc-by&per_page=12&order_by=random&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,publ",
+     "s": 200,
+     "n": 12,
+     "tot": 124512
+    }
+   ],
+   "pageErrors": [],
+   "shown": 12,
+   "ids": [
+    270629347,
+    160955126,
+    53032
+   ],
+   "text": ""
+  },
+  {
+   "place": "App > Map > Latest (Worldwide)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,public_pos",
+     "s": 200,
+     "n": 30,
+     "tot": 2029
+    }
+   ],
+   "pageErrors": [],
+   "shown": 30,
+   "ids": [
+    421746145,
+    421742737,
+    421742400
+   ],
+   "total": 2029,
+   "text": "Latest snake sightings Worldwide Near me 24 hours 7 days 30 days Custom By Observed date Upload time Observed date Only with an open-licence photo Showing the n"
+  },
+  {
+   "place": "App > Map > Latest (Near me, Lisbon)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&lat=38.7&lng=-9.1&radius=50&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_g",
+     "s": 200,
+     "n": 7,
+     "tot": 7
+    }
+   ],
+   "pageErrors": [],
+   "shown": 7,
+   "ids": [
+    421633549,
+    421633505,
+    421633481
+   ],
+   "total": 7,
+   "text": "Latest snake sightings Worldwide Near me 24 hours 7 days 30 days Custom By Observed date Upload time Observed date Only with an open-licence photo Showing the n"
+  },
+  {
+   "place": "App > species card > See more info (?)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 4,
+   "obsRequests": 2,
+   "requests": [
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Liotyphlops%20taylori",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=797709",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    },
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Polemon%20ater",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=889753",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    }
+   ],
+   "pageErrors": [],
+   "shown": 0,
+   "text": ""
+  },
+  {
+   "place": "Species page (Common Death Adder)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "Species page (Ball Python)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "Country page (Portugal)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "State page (Texas)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "City page (Lisbon)",
+   "dev": "phone",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "App > Sightings > My Sightings (Latest snake sightings)",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&photos=true&photo_license=cc0,cc-by&order_by=observed_on&order=desc&d2=2026-12-25&per_page=8&d1=2026-12-11&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geop",
+     "s": 200,
+     "n": 8,
+     "tot": 196
+    }
+   ],
+   "pageErrors": [],
+   "shown": 8,
+   "ids": [
+    421738930,
+    421712647,
+    421696215
+   ],
+   "text": "Latest snake sightings Real public observations from iNaturalist - not SnakeList members, and never your private sightings. Worldwide Near me The newest 8 of 19"
+  },
+  {
+   "place": "App > Sightings > Community",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=created_at&order=desc&per_page=24&photos=true&photo_license=cc0,cc-by&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geoj",
+     "s": 200,
+     "n": 24,
+     "tot": 129164
+    }
+   ],
+   "pageErrors": [],
+   "shown": 24,
+   "ids": [
+    421745872,
+    421738930,
+    421720983
+   ],
+   "text": "Showing the latest 24 of 129,164 public photo observations of snakes."
+  },
+  {
+   "place": "App > Sightings > Explore Map",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 2,
+   "obsRequests": 2,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-64.31&nelat=85&nelng=64.31&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geopr",
+     "s": "failed net::ERR_ABORTED"
+    },
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-64.31&nelat=85&nelng=64.31&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geopr",
+     "s": 200,
+     "n": 100,
+     "tot": 323457
+    }
+   ],
+   "pageErrors": [],
+   "shown": 24,
+   "ids": [],
+   "text": ""
+  },
+  {
+   "place": "App > Sightings > Wild Feed",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&quality_grade=research&photos=true&photo_license=cc0,cc-by&per_page=12&order_by=random&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,publ",
+     "s": 200,
+     "n": 12,
+     "tot": 124512
+    }
+   ],
+   "pageErrors": [],
+   "shown": 12,
+   "ids": [
+    270629347,
+    160955126,
+    53032
+   ],
+   "text": ""
+  },
+  {
+   "place": "App > Map > Latest (Worldwide)",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,public_pos",
+     "s": 200,
+     "n": 30,
+     "tot": 2029
+    }
+   ],
+   "pageErrors": [],
+   "shown": 30,
+   "ids": [
+    421746145,
+    421742737,
+    421742400
+   ],
+   "total": 2029,
+   "text": "Latest snake sightings Worldwide Near me 24 hours 7 days 30 days Custom By Observed date Upload time Observed date Only with an open-licence photo Showing the n"
+  },
+  {
+   "place": "App > Map > Latest (Near me, Lisbon)",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&lat=38.7&lng=-9.1&radius=50&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_g",
+     "s": 200,
+     "n": 7,
+     "tot": 7
+    }
+   ],
+   "pageErrors": [],
+   "shown": 7,
+   "ids": [
+    421633549,
+    421633505,
+    421633481
+   ],
+   "total": 7,
+   "text": "Latest snake sightings Worldwide Near me 24 hours 7 days 30 days Custom By Observed date Upload time Observed date Only with an open-licence photo Showing the n"
+  },
+  {
+   "place": "App > species card > See more info (?)",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 4,
+   "obsRequests": 2,
+   "requests": [
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Liotyphlops%20taylori",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=797709",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    },
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Polemon%20ater",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=889753",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    }
+   ],
+   "pageErrors": [],
+   "shown": 0,
+   "text": ""
+  },
+  {
+   "place": "Species page (Common Death Adder)",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "Country page (Portugal)",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "City page (Lisbon)",
+   "dev": "android",
+   "lang": "en",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "App > Sightings > My Sightings (Latest snake sightings)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&photos=true&photo_license=cc0,cc-by&order_by=observed_on&order=desc&d2=2026-12-25&per_page=8&d1=2026-12-11&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geop",
+     "s": 200,
+     "n": 8,
+     "tot": 196
+    }
+   ],
+   "pageErrors": [],
+   "shown": 8,
+   "ids": [
+    421738930,
+    421712647,
+    421696215
+   ],
+   "text": "Latest snake sightings Real public observations from iNaturalist - not SnakeList members, and never your private sightings. Worldwide Near me The newest 8 of 19"
+  },
+  {
+   "place": "App > Sightings > Community",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=created_at&order=desc&per_page=24&photos=true&photo_license=cc0,cc-by&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geoj",
+     "s": 200,
+     "n": 24,
+     "tot": 129164
+    }
+   ],
+   "pageErrors": [],
+   "shown": 24,
+   "ids": [
+    421745872,
+    421738930,
+    421720983
+   ],
+   "text": "Showing the latest 24 of 129,164 public photo observations of snakes."
+  },
+  {
+   "place": "App > Sightings > Explore Map",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 2,
+   "obsRequests": 2,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-130.776&nelat=85&nelng=130.776&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_g",
+     "s": 200,
+     "n": 100,
+     "tot": 2158035
+    },
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&order_by=observed_on&order=desc&per_page=100&swlat=-85&swlng=-64.337&nelat=85&nelng=64.337&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geo",
+     "s": 200,
+     "n": 100,
+     "tot": 323564
+    }
+   ],
+   "pageErrors": [],
+   "shown": 21,
+   "ids": [],
+   "text": ""
+  },
+  {
+   "place": "App > Sightings > Wild Feed",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&quality_grade=research&photos=true&photo_license=cc0,cc-by&per_page=12&order_by=random&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,publ",
+     "s": 200,
+     "n": 12,
+     "tot": 124512
+    }
+   ],
+   "pageErrors": [],
+   "shown": 12,
+   "ids": [
+    270629347,
+    160955126,
+    53032
+   ],
+   "text": ""
+  },
+  {
+   "place": "App > Map > Latest (Worldwide)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_geoprivacy,geojson,public_pos",
+     "s": 200,
+     "n": 30,
+     "tot": 2029
+    }
+   ],
+   "pageErrors": [],
+   "shown": 30,
+   "ids": [
+    421746145,
+    421742737,
+    421742400
+   ],
+   "total": 2029,
+   "text": "Latest snake sightings Worldwide Near me 24 hours 7 days 30 days Custom By Observed date Upload time Observed date Only with an open-licence photo Showing the n"
+  },
+  {
+   "place": "App > Map > Latest (Near me, Lisbon)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 1,
+   "obsRequests": 1,
+   "requests": [
+    {
+     "u": "/v2/observations?taxon_id=85553&verifiable=true&lat=38.7&lng=-9.1&radius=50&d1=2026-12-18&order_by=observed_on&order=desc&per_page=30&page=1&fields=id,uri,quality_grade,observed_on,place_guess,obscured,geoprivacy,taxon_g",
+     "s": 200,
+     "n": 7,
+     "tot": 7
+    }
+   ],
+   "pageErrors": [],
+   "shown": 7,
+   "ids": [
+    421633549,
+    421633505,
+    421633481
+   ],
+   "total": 7,
+   "text": "Avistamentos recentes de cobras Mundialmente Perto de mim 24 horas 7 dias 30 dias Personalizado Por Data de observação Hora de upload Data de observação Somente"
+  },
+  {
+   "place": "App > species card > See more info (?)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 4,
+   "obsRequests": 2,
+   "requests": [
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Liotyphlops%20taylori",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=797709",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    },
+    {
+     "u": "/v1/taxa?per_page=10&is_active=true&q=Polemon%20ater",
+     "s": 200,
+     "n": 1,
+     "tot": 1
+    },
+    {
+     "u": "/v1/observations?photos=true&quality_grade=research&term_id=17&term_value_id=18&order_by=votes&per_page=5&photo_license=cc0,cc-by&taxon_id=889753",
+     "s": 200,
+     "n": 0,
+     "tot": 0
+    }
+   ],
+   "pageErrors": [],
+   "shown": 0,
+   "text": ""
+  },
+  {
+   "place": "Species page (Common Death Adder)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "Species page (Ball Python)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "Country page (Portugal)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "State page (Texas)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  },
+  {
+   "place": "City page (Lisbon)",
+   "dev": "phone",
+   "lang": "pt",
+   "inatRequests": 0,
+   "obsRequests": 0,
+   "requests": [],
+   "pageErrors": [],
+   "shown": 0,
+   "ids": [],
+   "section": false,
+   "text": ""
+  }
+ ]
+}

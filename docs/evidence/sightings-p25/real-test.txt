@@ -1,0 +1,73 @@
+PASS A desk: no iNaturalist sightings request before the section is reached (0)
+PASS A desk: section "Recent sightings on iNaturalist" with taxon 35060, in the contents list
+PASS A desk: exactly one request (1)
+PASS A desk: asks research grade, taxon 35060, newest observation date first
+PASS A desk: real observations shown (8): 421316525 Acanthophis antarcticus; 421121073 Acanthophis antarcticus; 420747021 Acanthophis antarcticus
+PASS A desk: all of them Acanthophis antarcticus (or a subspecies)
+PASS A desk: photos only from iNaturalist
+PASS A desk: no sideways scroll
+PASS A desk: no page errors 
+PASS A desk: a reload within 15 minutes asks iNaturalist nothing more
+PASS A phone: no iNaturalist sightings request before the section is reached (0)
+PASS A phone: section "Recent sightings on iNaturalist" with taxon 35060, in the contents list
+PASS A phone: exactly one request (1)
+PASS A phone: asks research grade, taxon 35060, newest observation date first
+PASS A phone: real observations shown (8): 421316525 Acanthophis antarcticus; 421121073 Acanthophis antarcticus; 420747021 Acanthophis antarcticus
+PASS A phone: all of them Acanthophis antarcticus (or a subspecies)
+PASS A phone: photos only from iNaturalist
+PASS A phone: no sideways scroll
+PASS A phone: no page errors 
+PASS A phone: a reload within 15 minutes asks iNaturalist nothing more
+PASS A pt: Portuguese words, marked translate=no (As 8 observações mais recentes (pela data de observação) de 709 de gra)
+PASS C country desk: nothing asked before the section is reached
+PASS C country desk: one request, snakes (85553) in the place (fiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=7122&order_by=observed_on&order=desc&per_page=8)
+PASS C country desk: observations shown (8): 421648397 Natrix astreptophora astreptophora; 421633549 Hemorrhois hippocrepis; 421633505 Hemorrhois hippocrepis
+PASS C country desk: no sideways scroll
+PASS C country desk: no page errors
+PASS C country phone: nothing asked before the section is reached
+PASS C country phone: one request, snakes (85553) in the place (fiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=7122&order_by=observed_on&order=desc&per_page=8)
+PASS C country phone: observations shown (8): 421648397 Natrix astreptophora astreptophora; 421633549 Hemorrhois hippocrepis; 421633505 Hemorrhois hippocrepis
+PASS C country phone: no sideways scroll
+PASS C country phone: no page errors
+PASS C state desk: nothing asked before the section is reached
+PASS C state desk: one request, snakes (85553) in the place (rifiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=18&order_by=observed_on&order=desc&per_page=8)
+PASS C state desk: observations shown (8): 421653689 Nerodia fasciata; 421562945 Pantherophis emoryi; 421508288 Heterodon platirhinos
+PASS C state desk: no sideways scroll
+PASS C state desk: no page errors
+PASS C state phone: nothing asked before the section is reached
+PASS C state phone: one request, snakes (85553) in the place (rifiable=true&quality_grade=research&captive=false&taxon_id=85553&place_id=18&order_by=observed_on&order=desc&per_page=8)
+PASS C state phone: observations shown (8): 421653689 Nerodia fasciata; 421562945 Pantherophis emoryi; 421508288 Heterodon platirhinos
+PASS C state phone: no sideways scroll
+PASS C state phone: no page errors
+PASS C city desk: nothing asked before the section is reached
+PASS C city desk: one request, snakes (85553) in the place (grade=research&captive=false&taxon_id=85553&lat=38.7170&lng=-9.1330&radius=10&order_by=observed_on&order=desc&per_page=8)
+PASS C city desk: observations shown (8): 421633549 Hemorrhois hippocrepis; 421633481 Hemorrhois hippocrepis; 421633390 Hemorrhois hippocrepis
+PASS C city desk: no sideways scroll
+PASS C city desk: no page errors
+PASS C city phone: nothing asked before the section is reached
+PASS C city phone: one request, snakes (85553) in the place (grade=research&captive=false&taxon_id=85553&lat=38.7170&lng=-9.1330&radius=10&order_by=observed_on&order=desc&per_page=8)
+PASS C city phone: observations shown (8): 421633549 Hemorrhois hippocrepis; 421633481 Hemorrhois hippocrepis; 421633390 Hemorrhois hippocrepis
+PASS C city phone: no sideways scroll
+PASS C city phone: no page errors
+PASS D desk: opening See more info asks once, by the species' name (Acanthophis antarcticus)
+PASS D desk: real observations of Acanthophis antarcticus (421316525, 421121073, 420747021, 420862281)
+PASS D desk: no page errors 
+PASS D no-common-name species asked by its scientific name (Atractus ukupacha)
+PASS D android: opening See more info asks once, by the species' name (Acanthophis antarcticus)
+PASS D android: real observations of Acanthophis antarcticus (421316525, 421121073, 420747021, 420862281)
+PASS D android: no page errors 
+PASS E desk light: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E desk light: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E desk light: "All snake families" is a SnakeList dropdown ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif","h":40})
+PASS E phone light: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E phone light: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E phone light: "All snake families" is a SnakeList dropdown ({"bg":"rgb(246, 250, 241)","rad":"10px","ff":"Inter, sans-serif","h":40})
+PASS E desk dark: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E desk dark: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E desk dark: "All snake families" is a SnakeList dropdown ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif","h":40})
+PASS E phone dark: family dropdown styled when Community first draws with a late stylesheet ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif"})
+PASS E phone dark: every visible Sightings control in SnakeList's look, even with the stylesheet late (0)
+PASS E phone dark: "All snake families" is a SnakeList dropdown ({"bg":"rgb(36, 104, 74)","rad":"10px","ff":"Inter, sans-serif","h":40})
+PASS F re-read from iNaturalist: 421316525 Acanthophis antarcticus research lynchyw1ldlife 2026-12-22; 421648397 Natrix astreptophora astreptophora research rafael2002 2026-12-24; 421633549 Hemorrhois hippocrepis research mimal 2026-12-24
+PASS F the species page's first record is really Acanthophis antarcticus
+ALL PASSED: 72 passed, 0 failed
