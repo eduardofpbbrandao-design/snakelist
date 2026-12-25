@@ -26,6 +26,8 @@ Usage:
   python3 tools/gallery_photos.py fetch --cache <dir>     # slow: about one request a second (iNaturalist's guideline)
   python3 tools/gallery_photos.py build --cache <dir>     # writes data/gallery-photos.json, species-photos/gallery.json and the
                                                          # app's blocks in snakelist-synced.html
+  (photos-p24: a build rewrites the two gallery files from this cache alone - run tools/photos_p24_wide.py apply again after it,
+   or the 190 photos of the wider search are lost)
   python3 tools/gallery_photos.py blocks                  # only the app's blocks (counts, card photos), from gallery.json
 """
 import json, os, re, sys, time, urllib.request, urllib.parse, datetime
