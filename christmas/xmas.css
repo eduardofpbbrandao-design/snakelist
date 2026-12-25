@@ -63,12 +63,27 @@ html.xm .xm-corner { position: absolute; top: 0; width: clamp(150px, 31vw, 470px
 html.xm .xm-corner.l { left: 0; }
 html.xm .xm-corner.r { right: 0; transform: scaleX(-1); }
 html.xm .xm-corner img { display: block; width: 100%; height: 100%; }
-html.xm .xm-bulb { position: absolute; width: 2.9%; aspect-ratio: 1; margin: -1.45% 0 0 -1.45%; border-radius: 50%;
-  background: radial-gradient(circle, #FFF8E4 0 18%, rgba(255,226,160,.75) 30%, rgba(255,214,130,.25) 55%, rgba(255,214,130,0) 72%);
-  opacity: .85; will-change: opacity; animation: xm-glow 4.2s ease-in-out infinite; }
-html.xm .xm-bulb:nth-child(3n+1) { animation-delay: -1.4s; animation-duration: 5s; }
-html.xm .xm-bulb:nth-child(3n+2) { animation-delay: -2.9s; animation-duration: 3.8s; }
-@keyframes xm-glow { 0%, 100% { opacity: .62; } 50% { opacity: 1; } }
+/* D24-LIGHTS (25 Dec 2026): the bulbs are drawn in the corner pictures (and the page's top string, xmas.js garland); each
+   gets only a small soft halo here, in its own colour, breathing slowly on its own clock (--tw / --tw0 from xmas.js) - a
+   gentle dip in brightness now and then, never in step with the others, never a flash. Behind needles: dimmer. */
+html.xm .xm-bulb { position: absolute; width: 4.6%; aspect-ratio: 1; margin: -2.3% 0 0 -2.3%; border-radius: 50%; pointer-events: none;
+  --hc: 255, 226, 168; --ha: .62;
+  background: radial-gradient(circle, rgba(var(--hc), .7) 0, rgba(var(--hc), .28) 30%, rgba(var(--hc), .07) 55%, rgba(var(--hc), 0) 70%);
+  opacity: var(--ha); will-change: opacity; animation: xm-tw var(--tw, 8s) ease-in-out var(--tw0, 0s) infinite; }
+html.xm .xm-bulb.xm-k1 { --hc: 242, 198, 112; }
+html.xm .xm-bulb.xm-k2 { --hc: 214, 104, 104; --ha: .5; }
+html.xm .xm-bulb.xm-k3 { --hc: 150, 200, 140; --ha: .45; }
+html.xm .xm-bulb.xm-behind { --ha: .28; }
+@keyframes xm-tw { 0%, 38%, 100% { opacity: var(--ha); } 52% { opacity: calc(var(--ha) * .55); } 68% { opacity: calc(var(--ha) * 1.15); } }
+/* the string of lights along the top of the app's page: in the empty band above its header, never over it */
+html.xm .xm-garland { position: relative; height: 0; pointer-events: none; z-index: 0; }
+html.xm .xm-garland > svg { position: absolute; left: 0; top: calc(-1 * var(--band, 28px)); display: block; overflow: visible; pointer-events: none; }
+html.xm .xm-garland > .xm-bulb { width: 22px; margin: calc(-11px - var(--band, 28px)) 0 0 -11px; }
+html.xm[data-sl-theme="dark"] .xm-garland > .xm-bulb { --ha: .8; }
+html.xm[data-sl-theme="dark"] .xm-garland > .xm-bulb.xm-k2, html.xm[data-sl-theme="dark"] .xm-garland > .xm-bulb.xm-k3 { --ha: .6; }
+html.xm-tabhidden .xm-bulb { animation-play-state: paused !important; }
+html.sl-calm .xm-bulb { animation: none !important; }
+@media print { html.xm .xm-garland { display: none; } }
 html.xm .xm-snow { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
 /* snow beside the page on wide screens (xmas.js sideLay): behind everything, in the empty sides only */
 html.xm .xm-side { position: fixed; top: 0; bottom: 0; z-index: -1; pointer-events: none; contain: strict; }
@@ -234,7 +249,6 @@ html.sl3d-lock .xm-pill, html.sl-modal-on .xm-pill, html.xm-welcome-open .xm-pil
 /* ============ still versions for reduced motion ============ */
 @media (prefers-reduced-motion: reduce) {
   html.xm .xm-bulb, .xm-pt-ring, .xm-music-btn.on::after, .xm-panel, .xm-panel-bg, .xm-snowcap, html.xm .xm-snowcap path.k, #xm-toast { animation: none !important; }
-  html.xm .xm-bulb { opacity: .85; }
 }
 
 /* (v6.51, Eduardo: "delete the effect of hovering a button and it goes up and down with colours" - the festive rising

@@ -497,7 +497,9 @@
     var b = card.querySelector(".xt-acct"), sm = summary();
     if (!b) { b = D.createElement("button"); b.type = "button"; b.className = "xt-acct"; b.addEventListener("click", function () { var pg = D.getElementById("signin-page"), bk = pg && pg.querySelector(".signin-back, #signin-back"); if (bk) bk.click(); setTimeout(function () { open(); }, 120); }); card.appendChild(b); }
     var h = ic("gift", 18) + "<span><b>Christmas tasks</b><small>" + (sm.ready ? sm.ready + " present" + (sm.ready > 1 ? "s" : "") + " to open" : sm.games ? sm.games + " game" + (sm.games > 1 ? "s" : "") + " to play" : "All done for now") + "</small></span>" + (sm.ready + sm.games ? '<i class="xt-count">' + (sm.ready + sm.games) + "</i>" : "");
-    if (b.innerHTML !== h) b.innerHTML = h;
+    // (lang-fix-p23b: compared with what was written - after Google Translate had translated the row, innerHTML never matched, so it was
+    // written again in English every 1.2 s, and each rewrite restarted Google's whole-page pass)
+    if (b._slH !== h) { b._slH = h; b.innerHTML = h; }
   }
   var API = window.SL_XMAS_TASKS = {
     open: open, summary: summary, hunt: huntList, found: found, refresh: function () { repaint(); huntPaint(); hidePaint(); acctEntry(); },
