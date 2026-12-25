@@ -24980,6 +24980,7 @@ window.SL_LIC = (function () {
     img.classList.remove("pl-hq");
   }
   var HQ = null;
+  window.SL_PHOTO_HQ = { get: function () { return HQ; }, set: function (o) { HQ = o; } }; // gallery-p24: the photo the zoom's original belongs to
   // zoomed right in: the original, full-resolution photo
   function maybeOriginal(now) {
     if (!HQ || HQ.up || (!now && Z.k < 1.6)) return;
@@ -29507,12 +29508,16 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet, html[data-sl-theme="dark"] 
       return [nm ? nm.textContent : "", nm && nm.classList.contains("is-sci") ? "" : sci ? sci.textContent : ""];
     }
     function paintNav() {
+      // gallery-p24: with the species' own photos (window.SL_G24), the arrows, keys, swipe and counter go through that one snake's photos
+      var g = W.SL_G24 && W.SL_G24.on();
+      if (g) { prev.hidden = next.hidden = g.n < 2; prev.disabled = g.i === 0; next.disabled = g.i === g.n - 1; prev.style.opacity = g.i === 0 ? ".35" : ""; next.style.opacity = g.i === g.n - 1 ? ".35" : ""; count.textContent = g.n > 1 ? g.label : ""; return; }
       var i = SEQ.indexOf(CUR), many = SEQ.length > 1 && i >= 0;
       prev.hidden = next.hidden = !many;
       if (many) { prev.disabled = i === 0; next.disabled = i === SEQ.length - 1; prev.style.opacity = i === 0 ? ".35" : ""; next.style.opacity = i === SEQ.length - 1 ? ".35" : ""; }
       count.textContent = many ? (i + 1) + " / " + SEQ.length : "";
     }
     function go(d) {
+      if (W.SL_G24 && W.SL_G24.on()) { if (!W.SL_G24.go(d)) return false; paintNav(); try { (d < 0 ? prev : next).focus({ preventScroll: true }); } catch (e) {} return true; } // gallery-p24
       var i = SEQ.indexOf(CUR), j = i + d; if (i < 0 || j < 0 || j >= SEQ.length) return false;
       var n = nameOf(SEQ[j]); own = true;
       W.SL_openPhoto(SEQ[j], n[0], n[1]);
@@ -29537,9 +29542,11 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet, html[data-sl-theme="dark"] 
         if (card) { CUR = card.dataset.id; SEQ = gridSeq(); }
         else if (sp) SEQ = listSeq(sp);
         else SEQ = CUR && gridSeq().indexOf(CUR) >= 0 ? gridSeq() : [];
+        if (W.SL_G24 && W.SL_G24.begin(CUR)) SEQ = []; // gallery-p24: this snake's photos instead of the next snakes in the list
         paintNav(); loading();
       } else if (!open && box._was) {
         box._was = false; frame.classList.remove("pl-loading");
+        if (W.SL_G24) W.SL_G24.end();
         var o = opener; opener = null; CUR = ""; SEQ = [];
         // the page stays exactly where it was, and the keyboard goes back to what opened the photo
         if (Math.abs(W.scrollY - y0) > 1 || Math.abs(W.scrollX - x0) > 1) W.scrollTo(x0, y0);
@@ -29564,7 +29571,7 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet, html[data-sl-theme="dark"] 
       var dx = e.clientX - sw.x, dy = e.clientY - sw.y, s = sw; sw = null;
       if (Math.abs(dx) > 55 && Math.abs(dy) < Math.abs(dx) * 0.6 && e.timeStamp - s.t < 700) go(dx < 0 ? 1 : -1);
     }, true);
-    W.SL_PHOTO_P23 = { state: function () { return { open: box.classList.contains("open"), id: CUR, n: SEQ.length, i: SEQ.indexOf(CUR) }; }, go: go };
+    W.SL_PHOTO_P23 = { state: function () { return { open: box.classList.contains("open"), id: CUR, n: SEQ.length, i: SEQ.indexOf(CUR), g: (W.SL_G24 && W.SL_G24.on()) || null }; }, go: go, paint: paintNav };
     return true;
   }
   function tryStart(n) { if (start() || n > 120) return; setTimeout(function () { tryStart(n + 1); }, 500); }
@@ -29572,6 +29579,191 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet, html[data-sl-theme="dark"] 
 })();
 </script>
 <!-- ==== p23 photo viewer (end) ==== -->
+<!-- ==== gallery-p24 (24 Dec 2026, Eduardo: "Snakelist should let you see more than one photo.") ==== -->
+<style id="sl-gallery-p24-css">
+/* the card: a small "photos" count on the photo of a snake that has more than one (bottom left; the heart is bottom right) */
+#grid .card .g24-ind { position: absolute; left: 0; right: 0; top: 0; pointer-events: none; z-index: 1; }
+#grid .card .g24-ind span { position: absolute; left: 10px; bottom: 17px; display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 8px 0 7px; box-sizing: border-box;
+  border-radius: 999px; background: rgba(8,24,15,.62); color: #f1f7ec; font: 600 11.5px/1 'Inter', sans-serif; letter-spacing: .01em; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+#grid .card .g24-ind svg { width: 13px; height: 13px; display: block; }
+#grid .card.done .g24-ind, body.sl-editing #grid .card .g24-ind { display: none; }
+/* the viewer with several photos of one snake */
+.photo-lightbox figure { position: relative; }
+.photo-lightbox.g24-many .pl-count { position: absolute; left: 12px; top: 12px; z-index: 3; margin: 0; padding: 4px 11px; border-radius: 999px; background: rgba(8,24,15,.68); color: #eef6ea;
+  font: 600 12px/1.4 'Inter', sans-serif; letter-spacing: .01em; pointer-events: none; max-width: calc(100% - 24px); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+.photo-lightbox .pl-img.g24-in-r { animation: g24inr .28s ease-out; } .photo-lightbox .pl-img.g24-in-l { animation: g24inl .28s ease-out; }
+.photo-lightbox .g24-err { position: absolute; left: 50%; top: 50%; z-index: 3; transform: translate(-50%, -50%); width: min(80%, 320px); margin: 0; padding: 10px 14px; border-radius: 12px; background: rgba(8,24,15,.78); color: #eef6ea; font: 500 13px/1.4 'Inter', sans-serif; text-align: center; }
+.photo-lightbox .g24-err a { color: #fff; }
+.photo-lightbox .g24-lbt { display: flex; gap: 6px; margin-right: auto; min-width: 0; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: 2px; }
+.photo-lightbox .g24-lbt::-webkit-scrollbar { display: none; }
+.photo-lightbox .g24-lbt button { flex: none; width: 40px; height: 40px; padding: 0; border: 2px solid transparent; border-radius: 10px; overflow: hidden; background: #1d3326; cursor: pointer; opacity: .62; box-sizing: border-box; transition: opacity .15s ease, border-color .15s ease; }
+.photo-lightbox .g24-lbt button:hover { opacity: 1; }
+.photo-lightbox .g24-lbt button[aria-current] { opacity: 1; border-color: #a3d4b0; }
+.photo-lightbox .g24-lbt button:focus-visible { outline: 2px solid #a3d4b0; outline-offset: 1px; }
+.photo-lightbox .g24-lbt img { width: 100%; height: 100%; object-fit: cover; display: block; border-radius: 7px; }
+@media (min-width: 600px) { .photo-lightbox.g24-many figure { width: min(1080px, 100%, calc((100vh - 250px) * 1.5)); } }
+@media (max-width: 599px) { .photo-lightbox .g24-lbt { display: none; } .photo-lightbox.g24-many .pl-count { left: 8px; top: 8px; font-size: 11.5px; } }
+@keyframes g24inr { from { transform: translateX(24px); opacity: .4; } to { transform: none; opacity: 1; } }
+@keyframes g24inl { from { transform: translateX(-24px); opacity: .4; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { .photo-lightbox .pl-img.g24-in-r, .photo-lightbox .pl-img.g24-in-l { animation: none; } }
+</style>
+<script type="application/json" id="sl-gallery-p24-counts">{"acanthophis-antarcticus":6,"acrantophis-dumerili":7,"acrantophis-madagascariensis":3,"acrochordus-granulatus":4,"afrotyphlops-mucruso":2,"agkistrodon-bilineatus":4,"agkistrodon-conanti":8,"agkistrodon-contortrix":8,"agkistrodon-laticinctus":8,"agkistrodon-piscivorus":8,"ahaetulla-borealis":8,"ahaetulla-dispar":5,"ahaetulla-farnsworthi":8,"ahaetulla-fusca":3,"ahaetulla-isabellina":8,"ahaetulla-malabarica":8,"ahaetulla-nasuta":8,"ahaetulla-perroteti":3,"ahaetulla-sahyadrensis":6,"alsophis-rufiventris":4,"amblyodipsas-microphthalma":2,"amblyodipsas-polylepis":3,"amerotyphlops-brongersmianus":2,"amphiesma-stolatum":8,"amplorhinus-multimaculatus":3,"antaioserpens-albiceps":2,"antaresia-childreni":5,"antaresia-maculosa":2,"aparallactus-capensis":5,"aplopeltura-boa":4,"apostolepis-assimilis":2,"archelaphe-bella":2,"arizona-elegans":3,"arizona-occidentalis":7,"aspidelaps-scutatus":2,"asthenodipsas-vertebralis":3,"atheris-ceratophora":2,"atractaspis-bibronii":3,"atractaspis-corpulenta":2,"atractus-crassicaudatus":8,"atractus-major":2,"atractus-nicefori":3,"atractus-pantostictus":3,"atractus-tartarus":2,"austrelaps-labialis":2,"austrelaps-ramsayi":7,"austrelaps-superbus":8,"bitis-atropos":5,"bitis-caudalis":6,"bitis-gabonica":2,"bitis-nasicornis":3,"bitis-rhinoceros":2,"bitis-schneideri":2,"boa-imperator":8,"boa-sigma":6,"boaedon-bedriagae":3,"boaedon-capensis":8,"bogertophis-rosaliae":2,"boiga-andamanensis":2,"boiga-beddomei":7,"boiga-ceylonensis":2,"boiga-cyanea":5,"boiga-dendrophila":7,"boiga-dightoni":2,"boiga-flaviviridis":6,"boiga-forsteni":8,"boiga-irregularis":8,"boiga-jaspidea":2,"boiga-melanota":3,"boiga-multomaculata":3,"boiga-nuchalis":8,"boiga-siamensis":3,"boiga-thackerayi":8,"boiga-trigonata":8,"boiruna-maculata":2,"boiruna-sertaneja":5,"borikenophis-portoricensis":3,"bothriechis-aurifer":2,"bothriechis-lateralis":8,"bothriechis-nigroadspersus":8,"bothriechis-nubestris":2,"bothriechis-schlegelii":2,"bothrops-alternatus":8,"bothrops-ammodytoides":6,"bothrops-asper":8,"bothrops-atrox":8,"bothrops-bilineatus":4,"bothrops-diporus":8,"bothrops-erythromelas":2,"bothrops-jararaca":8,"bothrops-jararacussu":8,"bothrops-leucurus":3,"bothrops-marmoratus":4,"bothrops-moojeni":8,"bothrops-muriciensis":3,"bothrops-neuwiedi":2,"bothrops-pauloensis":2,"bothrops-pubescens":3,"bothrops-punctatus":2,"brachyurophis-semifasciatus":2,"bungarus-bungaroides":2,"bungarus-caeruleus":8,"bungarus-fasciatus":8,"bungarus-niger":2,"cacophis-krefftii":4,"cacophis-squamulosus":5,"calamaria-linnaei":3,"calamaria-lumbricoidea":2,"calamaria-schlegeli":2,"calamaria-virgulata":2,"calamodontophis-paucidens":2,"calliophis-bibroni":2,"calliophis-bivirgatus":5,"calliophis-intestinalis":3,"calliophis-maculiceps":2,"calliophis-melanurus":3,"calliophis-nigrescens":8,"calloselasma-rhodostoma":3,"candoia-bibroni":4,"carphophis-amoenus":8,"carphophis-vermis":5,"causus-defilippii":2,"causus-rhombeatus":8,"cemophora-coccinea":8,"cerastes-cerastes":7,"cerastes-gasperettii":5,"cerberus-rynchops":8,"cerberus-schneiderii":4,"cerrophidion-godmani":2,"cerrophidion-sasai":2,"cerrophidion-tzotzilorum":2,"charina-bottae":8,"chilabothrus-angulifer":3,"chilabothrus-inornatus":2,"chilabothrus-striatus":2,"chironius-bicarinatus":6,"chironius-brazili":3,"chironius-carinatus":3,"chironius-exoletus":4,"chironius-flavolineatus":8,"chironius-flavopictus":2,"chironius-foveatus":2,"chironius-fuscus":4,"chironius-grandisquamis":2,"chironius-maculoventris":2,"chironius-monticola":5,"chironius-multiventris":3,"chironius-quadricarinatus":3,"chironius-septentrionalis":2,"chlorosoma-viridissimum":2,"chrysopelea-ornata":8,"chrysopelea-paradisi":8,"chrysopelea-taprobanica":2,"clelia-clelia":2,"clonophis-kirtlandii":7,"coelognathus-flavolineatus":4,"coelognathus-helena":8,"coluber-constrictor":8,"coniophanes-fissidens":3,"coniophanes-imperialis":5,"coniophanes-piceivittis":2,"coniophanes-schmidti":2,"conophis-lineatus":2,"conopsis-lineata":6,"corallus-caninus":3,"corallus-hortulana":8,"corallus-ruschenbergerii":7,"coronella-austriaca":8,"coronella-girondica":8,"craspedocephalus-anamallensis":8,"craspedocephalus-borneensis":3,"craspedocephalus-gramineus":8,"craspedocephalus-macrolepis":8,"craspedocephalus-peltopelor":2,"craspedocephalus-puniceus":2,"craspedocephalus-travancoricus":8,"crotalus-adamanteus":8,"crotalus-armstrongi":2,"crotalus-atrox":8,"crotalus-basiliscus":2,"crotalus-catalinensis":2,"crotalus-cerberus":2,"crotalus-durissus":8,"crotalus-horridus":8,"crotalus-lepidus":8,"crotalus-mitchellii":2,"crotalus-molossus":8,"crotalus-oreganus":8,"crotalus-ornatus":6,"crotalus-pricei":4,"crotalus-pyrrhus":8,"crotalus-ravus":2,"crotalus-ruber":8,"crotalus-scutulatus":8,"crotalus-simus":2,"crotalus-stephensi":7,"crotalus-tigris":6,"crotalus-tzabcan":2,"crotalus-viridis":8,"crotaphopeltis-hotamboeia":8,"cryptophis-nigrescens":8,"cubophis-cantherigerus":5,"cubophis-caymanus":8,"cubophis-vudii":2,"daboia-mauritanica":3,"dasypeltis-inornata":5,"dasypeltis-scabra":8,"demansia-psammophis":8,"demansia-torquata":3,"demansia-vestigiata":2,"dendrelaphis-andamanensis":4,"dendrelaphis-ashoki":4,"dendrelaphis-bifrenalis":2,"dendrelaphis-calligaster":2,"dendrelaphis-caudolineatus":4,"dendrelaphis-chairecacos":8,"dendrelaphis-cyanochloris":3,"dendrelaphis-formosus":7,"dendrelaphis-grandoculis":8,"dendrelaphis-inornatus":2,"dendrelaphis-marenae":3,"dendrelaphis-pictus":8,"dendrelaphis-proarchos":3,"dendrelaphis-punctulatus":8,"dendrelaphis-striatus":2,"dendrelaphis-tristis":8,"dendroaspis-angusticeps":6,"dendroaspis-polylepis":4,"dendroaspis-viridis":2,"dendrophidion-apharocybe":2,"dendrophidion-clarkii":2,"dendrophidion-percarinatum":2,"diadophis-punctatus":8,"dipsas-articulata":2,"dipsas-bicolor":2,"dipsas-brevifacies":2,"dipsas-bucephala":3,"dipsas-catesbyi":3,"dipsas-indica":2,"dipsas-mikanii":8,"dipsas-neuwiedi":7,"dipsas-sanctijoannis":2,"dipsas-turgida":5,"dipsas-ventrimaculata":3,"dipsina-multimaculata":3,"dispholidus-typus":8,"dolichophis-caspius":8,"dromicodryas-bernieri":6,"drymarchon-corais":4,"drymarchon-melanurus":8,"drymobius-margaritiferus":8,"drymoluber-dichrous":6,"dryophiops-rubescens":3,"drysdalia-coronoides":8,"duberria-lutrix":8,"duberria-variegata":2,"echinanthera-cephalostriata":3,"echiopsis-curta":2,"echis-carinatus":8,"echis-omanensis":5,"eirenis-collaris":2,"eirenis-modestus":3,"elaphe-climacophora":8,"elaphe-hodgsoni":4,"elaphe-quadrivirgata":8,"elaphe-quatuorlineata":8,"elaphe-sauromates":8,"elaphe-taeniura":8,"elapognathus-coronatus":2,"elapomorphus-quinquelineatus":2,"emydocephalus-ijimae":3,"enhydris-enhydris":3,"enhydris-subtaeniata":2,"enulius-flavitorques":3,"epicrates-alvarezi":3,"epicrates-cenchria":8,"epicrates-maurus":4,"epictia-albipuncta":2,"epictia-borapeliotes":5,"epictia-rufidorsa":2,"erythrolamprus-aesculapii":4,"erythrolamprus-almadensis":4,"erythrolamprus-bizona":3,"erythrolamprus-cobella":2,"erythrolamprus-epinephelus":8,"erythrolamprus-juliae":2,"erythrolamprus-macrosomus":5,"erythrolamprus-maryellenae":2,"erythrolamprus-miliaris":8,"erythrolamprus-mossoroensis":2,"erythrolamprus-poecilogyrus":8,"erythrolamprus-reginae":3,"erythrolamprus-semiaureus":6,"erythrolamprus-taeniogaster":3,"erythrolamprus-typhlus":4,"erythrolamprus-viridis":8,"eryx-conicus":8,"eryx-jaculus":4,"eryx-jayakari":8,"eryx-johnii":8,"eryx-miliaris":5,"eryx-whitakeri":8,"eunectes-murinus":8,"eunectes-notaeus":4,"euprepiophis-conspicillata":6,"farancia-abacura":8,"farancia-erytrogramma":5,"fowlea-asperrimus":2,"fowlea-piscator":8,"fowlea-tytleri":4,"fowlea-unicolor":5,"furina-diadema":2,"geophis-brachycephalus":2,"gerarda-prevostiana":3,"gloydius-brevicauda":4,"gloydius-caraganus":4,"gloydius-cognatus":2,"gloydius-halys":5,"gloydius-himalayanus":8,"gloydius-ussuriensis":3,"gongylosoma-baliodeira":2,"gonyosoma-coeruleum":2,"gonyosoma-oxycephalum":5,"grayia-ornata":2,"grypotyphlops-acutus":8,"hebius-beddomei":8,"hebius-craspedogaster":2,"hebius-monticola":8,"hebius-pryeri":5,"hebius-vibakari":8,"helicops-angulatus":5,"helicops-carinicaudus":4,"helicops-infrataeniatus":2,"helicops-leopardinus":3,"helicops-modestus":3,"herpetoreas-xenura":2,"heterodon-kennerlyi":2,"heterodon-nasicus":8,"heterodon-platirhinos":8,"heterodon-simus":4,"hierophis-gemonensis":8,"hierophis-viridiflavus":8,"homalopsis-buccata":2,"homalopsis-nigroventralis":2,"homoroselaps-lacteus":7,"hoplocephalus-bitorquatus":3,"hoplocephalus-bungaroides":3,"hormonotus-modestus":3,"hydromorphus-concolor":2,"hydrophis-curtus":4,"hydrophis-elegans":2,"hydrophis-platurus":6,"hydrophis-schistosus":3,"hypnale-hypnale":8,"hypsiglena-chlorophaea":8,"hypsiglena-ochrorhynchus":7,"hypsirhynchus-parvifrons":5,"hypsiscopus-murphyi":5,"imantodes-cenchoa":8,"imantodes-lentiferus":3,"indotyphlops-braminus":8,"lachesis-rhombeata":4,"lampropeltis-alterna":2,"lampropeltis-annulata":3,"lampropeltis-calligaster":8,"lampropeltis-elapsoides":8,"lampropeltis-gentilis":8,"lampropeltis-getula":8,"lampropeltis-holbrooki":8,"lampropeltis-knoblochi":2,"lampropeltis-micropholis":6,"lampropeltis-nigra":8,"lampropeltis-pyromelana":6,"lampropeltis-rhombomaculata":8,"lampropeltis-splendida":8,"lampropeltis-triangulum":8,"lampropeltis-zonata":7,"laticauda-laticaudata":3,"leioheterodon-madagascariensis":3,"leptodeira-ashmeadii":5,"leptodeira-bakeri":3,"leptodeira-maculata":2,"leptodeira-nigrofasciata":2,"leptodeira-ornata":8,"leptodeira-rhombifera":5,"leptodeira-septentrionalis":5,"leptodeira-tarairiu":3,"leptophis-ahaetulla":2,"leptophis-depressirostris":2,"leptophis-dibernardoi":7,"leptophis-diplotropis":3,"leptophis-liocercus":4,"leptophis-marginatus":4,"leptophis-mexicanus":8,"leptophis-nebulosus":2,"leptophis-occidentalis":3,"leptophis-urostictus":2,"leptotyphlops-nigricans":3,"leptotyphlops-scutifrons":2,"liasis-fuscus":2,"liasis-olivaceus":2,"lichanura-orcutti":8,"lichanura-trivirgata":3,"liodytes-alleni":3,"liodytes-pygaea":3,"liodytes-rigida":4,"liopeltis-calamaria":2,"liophidium-rhodogaster":2,"liotyphlops-albirostris":8,"liotyphlops-ternetzii":5,"loxocemus-bicolor":3,"lycodon-aulicus":8,"lycodon-capucinus":8,"lycodon-fasciolatus":8,"lycodon-hypsirhinoides":5,"lycodon-neomaculatus":2,"lycodon-striatus":8,"lycodon-travancoricus":8,"lycodon-walli":4,"lycodonomorphus-inornatus":6,"lycophidion-variegatum":2,"lygophis-anomalus":8,"lygophis-dilepis":3,"lygophis-elegantissimus":4,"lygophis-meridionalis":2,"lygophis-paucidens":3,"lytorhynchus-diadema":4,"lytorhynchus-ridgewayi":2,"macrocalamus-chanardi":2,"macroprotodon-brevis":6,"macroprotodon-mauritanicus":4,"macrovipera-lebetinus":6,"madagascarophis-colubrinus":2,"malayopython-reticulatus":8,"malpolon-insignitus":5,"malpolon-moilensis":3,"malpolon-monspessulanus":8,"masticophis-bilineatus":6,"masticophis-flagellum":8,"masticophis-fuliginosus":2,"masticophis-lateralis":8,"masticophis-mentovarius":7,"masticophis-piceus":8,"masticophis-schotti":8,"masticophis-taeniatus":8,"mastigodryas-boddaerti":8,"mastigodryas-bruesi":2,"mastigodryas-melanolomus":2,"mastigodryas-pleii":4,"mastigodryas-reticulatus":2,"mehelya-poensis":2,"melanophidium-wynaudense":4,"metlapilcoatlus-mexicanus":2,"micruroides-euryxanthus":3,"micrurus-altirostris":5,"micrurus-apiatus":3,"micrurus-bonita":7,"micrurus-browni":2,"micrurus-corallinus":8,"micrurus-frontifasciatus":2,"micrurus-fulvius":8,"micrurus-helleri":3,"micrurus-janisrozei":2,"micrurus-mipartitus":2,"micrurus-mosquitensis":6,"micrurus-narduccii":2,"micrurus-nigrocinctus":8,"micrurus-oliveri":3,"micrurus-potyguara":2,"micrurus-pyrrhocryptus":3,"micrurus-tener":8,"micrurus-tschudii":2,"mimophis-occultus":2,"montivipera-raddei":2,"montivipera-xanthina":2,"morelia-imbricata":4,"morelia-viridis":2,"myriopholis-macrorhyncha":2,"naja-annulifera":8,"naja-atra":5,"naja-kaouthia":7,"naja-melanoleuca":3,"naja-mossambica":4,"naja-naja":8,"naja-nigricollis":3,"naja-nivea":8,"naja-peroescobari":2,"naja-siamensis":4,"naja-sputatrix":4,"naja-subfulva":2,"naja-sumatrana":2,"namibiana-occidentalis":2,"natrix-astreptophora":8,"natrix-helvetica":8,"natrix-maura":8,"nerodia-clarkii":8,"nerodia-cyclopion":8,"nerodia-erythrogaster":8,"nerodia-fasciata":8,"nerodia-floridana":5,"nerodia-rhombifer":8,"nerodia-sipedon":8,"ninia-atrata":2,"ninia-diademata":2,"ninia-maculata":5,"ninia-sebae":6,"notechis-scutatus":8,"nothopsis-rugosus":2,"oligodon-affinis":3,"oligodon-albocinctus":3,"oligodon-arnensis":8,"oligodon-cinereus":2,"oligodon-deuvei":2,"oligodon-everetti":2,"oligodon-fasciolatus":7,"oligodon-purpurascens":2,"oligodon-russelius":5,"oligodon-sublineatus":3,"oligodon-taeniatus":2,"oligodon-taeniolatus":8,"oligodon-travancoricus":2,"oocatochus-rufodorsatus":3,"opheodrys-vernalis":8,"ophiophagus-bungarus":3,"ophiophagus-hannah":8,"ophiophagus-kaalinga":8,"oreocryptophis-porphyraceus":5,"ovophis-makazayazaya":2,"ovophis-monticola":8,"ovophis-okinavensis":7,"ovophis-zayuensis":3,"oxybelis-aeneus":6,"oxybelis-brevirostris":2,"oxybelis-fulgidus":5,"oxybelis-koehleri":7,"oxybelis-microphthalmus":3,"oxybelis-potosiensis":5,"oxyrhopus-guibei":8,"oxyrhopus-leucomelas":2,"oxyrhopus-melanogenys":2,"oxyrhopus-rhombifer":4,"oxyrhopus-trigeminus":8,"oxyrhopus-vanidicus":2,"pantherophis-alleghaniensis":8,"pantherophis-emoryi":7,"pantherophis-guttatus":8,"pantherophis-obsoletus":8,"pantherophis-quadrivittatus":8,"pantherophis-ramspotti":6,"pantherophis-slowinskii":6,"pantherophis-vulpinus":8,"paraphimophis-rusticus":3,"pareas-atayal":3,"pareas-formosensis":4,"phalotris-lemniscatus":3,"philodryas-aestiva":4,"philodryas-chamissonis":8,"philodryas-nattereri":8,"philodryas-olfersii":8,"philodryas-psammophidea":3,"philodryas-trilineata":2,"philodryas-varia":2,"philothamnus-dorsalis":3,"philothamnus-heterolepidotus":3,"philothamnus-hoplogaster":4,"philothamnus-natalensis":2,"philothamnus-thomensis":2,"phrynonax-polylepis":5,"phyllorhynchus-decurtatus":8,"pituophis-catenifer":8,"pituophis-deppei":2,"pituophis-melanoleucus":8,"pituophis-ruthveni":2,"plagiopholis-nuchalis":2,"platyceps-josephi":2,"platyceps-karelini":2,"platyceps-najadum":8,"platyceps-rhodorachis":5,"platyceps-ventromaculatus":2,"platyplectrurus-madurensis":5,"plectrurus-perroteti":3,"porthidium-lansbergii":3,"porthidium-nasutum":6,"porthidium-ophryomegas":2,"prosymna-stuhlmanni":2,"prosymna-sundevalli":3,"protobothrops-flavoviridis":2,"protobothrops-jerdonii":4,"protobothrops-mucrosquamatus":8,"psammodynastes-pulverulentus":8,"psammophis-crucifer":6,"psammophis-leightoni":4,"psammophis-mossambicus":5,"psammophis-notostictus":8,"psammophis-orientalis":3,"psammophis-subtaeniatus":4,"psammophis-trigrammus":2,"psammophylax-rhombeatus":8,"pseudagkistrodon-rudis":3,"pseudalsophis-elegans":2,"pseudechis-australis":3,"pseudechis-guttatus":2,"pseudechis-porphyriacus":8,"pseudelaphe-phaescens":2,"pseudoboa-neuwiedii":2,"pseudoboa-nigra":6,"pseudonaja-affinis":7,"pseudonaja-mengdeni":2,"pseudonaja-textilis":8,"pseudorabdion-longiceps":2,"pseudoxenodon-macrops":8,"pseudoxenodon-stejnegeri":3,"pseudoxyrhopus-tritaeniatus":2,"psomophis-genimaculatus":2,"ptyas-dhumnades":3,"ptyas-fusca":2,"ptyas-major":8,"ptyas-mucosa":8,"ptyas-nigromarginata":3,"ptyas-semicarinata":4,"python-bivittatus":8,"python-molurus":8,"python-natalensis":7,"python-sebae":6,"regina-grahamii":7,"regina-septemvittata":8,"rena-dulcis":8,"rena-humilis":6,"rhabdophis-bindi":4,"rhabdophis-chrysargos":4,"rhabdophis-helleri":8,"rhabdophis-himalayanus":5,"rhabdophis-leonardi":2,"rhabdophis-lineatus":2,"rhabdophis-nigrocinctus":3,"rhabdophis-siamensis":4,"rhabdophis-tigrinus":8,"rhadinaea-montana":2,"rhamphiophis-rostratus":2,"rhinocheilus-lecontei":8,"sahyadriophis-uttaraghati":3,"salvadora-deserticola":4,"salvadora-grahamiae":4,"salvadora-hexalepis":8,"salvadora-lineata":8,"salvadora-mexicana":2,"sanzinia-madagascariensis":6,"scaphiodontophis-annulatus":2,"scolecophis-atrocinctus":2,"senticolis-triaspis":5,"sibon-anthracops":2,"sibon-nebulatus":6,"sibynophis-collaris":7,"simalia-kinghorni":8,"sinomicrurus-macclellandi":3,"siphlophis-compressus":3,"sistrurus-catenatus":8,"sistrurus-miliarius":8,"sistrurus-tergeminus":5,"sonora-annulata":4,"sonora-cincta":2,"sonora-episcopa":3,"sonora-occipitalis":8,"sonora-semiannulata":6,"spalerosophis-diadema":5,"spalerosophis-dolichospilus":2,"spilotes-pullatus":8,"spilotes-sulphureus":5,"stenorrhina-degenhardtii":3,"stenorrhina-freminvillei":5,"storeria-dekayi":8,"storeria-occipitomaculata":8,"storeria-victa":5,"suta-dwyeri":2,"suta-gouldii":2,"suta-spectabilis":3,"suta-suta":3,"symphimus-leucostomus":2,"tachymenis-chilensis":2,"tachymenis-peruviana":2,"taeniophallus-affinis":3,"taeniophallus-occipitalis":5,"tantilla-bocourti":2,"tantilla-coronata":5,"tantilla-hobartsmithi":2,"tantilla-melanocephala":8,"tantilla-nigriceps":2,"tantilla-planiceps":3,"tantilla-relicta":2,"tantilla-wilcoxi":3,"tantillita-canula":3,"tantillita-lintoni":2,"telescopus-beetzi":2,"telescopus-fallax":7,"telescopus-semiannulatus":2,"thamnodynastes-almae":3,"thamnodynastes-hypoconia":5,"thamnodynastes-pallidus":3,"thamnodynastes-phoenix":7,"thamnodynastes-sertanejo":2,"thamnodynastes-strigatus":5,"thamnophis-brachystoma":6,"thamnophis-butleri":8,"thamnophis-couchii":7,"thamnophis-cyrtopsis":8,"thamnophis-eques":2,"thamnophis-fulvus":3,"thamnophis-gigas":3,"thamnophis-hammondii":8,"thamnophis-marcianus":8,"thamnophis-melanogaster":5,"thamnophis-proximus":8,"thamnophis-saurita":8,"thamnophis-scalaris":3,"thamnophis-sirtalis":8,"thamnophis-validus":3,"thamnosophis-epistibes":2,"thamnosophis-lateralis":2,"thelotornis-capensis":2,"tomodon-dorsatus":3,"tretanorhinus-nigroluteus":2,"trilepida-macrolepis":2,"trilepida-salgueiroi":3,"trimeresurus-albolabris":8,"trimeresurus-andersonii":2,"trimeresurus-cardamomensis":2,"trimeresurus-erythrurus":8,"trimeresurus-gracilis":2,"trimeresurus-gumprechti":2,"trimeresurus-insularis":4,"trimeresurus-lanna":8,"trimeresurus-macrops":5,"trimeresurus-popeiorum":2,"trimeresurus-purpureomaculatus":5,"trimeresurus-sabahi":3,"trimeresurus-septentrionalis":3,"trimeresurus-stejnegeri":8,"trimeresurus-tenasserimensis":3,"trimeresurus-vogeli":3,"trimerodytes-percarinatus":2,"trimorphodon-lambda":3,"trimorphodon-quadruplex":4,"tropidoclonion-lineatum":8,"tropidodipsas-sartorii":2,"tropidodryas-striaticeps":2,"tropidolaemus-subannulatus":8,"tropidophis-caymanensis":3,"uromacer-oxyrhynchus":2,"uropeltis-jerdoni":2,"uropeltis-madurensis":2,"uropeltis-ocellata":7,"urotheca-guentheri":3,"vermicella-annulata":3,"vipera-ammodytes":8,"vipera-aspis":8,"vipera-berus":8,"vipera-dinniki":2,"vipera-latastei":8,"vipera-lotievi":3,"vipera-nikolskii":6,"vipera-orlovi":2,"vipera-seoanei":8,"vipera-transcaucasiana":8,"virginia-valeriae":8,"walterinnesia-aegyptia":2,"xenochrophis-trianguligerus":3,"xenodermus-javanicus":3,"xenodon-dorbignyi":4,"xenodon-merremii":8,"xenodon-nattereri":2,"xenodon-neuwiedii":8,"xenodon-pulcher":4,"xenodon-semicinctus":2,"xenopeltis-unicolor":5,"xerotyphlops-vermicularis":8,"xylophis-perroteti":5,"zamenis-lineatus":3,"zamenis-longissimus":8,"zamenis-scalaris":8,"zamenis-situla":8}</script>
+<script id="sl-gallery-p24">
+// Every species photo in SnakeList opens in the one photo viewer (.photo-lightbox: cards, search results, the map's lists and
+// previews, Sightings). When the snake has more than one real photo, that viewer becomes its gallery: the arrows, the arrow keys
+// and a swipe go through THIS snake's photos ("Photo 2 of 8"), with thumbnails beside the zoom buttons (not on phones). The
+// counts come with the page (#sl-gallery-p24-counts, from tools/gallery_photos.py), so a card can show "8" on its photo before
+// anything loads; the photos' records (species-photos/gallery.json) load the first time a viewer with several photos opens. Only
+// the photo shown and its neighbours are fetched (iNaturalist's open-data copies; the original only when zoomed in). A snake
+// with one photo: no arrows and no counter. (The claude.ai copy can't reach outside sites, so there the viewer stays as it was.)
+(function () {
+  "use strict";
+  var D = document, W = window;
+  if (W.claude && W.claude.use) return;
+  var COUNTS = {};
+  try { COUNTS = JSON.parse(D.getElementById("sl-gallery-p24-counts").textContent) || {}; } catch (e) {}
+  var DATA = null, REQ = null;
+  function load() {
+    if (!REQ) REQ = fetch("species-photos/gallery.json").then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (j) { DATA = (j && j.s) || {}; return DATA; }, function () { DATA = {}; return DATA; });
+    return REQ;
+  }
+  var OD = "https://inaturalist-open-data.s3.amazonaws.com/photos/";
+  function U(r, s) { return (r[9] ? "https://" + r[9] + "/photos/" : OD) + r[0] + "/" + s + "." + r[1]; }
+  function tags(r) { var t = (r && r[7] || []).slice(); if (r && r[8]) t.push("Subspecies " + r[8]); return t; }
+  function esc(s) { return String(s == null ? "" : s).replace(/[&<>"']/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]; }); }
+  function credit(r) {
+    var o = { who: r[4] || "iNaturalist user", src: "iNaturalist", url: "https://www.inaturalist.org/photos/" + r[0], lic: r[5] ? "cc-by" : "cc0", inat: true, mods: "Resized" };
+    if (W.SL_LIC) return W.SL_LIC.html(o);
+    return "Photo: " + esc(o.who) + ' · <a href="' + o.url + '" target="_blank" rel="noopener">iNaturalist</a> · ' + (r[5] ? "CC BY 4.0" : "CC0 1.0");
+  }
+  var ITEMS = function () { return (W.SL_PHOTOS && W.SL_PHOTOS.items) || {}; };
+  function extras(id) {
+    var x = (DATA && DATA[id]) || [];
+    var xp = !ITEMS()[id] && W.SL_EXTRA_PHOTOS && W.SL_EXTRA_PHOTOS[id]; // a photo found online is not shown twice
+    var m = xp && /photos\/(\d+)\//.exec(xp.url || "");
+    return m ? x.filter(function (r) { return String(r[0]) !== m[1]; }) : x;
+  }
+  W.SL_G24_COUNT = function (id) { return COUNTS[id] || (DATA && DATA[id] ? 1 + extras(id).length : ITEMS()[id] ? 1 : 0); };
+
+  // ---- the viewer ----
+  var box, frame, img, hql, G = null;
+  function els() { box = D.querySelector(".photo-lightbox"); frame = box && box.querySelector(".pl-frame"); img = box && box.querySelector(".pl-img"); hql = box && box.querySelector(".pl-hql"); }
+  function small() { return box.querySelector("figcaption small"); }
+  function repaint() { if (W.SL_PHOTO_P23 && W.SL_PHOTO_P23.paint) W.SL_PHOTO_P23.paint(); box.classList.toggle("g24-many", !!(G && G.n > 1)); }
+  function label() { var r = G.i ? G.x[G.i - 1] : null, t = tags(r); return "Photo " + (G.i + 1) + " of " + G.n + (t.length ? " · " + t.join(" · ") : ""); }
+  function begin(id) {
+    els(); G = null;
+    if (!box || !id) return false;
+    var it = ITEMS()[id], xp = !it && W.SL_EXTRA_PHOTOS && W.SL_EXTRA_PHOTOS[id];
+    if (!it && !xp) return false;
+    var sm = small();
+    G = { id: id, i: 0, x: DATA ? extras(id) : [], snap: { bg: img.style.backgroundImage, size: img.style.backgroundSize, pos: img.style.backgroundPosition, cred: sm ? sm.innerHTML : "", hq: W.SL_PHOTO_HQ ? W.SL_PHOTO_HQ.get() : null, hqBg: "" } };
+    G.n = DATA ? 1 + G.x.length : (COUNTS[id] || 1);
+    if (!DATA && (COUNTS[id] > 1 || xp)) load().then(function () { if (G && G.id === id) { G.x = extras(id); G.n = 1 + G.x.length; thumbs(); repaint(); } });
+    thumbs(); box.classList.toggle("g24-many", G.n > 1);
+    return true;
+  }
+  function end() {
+    var t = box && box.querySelector(".g24-lbt"); if (t) t.remove();
+    var e = box && box.querySelector(".g24-err"); if (e) e.remove();
+    if (img) img.style.backgroundColor = "";
+    if (box) box.classList.remove("g24-many");
+    G = null;
+  }
+  function thumbs() {
+    var old = box.querySelector(".g24-lbt"); if (old) old.remove();
+    if (!G || G.n < 2 || G.x.length !== G.n - 1) return;
+    var row = box.querySelector(".pl-zoom"); if (!row) return;
+    var t = D.createElement("div"); t.className = "g24-lbt"; t.setAttribute("role", "group"); t.setAttribute("aria-label", "Choose a photo");
+    var it = ITEMS()[G.id];
+    for (var k = 0; k < G.n; k++) (function (k) {
+      var b = D.createElement("button"), im = new Image(); b.type = "button"; b.setAttribute("aria-label", "Photo " + (k + 1) + " of " + G.n);
+      im.alt = ""; im.width = im.height = 40; im.loading = "lazy"; im.decoding = "async"; im.draggable = false;
+      im.src = k === 0 ? (it ? "species-photos/t/" + it[0] + "-" + it[1] + ".webp" : (W.SL_EXTRA_PHOTOS[G.id] || {}).url || "") : U(G.x[k - 1], "square");
+      im.onerror = function () { im.removeAttribute("src"); };
+      b.appendChild(im);
+      b.addEventListener("click", function (e) { e.stopPropagation(); if (G && k !== G.i) { show(k, k > G.i ? 1 : -1); repaint(); } });
+      t.appendChild(b);
+    })(k);
+    row.insertBefore(t, row.firstChild);
+    mark();
+  }
+  function mark() {
+    var t = box.querySelector(".g24-lbt"); if (!t) return;
+    [].forEach.call(t.children, function (b, k) { if (k === G.i) { b.setAttribute("aria-current", "true"); var l = b.offsetLeft - t.offsetLeft; if (l < t.scrollLeft || l + b.offsetWidth > t.scrollLeft + t.clientWidth) t.scrollLeft = l - 40; } else b.removeAttribute("aria-current"); });
+  }
+  function unzoom() { if (frame.classList.contains("zoomed")) { var r = box.querySelector('.pl-zoom [data-z="reset"]'); if (r) r.click(); } }
+  function show(j, dir) {
+    if (G.i === 0 && hql.classList.contains("on")) G.snap.hqBg = hql.style.backgroundImage; // (the first photo's large copy, to come back to)
+    G.i = j; unzoom();
+    var er = box.querySelector(".g24-err"); if (er) er.remove();
+    img.classList.remove("g24-in-l", "g24-in-r"); if (dir) { void img.offsetWidth; img.classList.add(dir < 0 ? "g24-in-l" : "g24-in-r"); }
+    hql.style.transition = "none"; hql.classList.remove("on"); hql.style.backgroundImage = "";
+    var sm = small();
+    if (j === 0) {
+      var s = G.snap;
+      img.style.backgroundImage = s.bg; img.style.backgroundSize = s.size; img.style.backgroundPosition = s.pos; img.style.backgroundColor = "";
+      if (W.SL_PHOTO_HQ) W.SL_PHOTO_HQ.set(s.hq);
+      if (s.hqBg) { hql.style.backgroundImage = s.hqBg; hql.classList.add("on"); }
+      if (sm) sm.innerHTML = s.cred;
+    } else {
+      var r = G.x[j - 1], med = U(r, "medium"), big = U(r, "large");
+      if (W.SL_PHOTO_HQ) W.SL_PHOTO_HQ.set({ id: "g24:" + r[0], url: big, orig: U(r, "original"), up: false });
+      img.style.backgroundImage = 'url("' + med + '")'; img.style.backgroundSize = "contain"; img.style.backgroundPosition = "center"; img.style.backgroundColor = "#0b130e";
+      frame.classList.add("pl-loading");
+      var m = new Image();
+      m.onerror = function () { if (G && G.i === j) { frame.classList.remove("pl-loading"); var e = D.createElement("p"); e.className = "g24-err"; e.innerHTML = 'This photo could not be loaded right now. <a href="https://www.inaturalist.org/photos/' + r[0] + '" target="_blank" rel="noopener">See it on iNaturalist</a>'; frame.appendChild(e); } };
+      m.src = med;
+      var L = new Image();
+      L.onload = function () { if (!G || G.i !== j || !box.classList.contains("open")) return; hql.style.backgroundImage = 'url("' + big + '")'; hql.style.transition = ""; void hql.offsetWidth; hql.classList.add("on"); };
+      L.onerror = function () { if (G && G.i === j) frame.classList.remove("pl-loading"); };
+      L.src = big;
+      if (sm) sm.innerHTML = credit(r);
+    }
+    // the neighbours' large copies next, so the arrows feel instant (never more than one each side)
+    [j - 1, j + 1].forEach(function (k) { var q = k > 0 && G.x[k - 1]; if (q && !q._pre) { q._pre = 1; var n = new Image(); n.decoding = "async"; n.src = U(q, "large"); } });
+    var nm = box.querySelector("figcaption b");
+    box.setAttribute("aria-label", label() + ": " + ((nm && nm.textContent) || "this snake"));
+    mark();
+  }
+  function go(d) {
+    if (!G || G.n < 2) return false;
+    var j = G.i + d; if (j < 0 || j >= G.n) return false;
+    if (G.x.length !== G.n - 1) { var id = G.id; load().then(function () { if (G && G.id === id && G.x.length === G.n - 1) { show(Math.max(0, Math.min(G.n - 1, G.i + d)), d); repaint(); } }); return true; }
+    show(j, d); return true;
+  }
+  W.SL_G24 = {
+    begin: begin, end: end, go: go, load: load,
+    on: function () { return G ? { id: G.id, n: G.n, i: G.i, label: label() } : null; },
+    counts: function () { return COUNTS; }
+  };
+
+  // ---- the cards: "8" with a small photos sign, on the photo of a snake with several ----
+  var ICON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="7" y="7" width="14" height="12" rx="2.5"/><path d="M4 15V7.5A2.5 2.5 0 0 1 6.5 5H17"/></svg>';
+  function ind(c) {
+    if (!c || !c.getAttribute) return;
+    var id = c.getAttribute("data-id"), n = COUNTS[id], has = c.querySelector(":scope > .g24-ind");
+    if (!(n > 1)) { if (has) has.remove(); return; }
+    if (has) return;
+    var e = D.createElement("span"); e.className = "g24-ind"; e.setAttribute("aria-hidden", "true");
+    e.style.aspectRatio = String(W.SL_PHOTO_AR || 1.5);
+    e.innerHTML = "<span>" + ICON + n + "</span>";
+    c.appendChild(e);
+  }
+  function cards() {
+    var g = D.getElementById("grid"); if (!g) return;
+    var isL = W.SL_LIGHT ? W.SL_LIGHT.isLight : function () { return false; };
+    [].forEach.call(g.getElementsByClassName("card"), function (c) { if (!isL(c)) ind(c); });
+  }
+  (W.SL_CARD_HOOKS = W.SL_CARD_HOOKS || []).push(ind);
+  function startCards() { cards(); setTimeout(cards, 1500); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", startCards); else startCards();
+  // the photos' records start loading while the pointer rests on a card's photo that has several (as the large copy does)
+  D.addEventListener("pointerover", function (e) { var c = e.target; if (!DATA && c && c.classList && c.classList.contains("card") && COUNTS[c.getAttribute("data-id")] > 1) load(); }, { passive: true });
+})();
+</script>
+<!-- ==== gallery-p24 (end) ==== -->
 
 
 
