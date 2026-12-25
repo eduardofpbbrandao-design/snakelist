@@ -48,7 +48,7 @@
       // the day itself (the 24 hours from an "after" moment with a dayOf - Christmas Day): its own greeting, while the
       // clock counts on to the next moment (New Year)
       var day = aft.filter(function (x) { return x.dayOf && now >= EV.atMs(x) && now < EV.atMs(x) + DAY; })[0];
-      if (day) st.greeting = day.dayOf;
+      if (day) { st.greeting = day.dayOf; st.label = day.dayOf; st.noClock = true; st.done = ""; }   // 25 Dec 2026 (owner): Christmas Day is a greeting, no clock - the New Year countdown starts on 26 Dec
     }
     st.left = st.target - now;
     // once open: what the button opens (null = nothing can yet, so no button - see EV.xmasOpener in core.js)
@@ -370,9 +370,11 @@
     var sub = st.open ? (PUB && !st.go ? comingText(st) : (c.openButton || "Explore the event")) : (c.comes || EV.localTime(EV.evMs(ev, "start"), { day: "numeric", month: "long" }));
     return '<span class="sl-ev-b-art">' + EV.art.event(ev.theme) + "</span>" +
       '<span class="sl-ev-b-txt"><small>' + esc(tagText(st)) + "</small><b>" + esc(ev.name) + "</b><em>" + esc(sub) + "</em></span>" +
-      '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.label) + "</span>" + clockHtml(st.left, "sl-ev-mini") +
+      (st.noClock   // Christmas Day (owner, 25 Dec 2026): a greeting, no clock - the New Year countdown starts on 26 Dec
+        ? '<span class="sl-ev-b-right sl-ev-b-xday"><span class="sl-ev-b-xd-big">Merry Christmas!</span><span class="sl-ev-b-when">New Year countdown starts tomorrow</span></span>'
+        : '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.label) + "</span>" + clockHtml(st.left, "sl-ev-mini") +
       '<span class="sl-ev-b-when">' + esc(whenShort(st.target)) + "</span>" +
-      '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>" +
+      '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>") +
       '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (ev.theme === "xmas" ? sceneSvg() : "");   // (v6.85: no lights on the box; the tree, mistletoe and presents instead of the small pile)  // (v6.55) no red dot in the corner - Eduardo asked to delete it
   }
   /* ---------------- the season's own boxes (season-p24): New Year 26 Dec - 1 Jan, Three Kings 2 - 6 Jan ----------------
@@ -677,7 +679,8 @@
         '<p class="sl-ev-for">' + esc(st.label) + "</p>" + clockHtml(st.left, "sl-ev-after") + srHtml(st)
       : st.open
       ? '<button type="button" class="sl-ev-cta" data-go="advent">' + esc(c.openButton || "Explore the event") + ic("arrow", 18) + "</button>" +
-        '<p class="sl-ev-for">' + esc(st.label) + "</p>" + clockHtml(st.left, "sl-ev-after") + srHtml(st)
+        (st.noClock ? '<p class="sl-ev-for">Merry Christmas! The New Year countdown starts tomorrow.</p>'
+          : '<p class="sl-ev-for">' + esc(st.label) + "</p>" + clockHtml(st.left, "sl-ev-after") + srHtml(st))
       : (c.comes ? '<p class="sl-ev-comes">' + esc(c.comes) + "</p>" : "") +
         '<p class="sl-ev-for">' + esc(st.label) + "</p>" + clockHtml(st.left) + srHtml(st);
     return '<div class="sl-ev-hero sl-ev-hx sl-ev-t-' + ev.theme + '">' + (ev.theme === "xmas" ? frame() : "") +
@@ -920,7 +923,8 @@
     var now = st.now, x = EV.seasonStage(now); if (!x) return;
     if (performance.now() - sAsk < 5000) return; sAsk = performance.now();
     var soon = function (t) { return t - now > 0 && t - now < 3 * MIN; };
-    var due = soon(x.ny) || soon(x.kings) || soon(x.xmas) || (x.stage === "ny-day" && !seasonSeen("newyear" + x.year));
+    var due = soon(x.ny) || soon(x.kings) || soon(x.xmas) || (x.stage === "ny-day" && !seasonSeen("newyear" + x.year)) ||
+      (x.stage === "xmas-day" && !seasonSeen("xmas" + (x.year || "")));   // (25 Dec: the once-per-visitor Christmas celebration)
     if (due) EV.seasonFx("auto");
   }
   // the season preview: ?season-preview=<stage> (events/season.js lists the stages; nothing is saved or awarded)

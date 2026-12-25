@@ -454,8 +454,9 @@
     if (mode !== "replay" && mode !== "preview" && (otherShow() || (kind === "newyear" && EV.newYear))) { if (kind === "newyear" && mode !== "opening") mark(kind, "done"); return null; }
     var b = busy();
     if (b && mode !== "replay" && mode !== "preview") { invite(kind, mode); return null; }
-    if (kind === "newyear" && mode !== "opening") mark(kind, "started");
-    return play(kind, mode, function (how) { if (kind === "newyear" && mode !== "opening") mark(kind, how); if (done) done(how); });
+    var once = (kind === "newyear" && mode !== "opening") || mode === "visit";   // (the Christmas Day visit is once too)
+    if (once) mark(kind, "started");
+    return play(kind, mode, function (how) { if (once) mark(kind, how); if (done) done(how); });
   }
 
   /* ---------------- the watcher: zero crossings, the 1 January visit ---------------- */
@@ -476,6 +477,11 @@
     // 1 January: every visitor once, after the opening, when nothing else has the screen (no invitation for this one:
     // it simply waits for a free moment - the opening, a quiz, the map - and never interrupts)
     var x = stage();
+    // 25 December (owner, 25 Dec 2026): every visitor gets the Merry Christmas celebration (snow, warm lights) once, the same way
+    if (x && x.stage === "xmas-day" && x.d26 - now() > 90 * 1000 && !CUR && !INV && !store.get(seenKey("xmas")) && !D.hidden) {   // (not in the last 90 s of the 25th: the New Year countdown takes over at midnight)
+      if (busy()) visitWait = 0;
+      else if (++visitWait >= 6) { visitWait = 0; start("xmas", "visit"); }
+    }
     if (x && x.stage === "ny-day" && !CUR && !INV && !store.get(seenKey("newyear")) && !D.hidden) {
       if (busy()) visitWait = 0;
       else if (++visitWait >= 6) { visitWait = 0; start("newyear", "visit"); }   // (free for about 1.5 s first)

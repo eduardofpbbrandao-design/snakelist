@@ -1446,3 +1446,9 @@ html[data-sl-season="kings-day"] #sl-fest-banner.slf-t-kings { display: none; }
 .sl-ev-archive { margin: 12px 0 4px; padding: 12px 14px; border-radius: 12px; background: rgba(30,44,82,.05); box-shadow: inset 0 0 0 1px rgba(30,44,82,.12); }
 .sl-ev-archive .sl-ev-h3 { margin-top: 0; }
 :root[data-sl-theme="dark"] .sl-ev-archive { background: rgba(255,255,255,.04); box-shadow: inset 0 0 0 1px rgba(226,201,143,.2); }
+
+/* Christmas Day (25 Dec 2026, owner: no clock on Christmas Day) */
+.sl-ev-b-xday { justify-content: center; gap: 4px; }
+.sl-ev-b-xd-big { font-family: var(--serif, Georgia, serif); font-weight: 700; font-size: 22px; line-height: 1.1; color: #b3262e; white-space: nowrap; }
+html[data-sl-theme="dark"] .sl-ev-b-xd-big { color: #f0c76b; }
+@media (max-width: 760px) { .sl-ev-b-xd-big { font-size: 19px; } }

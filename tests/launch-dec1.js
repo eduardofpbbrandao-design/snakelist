@@ -260,7 +260,8 @@ function logic2() {
       await p.clock.setSystemTime(new Date('2026-12-24T23:59:58Z')); await p.evaluate(() => SL_EVENTS.time.sync()); await p.clock.runFor(1000);
       await p.clock.runFor(3000);
       const t = await banner(p);
-      ok(/Merry Christmas from SnakeList!/.test(t) && /Time until New Year/.test(t), 'at 00:00 on the 25th: the Christmas Day greeting, counting on to New Year');
+      // (Eduardo, 25 Dec 2026: Christmas Day is a greeting with no clock - "The New Year countdown should start on December 26")
+      ok(/Merry Christmas from SnakeList!/.test(t) && /New Year countdown starts tomorrow/.test(t) && !/\d+\s*:\s*\d+/.test(t.replace(/2026|2027/g, '')), 'at 00:00 on the 25th: the Christmas Day greeting, no clock (the New Year countdown starts on the 26th)');
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
       await ctx.close();
     }
@@ -274,7 +275,7 @@ function logic2() {
       // (season-p24, Eduardo 24 Dec: from 26 December the box is the New Year countdown with its own identity - "Countdown to
       // 2027", "Time until midnight" - and the Christmas event moves to a compact row under it; the old "Live now" wording predates that)
       ok(greet ? /Merry Christmas from SnakeList!/.test(t) : (/Countdown to 2027/.test(t) && !/Merry/.test(t)), when.slice(0, 10) + ': ' + (greet ? 'the Christmas Day greeting' : 'the New Year countdown, no greeting'));
-      ok((greet ? /Time until New Year/ : /Time until midnight/).test(t) && !/-\d/.test(t), when.slice(0, 10) + ': counting to New Year, no negative numbers');
+      ok((greet ? /New Year countdown starts tomorrow/ : /Time until midnight/).test(t) && !/-\d/.test(t), when.slice(0, 10) + (greet ? ': no clock on Christmas Day, the New Year countdown starts tomorrow' : ': counting to New Year, no negative numbers'));
       ok(s.recoverable.length === 18 && (await claim(p, 24, 'day')).reason === 'missed-needs-skip', when.slice(0, 10) + ': 18 missed doors recoverable with skips; door 24 no longer opens for free');
       ok((await claim(p, 7, 'skip')).ok && (await sum(p)).skips.free === 1, when.slice(0, 10) + ': a free skip recovers door 7');
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
