@@ -18,7 +18,7 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
 
 (async () => {
   // ------------------------------------------------------------ species pages: noindex vs indexable
-  const files = fs.readdirSync(path.join(ROOT, 'species')).filter((f) => f.endsWith('.html') && f !== 'index.html' && f !== 'photo-credits.html');
+  const files = fs.readdirSync(path.join(ROOT, 'species')).filter((f) => f.endsWith('.html') && f !== 'index.html' && f !== 'photo-credits.html' && f !== 'recently-described.html');  // (seo-species-p24: not a species page)
   const noidx = new Set(), idx = new Set(), byId = {};
   for (const f of files) {
     const h = rd('species/' + f).slice(0, 8000);
@@ -65,12 +65,15 @@ const rd = (p) => fs.readFileSync(path.join(ROOT, p), 'utf8');
     const f = pageOf(a.id);
     if (!f) continue;
     if (a.ready && noidx.has(f)) readyNoidx.push(f);
-    if (!a.ready && idx.has(f) && !/<figure class="sp-photo fg-ph/.test(rd('species/' + f))) notReadyIdx.push(f);
+    // seo-species-p24: a not-ready account with at least two sourced species-specific sections makes the page indexable (but
+    // ad-free: sl-ads off); with fewer, the page (without photo) stays noindex
+    const limitedOk = [...CORE, ...MORE].filter((k) => have.has(k)).length >= 2;
+    if (!a.ready && idx.has(f) && !/<figure class="sp-photo fg-ph/.test(rd('species/' + f)) && !(limitedOk && /<meta name="sl-ads" content="off">/.test(rd('species/' + f).slice(0, 8000)))) notReadyIdx.push(f);
   }
   ok(!badSrc.length, 'every statement in the generated accounts has source keys its account defines ' + badSrc.slice(0, 5).join(' '));
   ok(!badRule.length, '"ready" follows the rule (size/identification + 2 more sourced sections) and the sections it lists exist ' + badRule.slice(0, 5).join(' '));
   ok(!readyNoidx.length, 'every ready account makes its page indexable ' + readyNoidx.slice(0, 5).join(' '));
-  ok(!notReadyIdx.length, 'a not-ready account does not make a page (without photo) indexable ' + notReadyIdx.slice(0, 5).join(' '));
+  ok(!notReadyIdx.length, 'a not-ready account makes a page (without photo) indexable only with 2+ sourced sections, and then ad-free (seo-species-p24) ' + notReadyIdx.slice(0, 5).join(' '));
   ok(!gen.some((a) => JSON.stringify(a).match(/Unfortunately we had to|get paper here/)), 'no RDB boilerplate copied into the accounts');
 
   // ------------------------------------------------------------ rendered pages

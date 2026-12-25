@@ -340,6 +340,10 @@ def hab_kind(h):
 APP = [""]
 MODELS = {}       # "Explore in 3D": each species' model profile (species/3d/models.json), for its JSON-LD
 THIN_PAGES = set()  # species pages kept out of search (see "thin" in pages())
+LIMITED_PAGES = set()  # seo-species-p24: indexable pages with a not-yet-"ready" generated account (kept ad-free, see pages())
+# seo-species-p24: the sourced sections of a generated account (tools/species_accounts.py "sections_found") that say something
+# about this one species the page template cannot: "reproduction" is not one (the checklist data shows it already)
+LIMITED_COUNTS = {"size", "identification", "distribution", "habitat", "diet", "conservation", "type", "naming", "similar"}
 THIN_IDS = []  # D19-THIN: their card ids (written to $SL_THIN_OUT for tools/species_accounts.py)
 PAGE_LASTMOD = {} # species page URL -> the day its content last changed (data/page-dates.json), for sitemap.xml
 PAGE_GONE = set()  # seo-p19: the species pages of extinct / fossil snakes (build-site.py lists them in sitemap-extinct.xml)
@@ -1160,7 +1164,23 @@ class PageDates:
         return self.new[key][1]
 
     def save(self):
-        with open(self.FILE, "w", encoding="utf-8") as fh: json.dump(self.new, fh, separators=(",", ":"), sort_keys=True)
+        # seo-species-p24: the other pages' dates ("@" + their address, written by build-site.py's sitemap step) are kept
+        out = {k: v for k, v in self.old.items() if k.startswith("@")}; out.update(self.new)
+        with open(self.FILE, "w", encoding="utf-8") as fh: json.dump(out, fh, separators=(",", ":"), sort_keys=True)
+
+
+def content_fingerprint(page):
+    """seo-species-p24: what a (non-species) page SAYS, for its sitemap lastmod: the text, links and pictures inside its <main>
+    (or <body>), without scripts, styles and comments. The shared header / footer, the <head> and the ad and consent scripts
+    are left out, so a template or script change does not re-date every page; a changed sentence, link or photo does."""
+    import hashlib
+    m = re.search(r"<main\b.*?</main>", page, re.S) or re.search(r"<body\b.*</body>", page, re.S)
+    t = m.group(0) if m else page
+    t = re.sub(r"<script\b.*?</script>|<style\b.*?</style>|<!--.*?-->", " ", t, flags=re.S)
+    keep = re.findall(r'\b(?:href|src)="([^"]*)"', t)
+    t = re.sub(r"<[^>]+>", " ", t)
+    t = re.sub(r"\s+", " ", H.unescape(t)).strip()
+    return hashlib.sha1((t + "\n" + "\n".join(keep)).encode("utf-8")).hexdigest()[:16]
 
 
 def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll, paths, boxes, region):
@@ -1431,15 +1451,20 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         nm_t = nm
         mq = re.search(r" \(([a-z-]+)\)$", nm)
         label_t = nm if (c["is_sci"] or (mq and mq.group(1) in sci.split(" "))) else label  # (the full name stays: it is the page's h1)
+        # seo-species-p24: every title names the full binomial. "Cerrado Lancehead (pauloensis)" (a common name SnakeList
+        # tells apart by its epithet) becomes "Cerrado Lancehead (Bothrops pauloensis)" - the same name, with the genus the
+        # epithet belongs to; nothing translated or made up. Long titles drop the "Photos, Range & Facts" words, never the name.
+        # (also when the bracket keeps an older gender ending: "Boulenger's Keelback (asperrimus)" -> "(Fowlea asperrima)")
+        if not c["is_sci"] and mq and mq.group(1)[:4] == sci.split(" ")[-1][:4]: label_t = nm[:mq.start()] + " (" + sci + ")"
+        nm_t = label_t
         # data-seo: "Common (Scientific) \u2013 Photos, Range & Facts | SnakeList", naming only what the page really has (no
         # "Photos" without a photo, no "Range" without a recorded country; a fossil is a fossil snake)
         _ph, _rg = bool(img_of(c)), bool(c["countries"])
         whats = ["Fossil Snake Facts", "Fossil Snake"] if c["fossil"] else (
             (["Photos, Range & Facts"] if _ph and _rg else []) + (["Photos & Facts"] if _ph else []) + (["Range & Facts"] if _rg else []) + ["Facts"])
-        for title in [label_t + " \u2013 " + w + " | SnakeList" for w in whats] + [label_t + " | SnakeList"] + [
-                      nm_t + " \u2013 " + w + " | SnakeList" for w in whats] + [label_t, nm_t + " | SnakeList"]:
+        for title in [label_t + " \u2013 " + w + " | SnakeList" for w in whats]:
             if len(title) <= 70: break
-        else: title = nm_t
+        else: title = label_t + " | SnakeList"  # seo-species-p24: a long name keeps both names and "SnakeList" (it may run past 70)
         ov = (info or {}).get("sections", {}).get("overview") or []
         desc = (plain(ov[0]["text"]) if ov else (lead + (" " + extra[0] if extra else "")))
         desc = desc if len(desc) <= 300 else desc[:297].rsplit(" ", 1)[0] + "..."
@@ -1776,7 +1801,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # tools/gallery_p24_page.js (in sp.js) turns the hero photo into a gallery. A species with no built-in photo but verified
         # gallery photos now leads with the first of them instead of "No openly licensed photo yet".
         gx = G24.get(c["id"]) if not c["fossil"] and not c["extinct"] else None
-        g_lead, gstrip = 0, ""
+        g_lead, gstrip, g_io = 0, "", None
         if gx and not photo and not p:
             r0 = gx[0]
             _h = ("https://%s/photos/" % r0[9]) if len(r0) > 9 else "https://inaturalist-open-data.s3.amazonaws.com/photos/"
@@ -1788,6 +1813,13 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                   '<figcaption>Photo: %s &middot; <a href="https://www.inaturalist.org/photos/%d" rel="noopener">iNaturalist</a> &middot; %s &middot; Cropped</figcaption></figure>') % (
                 esc(_u("medium")), esc(_u("medium")), esc(_u("large")), esc("Photo of %s" % ((nm + " (" + sci + ")") if not c["is_sci"] else sci)),
                 r0[2], r0[3], esc(r0[4] or "iNaturalist user"), r0[0], _lic)
+            # seo-species-p24: that photo is the page's picture for link previews and structured data too (it was the logo)
+            img, img_alt = _u("large"), "Photo of %s" % ((nm + " (" + sci + ")") if not c["is_sci"] else sci)
+            g_io = {"@type": "ImageObject", "url": _u("medium"), "contentUrl": _u("medium"), "caption": img_alt, "creditText": r0[4] or "iNaturalist user",
+                    "creator": {"@type": "Person", "name": r0[4] or "iNaturalist user"},
+                    "license": "https://creativecommons.org/licenses/by/4.0/" if r0[5] else "https://creativecommons.org/publicdomain/zero/1.0/",
+                    "acquireLicensePage": "https://www.inaturalist.org/photos/%d" % r0[0]}
+            if r0[5]: g_io["copyrightNotice"] = r0[4] or "iNaturalist user"
         if gx and (photo or g_lead) and len(gx) + (0 if g_lead else 1) >= 2:
             gstrip = ('<script type="application/json" id="g24-data">%s</script><div class="g24-strip" aria-hidden="true"></div>' %
                       json.dumps({"name": nm if not c["is_sci"] else sci, "sci": sci, "lead": g_lead, "x": gx}, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/"))
@@ -2440,6 +2472,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if not _io["copyrightNotice"]: del _io["copyrightNotice"]  # CC0 / public domain: no copyright to state
             _src = re.search(r'href="([^"]+)"', src_link(c["photo"], "x") or "")
             if _src and _io.get("license"): _io["acquireLicensePage"] = H.unescape(_src.group(1))
+        if g_io and "primaryImageOfPage" not in wp: wp["primaryImageOfPage"] = g_io  # seo-species-p24: a gallery photo leads the page
         ld.append(wp)
         nterr = sum(1 for n in c["countries"] if n in NONSOV)
         if c["fossil"]:
@@ -2461,8 +2494,17 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         # species-specific sections - see docs/quality/thinpages-p19.md); hand-reviewed accounts (no "generator") always count.
         # SL_THIN_IGNORE_GEN=1 (used by that tool) ignores generated accounts, so it can list every candidate again.
         info_ok = bool(info) and (not info.get("generator") or (info.get("ready") and not os.environ.get("SL_THIN_IGNORE_GEN")))
-        thin = not info_ok and (not photo if not c["fossil"] else not (PB or FI.get("sources")))
-        if thin: THIN_PAGES.add(page_name(c)); HAB_STATS["noindex_thin_pages"] += 1; THIN_IDS.append(c["id"])  # D19-THIN
+        thin = not info_ok and (not (photo or g_lead) if not c["fossil"] else not (PB or FI.get("sources")))  # (seo-species-p24: a gallery lead photo counts)
+        if thin: THIN_IDS.append(c["id"])  # D19-THIN: the list tools/species_accounts.py works through (unchanged by the rule below)
+        # seo-species-p24 (Eduardo, 24 Dec: "make every SnakeList species page appear in Google search"): a page whose generated
+        # account is not "ready" still shows sourced, species-specific statements (published range with its regions, type
+        # locality, what the name means, habitat, diet, scale counts...). With at least two such sections it is a real page
+        # about this one species, so it is indexable and in the sitemap. It stays ad-free (sl-ads off, tools/add_adsense.py),
+        # exactly as before, so the AdSense rule above is unchanged. Only a page with fewer than two (in practice: the
+        # checklist data in the template, maybe a bare country list) stays noindex. Rule: docs/quality/seo-species-p24.md.
+        limited = thin and not c["fossil"] and len(set((info or {}).get("sections_found") or []) & LIMITED_COUNTS) >= 2 and not os.environ.get("SL_THIN_IGNORE_GEN")
+        if limited: thin = False; LIMITED_PAGES.add(page_name(c)); HAB_STATS["indexable_limited_pages"] += 1
+        if thin: THIN_PAGES.add(page_name(c)); HAB_STATS["noindex_thin_pages"] += 1
         # the hero card: what kind of snake it is at a glance, and its family and genus
         hero_badges = ""
         if not c["fossil"]:
@@ -2574,6 +2616,9 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                            "photo_credit": ('%s and resized. <a href="photo-credits.html#%s">All photo credits</a>.' % (photo_credit(_p), c["id"])) if photo and _p else "No openly licensed photo yet."}
                 page = (head + kw["site_head"] + "\n" + species_pro.render(pro_ctx) + "\n" + kw["site_foot"] +
                         '\n<script src="sp.js" defer></script><script src="wd.js" defer></script><script src="pro.js" defer></script>\n</body></html>\n')
+        if page_name(c) in LIMITED_PAGES:  # seo-species-p24: indexable, but no ads (tools/add_adsense.py reads this)
+            page = page.replace('<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1">',
+                                '<meta name="robots" content="index,follow,max-image-preview:large,max-snippet:-1"><meta name="sl-ads" content="off">', 1)
         pd = dates.get(page_name(c), page, json.dumps([{k: v for k, v in c.items() if not (k == "introduced" and not v)}, info, IST, FI, PB, G, AUTH.get(c["id"]), MODELS.get(c["id"]), [x["id"] for x in rel_g + rel_f], pub_missing, st_rows, cities],
                                                       sort_keys=True, default=lambda o: sorted(map(str, o)) if isinstance(o, (set, frozenset)) else str(o), ensure_ascii=False))
         PAGE_LASTMOD[url] = pd
@@ -2770,9 +2815,14 @@ def recent_page(cards, esc, INFO=None):
 <p class="cy-empty" id="rd-none" hidden>No snake matches these choices.</p>
 <p class="sp-note">Description years come from each species&rsquo; authority (the scientists and year that named it) as SnakeList records it; exact dates and publications for the newest species are from their original descriptions. Species marked &ldquo;Not yet in The Reptile Database&rdquo; were added from their peer-reviewed original description before that checklist listed them.</p>""" % {
         "first": first, "last": this_year, "n_new": "{:,}".format(n_new), "n_add": "{:,}".format(n_add), "ybtn": ybtn, "items": "".join(item(r) for r in rows)}
-    ld = json.dumps({"@context": "https://schema.org", "@type": "CollectionPage", "name": "Recently described snakes", "url": SITE + "species/recently-described",
+    ld = json.dumps([{"@context": "https://schema.org", "@type": "CollectionPage", "name": "Recently described snakes", "url": SITE + "species/recently-described",
                      "mainEntity": {"@type": "ItemList", "numberOfItems": n_new, "itemListElement": [
                          {"@type": "ListItem", "position": k + 1, "url": SITE + "species/" + page_name(r["c"]), "name": r["c"]["sci"]} for k, r in enumerate([r for r in rows if r["new"]])]}},
+                     # seo-species-p24: the visible breadcrumb (SnakeList > All species > Recently described) as structured data
+                     {"@context": "https://schema.org", "@type": "BreadcrumbList", "itemListElement": [
+                         {"@type": "ListItem", "position": 1, "name": "SnakeList", "item": SITE},
+                         {"@type": "ListItem", "position": 2, "name": "All species", "item": SITE + "species/"},
+                         {"@type": "ListItem", "position": 3, "name": "Recently described", "item": SITE + "species/recently-described"}]}],
                     ensure_ascii=False).replace("</", "<\\/")
     desc = "%s snake species described in %d-%d, with where they live, who described them and when - kept apart from older species SnakeList only added recently." % ("{:,}".format(n_new), first, this_year)
     js = """<script>(function(){var g=document.getElementById('rd-grid'),it=[].slice.call(g.children),K='new',Y='',cnt=document.getElementById('rd-count'),none=document.getElementById('rd-none');

@@ -56,8 +56,8 @@
    "countries": 211
   },
   "sitemaps": {
-   "indexable": 2704,
-   "noindex": 1897
+   "indexable": 4269,
+   "noindex": 332
   },
   "3d": {
    "profiles": 4601
@@ -255,9 +255,9 @@
   },
   {
    "check": "sitemaps",
-   "msg": "species pages kept out of search engines (noindex, not in a sitemap) until their sourced account is ready - the page itself works and the species is in every list (data/species-accounts-report.json, docs/quality/thinpages-p19.md)",
+   "msg": "species pages kept out of search engines (noindex, not in a sitemap): fewer than two sourced, species-specific sections and no photo - the page itself works and the species is in every list (docs/quality/seo-species-p24.md)",
    "species": [
-    "1878 living, 19 extinct/fossil"
+    "318 living, 14 extinct/fossil"
    ]
   },
   {

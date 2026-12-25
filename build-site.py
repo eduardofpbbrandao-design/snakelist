@@ -360,33 +360,41 @@ The app itself is one large interactive page. Every species also has its own sma
 - [Privacy]({SITE}privacy.html) - lists are kept on the visitor's own device or their own Google Drive; there is no user database
 - Each photo belongs to its photographer and is used under the Creative Commons licence they chose; full list: {SITE}species/photo-credits.html
 """)
-import build_species, datetime
+import build_species, datetime, json
 TODAY = datetime.date.today().isoformat()
+# seo-species-p24: the other pages' sitemap dates live in data/page-dates.json too ("@" + address -> [fingerprint, day]); read
+# them before build_species rewrites that file
+try: _PD_OLD = {k: v for k, v in json.load(open(build_species.PageDates.FILE)).items() if k.startswith("@")}
+except Exception: _PD_OLD = {}
 SPECIES_URLS = build_species.build(app)
 # the All About Snakes page (about-snakes/index.html) - built from tools/about-snakes/page.src.html after the species pages,
 # because it checks every species link and photo it uses
 import subprocess as _sp, sys as _sys
 _sp.run([_sys.executable, "tools/build_about_snakes.py"], check=True)
 import json
-# lastmod only moves when a page really changed, so search engines can trust it
-import hashlib
-DATES_FILE = "data/sitemap-dates.json"
-try: DATES = json.load(open(DATES_FILE))
-except Exception: DATES = {}
+# lastmod only moves when a page's content really changed, so search engines can trust it.
+# seo-species-p24: every date comes from data/page-dates.json, which changes only when a page's content does (so rebuilding
+# without a change leaves it - and the sitemaps - byte-for-byte the same, and there is nothing to "restore" after a build):
+# - a species page: the day its content last changed, from build_species (a fingerprint of the data the page is built from) -
+#   the same date the page shows as "Page generated";
+# - any other page: "@" + its address -> [build_species.content_fingerprint of the built file (the text, links and pictures
+#   of its <main>, not the shared header/footer or scripts), the day that fingerprint last changed].
+# (data/sitemap-dates.json, a hash of the whole file, re-dated every place page whenever the template changed and was being
+# restored by hand after builds, which froze the sitemaps at 19 Dec; tools/seed_page_dates.py moved its pages over once,
+# dating each from the Git history of its content.)
+_PD_SITE = {}
 def lastmod(u):
-    # a species page: the day its content last changed, from build_species (data/page-dates.json,
-    # a hash of the page itself) - the same date the page shows as "Page generated"
     if u in build_species.PAGE_LASTMOD:
-        DATES.pop(u, None)
         return build_species.PAGE_LASTMOD[u]
     rel = u[len(SITE):] or "index.html"
     if rel.endswith("/"): rel += "index.html"
     elif not rel.endswith(".html"): rel += ".html"
-    try: h = hashlib.sha1(open(rel, "rb").read()).hexdigest()[:16]
+    try: fp = build_species.content_fingerprint(open(rel, encoding="utf-8").read())
     except OSError: return TODAY
-    old = DATES.get(u)
-    if not old or old[0] != h: DATES[u] = [h, TODAY]
-    return DATES[u][1]
+    key = "@" + u[len(SITE):]
+    old = _PD_OLD.get(key)
+    _PD_SITE[key] = [fp, old[1] if old and old[0] == fp else TODAY]
+    return _PD_SITE[key][1]
 # seo-p19: sitemap.xml is a sitemap index; each child lists one kind of page, all built from the catalog by this script (a species
 # added to the app lands in sitemap-species.xml or sitemap-extinct.xml on the next build). Only canonical, indexable pages: the
 # species/hub/region builders return exactly those (no redirect stubs, no noindex thin pages).
@@ -410,7 +418,8 @@ for _k, _L in SITEMAPS.items():
 open("sitemap.xml", "w").write('<?xml version="1.0" encoding="UTF-8"?>\n<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' +
     "".join("  <sitemap><loc>%ssitemap-%s.xml</loc><lastmod>%s</lastmod></sitemap>\n" % (SITE, k, _lm[k]) for k in SITEMAPS if SITEMAPS[k]) + "</sitemapindex>\n")
 print("sitemaps: " + ", ".join("%s %d" % (k, len(v)) for k, v in SITEMAPS.items()))
-json.dump(DATES, open(DATES_FILE, "w"), separators=(",", ":"), sort_keys=True)
+_pd = {k: v for k, v in json.load(open(build_species.PageDates.FILE)).items() if not k.startswith("@")}; _pd.update(_PD_SITE)
+with open(build_species.PageDates.FILE, "w", encoding="utf-8") as _fh: json.dump(_pd, _fh, separators=(",", ":"), sort_keys=True)
 import json
 # the icons' addresses carry their own content hash (?v=): a changed picture is a new address, so the browsers that
 # refresh an installed app's icon (Chrome / Edge on Android, Windows, Mac, ChromeOS) see that it changed
