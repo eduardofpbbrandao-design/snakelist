@@ -9611,6 +9611,30 @@ html.translated-rtl .sl-ll-t, html.translated-rtl .sl-ll-fade, html.translated-r
 html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
   -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); }
 </style>
+<style id="sl-nooverlap-p24-css">
+/* D24-NOOVERLAP (no-overlap-p24, 24 Dec 2026; Eduardo: "In snakelist buttons should never go in top of eachother"). tests/no-overlap-p24.js
+   1. The corner Bookmarks pill (v7.04: always there, same place, same look) floated over the cards' buttons ("See more info", "3D",
+      the bell, the heart) as the list scrolled under it. It now sits on a calm strip in the page's own colour, like a header,
+      so the list scrolls under the strip instead of under the pill. Only while the pill is shown and only where the pill would
+      be over the list (not where the page has room beside the list). */
+#bm-band { display: none; position: fixed; top: 0; left: 0; right: 0; height: calc(72px + env(safe-area-inset-top)); z-index: 40; pointer-events: auto;
+  background: color-mix(in srgb, var(--page-under, #d6e7c9) 94%, transparent); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  box-shadow: 0 1px 0 rgba(47, 93, 58, 0.10); }
+html.bm-band-on #bm-band { display: block; }
+html.bm-band-on { scroll-padding-top: 80px; }
+html.sl-modal-on #bm-band, html.sl-lock #bm-band, html.sl-present #bm-band { display: none !important; }
+@media (max-width: 640px) { #bm-band { height: calc(68px + env(safe-area-inset-top)); } }
+/* 2. Back to top (the round green button, bottom middle) covered the footer's links ("Support SnakeList", "Cookie choices", "All about
+      snakes") at the end of the page: the footer ends higher, clear of it. (Over the list it now only settles where nothing can be pressed.) */
+footer#sl-foot.sl-foot { padding-bottom: 78px; } /* (was 34px: + the button and a gap) */
+/* 3. Phones: the Map's "Map style" sheet (Layers) went under the bottom tab bar - "Satellite" half hidden, "Heatmap" and the rest
+      under it. It now ends on top of the bar. */
+@media (max-width: 760px) { html.sl-bnav-ready .mx-bar .layers-pop { bottom: calc(var(--sl-bnav-h, 0px) + env(safe-area-inset-bottom, 0px)); padding-bottom: 14px; } }
+/* 4. Translated pages: one long word in a tab ("Weihnachtshütte" for Christmas Cabin, "Avistamentos" when selected; 360 px phone and
+      768 px tablet) ran out of its tab and up to the next one. On a translated page only, a tab whose word does not fit gets slightly
+      smaller letters until it fits (script sl-nooverlap-p24 below); only if even 9.5 px is too wide may the word break inside the tab. */
+html.translated-ltr .tabs .tab-btn.sl-tfit-brk, html.translated-rtl .tabs .tab-btn.sl-tfit-brk { overflow-wrap: anywhere; }
+</style>
 <style id="sl-map-p24-css">
 /* ---- D24-BOTTOMNAV: the bottom bar slides away while the main tabs at the top can be seen (the page keeps its bottom room, so nothing jumps) */
 @media (max-width: 600px) {
@@ -11676,7 +11700,7 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p24", P = null; // (p22: new sj.js / sj.css; p24: Latest sightings strip)
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p24b", P = null; // (p22: new sj.js / sj.css; p24: Latest sightings strip; p24b: sj.css chips may wrap)
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -38714,7 +38738,27 @@ window.SL_welcome = function (u, back) {
   // (no title: SnakeList has no hover tooltips - its name for screen readers is the aria-label above)
   function paintTop() { var want = !(window.scrollY > Math.max(900, window.innerHeight * 1.5) && !B.contains("tab-map") && !B.contains("tab-quiz") && !B.contains("tab-ach") && !B.contains("tab-cam")); var hide = want;
     // (written only when it changes - no style work on every scroll event; it comes in once the scrolling pauses, never mid-scroll)
-    clearTimeout(paintTop.t); if (hide) { if (!top.hidden) top.hidden = true; } else if (top.hidden) paintTop.t = setTimeout(function () { top.hidden = false; }, 220); }
+    // D24-NOOVERLAP (no-overlap-p24): when the scrolling pauses it stays (or comes in) only if no button, link or field is under its
+    // spot - so it never rests on a card's "See more info", a tag or a footer link; it comes back at the next pause where the spot is free
+    clearTimeout(paintTop.t); if (hide) { if (!top.hidden) top.hidden = true; } else paintTop.t = setTimeout(function () { var f = topSpotFree(); if (top.hidden === f) top.hidden = !f; }, 220); }
+  var topBox = null, topBoxW = 0; // (its spot, kept while the window size stays the same: the page is not touched just to measure it)
+  function topKey() { return window.innerWidth + "x" + window.innerHeight + (document.documentElement.classList.contains("sl-bnav-ready") ? "b" : "") + (B.contains("sl-editing") ? "e" : ""); }
+  function topSpotFree() {
+    var r;
+    if (!top.hidden) { r = top.getBoundingClientRect(); topBox = r; topBoxW = topKey(); }
+    else if (topBox && topBoxW === topKey()) r = topBox;
+    else { top.style.visibility = "hidden"; top.hidden = false; r = top.getBoundingClientRect(); top.hidden = true; top.style.visibility = ""; topBox = r; topBoxW = topKey(); }
+    if (!r || !r.width) return true;
+    var cx = r.left + r.width / 2, cy = r.top + r.height / 2, pts = [[cx, cy]];
+    [r.width / 2 - 3, r.width / 2 + 3].forEach(function (rad) { for (var a = 0; a < 16; a++) pts.push([cx + Math.cos(a * Math.PI / 8) * rad, cy + Math.sin(a * Math.PI / 8) * rad]); });
+    for (var k = 0; k < pts.length; k++) {
+      var st = document.elementsFromPoint(pts[k][0], pts[k][1]);
+      for (var n = 0; n < st.length; n++) { var el = st[n]; if (el === top || top.contains(el)) continue;
+        if (el.closest && el.closest("button, a[href], [role=button], [role=tab], input, select, textarea, label, summary")) return false;
+        break; }
+    }
+    return true;
+  }
   window.addEventListener("scroll", paintTop, { passive: true }); window.addEventListener("sl-refreshed", paintTop);
   top.addEventListener("click", function () {
     var calm = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -39132,11 +39176,11 @@ window.SL_welcome = function (u, back) {
   function syncButtons() {
     var c = $("bm-corner"), h = $("bm-home"); if (!c) return;
     var guide = $("tab-guide"), home = !!(guide && guide.classList.contains("active")) && !onMap();
-    if (!home || sheet.classList.contains("open")) { if (!c.hidden) c.hidden = true; return; } // (nothing measured off the home screen)
+    if (!home || sheet.classList.contains("open")) { if (!c.hidden) c.hidden = true; D.documentElement.classList.remove("bm-band-on"); return; } // (nothing measured off the home screen)
     if (!slRoot || !slRoot.isConnected) slRoot = D.querySelector(".sl-root");
     // v7.02: while the opening still covers SnakeList it is never wanted - answered before measuring anything (measuring the photo
     // and the home's button there made the browser restyle and lay out the whole hidden page at DOMContentLoaded)
-    if (slRoot && slRoot.classList.contains("intro-on")) { if (!c.hidden) c.hidden = true; return; }
+    if (slRoot && slRoot.classList.contains("intro-on")) { if (!c.hidden) c.hidden = true; D.documentElement.classList.remove("bm-band-on"); return; }
     var hero = $("sl-hero"), heroOn = hero && !hero.hidden && hero.getBoundingClientRect().bottom > 40; // (the photo at the top still on screen)
     var gone = h && h.getBoundingClientRect().bottom < 0;
     // v7.06 ux-fixes (#12): it comes once the search box, the filter row and the sort row have all scrolled up past it (the top of the
@@ -39148,6 +39192,11 @@ window.SL_welcome = function (u, back) {
     // scroll. (v6.68-v7.03 hid it whenever the search box, the filter row or the sort row passed under it, so it vanished and
     // came back again while scrolling down - the glitch. Nothing is measured under it any more.)
     if (c.hidden === want) c.hidden = !want;
+    // D24-NOOVERLAP (no-overlap-p24): a strip in the page's colour behind the pill while it is over the list, so the cards' buttons
+    // pass under the strip, never under the pill (the pill itself is not changed)
+    var band = $("bm-band"); if (!band) { band = D.createElement("div"); band.id = "bm-band"; band.setAttribute("aria-hidden", "true"); D.body.insertBefore(band, c); }
+    var over = want && !!gr && (window.innerWidth - c.offsetWidth - 24 < gr.right);
+    if (D.documentElement.classList.contains("bm-band-on") !== over) D.documentElement.classList.toggle("bm-band-on", over);
   }
   var sRaf = 0; function soon() { if (sRaf) return; sRaf = requestAnimationFrame(function () { sRaf = 0; syncButtons(); }); }
   window.addEventListener("scroll", soon, { passive: true }); window.addEventListener("resize", soon); window.addEventListener("sl-refreshed", soon);
@@ -47929,6 +47978,36 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 })();
 </script>
 
+
+<script id="sl-nooverlap-p24">
+/* D24-NOOVERLAP (no-overlap-p24): long translated tab words fit inside their tab (see the style block above). English: nothing runs. */
+(function () {
+  var D = document, W = window, t = 0, done = new WeakMap();
+  function on() { return /\btranslated-/.test(D.documentElement.className); }
+  function fitTabs() {
+    t = 0; var tabs = D.querySelectorAll(".tabs .tab-btn");
+    for (var i = 0; i < tabs.length; i++) { var b = tabs[i]; if (!b.offsetWidth) continue;
+      var was = done.get(b), key = b.clientWidth + "|" + b.textContent + "|" + on();
+      if (was && was === key) continue; // (nothing changed: nothing written, so Google Translate is not disturbed)
+      if (was) { b.style.fontSize = ""; b.classList.remove("sl-tfit-brk"); done.delete(b); } // (measured again from its own size)
+      if (!on() || b.scrollWidth - b.clientWidth <= 1) { if (was) done.set(b, b.clientWidth + "|" + b.textContent + "|" + on()); continue; }
+      var fs = parseFloat(getComputedStyle(b).fontSize), k = fs;
+      while (b.scrollWidth - b.clientWidth > 1 && k > 9.5) { k -= 0.5; b.style.fontSize = k + "px"; }
+      if (b.scrollWidth - b.clientWidth > 1) b.classList.add("sl-tfit-brk");
+      done.set(b, b.clientWidth + "|" + b.textContent + "|" + on());
+    }
+  }
+  function soon(ms) { if (!t) t = setTimeout(fitTabs, ms || 400); }
+  W.addEventListener("resize", function () { if (on()) soon(250); });
+  if (W.MutationObserver) {
+    new MutationObserver(function () { soon(600); }).observe(D.documentElement, { attributes: true, attributeFilter: ["class"] });
+    var go = function () { var tb = D.querySelector(".tabs"); if (!tb) return;
+      new MutationObserver(function (ms) { if (!on()) return; for (var i = 0; i < ms.length; i++) { if (ms[i].type !== "attributes") { soon(500); return; } } })
+        .observe(tb, { childList: true, subtree: true, characterData: true }); };
+    if (D.readyState !== "loading") go(); else D.addEventListener("DOMContentLoaded", go);
+  }
+})();
+</script>
 <script id="sl-lang-p23">
 /* ---- sl-lang-fit shared start ---- (D23B-LONGLBL, lang-p23 - build_species.py copies this part into species/sl-lang.js) */
 (function () {
