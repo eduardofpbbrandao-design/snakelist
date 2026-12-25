@@ -2918,6 +2918,23 @@ def credits_page(cards, esc):
         who, _, lic = b.rpartition(", ")
         frows.append('<tr><td>%s</td><td>%s</td><td>%s</td></tr>' % (esc(f), esc(who or b), lic_link(lic)))
     ill = sum(1 for c in cards if c.get("photo") and "Illustration" in c["photo"][2])
+    # (p25) the place photos at the top of country, region and city pages (data/place-photos.json, tools/place_photos.py):
+    # Wikimedia Commons files shown straight from Wikimedia's own servers; one row per file, with the pages that show it
+    prows, ppages = [], 0
+    try: PPH = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "data", "place-photos.json"), encoding="utf-8"))
+    except Exception: PPH = {}
+    byf = {}
+    for k, e in sorted(PPH.items()):
+        ppages += 1; byf.setdefault(e["commons"], [e, []])[1].append(k)
+    for f, (e, ks) in sorted(byf.items(), key=lambda x: x[1][1][0]):
+        own = [k for k in ks if PPH[k]["own"]]
+        first = (own or ks)[0]
+        what = e.get("shows") or PPH[first]["of"]
+        more = len(ks) - 1
+        lic = ('<a href="%s" rel="license noopener">%s</a>' % (esc(e["licence_url"]), esc(e["licence"]))) if e.get("licence_url") else esc(e["licence"])
+        prows.append('<tr id="pl-%s"><td><a href="%s">%s</a>%s</td><td>%s</td><td>%s</td><td><a href="%s" rel="noopener">%s</a> &middot; cropped to fit</td></tr>' % (
+            esc(first.replace("/", "-")), esc(first), esc(what), (" <small>+ %d more page%s</small>" % (more, "" if more == 1 else "s")) if more else "",
+            esc(e["author"]), lic, esc(e["source"]), esc(f[5:] if len(f) < 70 else f[5:62] + "...")))
     html = """<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Photo credits | SnakeList</title><meta name="description" content="Who took every snake photo on SnakeList, and the Creative Commons licence each one is used under.">
@@ -2941,12 +2958,15 @@ def credits_page(cards, esc):
 <div class="pc-wrap"><table class="pc" id="pc-g"><thead><tr><th>Snake</th><th>Photographer</th><th>Licence</th><th>Photo</th></tr></thead><tbody>%s</tbody></table></div>
 <h2>Family pictures (%s)</h2>
 <div class="pc-wrap"><table class="pc"><thead><tr><th>Family</th><th>Photographer</th><th>Licence</th></tr></thead><tbody>%s</tbody></table></div>
+<h2 id="places">Place photos (%s photos on %s country, region and city pages)</h2>
+<p>The photo at the top of each country, region and city page is a file on <b>Wikimedia Commons</b>: the image Wikidata gives for that place (or, where that was unusable, for a national park, mountain or capital in it, or for the broader place it belongs to &ndash; the page says which). Only public domain, CC0, CC BY and CC BY-SA files are used, each credited with its author and licence as Commons gives them. The photos are shown straight from Wikimedia&rsquo;s own servers (thumb.wikimedia.org / upload.wikimedia.org), cropped to fit the page; nothing else is changed. A CC BY-SA photo stays under its own licence.</p>
+<div class="pc-wrap"><table class="pc" id="pc-p"><thead><tr><th>Place page</th><th>Author</th><th>Licence</th><th>File on Wikimedia Commons</th></tr></thead><tbody>%s</tbody></table></div>
 </main>
 %s
-<script>(function(){var q=document.getElementById('pc-q'),r=[].slice.call(document.querySelectorAll('#pc-t tbody tr, #pc-g tbody tr')),t;r.forEach(function(e){e._t=e.textContent.toLowerCase()});
+<script>(function(){var q=document.getElementById('pc-q'),r=[].slice.call(document.querySelectorAll('#pc-t tbody tr, #pc-g tbody tr, #pc-p tbody tr')),t;r.forEach(function(e){e._t=e.textContent.toLowerCase()});
 q.addEventListener('input',function(){clearTimeout(t);t=setTimeout(function(){var v=q.value.trim().toLowerCase();r.forEach(function(e){e.hidden=v&&e._t.indexOf(v)<0})},120)})})();</script>
 </body></html>
-""" % (SITE, site_header("../", "species"), "{:,}".format(len(HIDDEN_PHOTOS)), ill, "{:,}".format(len(rows)), "".join(rows), "{:,}".format(len(grows)), "{:,}".format(gsp), "".join(grows), len(frows), "".join(frows), site_footer("../"))
+""" % (SITE, site_header("../", "species"), "{:,}".format(len(HIDDEN_PHOTOS)), ill, "{:,}".format(len(rows)), "".join(rows), "{:,}".format(len(grows)), "{:,}".format(gsp), "".join(grows), len(frows), "".join(frows), "{:,}".format(len(prows)), "{:,}".format(ppages), "".join(prows), site_footer("../"))
     html = html.replace('<link rel="stylesheet" href="sp.css">', FONT_PRELOAD + '<link rel="stylesheet" href="sp.css">' + DS_HEAD, 1)  # (the design preview; v7.06 pages2: + font preload)
     open(OUT + "/photo-credits.html", "w", encoding="utf-8").write(html)
 
@@ -5104,7 +5124,7 @@ a.cy-dbtn{text-decoration:none}
 @media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:reduce){.cy-card a:hover{transform:none}}
 """
 
-COUNTRY_JS = r"""(function(){function nf(t){if(!t||t.tagName!=='IMG'||t.dataset.nf)return;t.dataset.nf=1;var d=document.createElement('span');d.className='sl-nophoto';d.setAttribute('role','img');d.setAttribute('aria-label',t.alt||'Photo unavailable');d.textContent='Photo unavailable';if(t.width&&t.height)d.style.aspectRatio=t.width+'/'+t.height;t.replaceWith(d)}
+COUNTRY_JS = r"""(function(){function nf(t){if(!t||t.tagName!=='IMG'||t.dataset.nf)return;var h=t.closest&&t.closest('.pl-hero');if(h){h.remove();return}t.dataset.nf=1;var d=document.createElement('span');d.className='sl-nophoto';d.setAttribute('role','img');d.setAttribute('aria-label',t.alt||'Photo unavailable');d.textContent='Photo unavailable';if(t.width&&t.height)d.style.aspectRatio=t.width+'/'+t.height;t.replaceWith(d)}
 window.addEventListener('error',function(e){nf(e.target)},true);[].forEach.call(document.images,function(i){if(i.complete&&!i.naturalWidth&&i.getAttribute('src'))nf(i)})})();
 (function(){
 var grid=document.getElementById('cy-grid'),PAGE=60,shown=PAGE;

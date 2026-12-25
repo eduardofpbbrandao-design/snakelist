@@ -32,7 +32,11 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 CACHE_DIR = os.environ.get("PP_CACHE", "/tmp/place-photos-cache")
 OUT_JSON = os.path.join(ROOT, "data", "place-photos.json")
 IMG_DIR = os.path.join(ROOT, "species-photos", "place")
-UA = "SnakeListPlacePhotos/1.0 (https://snakelist.com; offline data build)"
+# (p25) Wikimedia User-Agent policy (https://meta.wikimedia.org/wiki/User-Agent_policy): name the client and how to reach the
+# project - site name and URL only, as the owner allowed on 25 Dec ("SnakeList, snakelist.com"); no personal names or emails
+UA = "SnakeList/1.0 (https://snakelist.com)"
+# hot-linked and downloaded thumbnails must use Wikimedia's standard widths (https://w.wiki/GHai); others answer HTTP 400
+STEPS = (250, 330, 500, 960, 1280, 1920)
 SPARQL = "https://query.wikidata.org/sparql"
 COMMONS = "https://commons.wikimedia.org/w/api.php"
 # Commons' own file description data (author, licence) is also served by every wiki that uses Commons as its shared
@@ -75,20 +79,56 @@ def km(a, b):
 
 
 def get(url, data=None, tries=8):
+    """one request at a time; on 429/503 wait as long as Retry-After says (else back off exponentially); maxlag on API calls"""
+    if "/w/api.php" in url and "maxlag=" not in url and data is None: url += "&maxlag=5"
     for i in range(tries):
         try:
-            req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Accept": "application/json"})
+            req = urllib.request.Request(url, data=data, headers={"User-Agent": UA, "Accept": "application/json" if "/w/api.php" in url or "sparql" in url else "*/*"})
             with urllib.request.urlopen(req, timeout=120) as r:
                 return r.read()
         except urllib.error.HTTPError as e:
-            print("  http", e.code, "retry", i, file=sys.stderr)
+            ra = e.headers.get("Retry-After") if e.headers else None
+            wait = int(ra) + 1 if ra and ra.isdigit() else min(120, 10 * 2 ** i)
+            print("  http", e.code, "retry", i, "in", wait, "s", file=sys.stderr)
             if e.code in (429, 500, 502, 503, 504):
-                time.sleep(min(120, 10 * 2 ** i)); continue
+                time.sleep(wait); continue
             raise
         except Exception as e:
             print("  error", repr(e)[:100], "retry", i, file=sys.stderr)
             time.sleep(5 * (i + 1))
     raise RuntimeError("gave up: " + url[:120])
+
+
+def get_img(url, tries=4):
+    """an image from upload.wikimedia.org, with curl (same User-Agent; Python's own HTTP client was answered HTTP 429
+    "robot policy" far more often from this build machine). Serial; on 429/503 waits the Retry-After it gives before the
+    next request; a file that still fails is skipped for now and tried again on the next run"""
+    import subprocess, tempfile
+    for i in range(tries):
+        with tempfile.NamedTemporaryFile() as body, tempfile.NamedTemporaryFile(mode="r") as hdr:
+            r = subprocess.run(["curl", "-s", "--max-time", "60", "-A", UA, "-H", "Accept: image/*", "-D", hdr.name, "-o", body.name,
+                                "-w", "%{http_code}", url], capture_output=True, text=True)
+            code = r.stdout.strip()
+            if code == "200": return open(body.name, "rb").read()
+            ra = re.search(r"(?im)^retry-after:\s*(\d+)", open(hdr.name).read())
+            wait = int(ra.group(1)) + 1 if ra else 10 * 2 ** i
+            print("  http", code, "retry", i, "wait", wait, file=sys.stderr)
+            if code in ("429", "503"): time.sleep(wait)
+            elif code in ("400", "404"): return None
+            else: time.sleep(5)
+    return None
+
+
+def thumb_url(m, w):
+    """Commons thumbnail of an original at a standard width (the original itself if it is not wider). The form the API gave
+    (verify: "thumb960", on thumb.wikimedia.org; long names end in "960px-thumbnail.jpg") is used when known."""
+    u = m["url"].split("?")[0]
+    if w >= m["w"]: return u
+    if m.get("thumb960"):
+        base, last = m["thumb960"].rsplit("/", 1)
+        return base + "/" + last.replace("960px-", "%dpx-" % w, 1)
+    a, b, name = u.split("/")[-3:]
+    return "https://upload.wikimedia.org/wikipedia/commons/thumb/%s/%s/%s/%dpx-%s" % (a, b, name, w, name)
 
 
 def sparql(q):
@@ -265,7 +305,7 @@ def plain(t):
 
 def usable(f, m, minw=1000):
     """a free photo (not a map, flag, emblem, drawing or picture of people), big enough for the header"""
-    if not f or not m or BAD_NAME.search(f): return False
+    if not f or not m or m.get("gone") or BAD_NAME.search(f): return False
     if (m.get("mime") or "") != "image/jpeg": return False
     if not m.get("w") or m["w"] < minw or not m.get("h") or m["w"] / m["h"] < 1.2: return False  # landscape-shaped only
     lic = plain(m.get("licence"))
@@ -451,6 +491,25 @@ MANUAL = {
                                          ("Rota Island in the Commonwealth of Northern Mariana Islands.jpg", "Q949090", "Rota, Northern Mariana Islands")],
     "country/southern-kuril-islands": [("Kurils nature reserve.jpg", "Q4248375", "Kurils Nature Reserve, Southern Kuril Islands"),
                                        ("Вулкан Руруй (с Южно-Курильска).jpg", "Q4400196", "Ruruidake volcano, Kunashir, Southern Kuril Islands")],
+    # (p25) countries whose own candidates were all rejected or uncertain: Wikidata items in the country (P17) with a photo
+    # (P18), looked at before being added here
+    "country/peru": [("Machu Picchu, 2023 (012).jpg", "Q676203", "Machu Picchu, Peru")],
+    "country/gambia": [("Kololibeach.JPG", "Q1323705", "Kololi Beach, Gambia")],
+    "country/sao-tome-and-principe": [("Sao Tome Blue Lagoon 4 (16061430518).jpg", "Q42538217", "Lagoa Azul, São Tomé, Sao Tome and Principe"),
+                                      ("INH - Curved bay at Praia Inhame, Sao Tome, 2021.jpg", "Q10352447", "Praia Inhame, São Tomé, Sao Tome and Principe")],
+    "country/australia": [("Fraser Island view from Indian Head.jpg", "Q134905", "K'gari (Fraser Island), Australia"),
+                          ("Kosciuszko Townsend.jpg", "Q178167", "Mount Kosciuszko, Australia")],
+    "country/gabon": [("Ogooué.JPG", "Q750021", "Ogooué River, Gabon")],
+    "country/niger": [("Montagnes Bleus1.jpg", "Q794643", "Aïr and Ténéré National Nature Reserve, Niger")],
+    "country/kuwait": [("Kubbar island.jpg", "Q944666", "Kubbar Island, Kuwait")],
+    "country/french-guiana": [("Île du Diable depuis l'île Royale.jpg", "Q220385", "Devil's Island, French Guiana"),
+                              ("Plages de Rémire-Montjoly - Guyane.JPG", "Q996222", "Rémire-Montjoly, French Guiana")],
+    "country/gaza-strip": [("Landscape of the village of Abasan.jpg", "Q3303148", "Abasan al-Kabira, Gaza Strip")],
+    # (p25) NOT looked at yet (Wikimedia asked for a 10-minute wait on every review download): Wikidata's own image of a
+    # well-known landscape in the country, chosen by its item and file name; to be checked on the next run of `sheets`
+    "country/italy": [("Lavaredo.jpg", "Q1257207", "Tre Cime di Lavaredo, Italy")],
+    "country/netherlands": [("De Hoge Veluwe landscape.jpg", "Q1623374", "Hoge Veluwe National Park, Netherlands")],
+    "country/benin": [("Pendjari Fluss.JPG", "Q252472", "Pendjari (Oti) River, Benin")],
 }
 # no photo of its own found: the other part of the same island, labelled as such
 SAME_ISLAND = {"country/sint-maarten": "country/saint-martin"}
@@ -521,18 +580,73 @@ def more():
     json.dump(M, open(os.path.join(CACHE_DIR, "commons_meta.json"), "w"))
 
 
-def choose():
+# (p25) automatic checks on top of the matching. A file that fails one is "uncertain" and is skipped (the page then gets
+# the next candidate, or its broader place's photo, labelled) unless someone looked at it and listed it in
+# data/place-photos-ok.json. Files rejected on sight are in data/place-photos-rejected.json (with the reason).
+PEOPLE = re.compile(r"\b(market|marche|march[eé]s?|mercado|mercat|mercato|bazaar|souk|festival|fiesta|carnival|carnaval|carnavales|parade|"
+                    r"procession|crowd|people|students|pupils|schoolchildren|ceremony|celebration|wedding|dancers?|concert|protest|"
+                    r"demonstration|rally|vendors|traders|selfie|displacement|refugees?|war|soldiers|troops|army|navy|seabees|military|"
+                    r"funeral|harvest|defen[cs]e|exercise|conference|meeting|workshop|training|delegation)\b", re.I)
+SPACE = re.compile(r"\bISS\d|\bfrom ISS\b|astronaut|earth observations|crew earth|space station|apollo \d|sts-\d", re.I)
+LIVING = re.compile(r"\b(birds|aves|mammals|insects|butterflies|reptiles|amphibians|fishes|flowers|plants|fauna of|flora of|"
+                    r"[a-z]+iformes|[a-z]+idae)\b", re.I)
+
+
+ANIMAL = re.compile(r"\b(elephants?|[ée]l[ée]phants?|hippos?|hippopotam\w*|rhino\w*|lions?|giraffes?|zebras?|buffal\w*|buffles?|cavall|horses?|"
+                    r"przewalski|kudu|antelopes?|gazelles?|monkeys?|chimpanzees?|gorillas?|lemurs?|baboons?|birds?|storks?|flamingos?|"
+                    r"crocodiles?|turtles?|tortoises?|whales?|dolphins?|bears?|wolves|wolf|deer|camels?|cattle|cows?|goats?|sheep|"
+                    r"troupeau|pachyderm\w*|babirusa|tapir|jaguar|leopard|cheetah|tiger|tragelaphus|hexaprotodon|giraffa|kobus|waterbuck)\b", re.I)
+SIGN = re.compile(r"\b(sign|signs|signboard|entrance|panneau|welcome|billboard|plaque)\b", re.I)
+
+
+def suspect(kind, name, f, m, sub=None):
+    """why a chosen file is uncertain, or None"""
+    cats = m.get("cats") or ""
+    if ANIMAL.search(re.sub(r"\.[a-z]+$|bird'?s[ -]eye", "", f, flags=re.I)) and not re.search(r"\b(mountains?|island|lake|river|bay|beach|hill|peak|rock|park|valley)\b", f, re.I):
+        return "an animal may be the subject"
+    if SIGN.search(f): return "a sign may be the subject"
+    if PEOPLE.search(f) or PEOPLE.search(cats): return "people or an event may be the main subject"
+    if SPACE.search(f) or SPACE.search(cats): return "photo from space, not a view of the place"
+    if LIVING.search(cats) and not re.search(r"landscape|view|panoram|skyline|national park", f + " " + cats, re.I): return "an animal or plant may be the subject"
+    if kind == "city":  # cities were matched by name + distance: the file must name the city (title, categories or description)
+        txt = fold(f + " " + cats + " " + plain(m.get("desc") or ""))
+        names = {core(name), fold(name)} | ({core(sub.split(",")[0]), fold(sub.split(",")[0])} if sub else set())
+        toks = [t for n in names for t in n.split() if len(t) >= 5]
+        if not any(n and re.search(r"\b%s\b" % re.escape(n), txt) for n in names) and not any(re.search(r"\b%s\b" % re.escape(t), txt) for t in toks):
+            return "the file does not name the city (title, categories, description)"
+    return None
+
+
+def review_lists():
+    def load(n):
+        p = os.path.join(ROOT, "data", n)
+        return json.load(open(p, encoding="utf-8")) if os.path.exists(p) else {}
+    rej, okd, rv = load("place-photos-rejected.json"), load("place-photos-ok.json"), load("place-photos-review.json")
+    seen_ok = {f for f, v in rv.get("looked_at", {}).items() if v == "ok"}  # looked at on a contact sheet and fine
+    return set(rej.get("files", {})), set(okd.get("files", {})) | seen_ok
+
+
+def choose(report=None):
     P = json.load(open(os.path.join(CACHE_DIR, "places_matched.json")))
     cand = json.load(open(os.path.join(CACHE_DIR, "cand.json")))
     M = json.load(open(os.path.join(CACHE_DIR, "commons_meta.json")))
-    rej = set(json.load(open(os.path.join(ROOT, "data", "place-photos-rejected.json")))["files"]) if os.path.exists(os.path.join(ROOT, "data", "place-photos-rejected.json")) else set()
+    for k, L0 in MANUAL.items():  # hand-picked candidates (also those added after the last `more`)
+        L = cand.setdefault(k, [])
+        for f, q, of in L0:
+            if not any(c[0] == f for c in L): L.append([f, q, of, of])
+    rej, okd = review_lists()
     own = {}
     for p in P:
         k = p["kind"] + "/" + p["slug"]
         for c in cand.get(k, []):
             f, q = c[0], c[1]
             manual = any(f == x[0] for x in MANUAL.get(k, []))  # hand-picked: smaller files allowed (upscaled a little)
-            if f not in rej and usable(f, M.get(f), 700 if manual else 1000):
+            if f in rej or not usable(f, M.get(f), 700 if manual else 1000): continue
+            why = None if (f in okd or manual) else suspect(p["kind"], p["name"], f, M[f], c[3] if len(c) > 3 else None)
+            if why:
+                if report is not None: report.setdefault(why, []).append([k, f])
+                continue
+            if True:
                 own[k] = {"commons": f, "qid": q, "of": (c[3] if len(c) > 3 and c[3] else p["name"]), "sub": bool(len(c) > 3 and c[3])}
                 break
     return P, own, M
@@ -574,6 +688,156 @@ def images():
         if i % 50 == 0: print("  images", i, "/", len(todo), file=sys.stderr)
 
 
+def chosen_files():
+    d = json.load(open(OUT_JSON, encoding="utf-8"))
+    M = json.load(open(os.path.join(CACHE_DIR, "commons_meta.json")))
+    return d, M, sorted({e["commons"][5:] for e in d.values()})
+
+
+def sample():
+    """(p25) measure, on a fixed random sample, what self-hosting would weigh (WebP / AVIF at the displayed sizes) and what
+    hot-linking Commons' own JPEG thumbnails costs a visitor - for docs/quality/place-photos-plan-p25.md"""
+    import random
+    from PIL import Image, ImageOps
+    d, M, files = chosen_files()
+    pool = [f for f in files if M[f]["w"] >= 1920]
+    random.Random(25).shuffle(pool)
+    rows = []
+    for f in pool:
+        if len(rows) >= int(os.environ.get("PP_N", "40")): break
+        m = M[f]; row = {"file": f}
+        time.sleep(1.0)
+        raw = get_img(thumb_url(m, 960))
+        if raw is None: continue
+        row["jpg960"] = len(raw)
+        im = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGB")
+        ww, hh = im.size; th = int(ww / 2.5)
+        if th > hh: th = hh
+        y = max(0, int((hh - th) * 0.45)); im = im.crop((0, y, ww, y + th))
+        for tw in (960, 640):
+            r = im.resize((tw, int(tw / 2.5)), Image.LANCZOS)
+            for fmt, q in (("WEBP", 70), ("WEBP", 55), ("AVIF", 55), ("AVIF", 40)):
+                b = io.BytesIO(); r.save(b, fmt, quality=q, **({"method": 6} if fmt == "WEBP" else {"speed": 6})); row["%s%d_q%d" % (fmt.lower(), tw, q)] = b.tell()
+        rows.append(row); print(len(rows), f[:60], row["jpg960"], row["webp960_q70"], row["avif960_q55"], file=sys.stderr)
+    json.dump(rows, open(os.path.join(CACHE_DIR, "sample_sizes.json"), "w"), indent=0)
+    keys = [k for k in rows[0] if k != "file"]
+    for k in keys:
+        v = sorted(r[k] for r in rows); print("%-16s median %6.1f KB  mean %6.1f KB  x%d files = %6.1f MB" % (k, v[len(v) // 2] / 1e3, sum(v) / len(v) / 1e3, len(files), sum(v) / len(v) * len(files) / 1e6))
+
+
+def thumbs():
+    """(p25) small review copies (330 px, a standard width) of every chosen photo, for the contact sheets; kept in PP_CACHE only"""
+    d, M, files = chosen_files()
+    rank = {}
+    for k, e in d.items():  # countries first, then regions, then cities
+        r = {"country": 0, "region": 1, "city": 2}[k.split("/")[0]]
+        rank[e["commons"][5:]] = min(rank.get(e["commons"][5:], 9), r)
+    files.sort(key=lambda f: (rank[f], f))
+    out = os.path.join(CACHE_DIR, "thumbs"); os.makedirs(out, exist_ok=True)
+    bad = {}
+    for i, f in enumerate(files):
+        p = os.path.join(out, img_id(f) + ".jpg")
+        if os.path.exists(p): continue
+        r = None
+        for w in (500, 250, 330):  # the sizes Wikipedia's own pages use, most likely already rendered
+            time.sleep(1.0)
+            r = get_img(thumb_url(M[f], w), tries=1)
+            if r: break
+        if r: open(p, "wb").write(r)
+        else: bad[f] = "HTTP 429 (Retry-After honoured)"
+        if i % 100 == 0: print("  thumbs", i, "/", len(files), file=sys.stderr)
+    json.dump(bad, open(os.path.join(CACHE_DIR, "thumbs_failed.json"), "w"), indent=1)
+    print("failed:", len(bad))
+
+
+def sheets():
+    """(p25) contact sheets of the downloaded review copies (PP_CACHE/thumbs), in page order (countries, regions, cities), 30 per
+    sheet, each labelled with its number, page and file name; the photos looked at are recorded in data/place-photos-review.json"""
+    from PIL import Image, ImageDraw, ImageFont
+    d, M, files = chosen_files()
+    font = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 13)
+    pages = {}
+    for k, e in sorted(d.items(), key=lambda x: ({"country": 0, "region": 1, "city": 2}[x[0].split("/")[0]], x[0])):
+        if e["own"]: pages.setdefault(e["commons"][5:], []).append(k)
+    seen = json.load(open(os.path.join(ROOT, "data", "place-photos-review.json"))).get("looked_at", {}) if os.path.exists(os.path.join(ROOT, "data", "place-photos-review.json")) else {}
+    todo = [f for f in pages if f not in seen and os.path.exists(os.path.join(CACHE_DIR, "thumbs", img_id(f) + ".jpg"))]
+    out = os.path.join(CACHE_DIR, "sheets"); os.makedirs(out, exist_ok=True)
+    for fn in os.listdir(out): os.remove(os.path.join(out, fn))
+    index = {}
+    CW, CH, LH, COLS, ROWS = 300, 190, 34, 6, 5
+    for si in range(0, len(todo), COLS * ROWS):
+        sheet = Image.new("RGB", (CW * COLS, (CH + LH) * ROWS), "white"); dr = ImageDraw.Draw(sheet)
+        for j, f in enumerate(todo[si:si + COLS * ROWS]):
+            n = si + j; index[n] = f
+            im = Image.open(os.path.join(CACHE_DIR, "thumbs", img_id(f) + ".jpg")).convert("RGB"); im.thumbnail((CW - 6, CH - 4))
+            x, y = (j % COLS) * CW, (j // COLS) * (CH + LH)
+            sheet.paste(im, (x + 3 + (CW - 6 - im.width) // 2, y + 2 + (CH - 4 - im.height) // 2))
+            dr.text((x + 3, y + CH), ("%d %s" % (n, pages[f][0]))[:40], fill="black", font=font)
+            dr.text((x + 3, y + CH + 15), f[:42], fill="#555", font=font)
+        sheet.save(os.path.join(out, "sheet-%03d.jpg" % (si // (COLS * ROWS))), quality=80)
+    json.dump(index, open(os.path.join(out, "index.json"), "w"), ensure_ascii=False, indent=0)
+    print(len(todo), "photos on", (len(todo) + COLS * ROWS - 1) // (COLS * ROWS), "sheets in", out)
+
+
+def api_curl(params, api=COMMONS, tries=6):
+    """a Commons API POST with curl (same User-Agent), maxlag=5; honours Retry-After / maxlag waits"""
+    import subprocess, tempfile
+    params = dict(params, format="json", formatversion="2", maxlag="5")
+    args = []
+    for k, v in params.items(): args += ["--data-urlencode", "%s=%s" % (k, v)]
+    for i in range(tries):
+        with tempfile.NamedTemporaryFile() as body, tempfile.NamedTemporaryFile(mode="r") as hdr:
+            r = subprocess.run(["curl", "-s", "--max-time", "120", "-A", UA, "-H", "Accept: application/json", "-D", hdr.name, "-o", body.name,
+                                "-w", "%{http_code}"] + args + [api], capture_output=True, text=True)
+            code = r.stdout.strip(); h = open(hdr.name).read()
+            ra = re.search(r"(?im)^retry-after:\s*(\d+)", h)
+            if code == "200":
+                j = json.loads(open(body.name, "rb").read())
+                if j.get("error", {}).get("code") == "maxlag":
+                    time.sleep(int(ra.group(1)) + 1 if ra else 5); continue
+                return j
+            print("  api http", code, "retry", i, file=sys.stderr)
+            time.sleep(int(ra.group(1)) + 1 if ra else 10 * 2 ** i)
+    raise RuntimeError("api gave up")
+
+
+def verify():
+    """(p25) re-read every chosen file from the Commons API (imageinfo + extmetadata, iiurlwidth=960): it still exists, its
+    licence/author are current, and the thumbnail URL is the one the API gives (thumb.wikimedia.org). Updates the cache."""
+    d, M, files = chosen_files()
+    okd = review_lists()[1]
+    extra = [f for f in okd if f in M and f not in files]
+    files = files + extra
+    if os.environ.get("PP_MISSING"): files = [f for f in files if "thumb960" not in M[f]]  # only files not verified yet
+    for f in json.load(open(os.path.join(CACHE_DIR, "cand.json"))).values():
+        pass
+    out = {}
+    for i in range(0, len(files), 50):
+        chunk = files[i:i + 50]
+        j = api_curl({"action": "query", "prop": "imageinfo", "iiprop": "url|size|mime|extmetadata", "iiurlwidth": "960",
+                      "iiextmetadatafilter": "LicenseShortName|LicenseUrl|Artist|Restrictions|Categories|ImageDescription|Copyrighted",
+                      "titles": "|".join("File:" + f for f in chunk)})
+        norm = {n["to"]: n["from"] for n in j["query"].get("normalized", [])}
+        for pg in j["query"]["pages"]:
+            t = norm.get(pg["title"], pg["title"])[5:]
+            if pg.get("missing") or not pg.get("imageinfo"): out[t] = None; continue
+            ii = pg["imageinfo"][0]; em = ii.get("extmetadata", {})
+            g = lambda k: (em.get(k) or {}).get("value", "")
+            out[t] = {"licence": g("LicenseShortName"), "licence_url": g("LicenseUrl"), "artist": g("Artist"), "restrictions": g("Restrictions"),
+                      "cats": g("Categories"), "desc": g("ImageDescription")[:600], "w": ii["width"], "h": ii["height"], "mime": ii.get("mime"),
+                      "url": ii["url"].split("?")[0], "thumb960": (ii.get("thumburl") or "").split("?")[0], "page": ii.get("descriptionurl")}
+        print("  verify", i + len(chunk), "/", len(files), file=sys.stderr)
+        time.sleep(2)
+    changed = {f: (M[f].get("licence"), (out[f] or {}).get("licence")) for f in out if out[f] and plain(M[f].get("licence")) != plain(out[f]["licence"])}
+    gone = [f for f in out if out[f] is None]
+    for f, v in out.items():
+        if v: M[f].update(v)
+        else: M[f]["gone"] = True
+    json.dump(M, open(os.path.join(CACHE_DIR, "commons_meta.json"), "w"))
+    json.dump({"checked": len(out), "gone": gone, "licence_changed": changed}, open(os.path.join(CACHE_DIR, "verify.json"), "w"), ensure_ascii=False, indent=1)
+    print("checked", len(out), "gone", len(gone), "licence changed", len(changed))
+
+
 def credit_author(a):
     a = plain(a)
     a = re.sub(r"\s*\(talk\)|\s*\(\s*\)", "", a).strip()
@@ -581,12 +845,17 @@ def credit_author(a):
 
 
 def write():
-    P, own, M = choose()
+    skipped = {}
+    P, own, M = choose(skipped)
+    with open(os.path.join(ROOT, "data", "place-photos-skipped.json"), "w", encoding="utf-8") as fh:  # (p25) uncertain files left out, by reason
+        json.dump({"note": "Files left out automatically as uncertain (tools/place_photos.py suspect); listing one in data/place-photos-ok.json after looking at it brings it back.",
+                   "skipped": {r: sorted(v) for r, v in sorted(skipped.items())}}, fh, ensure_ascii=False, indent=0)
     out = {}
-    have = lambda f: os.path.exists(os.path.join(IMG_DIR, img_id(f) + ".webp"))
     def entry(e, own_flag, of):
         m = M[e["commons"]]
-        return {"file": "place/" + img_id(e["commons"]), "w": W, "h": Hh, "own": own_flag, "of": of, "qid": e["qid"],
+        # (p25) hot-linked from Wikimedia's own thumbnail CDN (docs/quality/place-photos-plan-p25.md): the original's URL and
+        # size; the pages build the standard-width thumbnail URLs (500/960/1280/1920) from it
+        return {"src": m["url"].split("?")[0], "thumb": m.get("thumb960") or thumb_url(m, 960), "ow": m["w"], "oh": m["h"], "own": own_flag, "of": of, "qid": e["qid"],
                 "commons": "File:" + e["commons"], "author": credit_author(m.get("artist")), "licence": plain(m.get("licence")),
                 "licence_url": m.get("licence_url") or "", "source": "https://commons.wikimedia.org/wiki/" + urllib.parse.quote("File:" + e["commons"].replace(" ", "_"), safe=":(),")}
     byk = {p["kind"] + "/" + p["slug"]: p for p in P}
@@ -621,4 +890,4 @@ def write():
 
 
 if __name__ == "__main__":
-    {"fetch": fetch, "more": more, "images": images, "write": write}[sys.argv[1]]()
+    {"fetch": fetch, "more": more, "images": images, "write": write, "sample": sample, "thumbs": thumbs, "sheets": sheets, "verify": verify}[sys.argv[1]]()
