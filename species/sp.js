@@ -621,6 +621,33 @@ try{var g=!off&&guess();if(on||g)load(g,true)}catch(e){}})();
   if (D.readyState === "complete") soon(800); else W.addEventListener("load", function () { soon(800); });
 })();
 
+// D25-QA-04 (qa-p25): the phone's top strip (<meta name="theme-color">: the status / address bar on Android, the title bar of the
+// installed app) was always dark forest green (#1F5A3A / #173D2C), even on a light page - Eduardo: Install page "light must be
+// fully light, dark fully dark, including the top strip on mobile". It now takes the colour at the top of the page (the header's
+// own background, else the page's) for the theme in use (the app's saved choice on <html data-theme>, else the device), and
+// follows a theme change. build_species.py copies this part into sp.js, country.js, sl-fx.js and sl-lang.js for the other pages.
+(function () {
+  if (window.SL_STRIP) return; window.SL_STRIP = 1;
+  var D = document, de = D.documentElement, mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null, t = 0;
+  function dark() { var v = de.getAttribute("data-theme") || de.getAttribute("data-sl-theme"); return v === "dark" || v === "light" ? v === "dark" : !!(mq && mq.matches); }
+  function solid(e) { if (!e || !e.offsetWidth) return ""; var m = (getComputedStyle(e).backgroundColor || "").match(/[\d.]+/g); if (!m || m.length < 3 || (m.length > 3 && +m[3] < 0.5)) return "";
+    return "#" + m.slice(0, 3).map(function (x) { return ("0" + Math.round(+x).toString(16)).slice(-2); }).join(""); }
+  function paint() {
+    t = 0; if (!D.head || !D.body) return;
+    var m = D.querySelector('meta[name="theme-color"]');
+    if (!m) { m = D.createElement("meta"); m.name = "theme-color"; D.head.appendChild(m); }
+    if (D.body.classList.contains("sl-creator-look")) return; // (the creator's own gold strip, SL_setCreator)
+    var c = solid(D.querySelector("body > header, .site-wrap > header, header.sp-top, header.sl-top")) || solid(D.body) || solid(de) || (dark() ? "#102a20" : "#f5f5ee");
+    m.dataset.orig = c; if (m.content !== c) m.content = c;
+  }
+  function soon(ms) { clearTimeout(t); t = setTimeout(paint, ms || 60); }
+  if (window.MutationObserver) new MutationObserver(function () { soon(60); soon(450); }).observe(de, { attributes: true, attributeFilter: ["data-theme", "data-sl-theme", "class"] });
+  if (mq) { if (mq.addEventListener) mq.addEventListener("change", function () { soon(450); }); else if (mq.addListener) mq.addListener(function () { soon(450); }); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { paint(); soon(900); }); else { paint(); soon(900); }
+  window.addEventListener("load", function () { soon(300); });
+})();
+(function(){function go(){var n=document.querySelector('header.site-top nav, header.as-top nav'),a=n&&n.querySelector('a[aria-current]');if(a&&n.scrollWidth>n.clientWidth+1){var x=a.offsetLeft-n.offsetLeft+a.offsetWidth-n.clientWidth+26;if(x>0)n.scrollLeft=x;}}if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();
+
 (function(){function paint(){var st=null;try{st=JSON.parse(localStorage.getItem('sl-web-state')||'null')}catch(e){}st=st||{};
 var D={},W={};(st.done||[]).forEach(function(i){D[i]=1});(st.wish||[]).forEach(function(i){W[i]=1});
 [].forEach.call(document.querySelectorAll('.sl-cb-seen[data-sp]'),function(b){var on=!!D[b.getAttribute('data-sp')];b.classList.toggle('is-on',on);b.setAttribute('aria-label',on?'Seen - open it in SnakeList':'Mark Seen in SnakeList')});

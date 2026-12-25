@@ -180,3 +180,9 @@
   .idg-set, .idg-play, .idg-play.idg-next .idg-main, .idg-fbox, .idg-res, .idg-choice.wrong { animation: none; }
   .idg-track i, .idg-hq { transition: none; }
 }
+/* D25-QA-10 (qa-p25): on the narrowest phones (320-400px) the question bar's "Quiz menu" button wrapped onto a row of its own; the
+   score now shares the progress line's row, so Difficulty, question number, Filters and Quiz menu fit on the first row */
+@media (max-width: 400px) {
+  .idg-bar .idg-track { flex: 1 1 60%; min-width: 0; }
+  .idg-bar .idg-score { order: 10; }
+}

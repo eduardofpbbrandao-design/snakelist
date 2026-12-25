@@ -669,6 +669,21 @@ def build(app):
     if _fit and _fitcss:
         _lang_js += ("\n(function () { if (document.getElementById('sl-lang-p23-css')) return; var s = document.createElement('style'); s.id = 'sl-lang-p23-css'; s.textContent = " +
                      json.dumps(re.sub(r"/\*.*?\*/", "", _fitcss.group(1), flags=re.S).strip()) + "; (document.head || document.documentElement).appendChild(s); })();\n" + _fit.group(1).strip() + "\n")
+    # D25-QA-04 (qa-p25): the phone's top strip (meta theme-color) follows the page's theme - the app's "sl-strip shared" part
+    _strip = re.search(r"/\* ---- sl-strip shared start ---- \*/(.*?)/\* ---- sl-strip shared end ---- \*/", app, re.S)
+    if _strip: _lang_js += "\n" + _strip.group(1).strip() + "\n"
+    # D25-QA-07: the current page's header link scrolled into view in the one-row phone header
+    _lang_js += ("(function(){function go(){var n=document.querySelector('header.site-top nav, header.as-top nav'),a=n&&n.querySelector('a[aria-current]');"
+                 "if(a&&n.scrollWidth>n.clientWidth+1){var x=a.offsetLeft-n.offsetLeft+a.offsetWidth-n.clientWidth+26;if(x>0)n.scrollLeft=x;}}"
+                 "if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',go);else go();})();\n")
+    # D25-QA-07 (qa-p25): the site pages' header links (Open SnakeList, Species, Install, About, Support) wrapped on phones up to 412px,
+    # leaving "Support" alone on a second row. On a phone they stay one row that scrolls sideways, like the app's tabs (no fade:
+    # the Report button lives inside this nav, drawn at the header's top right, and a mask would hide it).
+    FX_CSS += ("/* D25-QA-07: the site header's links one row on phones */\n"
+               "@media (max-width:600px){header.site-top nav{flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;max-width:100%;gap:0 2px;"
+               "padding-right:12px;margin-left:-7px}"
+               "header.site-top nav::-webkit-scrollbar{display:none}header.site-top nav a{flex:none;white-space:nowrap;padding:6px 6px}}"
+               "@media (max-width:440px){header.site-top nav{font-size:14px;margin-left:-6px}header.site-top nav a{padding:6px 5px}}\n")
     FX_JS += "\n" + _lang_js
     open(OUT + "/sl-lang.js", "w", encoding="utf-8").write(_lang_js)
     FX_JS += CB_STATE_JS

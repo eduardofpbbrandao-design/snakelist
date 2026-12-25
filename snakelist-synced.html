@@ -33232,7 +33232,7 @@ window.SL_welcome = function (u, back) {
     if (window.SL_LIGHT && window.SL_LIGHT.isLight(c)) return; // a light card gets it as it is made whole (SL_CARD_HOOKS)
     var cb = c.querySelector && c.querySelector(".card-bottom"); if (!cb || cb.querySelector(".td-card-btn")) return;
     var id = c.dataset.id, nm = c.dataset.name || id.replace(/-/g, " ");
-    var b = document.createElement("button"); b.type = "button"; b.className = "td-card-btn"; b.setAttribute("data-card", id); b.textContent = "3D";
+    var b = document.createElement("button"); b.type = "button"; b.className = "td-card-btn"; b.setAttribute("data-card", id); b.innerHTML = '<span translate="no" class="notranslate">3D</span>'; // D25-QA-05: "3D" is the same in every language (Arabic made it two words cut off in the 44px button)
     b.setAttribute("aria-label", "See " + nm + " in 3D");
     cb.appendChild(b);
   }
@@ -48050,6 +48050,83 @@ html.translated-rtl .sl-ll-t, html.translated-rtl .sl-ll-fade, html.translated-r
 html.translated-rtl .sl-ll-fade, [dir="rtl"] .sl-ll-fade {
   -webkit-mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); mask-image: linear-gradient(to left, #000 calc(100% - 1.5em), transparent calc(100% - 2px)); }
 </style>
+<style id="sl-qa-p25-css">
+/* ==== D25-QA (qa-p25, 25 Dec 2026, docs/quality/qa-p25.md) - site-wide mobile QA fixes ====
+   1. D25-QA-02 card buttons in other languages: German "Weitere Informationen anzeigen" and "Mark Seen" were cut to
+      "Weitere Informationen a" / "Mark Se" on a 360 phone (French "Marquer comme vu" too) - D23B kept them on one line and faded
+      the end. In a translated page the words may now take a second line inside their own button (the buttons of a card grow
+      together); a label that would need more than two lines ends in "..." on the second. English is unchanged (one line). */
+html[class*="translated-"] #grid .card-bottom .map-btn, html[class*="translated-"] #grid .card-bottom .seen-btn { white-space: normal; height: auto; line-height: 1.2; }
+html[class*="translated-"] #grid .card-bottom .map-btn .sl-ll-t, html[class*="translated-"] #grid .card-bottom .seen-btn .sl-ll-t,
+html[class*="translated-"] #grid .card-bottom .seen-btn > .lbl-mark, html[class*="translated-"] #grid .card-bottom .seen-btn > .lbl-seen {
+  white-space: normal; overflow-wrap: anywhere; hyphens: auto; text-align: center; }
+html[class*="translated-"] #grid .card-bottom .map-btn .sl-ll-t, html[class*="translated-"] #grid .card-bottom .seen-btn .sl-ll-t {
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; }
+/* 1b. D25-QA-06 the phones' bottom bar in other languages: French "Liste de contrôle" / "Observations", German, Portuguese... were cut
+      to "Liste de c..." / "Observati...". In a translated page a label may take two shorter lines (no word is broken). */
+html[class*="translated-"] .sl-bnav .sl-bn-l { white-space: normal; font-size: 10.5px; line-height: 1.12; text-align: center;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; line-clamp: 2; overflow-wrap: normal; }
+/*    (the bar keeps its 60px: a little less space above and below the icon, so two lines fit the same height) */
+html[class*="translated-"] .sl-bnav button { padding-top: 4px; padding-bottom: 3px; gap: 2px; }
+html[class*="translated-"] .sl-bnav button .sl-bn-i { height: 26px; }
+/* 2. D25-QA-03 photo viewer on a phone held sideways (844x390, 915x412): the photo, its zoom buttons and its caption were stacked
+      in one 240px column taller than the screen (the photo's top 10px above it, the hints below it) and the three buttons were
+      squeezed into 75px circles of four lines ("Compare / with / another / snake"). On a short, wide screen the photo now sits on
+      the left and its name, buttons and credit on the right; each button is one line. */
+@media (orientation: landscape) and (max-height: 520px) {
+  .photo-lightbox.open { padding: 10px max(56px, env(safe-area-inset-right)) 10px max(56px, env(safe-area-inset-left)); }
+  .photo-lightbox.open figure { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(220px, 1fr); column-gap: 20px; align-items: center;
+    width: min(880px, 100%); max-height: calc(100vh - 20px); max-height: calc(100dvh - 20px); }
+  .photo-lightbox.open figure > .pl-zoom { min-width: 0; }
+  .photo-lightbox figure > .pl-frame { grid-column: 1; grid-row: 1; max-height: calc(100dvh - 70px); }
+  .photo-lightbox figure > .pl-frame .pl-img { max-height: calc(100dvh - 70px); }
+  .photo-lightbox figure > .pl-zoom { grid-column: 1; grid-row: 2; }
+  .photo-lightbox figure > figcaption, .photo-lightbox figure > .pl-hint { grid-column: 2; }
+  .photo-lightbox figure > figcaption { grid-row: 1 / span 2; align-self: center; max-height: calc(100dvh - 20px); overflow-y: auto; }
+  .photo-lightbox figure > .pl-hint { grid-row: 3; margin-top: 2px; }
+  .photo-lightbox .pl-acts { flex-direction: column; }
+  .photo-lightbox .pl-acts .pl-compare, .photo-lightbox .pl-acts .pl-vs { flex: none; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+}
+/* 3. D25-QA-10 Bookmarks on a phone held sideways (844x390, 915x412): the corner pill and the 72px strip behind it took the top 18% of
+      the screen over the list (no bottom bar there, so D25-BOOKMARKS' phone rule did not apply). Eduardo's rule (25 Dec, D25-BOOKMARKS):
+      "only use it if it doesn't overlap content or navigation. Otherwise, integrate Bookmarks into the existing layout" - on short
+      sideways screens the floating pill goes; Bookmarks stays in the home's Bookmarks chip and the Map's own toolbar. Tablets and
+      desktops unchanged. */
+@media (orientation: landscape) and (max-height: 500px) and (pointer: coarse) {
+  #bm-corner, #bm-band { display: none !important; }
+  html.bm-band-on { scroll-padding-top: 0; }
+}
+/* ==== D25-QA end ==== */
+</style>
+<script id="sl-qa-p25-js">
+/* ---- sl-strip shared start ---- */
+// D25-QA-04 (qa-p25): the phone's top strip (<meta name="theme-color">: the status / address bar on Android, the title bar of the
+// installed app) was always dark forest green (#1F5A3A / #173D2C), even on a light page - Eduardo: Install page "light must be
+// fully light, dark fully dark, including the top strip on mobile". It now takes the colour at the top of the page (the header's
+// own background, else the page's) for the theme in use (the app's saved choice on <html data-theme>, else the device), and
+// follows a theme change. build_species.py copies this part into sp.js, country.js, sl-fx.js and sl-lang.js for the other pages.
+(function () {
+  if (window.SL_STRIP) return; window.SL_STRIP = 1;
+  var D = document, de = D.documentElement, mq = window.matchMedia ? matchMedia("(prefers-color-scheme: dark)") : null, t = 0;
+  function dark() { var v = de.getAttribute("data-theme") || de.getAttribute("data-sl-theme"); return v === "dark" || v === "light" ? v === "dark" : !!(mq && mq.matches); }
+  function solid(e) { if (!e || !e.offsetWidth) return ""; var m = (getComputedStyle(e).backgroundColor || "").match(/[\d.]+/g); if (!m || m.length < 3 || (m.length > 3 && +m[3] < 0.5)) return "";
+    return "#" + m.slice(0, 3).map(function (x) { return ("0" + Math.round(+x).toString(16)).slice(-2); }).join(""); }
+  function paint() {
+    t = 0; if (!D.head || !D.body) return;
+    var m = D.querySelector('meta[name="theme-color"]');
+    if (!m) { m = D.createElement("meta"); m.name = "theme-color"; D.head.appendChild(m); }
+    if (D.body.classList.contains("sl-creator-look")) return; // (the creator's own gold strip, SL_setCreator)
+    var c = solid(D.querySelector("body > header, .site-wrap > header, header.sp-top, header.sl-top")) || solid(D.body) || solid(de) || (dark() ? "#102a20" : "#f5f5ee");
+    m.dataset.orig = c; if (m.content !== c) m.content = c;
+  }
+  function soon(ms) { clearTimeout(t); t = setTimeout(paint, ms || 60); }
+  if (window.MutationObserver) new MutationObserver(function () { soon(60); soon(450); }).observe(de, { attributes: true, attributeFilter: ["data-theme", "data-sl-theme", "class"] });
+  if (mq) { if (mq.addEventListener) mq.addEventListener("change", function () { soon(450); }); else if (mq.addListener) mq.addListener(function () { soon(450); }); }
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { paint(); soon(900); }); else { paint(); soon(900); }
+  window.addEventListener("load", function () { soon(300); });
+})();
+/* ---- sl-strip shared end ---- */
+</script>
 <style id="sl-p25-ui-css">
 /* ==== P25 UI-APPROVED (25 Dec 2026, docs/quality/ui-approved-p25.md; Eduardo approved the P22 proposals B2 + B3 on 25 Dec) ====
    1. D22-CARDS - dark-mode species cards a little brighter. Eduardo (22 Dec): "The species cards in dark mode are too dark. However, I
@@ -48205,7 +48282,11 @@ html.translated-ltr .tabs .tab-btn.sl-tfit-brk, html.translated-rtl .tabs .tab-b
   var PSEUDO = [ // [English words, the selector that draws them]
     ["Bookmarks", "#mx-bar #globe-bm::after"], ["Full screen", "#mx-bar #globe-full::after"], ["Exit", ".globe-stage.full #mx-bar #globe-full::after"],
     ["Layers", "#mx-bar .layers-btn:not([data-mx-style])::after"], ["My lists", "#mx-bar .mx-mine::after"], ["Near me", "#mx-bar #nm-toggle::after"],
-    ["Active filters:", ".fbar::before"], ["This snake", ".cmp-col.main::before"], ["No photo", ".sl-noimg::after"], ["No openly licensed photo yet", ".card[data-ph-off]::before"], ["No photos found", ".card::before"]];
+    ["Active filters:", ".fbar::before"], ["This snake", ".cmp-col.main::before"], ["No photo", ".sl-noimg::after"], ["No openly licensed photo yet", ".card[data-ph-off]::before"], ["No photos found", ".card::before", 1]];
+  // D25-QA (qa-p25): an entry marked 1 is written WITHOUT extra weight (":where(...)"). "No photos found" is the words of the
+  // EMPTY photo band (.card::before); a card WITH a photo empties it with .card[data-id=..]::before { content: "" }. Written as
+  // "html.translated-ltr body .card::before" the translation outweighed that rule, so in every translated language the words
+  // ("Keine Fotos gefunden", "aucune photo trouvée"...) were drawn over every card's photo.
   // lang-fix-p23b: the kind of filter in an active-filter chip ("Family: Viper", "Place: Brazil" - home-p23 draws the word with
   // .fbar-pill[data-k]::before { content: attr(data-k) ":" }), with its colon, so a language's own spacing comes with it ("Famille :")
   ["Family", "Place", "Habitat", "Looks", "Venom", "Danger", "Young", "Other", "Status", "My lists"].forEach(function (k) { PSEUDO.push([k + ":", '.fbar-pill[data-k="' + k + '"]::before']); });
@@ -48215,7 +48296,7 @@ html.translated-ltr .tabs .tab-btn.sl-tfit-brk, html.translated-rtl .tabs .tab-b
     t = 0; if (!pool) return;
     var css = "";
     if (on()) [].forEach.call(pool.children, function (sp, i) { var tx = sp.textContent.trim(), en = PSEUDO[i][0];
-      if (tx && tx !== en) css += "html.translated-ltr body " + PSEUDO[i][1] + ", html.translated-rtl body " + PSEUDO[i][1] + " { content: " + q(tx) + "; }\n"; });
+      if (tx && tx !== en) css += (PSEUDO[i][2] ? ":where(html.translated-ltr, html.translated-rtl) " + PSEUDO[i][1] : "html.translated-ltr body " + PSEUDO[i][1] + ", html.translated-rtl body " + PSEUDO[i][1]) + " { content: " + q(tx) + "; }\n"; });
     if (st.textContent !== css) st.textContent = css;
   }
   function start() {

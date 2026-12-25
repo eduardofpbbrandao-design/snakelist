@@ -532,3 +532,12 @@ html, html * { -webkit-tap-highlight-color: transparent; }
 /* 2. a click or tap never leaves a focus outline: the ring is for the keyboard only (:focus-visible keeps its own rules) */
 html :is(button, [role="button"], [role="tab"], [role="switch"], [role="radio"], [role="checkbox"], [role="menuitem"], [role="option"],
   summary, a, label, .chip, [tabindex]):focus:not(:focus-visible) { outline: none; }
+
+/* D25-QA-07 (qa-p25): on a phone the header's six links wrapped onto two rows ("About  Support" alone below); they stay one row that
+   scrolls sideways, its end fading, like the app's tabs and the other site pages */
+@media (max-width: 600px) {
+  .as-top nav { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; max-width: 100%; padding-right: 18px;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); mask-image: linear-gradient(to right, #000 calc(100% - 20px), transparent); }
+  .as-top nav::-webkit-scrollbar { display: none; }
+  .as-top nav a { flex: none; white-space: nowrap; }
+}
