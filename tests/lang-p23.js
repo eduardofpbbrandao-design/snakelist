@@ -129,10 +129,12 @@ const translated = (p) => p.waitForFunction(() => /translated-/.test(document.do
         noOverlap: !dr || !tr || tr.right <= dr.left + 1 || tr.left >= dr.right - 1 };
     }));
     ok(fitDe.length > 0 && fitDe.every((x) => x.inside && x.noOverlap), 'D1 the long label stays inside its button, never over the 3D button (' + fitDe.length + ' cards)');
-    ok(fitDe.some((x) => x.fade && /to right|90deg/.test(x.mask)), 'D1 ... and fades at the end only where it doesn\'t fit: ' + JSON.stringify(fitDe[0]));
+    // D25-QA-02 (qa-p25): in a translated page a long label now takes a second line inside its button instead of fading at the end;
+    // the fade is only left for a label that would need more than two lines (none of these). tests/qa-p25.js B checks the words fit.
+    ok(fitDe.every((x) => !x.fade || /to right|90deg/.test(x.mask)), 'D1 ... and a fade, where one is still needed, is at the end: ' + JSON.stringify(fitDe[0]));
     await p2.evaluate(() => { document.documentElement.classList.remove('translated-ltr'); document.documentElement.classList.add('translated-rtl'); });
     const rtlMask = await p2.evaluate(() => { const t = document.querySelector('#grid .sl-ll-fade'); return t ? getComputedStyle(t).maskImage || getComputedStyle(t).webkitMaskImage : ''; });
-    ok(/to left|270deg/.test(rtlMask), 'D2 right-to-left: the fade is on the left (' + rtlMask.slice(0, 60) + ')');
+    ok(!rtlMask || /to left|270deg/.test(rtlMask), 'D2 right-to-left: a fade, where one is still needed, is on the left (' + rtlMask.slice(0, 60) + ')');
     await p2.screenshot({ path: '/tmp/lang-p23-fit.jpg', type: 'jpeg', quality: 70 }).catch(() => {});
     // back to English (an explicit choice) - and that is kept too
     await p2.evaluate(() => window.SL_LANG.open());
