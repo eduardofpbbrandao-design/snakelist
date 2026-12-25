@@ -212,8 +212,8 @@ PAL16 = {"g": GREEN, "h": "#3f8f4a", "e": "#0f2a1a", "n": "#4fa04f"}
 
 
 def pixel_mark():
-    rows = [r for r in open(os.path.join(HERE, "pix16.txt")).read().split("\n") if r and not r.startswith("#")]
-    assert len(rows) == 16 and all(len(r) == 16 for r in rows), "pix16.txt must be 16 x 16"
+    rows = [r for r in open(os.path.join(ROOT, "brand", "snakelist-icon-16.txt")).read().split("\n") if r and not r.startswith("#")]
+    assert len(rows) == 16 and all(len(r) == 16 for r in rows), "brand/snakelist-icon-16.txt must be 16 x 16"
     out = []
     for y, r in enumerate(rows):
         for x, c in enumerate(r):
@@ -286,7 +286,7 @@ def xmas_parts(b, m, s, x):
 
 
 def pixel_mark_xmas():
-    rows = [r for r in open(os.path.join(HERE, "pix16-xmas.txt")).read().split("\n") if r and not r.startswith("#")]
+    rows = [r for r in open(os.path.join(ROOT, "brand", "snakelist-icon-16-xmas.txt")).read().split("\n") if r and not r.startswith("#")]
     assert len(rows) == 16 and all(len(r) == 16 for r in rows)
     pal = dict(PAL16, r="#c8323a", R="#9e2430", w="#f4f1ea")
     out = []

@@ -20,8 +20,8 @@ Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site 
 |---|---|
 | NOT STARTED | 28 |
 | IN PROGRESS | 94 |
-| BLOCKED | 10 |
-| IMPLEMENTED, NOT VERIFIED | 99 |
+| BLOCKED | 6 |
+| IMPLEMENTED, NOT VERIFIED | 103 |
 | VERIFIED COMPLETE | 17 |
 | **Total** | **248** |
 
@@ -43,7 +43,7 @@ Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site 
 | 7 | K06 Automatic celebration for every 1 Jan visitor, once, after the opening; Skip; Replay; not on every refresh | P1 | IN PROGRESS | New Year celebration for every 1 Jan visitor (Skip/Replay, once per visitor), preview to Eduardo before it goes live; deadline 1 Jan. | K03, K05 |
 | 8 | H09 No clipping or horizontal overflow | P2 | IMPLEMENTED, NOT VERIFIED | Overlapping buttons/panels anywhere (D24-NOOVERLAP), incl. the filter hover card covering the second filter row. | E07, Q04 |
 | 9 | C01 Photo coverage report with real numbers and exact names | P1 | NOT STARTED | Photos: 2,436 living species have no photo; no coverage report with names; galleries with several photos not live yet. | C02, C05 |
-| 10 | T02 S icon / favicon sharp at 16-512 px | P2 | BLOCKED | Logo: website pages show letters instead of the real snake-S logo (Eduardo, 24 Dec). | G01, U01 |
+| 10 | T02 S icon / favicon sharp at 16-512 px | P2 | IMPLEMENTED, NOT VERIFIED | Logo: website pages show letters instead of the real snake-S logo (Eduardo, 24 Dec). | G01, U01 |
 
 ## RECENTLY VERIFIED IMPROVEMENTS (tested only)
 
@@ -245,8 +245,8 @@ Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site 
 | H07 | Better buttons, icons, spacing, type; no unstyled default buttons | P2 | IN PROGRESS |  | snakelist-synced.html | Unstyled-button audit done (D18-WHITEBTN); internal icon set + Plus mark not started (P17-ICONS). | D18-WHITEBTN, P17-ICONS, D18-UX |
 | H08 | No overlapping buttons, popups or panels anywhere (any size, any language) | P1 | IN PROGRESS | Automated overlap audit passes at all widths + languages. | snakelist-synced.html | Helper working; see also E07. | D24-NOOVERLAP |
 | H09 | No clipping or horizontal overflow | P2 | IMPLEMENTED, NOT VERIFIED |  |  | earlier session reported VERIFIED LIVE; not re-checked in the 24-25 Dec audit (M18-PAGES). | M18-PAGES |
-| H10 | Selected tab: no giant oval, no underline, no glow, no jump | P2 | BLOCKED | Eduardo approves the proposal, then deploy. | snakelist-synced.html | Proposal waiting for Eduardo's approval. | D22-TABS |
-| H11 | Dark-mode species cards slightly brighter | P2 | BLOCKED | Eduardo approves the proposal. | snakelist-synced.html | Proposal waiting for approval. | D22-CARDS |
+| H10 | Selected tab: no giant oval, no underline, no glow, no jump | P2 | IMPLEMENTED, NOT VERIFIED | Deploy, then check the selected tab on the live site. | snakelist-synced.html | Approved by Eduardo 25 Dec; ported in ui-approved-p25 (helper branch, TESTED - NOT DEPLOYED): tests/ui-approved-p25.js 165/0; before/after docs/evidence/ui-approved-p25/cmp-tabs-*.jpg. | D22-TABS |
+| H11 | Dark-mode species cards slightly brighter | P2 | IMPLEMENTED, NOT VERIFIED | Deploy, then check dark cards on the live site. | snakelist-synced.html | Approved by Eduardo 25 Dec; ported in ui-approved-p25 (TESTED - NOT DEPLOYED): card #2a7151, all text >= 4.5:1; docs/evidence/ui-approved-p25/cmp-cards-*.jpg. | D22-CARDS |
 | H12 | Page-to-page consistency, desktop/mobile/tablet verified | P2 | IN PROGRESS |  |  |  | D23B-QUALITY, G12, CQ8 |
 | H13 | Documented design system | P3 | IMPLEMENTED, NOT VERIFIED |  | docs/ | Merged with the proposal (D22-DESIGNSYS). | D22-DESIGNSYS |
 
@@ -264,7 +264,7 @@ Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site 
 | I08 | No popup overload (one prompt at a time, none during opening/map/3D) | P1 | IMPLEMENTED, NOT VERIFIED |  | snakelist-synced.html | Prompt queue (I4, V706U-13). earlier session reported VERIFIED LIVE; not re-checked in the 24-25 Dec audit | I4, V706U-13, P17-POPUPS |
 | I09 | "See snakes from your country" in a stable place (never floating) | P1 | IMPLEMENTED, NOT VERIFIED |  | snakelist-synced.html | D23B-COUNTRY verified live v7.18. earlier session reported VERIFIED LIVE; not re-checked in the 24-25 Dec audit | D23B-COUNTRY, M18-FLOAT |
 | I10 | Geographic suggestion is never called "your location" | P0 | IN PROGRESS |  | snakelist-synced.html | Part of D24-MAPLABEL. | D24-MAPLABEL |
-| I11 | Favicon + standalone S icon sharp at small sizes | P2 | BLOCKED | Eduardo approves the proposal. | app/ | Proposal ready (D22-LOGO). | D22-LOGO |
+| I11 | Favicon + standalone S icon sharp at small sizes | P2 | IMPLEMENTED, NOT VERIFIED | Deploy, then check the live tab icon (light + dark browser, Christmas). | app/ | Approved by Eduardo 25 Dec; p22 icons swapped in via tools/icon_s.py (TESTED - NOT DEPLOYED); favicons-v698 33/0; previews docs/evidence/ui-approved-p25/tabs-16px-1x.png. | D22-LOGO |
 | I12 | Seasonal logo decorations never hide the logo | P2 | NOT STARTED | Checked for Christmas, New Year, Three Kings logos at all sizes. |  | No recorded check. |  |
 
 ## Part J - Christmas
@@ -421,7 +421,7 @@ Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site 
 | ID | Item | Pri | Status | Completion requirement | Files | Evidence | Old rows |
 |---|---|---|---|---|---|---|---|
 | T01 | Every page header shows the real snake-S logo, not plain letters | P1 | IN PROGRESS |  | all website pages | Helper working. | D24-LOGO |
-| T02 | S icon / favicon sharp at 16-512 px | P2 | BLOCKED | Eduardo approves. | app/ | Proposal ready. | D22-LOGO, BR rows |
+| T02 | S icon / favicon sharp at 16-512 px | P2 | IMPLEMENTED, NOT VERIFIED | Deploy, then check live. | app/ | Approved 25 Dec; swapped in (ui-approved-p25, TESTED - NOT DEPLOYED). | D22-LOGO, BR rows |
 | T03 | Santa hats on logo + snakes | P3 | IMPLEMENTED, NOT VERIFIED |  |  | earlier session reported VERIFIED LIVE; not re-checked in the 24-25 Dec audit | BR3, HT rows |
 | T04 | Pom-pom secret video trigger | P3 | IMPLEMENTED, NOT VERIFIED |  | snakelist-synced.html | VID-POMPOM deployed + tested live 17 Dec. earlier session reported VERIFIED LIVE; not re-checked in the 24-25 Dec audit | VID-POMPOM |
 | T05 | Presentation / update film (real footage, licensed music) | P3 | BLOCKED |  | video/ | VIDEO-v8 waiting for Eduardo (music + approval). | VIDEO-v8, V704-10, DS1 |
