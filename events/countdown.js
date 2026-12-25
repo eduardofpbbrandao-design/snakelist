@@ -24,6 +24,7 @@
      "open" (the clock counts on to the next of countdown.after, else to the end) */
   EV.countdownState = function (now) {
     if (now == null) now = EV.time.display();
+    var ss = seasonState(now); if (ss) return ss;
     var ev = EV.featured(now);
     if (!ev) return ((window.SL_EVENTS_CONFIG || {}).countdownAlways === false) ? null : nextXmasState(now);
     var sub = EV.isSubscriber(), ph = EV.phase(ev, now, sub), st = { ev: ev, phase: ph, now: now, open: ph === "live" || ph === "early" };
@@ -54,6 +55,54 @@
     st.go = st.open ? EV.xmasOpener() : null;
     return st;
   };
+
+  /* ---------------- the winter season (season-p24, Eduardo 24 Dec 2026) ----------------
+     Christmas -> New Year -> Three Kings Day as three connected celebrations, worked out for ANY year:
+       until 25 Dec   the Christmas countdown (the code above, unchanged)        stage "xmas-countdown"
+       25 Dec         "Merry Christmas from SnakeList!" while counting to New Year  "xmas-day"
+       26-31 Dec      COUNTDOWN TO <year>: the New Year box with its own identity    "ny-countdown"
+       1 Jan          HAPPY NEW YEAR <year>! (no clock) + Replay the celebration     "ny-day"
+       2-5 Jan        Countdown to Three Kings Day                                  "kings-countdown"
+       6 Jan          Happy Three Kings Day! - the last day of Christmas             "kings-day"
+       7 Jan on       normal SnakeList (the box counts to next Christmas, v7.03)     "after"
+     Every boundary is MIDNIGHT IN THE VIEWER'S OWN TIME ZONE (EV.wallMs: Settings > Time zone, else the device's) - the
+     rule the Christmas countdown has used since 30 Nov 2026 ("local midnight"), so the box, its zero and the stage always
+     change together. For a visitor in Portugal that is exactly Europe/Lisbon (Lisbon = UTC+0 in winter). docs/quality/
+     season-p24.md explains the choice. Times come from EV.time.display() (the trusted server time; the season preview
+     can pretend, display only - nothing unlocks from it). Christmas 2026's own rewards keep their own dates. */
+  function wall(y, md) { return EV.wallMs(y + "-" + md + "T00:00:00Z"); }
+  EV.seasonStage = function (now) {
+    if (now == null) now = EV.time.display();
+    var y = new Date(now + 14 * HR).getUTCFullYear(), x, Y;
+    function at(Y) { return { from: Y, year: Y + 1, xmas: wall(Y, "12-25"), ny: wall(Y + 1, "01-01"), d26: wall(Y, "12-26"), j2: wall(Y + 1, "01-02"), kings: wall(Y + 1, "01-06"), end: wall(Y + 1, "01-07") }; }
+    for (Y = y; Y >= y - 1; Y--) {
+      x = at(Y);
+      if (now >= x.d26 && now < x.end) { x.stage = now < x.ny ? "ny-countdown" : now < x.j2 ? "ny-day" : now < x.kings ? "kings-countdown" : "kings-day"; return x; }
+    }
+    x = at(y);
+    if (now >= x.xmas && now < x.d26) x.stage = "xmas-day";
+    else if (now < x.xmas && now >= wall(y, "11-01")) x.stage = "xmas-countdown";
+    else x.stage = "after";
+    return x;
+  };
+  // Christmas itself is still open (Cabin, decorations, Advent history) - the compact link under the New Year / Kings box
+  function xmasLink() { return !window.SL_XMAS_OFF && !!(window.XM && window.XM.cabin) || !!(EV.advent && EV.advent.open); }
+  function seasonEv(x) {
+    var ny = x.stage === "ny-countdown" || x.stage === "ny-day";
+    return ny ? { id: "season-ny" + x.year, name: "New Year " + x.year, short: "New Year", theme: "newyear", pseudo: true, local: true, countdown: {} }
+      : { id: "season-kings" + x.year, name: "Three Kings Day " + x.year, short: "Three Kings Day", theme: "kings", pseudo: true, local: true, countdown: {} };
+  }
+  function seasonState(now) {
+    var x = EV.seasonStage(now); if (!x || !/^(ny|kings)-/.test(x.stage)) return null;
+    var st = { ev: seasonEv(x), phase: "live", kind: "season", season: x, stage: x.stage, now: now, open: true };
+    if (x.stage === "ny-countdown") { st.target = x.ny; st.label = "Countdown to " + x.year; st.done = "Happy New Year " + x.year + "!"; }
+    else if (x.stage === "ny-day") { st.target = x.j2; st.label = "Happy New Year " + x.year + "!"; st.greeting = st.label; st.noClock = true; st.done = ""; }
+    else if (x.stage === "kings-countdown") { st.target = x.kings; st.label = "Countdown to Three Kings Day"; st.done = "Happy Three Kings Day!"; }
+    else { st.target = x.end; st.label = "Happy Three Kings Day!"; st.greeting = st.label; st.noClock = true; st.done = ""; }
+    st.left = st.target - now;
+    st.go = EV.xmasOpener();
+    return st;
+  }
 
   /* v7.03: always a countdown (config.js countdownAlways) - between events it counts to the next Christmas Day (midnight in the
      visitor's own time zone, like Christmas 2026). It is only a clock: no event, door or reward is opened or promised by it. */
@@ -316,6 +365,7 @@
     return st.kind === "early-access" ? "Subscriber early access" : "Public opening";
   }
   function bannerHtml(st) {
+    if (st.kind === "season") return seasonBannerHtml(st);
     var ev = st.ev, c = cdc(ev);
     var sub = st.open ? (PUB && !st.go ? comingText(st) : (c.openButton || "Explore the event")) : (c.comes || EV.localTime(EV.evMs(ev, "start"), { day: "numeric", month: "long" }));
     return '<span class="sl-ev-b-art">' + EV.art.event(ev.theme) + "</span>" +
@@ -324,6 +374,90 @@
       '<span class="sl-ev-b-when">' + esc(whenShort(st.target)) + "</span>" +
       '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>" +
       '<span class="sl-ev-b-go">' + ic("arrow") + "</span>" + (ev.theme === "xmas" ? sceneSvg() : "");   // (v6.85: no lights on the box; the tree, mistletoe and presents instead of the small pile)  // (v6.55) no red dot in the corner - Eduardo asked to delete it
+  }
+  /* ---------------- the season's own boxes (season-p24): New Year 26 Dec - 1 Jan, Three Kings 2 - 6 Jan ----------------
+     Not a recoloured Christmas box: a night sky of its own (deep navy, champagne gold, silver, SnakeList's emerald),
+     the REAL SnakeList snake (SL_MARK, #mark-snake) in its New Year party hat / Three Kings crown, calm stars (they
+     twinkle slowly; nothing flashes; still with reduce motion). All words are HTML, so the translate feature reads them. */
+  function seasonMark(theme) {
+    var M = window.SL_MARK;
+    try { if (M && M.svg) return M.svg({ hat: theme, cls: "sl-ev-smark" }); } catch (e) {}
+    return EV.art.event(theme === "kings" ? "xmas" : theme);
+  }
+  var SKY = {};
+  function seasonSky(theme) {
+    if (SKY[theme]) return SKY[theme];
+    var r = theme === "kings" ? 11 : 5, rnd = function () { r = (r * 9301 + 49297) % 233280; return r / 233280; }, st = "", i;
+    for (i = 0; i < 46; i++) {
+      var x = (rnd() * 1000).toFixed(0), y = (4 + rnd() * 92).toFixed(0), big = rnd() < .16, tw = rnd() < .35;
+      st += '<circle cx="' + x + '" cy="' + y + '" r="' + (big ? 1.5 : .8 + rnd() * .5).toFixed(2) + '"' + (tw ? ' class="tw" style="animation-delay:-' + (rnd() * 6).toFixed(1) + "s;animation-duration:" + (4 + rnd() * 4).toFixed(1) + 's"' : "") + ' fill="' + (rnd() < .3 ? "#F3E2B3" : "#E8EEF6") + '" opacity="' + (.45 + rnd() * .5).toFixed(2) + '"/>';
+    }
+    var burst = function (cx, cy, R, c1, c2, n) {
+      var h = "", k; for (k = 0; k < n; k++) { var a = k / n * Math.PI * 2, r1 = R * .28, r2 = R * (k % 2 ? .78 : 1);
+        h += '<line x1="' + (cx + Math.cos(a) * r1).toFixed(1) + '" y1="' + (cy + Math.sin(a) * r1).toFixed(1) + '" x2="' + (cx + Math.cos(a) * r2).toFixed(1) + '" y2="' + (cy + Math.sin(a) * r2).toFixed(1) + '" stroke="' + (k % 3 ? c1 : c2) + '"/>';
+        h += '<circle cx="' + (cx + Math.cos(a) * r2 * 1.1).toFixed(1) + '" cy="' + (cy + Math.sin(a) * r2 * 1.1).toFixed(1) + '" r=".9" fill="' + c1 + '"/>'; }
+      return '<g class="bu" stroke-width="1.1" stroke-linecap="round" opacity=".8">' + h + "</g>";
+    };
+    var h = '<svg class="sl-ev-sky-s" viewBox="0 0 1000 120" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>' +
+      '<radialGradient id="slsk-' + theme + '-g" cx=".82" cy="1" r=".75"><stop offset="0" stop-color="' + (theme === "kings" ? "#E9C77B" : "#3E6B8F") + '" stop-opacity=".32"/><stop offset="1" stop-color="#000" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="slsk-' + theme + '-h" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="' + (theme === "kings" ? "#1A2550" : "#10203A") + '"/><stop offset="1" stop-color="' + (theme === "kings" ? "#0B1230" : "#08131F") + '"/></linearGradient></defs>' +
+      '<rect width="1000" height="120" fill="url(#slsk-' + theme + '-g)"/><g class="st">' + st + "</g>";
+    if (theme === "kings") {
+      // the guiding star: eight fine points, a soft halo and a long faint tail of light; low dunes in the distance
+      h += '<g class="ks" transform="translate(842 30)"><circle r="22" fill="#F6E3A8" opacity=".12"/><circle r="10" fill="#F6E3A8" opacity=".18"/>' +
+        '<path d="M0-17L2.6-2.6 17 0 2.6 2.6 0 17-2.6 2.6-17 0-2.6-2.6Z" fill="#FBEFC9"/><path d="M0-9L1.3-1.3 9 0 1.3 1.3 0 9-1.3 1.3-9 0-1.3-1.3Z" fill="#fff" transform="rotate(45)" opacity=".8"/>' +
+        '<path d="M2 6L-60 92" stroke="#F3DFA6" stroke-width="1.2" opacity=".28" stroke-linecap="round"/></g>' +
+        '<path d="M520 120C590 98 650 94 720 104S860 92 1000 98V120Z" fill="url(#slsk-kings-h)" opacity=".95"/>' +
+        '<path d="M640 120C720 106 800 108 880 114S960 110 1000 112V120Z" fill="#070D24"/>';
+    } else {
+      // a crescent moon, two fine gold / silver bursts and the dark line of SnakeList's forest hills
+      h += '<g transform="translate(905 26)"><circle r="11" fill="#F4ECD6" opacity=".92"/><circle cx="5" cy="-3" r="10" fill="#0E1B36"/></g>' +
+        burst(800, 36, 22, "#E6CB86", "#F6EFD9", 16) + burst(718, 20, 12, "#C9D3E0", "#E6CB86", 12) + burst(868, 84, 9, "#7FC49A", "#E6CB86", 10) +
+        '<path d="M470 120C540 100 590 104 650 96S760 82 830 94 930 88 1000 92V120Z" fill="url(#slsk-newyear-h)"/>' +
+        '<path d="M600 120l12-20 10 20zM640 120l14-26 13 26zM690 120l10-17 9 17zM905 120l13-24 12 24zM950 120l9-15 9 15z" fill="#0A1A20" opacity=".9"/>';
+    }
+    // phones: the box is tall and narrow - its own arrangement, everything in the empty corner right of the clock and
+    // along the bottom, never behind the words
+    r = theme === "kings" ? 13 : 7; var n = "";
+    for (i = 0; i < 26; i++) { var nx = (rnd() * 400).toFixed(0), ny = (rnd() * 300).toFixed(0); n += '<circle cx="' + nx + '" cy="' + ny + '" r="' + (.7 + rnd() * .6).toFixed(2) + '"' + (rnd() < .3 ? ' class="tw" style="animation-delay:-' + (rnd() * 6).toFixed(1) + 's"' : "") + ' fill="#E8EEF6" opacity="' + (.3 + rnd() * .4).toFixed(2) + '"/>'; }
+    var nh = '<svg class="sl-ev-sky-n" viewBox="0 0 400 300" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><rect width="400" height="300" fill="url(#slsk-' + theme + '-g)"/><g class="st">' + n + "</g>";
+    if (theme === "kings") nh += '<g transform="translate(352 196)"><circle r="20" fill="#F6E3A8" opacity=".12"/><path d="M0-15L2.3-2.3 15 0 2.3 2.3 0 15-2.3 2.3-15 0-2.3-2.3Z" fill="#FBEFC9"/><path d="M1 6L-30 60" stroke="#F3DFA6" stroke-width="1.1" opacity=".28"/></g>' +
+      '<path d="M150 300C220 280 290 276 400 284V300Z" fill="url(#slsk-kings-h)"/>';
+    else nh += burst(344, 232, 18, "#E6CB86", "#F6EFD9", 14) + burst(378, 292, 9, "#7FC49A", "#E6CB86", 10) +
+      '<path d="M120 300C190 282 250 286 310 278S370 274 400 276V300Z" fill="url(#slsk-newyear-h)"/>';
+    nh += "</svg>";
+    // the Events window: a tall sky - the moon and bursts in the top corners, hills along the bottom, the middle kept clear
+    r = theme === "kings" ? 17 : 9; var w = "";
+    for (i = 0; i < 60; i++) { var wx = rnd() * 600, wy = rnd() * 430; if (wx > 170 && wx < 430 && wy > 60) continue;
+      w += '<circle cx="' + wx.toFixed(0) + '" cy="' + wy.toFixed(0) + '" r="' + (.8 + rnd() * .8).toFixed(2) + '"' + (rnd() < .3 ? ' class="tw" style="animation-delay:-' + (rnd() * 6).toFixed(1) + 's"' : "") + ' fill="' + (rnd() < .3 ? "#F3E2B3" : "#E8EEF6") + '" opacity="' + (.35 + rnd() * .5).toFixed(2) + '"/>'; }
+    var hh = '<svg class="sl-ev-sky-h" viewBox="0 0 600 500" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><rect width="600" height="500" fill="url(#slsk-' + theme + '-g)"/><g class="st">' + w + "</g>";
+    if (theme === "kings") hh += '<g transform="translate(520 70)"><circle r="34" fill="#F6E3A8" opacity=".1"/><circle r="16" fill="#F6E3A8" opacity=".16"/><path d="M0-26L4-4 26 0 4 4 0 26-4 4-26 0-4-4Z" fill="#FBEFC9"/><path d="M0-13L2-2 13 0 2 2 0 13-2 2-13 0-2-2Z" fill="#fff" transform="rotate(45)" opacity=".8"/><path d="M3 9L-90 150" stroke="#F3DFA6" stroke-width="1.4" opacity=".22"/></g>' +
+      '<path d="M0 500V470C120 448 230 452 330 462S520 444 600 452V500Z" fill="url(#slsk-kings-h)"/>';
+    else hh += '<g transform="translate(540 64)"><circle r="15" fill="#F4ECD6" opacity=".9"/><circle cx="6.5" cy="-4" r="13.5" fill="#132550"/></g>' +
+      burst(78, 84, 30, "#E6CB86", "#F6EFD9", 18) + burst(150, 40, 14, "#C9D3E0", "#E6CB86", 12) + burst(500, 160, 18, "#7FC49A", "#E6CB86", 12) +
+      '<path d="M0 500V468C90 450 160 456 240 462S420 440 600 454V500Z" fill="url(#slsk-newyear-h)"/>';
+    hh += "</svg>";
+    return (SKY[theme] = '<span class="sl-ev-sky" aria-hidden="true">' + h + "</svg>" + nh + hh + "</span>");
+  }
+  function seasonBannerHtml(st) {
+    var x = st.season, th = st.ev.theme, tag, title, sub, right;
+    var when = '<span class="sl-ev-b-when">' + esc(whenShort(st.target)) + "</span>";
+    if (st.stage === "ny-countdown") { tag = "New Year " + x.year; title = "Countdown to " + x.year; sub = "Celebrate the New Year with SnakeList"; }
+    else if (st.stage === "ny-day") { tag = "1 January " + x.year; title = "Happy New Year " + x.year + "!"; sub = "Thank you for exploring snakes with us"; }
+    else if (st.stage === "kings-countdown") { tag = "Dia de Reis · 6 January"; title = "Countdown to Three Kings Day"; sub = "The last celebration of the Christmas season"; }
+    else { tag = "6 January " + x.year; title = "Happy Three Kings Day!"; sub = "The last day of Christmas at SnakeList"; }
+    if (st.noClock) {
+      var nxt = st.stage === "ny-day" ? "Three Kings Day: 6 January" : "Christmas at SnakeList ends tonight";
+      right = '<span class="sl-ev-b-right sl-ev-b-greet"><span class="sl-ev-b-lab">' + esc(st.stage === "ny-day" ? "Welcome to " + x.year : "Feliz Dia de Reis") + "</span>" +
+        '<span class="sl-ev-b-big">' + (st.stage === "ny-day" ? esc(String(x.year)) : ic("crown", 30)) + "</span>" +
+        '<span class="sl-ev-b-when">' + esc(nxt) + "</span></span>";
+    } else {
+      right = '<span class="sl-ev-b-right"><span class="sl-ev-b-lab">' + esc(st.stage === "ny-countdown" ? "Time until midnight" : "Time until 6 January") + "</span>" + clockHtml(st.left, "sl-ev-mini") + when +
+        '<span class="sl-ev-b-dense" aria-hidden="true">' + esc(compact(st.left)) + "</span></span>";
+    }
+    return seasonSky(th) + '<span class="sl-ev-b-art">' + seasonMark(th) + "</span>" +
+      '<span class="sl-ev-b-txt"><small>' + esc(tag) + "</small><b>" + esc(title) + "</b><em>" + esc(sub) + "</em></span>" + right +
+      '<span class="sl-ev-b-go">' + ic("arrow") + "</span>";
   }
   // v6.50 (Eduardo: "the filter buttons are in the sky"): the box goes into the page only once events.css has arrived. The
   // scripts can run before it, and the box was then put in unstyled for a moment and grew to its real size afterwards - the
@@ -344,7 +478,11 @@
     if (!st) { if (B) { B.remove(); B = null; } if (W) { W.remove(); W = null; } return; }
     if (!B) {
       B = D.createElement("button"); B.type = "button"; B.id = "sl-ev-banner";
-      B.addEventListener("click", function () { EV.openCountdown(); });
+      B.addEventListener("click", function () {
+        // season-p24: the first time someone opens the New Year window (26-31 Dec), a short opening plays first (once)
+        var s0 = EV.countdownState();
+        if (s0 && s0.stage === "ny-countdown" && !seasonSeen("nyopen" + s0.season.year)) EV.seasonFx("opening"); else EV.openCountdown();
+      });
     }
     if (PUB) { if (pubWrap(tabs, st)) return; }
     else if (!B.isConnected) tabs.parentNode.insertBefore(B, tabs);
@@ -353,14 +491,16 @@
     // translated page's Google Translate start its whole-page pass again)
     setCls(B, "sl-ev-banner sl-ev-t-" + st.ev.theme + (st.open ? " sl-ev-is-open" : "") + heat(st.left) + (dn ? " sl-ev-dense" : ""));
     if (W) setCls(W, "sl-ev-pubwrap sl-ev-t-" + st.ev.theme + (dn ? " sl-ev-dense" : ""));
-    var key = st.ev.id + "|" + st.phase + "|" + st.kind + "|" + st.label + "|" + st.door + "|" + !!st.go + "|" + (st.greeting || "") + "|" + (st.open && PUB && !st.go ? comingText(st) : "");
+    var key = st.ev.id + "|" + st.phase + "|" + st.kind + "|" + st.label + "|" + st.door + "|" + !!st.go + "|" + (st.greeting || "") + "|" + (st.open && PUB && !st.go && st.kind !== "season" ? comingText(st) : "") + "|" + (st.stage || "");
     if (key !== lastKey) { var keep = B.querySelector(".sl-ev-burst"); B.innerHTML = bannerHtml(st); if (keep) B.appendChild(keep); lastKey = key; }
     else {
       setDigits(B, st.left);
       var dc = B.querySelector(".sl-ev-b-dense"), ct = compact(st.left); if (dc && dc.textContent !== ct) dc.textContent = ct;
     }
     // the button's name changes once a minute at most (never every second)
-    var al = st.ev.name + ": " + st.label + " " + spokenMin(st.left) + " (" + whenShort(st.target) + "). Open the event countdown.";
+    var al = st.noClock ? st.label + " " + st.ev.name + ". Open the event panel." : st.ev.name + ": " + st.label + " " + spokenMin(st.left) + " (" + whenShort(st.target) + "). Open the event countdown.";
+    // (season-p24: the page knows the stage - CSS and the other seasonal modules read it; one attribute, changed only when it changes)
+    var stg = st.stage || (EV.seasonStage(st.now) || {}).stage || "", H0 = D.documentElement; if (H0.getAttribute("data-sl-season") !== stg) { if (stg) H0.setAttribute("data-sl-season", stg); else H0.removeAttribute("data-sl-season"); }
     if (B.getAttribute("aria-label") !== al) B.setAttribute("aria-label", al);
     crossing(B, st, B);
   }
@@ -372,19 +512,49 @@
   // ("Door 5 is ready", "2 presents ready", the Cabin). A small row under the Christmas box (never inside its button),
   // only while the Christmas event is open for the viewer. Nothing pops up: it just says it.
   var XN = null, xnKey = "";
+  /* season-p24: under the New Year / Three Kings box ONE compact row instead of the Christmas row - while Christmas is
+     still open (to 6 January) the Cabin and the Advent Calendar stay one tap away, with a short note; on 1 January
+     "Replay the celebration", on 6 January the Three Kings Day gifts and quiz (events/festivals.js). Nothing pops up. */
+  function seasonNav(st) {
+    var A = EV.advent, cab = !window.SL_XMAS_OFF && !!(window.XM && XM.cabin), adv = !!(A && A.open), F = EV.fest;
+    var replay = st.stage === "ny-day", kings = st.stage === "kings-day" && F && F.open;
+    var items = [];
+    if (replay) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny is-feat" data-xnav="replay">' + ic("spark", 15) + "<span>Replay the celebration</span></button>");
+    if (kings) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny is-feat" data-xnav="kings">' + ic("gift", 15) + "<span>Three gifts<i class=\"xn-l\"> and the quiz</i></span></button>");
+    // (the Advent progress and the Christmas tasks stay: the tasks / games have no December-only rule - the starter games are
+    // there from the start and each covered door's tasks stay with it - so they are open as long as the Cabin is, to 6 January)
+    var sm = adv && A.summary ? A.summary() : null, T = cab && window.SL_XMAS_TASKS && window.SL_XMAS_TASKS.summary ? window.SL_XMAS_TASKS.summary() : null;
+    if (adv) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="advent">' + ic("door", 15) + '<span class="xn-l">Advent Calendar' + (sm ? " · " + sm.covered + " of " + sm.total : "") + '</span><span class="xn-s">Advent' + (sm ? " " + sm.covered + "/" + sm.total : "") + "</span></button>");
+    if (T) { var tk = T.ready ? T.ready + (T.ready === 1 ? " present" : " presents") + " ready" : T.play ? T.play + (T.play === 1 ? " game" : " games") + " to play" : "All done";
+      items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>"); }
+    if (cab) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="cabin">' + ic("cabintree", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>");
+    var note = (cab || adv) ? '<span class="sl-ev-xn-note">' + esc(st.stage === "kings-day" ? "Christmas is open until tonight" : "Christmas stays open until 6 January") + "</span>" : "";
+    return items.length ? items.join("") + note : "";
+  }
   function xnav(st) {
+    if (st.kind === "season") {
+      var sh = seasonNav(st), sk = "s|" + sh;
+      if (!sh) { if (XN) { XN.remove(); XN = null; xnKey = ""; } return; }
+      if (!XN) xnEl();
+      if (XN.parentNode !== W) W.appendChild(XN);
+      XN.className = "sl-ev-xnav sl-ev-xnav-season";
+      XN.setAttribute("aria-label", st.ev.name);
+      if (sk !== xnKey) { xnKey = sk; XN.innerHTML = sh; }
+      return;
+    }
+    if (st.ev.pseudo && archived(st)) {
+      var ak = "a|" + archived(st);
+      if (!XN) xnEl();
+      if (XN.parentNode !== W) W.appendChild(XN);
+      if (XN.className !== "sl-ev-xnav sl-ev-xnav-season") { XN.className = "sl-ev-xnav sl-ev-xnav-season"; XN.setAttribute("aria-label", "Christmas archive"); }
+      if (ak !== xnKey) { xnKey = ak; XN.innerHTML = '<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="advent">' + ic("door", 15) + "<span>" + esc(archived(st)) + "</span></button>" +
+        '<span class="sl-ev-xn-note">Completed · your rewards and achievements are kept</span>'; }
+      return;
+    }
     var A = EV.advent, s = A && A.summary && A.summary(), on = st.ev.theme === "xmas" && !window.SL_XMAS_OFF && st.open && st.go && s && s.trusted && s.today >= 1;  // (v6.68: not with Christmas switched off)
     if (!on) { if (XN) { XN.remove(); XN = null; xnKey = ""; } return; }
-    if (!XN) {
-      XN = D.createElement("nav"); XN.className = "sl-ev-xnav"; XN.setAttribute("aria-label", "Christmas event");
-      XN.addEventListener("click", function (e) {
-        var b = e.target.closest && e.target.closest("[data-xnav]"); if (!b) return;
-        var k = b.getAttribute("data-xnav");
-        if (k === "advent") A.open();
-        else if (k === "tasks" && window.SL_XMAS_TASKS) window.SL_XMAS_TASKS.open();
-        else if (k === "cabin" && window.XM && XM.cabin) XM.cabin.open(true);
-      });
-    }
+    if (!XN) xnEl();
+    if (XN.className !== "sl-ev-xnav") { XN.className = "sl-ev-xnav"; XN.setAttribute("aria-label", "Christmas event"); xnKey = ""; }
     if (XN.parentNode !== W) W.appendChild(XN);
     var st0 = A.state(), td = s.today <= s.total ? s.today : 0, ready = td && !(st0 && st0.doors && st0.doors[td]);
     var T = window.SL_XMAS_TASKS && window.SL_XMAS_TASKS.summary ? window.SL_XMAS_TASKS.summary() : null;
@@ -396,6 +566,28 @@
     XN.innerHTML = '<button type="button" class="sl-ev-xn' + (ready ? " is-hot" : "") + '" data-xnav="advent">' + ic("door", 15) + '<span class="xn-l">' + esc(adv) + '</span><span class="xn-s">' + esc(advS) + "</span></button>" +
       (T ? '<button type="button" class="sl-ev-xn' + (T.ready ? " is-hot" : "") + '" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>" : "") +
       (window.XM && XM.cabin ? '<button type="button" class="sl-ev-xn" data-xnav="cabin">' + ic("cabintree", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>" : "");
+  }
+  /* season-p24: after Three Kings Day the Christmas event is an ARCHIVE - for someone who took part (Advent progress in this
+     browser / account), a small way back to their Christmas history until the next Christmas countdown. Nothing can be
+     claimed there (the Advent Calendar's own rules), nothing is deleted. Returns the chip's words, or "". */
+  function archived(st) {
+    var x = EV.seasonStage(st.now), A = EV.advent, sm = A && A.summary ? A.summary() : null, xe = EV.event("xmas2026");
+    if (!x || x.stage !== "after" || !A || !A.open || !sm || !sm.covered || !xe) return "";
+    var y = new Date(EV.evMs(xe, "start")).getFullYear();
+    return "Christmas " + y + " archive · " + sm.covered + " of " + sm.total + " doors";
+  }
+  function xnEl() {
+    XN = D.createElement("nav"); XN.className = "sl-ev-xnav"; XN.setAttribute("aria-label", "Christmas event");
+    XN.addEventListener("click", function (e) {
+      var b = e.target.closest && e.target.closest("[data-xnav]"); if (!b) return;
+      var k = b.getAttribute("data-xnav"), A = EV.advent;
+      if (k === "advent" && A && A.open) A.open();
+      else if (k === "tasks" && window.SL_XMAS_TASKS) window.SL_XMAS_TASKS.open();
+      else if (k === "cabin" && window.XM && XM.cabin) XM.cabin.open(true);
+      else if (k === "replay") EV.seasonFx("replay");
+      else if (k === "kings" && EV.fest && EV.fest.open) EV.fest.open("kings");
+    });
+    return XN;
   }
   // home-p23 (D23B-PANELS): the box stays where it is when only other homepage panels (the quiz, a festival) stand between it
   // and the tabs - Settings > Homepage panels can put them in another order (it used to be pulled back next to the tabs 4x a second)
@@ -429,8 +621,9 @@
   }
   // the moment it reaches zero (the state moves on to its next target): a burst, once
   function crossing(el, st, host) {
-    var pt = el._evTarget, pd = el._evDone;
-    el._evTarget = st.target; el._evDone = st.done;
+    var pt = el._evTarget, pd = el._evDone, pk = el._evKind;
+    el._evTarget = st.target; el._evDone = st.done; el._evKind = st.kind;
+    if (pk === "season" || st.kind === "season" || !pd) return;   // (season-p24: events/season.js has its own moments)
     // (in the big panel, the finale's own words when it has just reached the event's start - see the finale below)
     if (pt != null && pt !== st.target && st.now >= pt && st.now - pt < 5000) burst(host, (host !== B && F.zeroText) || pd);
   }
@@ -450,7 +643,31 @@
 
   /* ---------------- the full panel ---------------- */
   var P = null, pKey = "";
+  function seasonHeroHtml(st) {
+    var x = st.season, th = st.ev.theme, tz = tzName(), h, desc, title, tag;
+    if (st.stage === "ny-countdown") { tag = "New Year " + x.year; title = "Countdown to " + x.year; desc = "Christmas is still here until Three Kings Day (6 January): your Cabin, decorations, Advent history and rewards stay yours. At midnight SnakeList celebrates " + x.year + " with you - you don't have to stay up: everyone who visits on 1 January gets the celebration once."; }
+    else if (st.stage === "ny-day") { tag = "1 January " + x.year; title = "Happy New Year " + x.year + "!"; desc = "Thank you for exploring snakes with SnakeList. May " + x.year + " bring you many new sightings. Next: Three Kings Day on 6 January, the last celebration of the Christmas season."; }
+    else if (st.stage === "kings-countdown") { tag = "Dia de Reis"; title = "Countdown to Three Kings Day"; desc = "Three Kings Day (Dia de Reis), 6 January, closes the Christmas season. Christmas stays open until the end of that day; after it, everything you earned stays in your collection."; }
+    else { tag = "6 January " + x.year; title = "Happy Three Kings Day!"; desc = "Today is the last day of Christmas at SnakeList. Open the three gifts and try the Three Kings quiz. Tomorrow Christmas " + x.from + " becomes an archive - your rewards, achievements and Advent history are kept."; }
+    var body = st.noClock ? '<p class="sl-ev-season-big">' + (st.stage === "ny-day" ? esc(String(x.year)) : ic("crown", 44)) + "</p>"
+      : '<p class="sl-ev-for">' + esc(st.stage === "ny-countdown" ? "Time until midnight" : "Time until 6 January") + "</p>" + clockHtml(st.left, "sl-ev-after") + srHtml(st) +
+        '<p class="sl-ev-when">' + esc(st.stage === "ny-countdown" ? "Midnight" : "Three Kings Day starts") + " <b>" + esc(EV.localTime(st.target, { weekday: "long", day: "numeric", month: "long", year: "numeric", hour: "2-digit", minute: "2-digit", timeZoneName: "short" })) + "</b>" +
+        (tz ? '<span class="sl-ev-tz">Your time zone: ' + esc(tz.replace(/_/g, " ")) + "</span>" : "") + '<span class="sl-ev-utc">At midnight in your own time zone (Settings &gt; Time zone)</span></p>';
+    var acts = "";
+    if (st.stage === "ny-day") acts += '<button type="button" class="sl-ev-cta sl-ev-cta-season" data-go="replay">' + ic("spark", 18) + "Replay the celebration</button>";
+    if (st.stage === "kings-day" && EV.fest && EV.fest.open) acts += '<button type="button" class="sl-ev-cta sl-ev-cta-season" data-go="kings">' + ic("gift", 18) + "Three gifts and the quiz</button>";
+    var cab = !window.SL_XMAS_OFF && !!(window.XM && XM.cabin), adv = !!(EV.advent && EV.advent.open);
+    if (cab || adv) acts += '<div class="sl-ev-season-xm"><span>' + esc(st.stage === "kings-day" ? "Christmas is open until tonight" : "Christmas stays open until 6 January") + "</span>" +
+      (cab ? '<button type="button" class="sl-ev-btn" data-go="cabin">' + ic("cabintree") + "Christmas Cabin</button>" : "") +
+      (adv ? '<button type="button" class="sl-ev-btn" data-go="advent">' + ic("door") + "Advent Calendar</button>" : "") + "</div>";
+    h = '<div class="sl-ev-hero sl-ev-hx sl-ev-season sl-ev-t-' + th + '">' + seasonSky(th) + '<div class="sl-ev-hx-in">' +
+      (EV.seasonPreview ? '<p class="sl-ev-test">SEASON PREVIEW &middot; pretend time &middot; nothing is saved</p>' : "") +
+      '<span class="sl-ev-hero-art">' + seasonMark(th) + '</span><p class="sl-ev-tag is-live">' + esc(tag) + "</p><h3>" + esc(title) + "</h3>" + body +
+      (acts ? '<div class="sl-ev-season-acts">' + acts + "</div>" : "") + '<p class="sl-ev-desc">' + esc(desc) + "</p></div></div>";
+    return h;
+  }
   function heroHtml(st) {
+    if (st.kind === "season") return seasonHeroHtml(st);
     var ev = st.ev, c = cdc(ev), sub = EV.isSubscriber(), el = earlyLine(ev), tz = tzName();
     var opens = EV.evMs(ev, st.kind === "early-access" ? "earlyAccess" : "start");
     var whenLab = st.kind === "early-access" ? "Your early access opens" : PUB ? (st.open ? "Started" : "Starts") : "Opens for everyone"; // v6.98 pages: a live event said "Starts" with a past date
@@ -504,7 +721,9 @@
     if (!PUB) h += insideHtml(st) + '<div class="sl-ev-row sl-ev-more">' +
       '<button type="button" class="sl-ev-btn" data-go="subscribe">' + ic("crown") + "Subscriber benefits</button>" +
       '<button type="button" class="sl-ev-btn" data-go="cursor">' + ic("cursor") + "Cursor customization</button></div>";
-    var up = EV.upcoming().filter(function (e) { return !st || e.id !== st.ev.id; });
+    if (st && st.ev.pseudo && archived(st)) h += '<section class="sl-ev-archive"><h3 class="sl-ev-h3">' + esc(archived(st).split(" · ")[0]) + "</h3><p class=\"sl-ev-muted\">The Christmas event is complete. Everything you earned - rewards, achievements, opened doors and your Cabin's progress - stays yours. Nothing new can be claimed.</p>" +
+      '<button type="button" class="sl-ev-btn" data-go="advent">' + ic("door") + "Your Advent history</button></section>";
+    var up = st && st.kind === "season" ? [] : EV.upcoming().filter(function (e) { return !st || e.id !== st.ev.id; });   // (season-p24: the New Year / Kings window has its own story; no stale "coming up" Christmas)
     if (up.length) h += '<h3 class="sl-ev-h3">Coming up</h3><ul class="sl-ev-list">' + up.map(function (e) {
       return '<li class="sl-ev-t-' + e.theme + '"><span>' + EV.art.event(e.theme) + "</span><span><b>" + esc(e.name) + "</b><small>" +
         esc(EV.localTime(EV.evMs(e, "start"), { day: "numeric", month: "long", year: "numeric" })) + (!PUB && e.earlyAccess ? " · early access for subscribers" : "") + (!PUB && e.promo && e.promo.label ? " · " + esc(e.promo.label) : "") + "</small></span></li>";
@@ -525,7 +744,9 @@
     P.addEventListener("click", function (e) {
       var g = e.target.closest("[data-go]"); if (!g) return;
       var w = g.getAttribute("data-go");
-      if (w === "advent") { var go = EV.xmasOpener(); if (go) go(); }
+      if (w === "advent") { var go = EV.xmasOpener() || (EV.advent && EV.advent.open); if (go) go(); }
+      if (w === "replay") { P.close(); EV.seasonFx("replay"); }
+      if (w === "kings" && EV.fest && EV.fest.open) { P.close(); EV.fest.open("kings"); }
       if (w === "cabin" && window.XM && XM.cabin) { P.close(); XM.cabin.open(true); }
       // v6.79: the presents in the Events window lead to a surprise present in the Cabin (an Easter egg; the Cabin shows it)
       if (w === "cabin-surprise" && window.XM && XM.cabin) { try { sessionStorage.setItem("sl-cabin-surprise", "countdown"); } catch (er) {} P.close(); XM.cabin.open(true);
@@ -676,6 +897,35 @@
   }
   EV.finalTenEl = function () { return TEN; };
 
+  /* ---------------- the season's cinematic moments (events/season.js + season.css, fetched only when needed) ----------------
+     EV.seasonFx(what, opts) - "replay" (the New Year celebration again, by choice), "auto" (the stage's automatic moments:
+     the last ten seconds, midnight, the once-per-visitor 1 January celebration), "preview:<stage>". */
+  var SQ = [], SLOAD = false;
+  EV.seasonFx = function (what, opts) {
+    if (window.SL_SEASON) return window.SL_SEASON.run(what, opts);
+    SQ.push([what, opts]);
+    if (SLOAD) return; SLOAD = true;
+    var R = (window.SL_EV && window.SL_EV.root) || "events/", me = D.querySelector('script[src*="countdown.js"]'), q = me && me.src.indexOf("?") > 0 ? me.src.slice(me.src.indexOf("?")) : "";
+    var l = D.createElement("link"); l.rel = "stylesheet"; l.href = R + "season.css" + q; (D.head || D.documentElement).appendChild(l);
+    var sc = D.createElement("script"); sc.src = R + "season.js" + q; sc.async = true;
+    sc.onload = function () { if (window.SL_SEASON) SQ.splice(0).forEach(function (a) { window.SL_SEASON.run(a[0], a[1]); }); };
+    (D.head || D.documentElement).appendChild(sc);
+  };
+  // the automatic moments are asked for only when one can be due (a few minutes before a celebrated midnight, or the
+  // celebration day itself) - on every other day season.js is never fetched
+  function seasonSeen(k) { try { return EV.seasonPreview ? sessionStorage.getItem("sl-season-pv:seen:" + k) : localStorage.getItem("sl-season:seen:" + k); } catch (e) { return null; } }
+  var sAsk = 0;
+  function seasonAuto(st) {
+    if (window.SL_SEASON || SLOAD || !st) return;
+    var now = st.now, x = EV.seasonStage(now); if (!x) return;
+    if (performance.now() - sAsk < 5000) return; sAsk = performance.now();
+    var soon = function (t) { return t - now > 0 && t - now < 3 * MIN; };
+    var due = soon(x.ny) || soon(x.kings) || soon(x.xmas) || (x.stage === "ny-day" && !seasonSeen("newyear" + x.year));
+    if (due) EV.seasonFx("auto");
+  }
+  // the season preview: ?season-preview=<stage> (events/season.js lists the stages; nothing is saved or awarded)
+  try { var spv = /[?&]season-preview=([a-z-]+)/.exec(location.search); if (spv) setTimeout(function () { EV.seasonFx("preview:" + spv[1]); }, 0); } catch (e) {}
+
   /* ---------------- ticking ---------------- */
   function tick() {
     if (D.hidden) return;
@@ -684,7 +934,7 @@
     // the start is about 70 seconds away - see EV.finalePreview in core.js)
     if (EV.finalePreview) try { st = EV.countdownState(); finaleTick(st); } catch (e) { console.error(e); }
     try { banner(); panelTick(); } catch (e) { console.error(e); }
-    try { finalTen(st || EV.countdownState()); } catch (e) { console.error(e); }
+    try { st = st || EV.countdownState(); if (!(window.SL_SEASON && window.SL_SEASON.ownsTen(st))) finalTen(st); else finalTen(null); seasonAuto(st); } catch (e) { console.error(e); }
   }
   setInterval(tick, 250);
   EV.on("tz", function () { lastKey = ""; pKey = "~"; tick(); });

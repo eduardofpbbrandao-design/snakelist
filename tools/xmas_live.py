@@ -25,6 +25,11 @@ def window(root=None):
     if not ev:
         raise SystemExit("tools/xmas_live.py: no xmas2026 start/end in events/config.js")
     s, e = _ms(ev.group(1)), _ms(ev.group(2))
+    # season-p24: decorUntil (the Christmas decorations and the Cabin, shown to the end of Three Kings Day) - only what is
+    # shown; the event's end and the Advent dates (what can be claimed) are unchanged
+    du = re.search(r'id:\s*"xmas2026".*?\bdecorUntil:\s*"([^"]+)"', src, re.S)
+    if du:
+        e = max(e, _ms(du.group(1)))
     # true = on for everyone now: from the dawn of time to the event's end
     return (0 if m.group(1) == "true" else s, e)
 

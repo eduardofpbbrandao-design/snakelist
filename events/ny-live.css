@@ -82,8 +82,9 @@ html.sl-calm .sl-nyl-pop { animation: none; }
 .sl-nyl-n { font-family: "EB Garamond", Georgia, serif; font-weight: 500; }
 @media (max-width: 700px) { .sl-nyl-h { font-size: 26px; } }
 /* New Year's Eve: the box's digits (it counts to midnight all day) */
-html.sl-nyl-eve .sl-ev-pubwrap .sl-ev-clock .sl-ev-g, html.sl-nyl-eve .sl-ev-banner .sl-ev-clock .sl-ev-g {
+/* (season-p24: not on the New Year box itself - it has its own gold digits since 26 December) */
+html.sl-nyl-eve .sl-ev-pubwrap:not(.sl-ev-t-newyear) .sl-ev-clock .sl-ev-g, html.sl-nyl-eve .sl-ev-banner:not(.sl-ev-t-newyear) .sl-ev-clock .sl-ev-g {
   background: linear-gradient(180deg, #14224A, #0B1533) !important; border-color: rgba(226, 201, 143, .55) !important; box-shadow: 0 4px 12px rgba(11, 21, 51, .25), inset 0 1px 0 rgba(255, 246, 220, .12) !important; }
-html.sl-nyl-eve .sl-ev-pubwrap .sl-ev-clock .sl-ev-num, html.sl-nyl-eve .sl-ev-banner .sl-ev-clock .sl-ev-num {
+html.sl-nyl-eve .sl-ev-pubwrap:not(.sl-ev-t-newyear) .sl-ev-clock .sl-ev-num, html.sl-nyl-eve .sl-ev-banner:not(.sl-ev-t-newyear) .sl-ev-clock .sl-ev-num {
   color: #F6E2A6 !important; -webkit-text-fill-color: #F6E2A6; font-family: "EB Garamond", Georgia, serif; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; }
-html.sl-nyl-eve .sl-ev-pubwrap .sl-ev-clock .sl-ev-g small, html.sl-nyl-eve .sl-ev-banner .sl-ev-clock .sl-ev-g small { color: #C9D1DC !important; }
+html.sl-nyl-eve .sl-ev-pubwrap:not(.sl-ev-t-newyear) .sl-ev-clock .sl-ev-g small, html.sl-nyl-eve .sl-ev-banner:not(.sl-ev-t-newyear) .sl-ev-clock .sl-ev-g small { color: #C9D1DC !important; }

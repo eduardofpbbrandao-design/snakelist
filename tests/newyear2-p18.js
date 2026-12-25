@@ -203,9 +203,12 @@ const storage = (p) => p.evaluate(() => { const o = {}; for (let i = 0; i < loca
       const { ctx, p } = await open(b, { name: 'eve', ny: false, q: '', time: '2026-12-31T20:00:00Z' });
       await p.clock.runFor(2000);
       const e = await p.evaluate(() => ({ eve: document.documentElement.classList.contains('sl-nyl-eve'), nyl: !!window.SL_NYL, css: !!document.getElementById('sl-nyl-css'),
+        season: !!document.querySelector('#sl-ev-banner.sl-ev-t-newyear'),
         num: (() => { const n = document.querySelector('.sl-ev-pubwrap .sl-ev-clock .sl-ev-num'); return n ? getComputedStyle(n).fontFamily : ''; })() }));
       ok(e.nyl && e.eve, 'New Year\'s Eve (live, no preview): html.sl-nyl-eve is set ' + JSON.stringify(e));
-      ok(/Garamond/.test(e.num), 'the countdown box digits use the New Year face (' + e.num + ')');
+      // (season-p24: since 26 Dec the box is the New Year countdown with its own gold Outfit digits; ny-live.css's eve face
+      // is scoped away from it on purpose, so the two styles never mix)
+      ok(e.season ? /Outfit/.test(e.num) : /Garamond/.test(e.num), 'the countdown box digits use the New Year face (' + e.num + (e.season ? ', season box' : '') + ')');
       ok(!p.fetched.some((u) => /ny-studio/.test(u)), 'the public page never fetches the preview');
       ok(!p.errs.length, 'no page errors (' + p.errs.join(' | ') + ')');
       await ctx.close();

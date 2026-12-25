@@ -113,6 +113,11 @@
         publicDescription: "SnakeList's very first event: Christmas with SnakeList, this December.",
         description: "The first ever SnakeList event: a 24-door Advent Calendar in the Christmas Cabin, festive decorations, streak skips and the Legendary Christmas Serpent for everyone who opens all 24 doors.",
         start: "2026-12-01T00:00:00Z", end: "2027-01-01T00:00:00Z", earlyAccess: "2026-11-29T00:00:00Z",
+        // season-p24 (Eduardo, 24 Dec 2026: "CHRISTMAS AVAILABLE UNTIL THREE KINGS DAY"): the Christmas decorations and the
+        // Cabin stay on to the end of 6 January (midnight in the visitor's time zone, like the start). Only what is SHOWN:
+        // end, the Advent doors (recoverUntil) and the Firestore rules keep their dates - nothing more can be claimed after
+        // 1 January. tools/xmas_live.py reads this for the decorations' window.
+        decorUntil: "2027-01-07T00:00:00Z",
         countdownFrom: "2026-11-01T00:00:00Z",
         // the countdown's wording and what it counts to once the event is open (each counts to its "at", in turn)
         countdown: {

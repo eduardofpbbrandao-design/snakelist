@@ -19,7 +19,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const door = (d, via, extra) => Object.assign({ at: T0 + (d - 1) * DAY + 5e6, via: via || 'day', run: 1, ahead: 0, bonus: false }, extra || {});
 const seedDoors = (list, more) => JSON.stringify(Object.assign({ doors: list, earned: 0, earnedUsed: 0, subUsed: 0 }, more || {}));
 const AKEY = 'sl-ev-advent:xmas2026:local';
-const PUB_OK = /^\/events\/(config\.js|core\.js|art\.js|countdown\.js|events\.css|fonts\/outfit-latin-(500|800)\.woff2)$/;
+// (season-p24: festival-dates.js + festival-logos.js are the festival LOGO component the app itself loads for every visitor since
+// R58, 8 Dec 2026 - not the countdown's; this expectation predates them, so it failed with 9 files)
+const PUB_OK = /^\/events\/(config\.js|core\.js|art\.js|countdown\.js|events\.css|festival-dates\.js|festival-logos\.js|fonts\/outfit-latin-(500|800)\.woff2)$/;
 
 // an in-memory Firestore, enough for events/advent.js, achievements.js, cursor.js and core.js's subscription lookup
 function fakeFirestore() {
@@ -55,6 +57,7 @@ async function open(b, o) {
   o = o || {};
   const ctx = await b.newContext(Object.assign({ viewport: { width: 1280, height: 900 }, timezoneId: 'Europe/Lisbon' }, o.ctx || {}));
   const p = await ctx.newPage(); p.errs = []; p.ev = []; p.xm = []; p.skew = o.skew || 0;
+  p.setDefaultNavigationTimeout(240000); p.setDefaultTimeout(120000);   // (a busy machine: reloads can take over 30 s)
   p.on('pageerror', (e) => p.errs.push(e.message)); p.on('dialog', (d) => d.dismiss());
   await ctx.route('**/*', async (r) => {
     const u = new URL(r.request().url());
@@ -111,7 +114,8 @@ function logic2() {
   logic2();
   // the window the builds give tools/xmas_loader.js
   const win = require('child_process').execFileSync('python3', [path.join(ROOT, 'tools', 'xmas_live.py')]).toString().trim();
-  ok(win === '[' + T0 + ',' + T('2027-01-01T00:00:00Z') + ']', 'decorations window read from config.js: ' + win);
+  // (season-p24: the decorations and Cabin are SHOWN to the end of Three Kings Day - config.js decorUntil; claims keep E.end)
+  ok(win === '[' + T0 + ',' + T('2027-01-07T00:00:00Z') + ']', 'decorations window read from config.js: ' + win);
   ok(fs.readFileSync(path.join(ROOT, 'index.html'), 'utf8').indexOf('XL=[' + T0 + ',') >= 0, 'the built index.html carries that window');
   const b = await chromium.launch({ executablePath: '/opt/pw-browsers/chromium', args: ['--use-gl=swiftshader', '--enable-webgl', '--ignore-gpu-blocklist'] });
   try {
@@ -267,8 +271,10 @@ function logic2() {
       await liveReady(p); await p.clock.runFor(1500);
       await p.waitForFunction(() => /Explore/.test((document.getElementById('sl-ev-banner') || {}).textContent || ''), null, { timeout: 15000 }).catch(() => {});
       const t = await banner(p), s = await sum(p);
-      ok(greet ? /Merry Christmas from SnakeList!/.test(t) : (/Live now/.test(t) && !/Merry/.test(t)), when.slice(0, 10) + ': ' + (greet ? 'the Christmas Day greeting' : '"Live now", no greeting'));
-      ok(/Time until New Year/.test(t) && !/-\d/.test(t), when.slice(0, 10) + ': counting to New Year, no negative numbers');
+      // (season-p24, Eduardo 24 Dec: from 26 December the box is the New Year countdown with its own identity - "Countdown to
+      // 2027", "Time until midnight" - and the Christmas event moves to a compact row under it; the old "Live now" wording predates that)
+      ok(greet ? /Merry Christmas from SnakeList!/.test(t) : (/Countdown to 2027/.test(t) && !/Merry/.test(t)), when.slice(0, 10) + ': ' + (greet ? 'the Christmas Day greeting' : 'the New Year countdown, no greeting'));
+      ok((greet ? /Time until New Year/ : /Time until midnight/).test(t) && !/-\d/.test(t), when.slice(0, 10) + ': counting to New Year, no negative numbers');
       ok(s.recoverable.length === 18 && (await claim(p, 24, 'day')).reason === 'missed-needs-skip', when.slice(0, 10) + ': 18 missed doors recoverable with skips; door 24 no longer opens for free');
       ok((await claim(p, 7, 'skip')).ok && (await sum(p)).skips.free === 1, when.slice(0, 10) + ': a free skip recovers door 7');
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
@@ -279,7 +285,7 @@ function logic2() {
       const { ctx, p } = await open(b, { time: new Date('2026-12-31T20:00:00Z'), seed: { [AKEY]: seedDoors({ 1: door(1) }) } });
       await liveReady(p); await p.clock.runFor(1500);
       ok(await p.evaluate(() => !SL_EVENTS.newYear && !document.documentElement.classList.contains('sl-ny') && !document.querySelector('.sl-ny-card')), 'public: no New Year theme or card (newyear2027 is not public)');
-      ok(/Time until New Year/.test(await banner(p)), 'the Christmas countdown counts to New Year (midnight in the viewer\'s time zone)');
+      ok(/Countdown to 2027/.test(await banner(p)) && /Time until midnight/.test(await banner(p)), 'the box counts to New Year (midnight in the viewer\'s time zone; season-p24 New Year box since 26 Dec)');
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
       await ctx.close();
     }
@@ -304,13 +310,16 @@ function logic2() {
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
       await ctx.close();
     }
-    console.log('--- Jan 1 00:00:30, public: decorations gone, progress kept');
+    // (season-p24, Eduardo 24 Dec: Christmas stays available until Three Kings Day - the decorations now stay to 6 Jan, and the
+    // box never disappears since v7.03 countdownAlways; on 1 January it says HAPPY NEW YEAR 2027!. Both old checks - "no
+    // decorations", "no countdown banner" - predate those decisions)
+    console.log('--- Jan 1 00:00:30, public: Christmas still shown, the box greets 2027, progress kept');
     {
       const doors = {}; for (let d = 1; d <= 6; d++) doors[d] = door(d, 'day', { run: d });
       const { ctx, p } = await open(b, { time: new Date('2027-01-01T00:00:30Z'), seed: { [AKEY]: seedDoors(doors, { earned: 2 }), 'sl-ev-ach': JSON.stringify({ 'x-first': '2026-12-01T10:00:00.000Z' }) } });
       await liveReady(p); await p.clock.runFor(1500);
-      ok(await p.evaluate(() => !window.XM && !document.documentElement.classList.contains('xm')), 'no Christmas decorations after the event');
-      ok(await p.evaluate(() => !document.getElementById('sl-ev-banner') || document.getElementById('sl-ev-banner').hidden || !document.getElementById('sl-ev-banner').isConnected), 'no countdown banner');
+      ok(await p.evaluate(() => !!window.XM && document.documentElement.classList.contains('xm')), 'the Christmas decorations are still shown on 1 January (to 6 January)');
+      ok(await p.evaluate(() => /Happy New Year 2027!/.test((document.getElementById('sl-ev-banner') || {}).textContent || '')), 'the box says Happy New Year 2027! (no countdown)');
       ok(await p.evaluate(() => SL_EVENTS.advent.summary().covered === 6 && SL_EVENTS.seasonal.earned()['x-first']), 'doors and achievements are still there');
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
       await ctx.close();
@@ -351,7 +360,9 @@ function logic2() {
     {
       const { ctx, p } = await open(b, { time: new Date('2026-12-05T10:00:00Z'), query: '?christmas=off' });
       await liveReady(p); await p.clock.runFor(2000);
-      ok(await p.evaluate(() => !window.XM && SL_EVENTS.live && SL_EVENTS.advent) && p.xm.length === 0, 'no decorations fetched; the Advent Calendar is there');
+      // (season-p24: events/festival-logos.js reads christmas/xmas.js as TEXT to borrow the real Santa-hat drawing for the logo
+      // (R58) - nothing of it runs; the decorations themselves (xmas.css, XM) must stay off)
+      ok(await p.evaluate(() => !window.XM && SL_EVENTS.live && SL_EVENTS.advent) && p.xm.every((f) => f === '/christmas/xmas.js') && !p.xm.some((f) => /xmas\.css$/.test(f)), 'no decorations loaded (' + p.xm.join(', ') + ' read only for the logo\'s hat); the Advent Calendar is there');
       ok(p.errs.length === 0, 'no page errors ' + p.errs.join(' | '));
       await ctx.close();
     }

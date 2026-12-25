@@ -103,6 +103,12 @@
   // the preview's pretend clock waits at `ms` before the start while something else has the screen (see countdown.js)
   EV.finaleHold = function (ms) { if (FP) FP.at = FP.tgt - ms - (performance.now() - FP.p0); };
 
+  /* ---------------- the season preview (season-p24: ?season-preview=<stage>, events/season.js) ----------------
+     Pretends a time for the countdown's DISPLAY only - EV.time.now() and everything that unlocks stay the server's. */
+  var SP = null;
+  EV.seasonPreview = false;
+  EV.seasonPreviewAt = function (t) { SP = { at: t, p0: performance.now() }; EV.seasonPreview = true; if (EV.emit) EV.emit("time"); };
+
   /* ---------------- trusted time ---------------- */
   var T = { base: null, perf: 0, at: 0, source: null, pending: null, failed: false };
   function probeUrl() { var u = CFG.timeProbe || location.href.split("#")[0]; return u + (u.indexOf("?") < 0 ? "?" : "&") + "sl-time=" + Math.random().toString(36).slice(2); }
@@ -117,6 +123,7 @@
     // after the page loaded; now() and everything that unlocks are untouched.
     display: function () {
       if (FP) return FP.at + (performance.now() - FP.p0);
+      if (SP) return SP.at + (performance.now() - SP.p0);
       var n = EV.time.now(); return n == null ? Date.now() : n;
     },
     sync: function () {
