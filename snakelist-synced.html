@@ -48835,7 +48835,7 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet[data-sheet="expanded"] #cp-l
     var need = Math.ceil(t.getBoundingClientRect().top - b.getBoundingClientRect().top + W.innerHeight);
     if (b.__p26 !== need) { b.__p26 = need; b.style.minHeight = need + "px"; }
   }
-  var hold = null;
+  var hold = null, mo = null;
   function stop() { hold = null; }
   function keep() {
     if (!hold) return;
@@ -48853,6 +48853,12 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet[data-sheet="expanded"] #cp-l
     if (top < 0 || top > W.innerHeight) return;           /* row not on screen: leave it to the bottom bar's own logic */
     room();
     hold = { top: top, until: performance.now() + 1500 };
+    /* a change made in a timer (a card hidden, a class on <body>) is corrected in the same microtask */
+    if (W.MutationObserver) {
+      if (!mo) mo = new MutationObserver(function () { if (hold) keep(); else mo.disconnect(); });
+      mo.observe(D.body, { attributes: true, childList: true, subtree: true });
+      setTimeout(function () { if (!hold) mo.disconnect(); }, 1600);
+    }
     setTimeout(keep, 0); requestAnimationFrame(keep);
   }, true);
   /* run again after the tab's own click handlers in this same event */

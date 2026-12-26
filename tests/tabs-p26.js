@@ -26,7 +26,7 @@ for (const [name,opt] of [['desktop',{viewport:{width:1366,height:900}}],['table
    const s=await p.evaluate(()=>window.__s);const top1=await p.evaluate(()=>Math.round(document.querySelector('.sl-body > .tabs').getBoundingClientRect().top));
    const mx=Math.max(...s.map(v=>Math.abs(v-top0)),Math.abs(top1-top0));
    const ok=mx<=2; ok?pass++:fails++;
-   console.log(ok?'PASS':'FAIL',name,'rowAt',off,id,'row',top0,'->',top1,'max move',mx);
+   console.log(ok?'PASS':'FAIL',name,'rowAt',off,id,'row',top0,'->',top1,'max move',mx);if(!ok)console.log('  frames',s.join(' '));
   }
  }
  if(errs.length){fails++;console.log('FAIL errors',errs.slice(0,3));}
