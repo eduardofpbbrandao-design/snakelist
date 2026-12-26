@@ -206,7 +206,8 @@ const strip = (p) => p.evaluate(() => {
         await p.evaluate(() => document.getElementById('cp-close').click()); await p.waitForTimeout(500);
         const s = await selectRegion(p, 'pt', 40.75, -7.15);
         ok(s.title === 'Guarda' && /Selected Guarda, Portugal/.test(s.ctx) && /district/.test(s.ctx), `E${dark ? ' dark' : ''}: tapping Guarda -> "${s.ctx.slice(0, 50)}"`);
-        ok(/Your location outside this district/.test(s.ctx) && /Lisboa/.test(s.ctx) && !/your location/i.test(s.title), `E${dark ? ' dark' : ''}: a user in Lisbon exploring Guarda: "${(s.ctx.match(/Your location[^]*?(?=Map view|$)/) || [''])[0].trim()}"`);
+        // map-p26 (D26-PANEL-04): beside a picked region the location is a general status (inside / outside it) - no town, district or coordinates
+        ok(/Your location outside this district/.test(s.ctx) && !/Lisboa|\d+\.\d/.test((s.ctx.match(/Your location[^]*?(?=Map view|$)/) || [''])[0]) && !/your location/i.test(s.title), `E${dark ? ' dark' : ''}: a user in Lisbon exploring Guarda: "${(s.ctx.match(/Your location[^]*?(?=Map view|$)/) || [''])[0].trim()}"`);
         await shot(p, TAG + '-selected-guarda-390' + (dark ? '-dark' : ''));
         ok(p.errs.length === 0, `E: no page errors (${p.errs.slice(0, 2).join(' | ')})`);
         await ctx.close();
