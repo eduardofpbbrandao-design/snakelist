@@ -9872,6 +9872,127 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet[data-sheet="expanded"] #cp-l
 /* a phone on its side: the map's list (below the map) is never taller than the screen, so its end can be reached */
 @media (orientation: landscape) and (max-height: 500px) { #cp-list.cpc-on { max-height: min(640px, calc(100vh - 24px)); max-height: min(640px, calc(100dvh - 24px)); } }
 </style>
+<style id="sl-map-p26-css">
+/* ==== map-p26 (26 Dec 2026, D26-MAP-LAND / D26-MAP-FSEXIT) - Eduardo: "FIX THE MOBILE LANDSCAPE MAP. STOP THE SEARCH BAR AND
+   TOOLBAR FROM TAKING UP HALF THE SCREEN. LET THE MAP FILL THE DISPLAY IN FULLSCREEN. ADD A SIMPLE HIDE/SHOW CONTROLS BUTTON."
+   and "In map when you exit full-screen it should never go up and down it should always just be in the place you were".
+   Before (844x390): full screen left the map a 174 px strip under a 216 px bar (search, two rows of tools, See islands).
+   Now, on a short wide screen (a phone on its side; by size and orientation only, never by device):
+   - the toolbar is ONE compact row: a search icon (the search opens when tapped, and stays open while it has words in it),
+     Plain / Heatmap / Habitats / Sightings, Filters, Places, map style (its icon), More, 3D, Full screen. More holds the rest
+     (Near me, Bookmarks, Latest... and Places on a narrower phone) - the real buttons, pressed for you, so nothing is lost
+   - the map below it is as tall as the screen allows
+   - full screen: the map fills the whole screen and starts unobstructed; a small corner group (Show/Hide controls, Exit full
+     screen) and the zoom buttons always stay; the controls come back as a bar laid OVER the map, so the map never moves
+   Everywhere: full screen also asks the browser for real full screen (after the tap; where it is allowed), Hide controls
+   gives a distraction-free map on a computer too, and leaving full screen puts the page back exactly where it was. ==== */
+.p26-sbtn, .p26-more, #mx-bar .mx-b.p26-sbtn, #mx-bar .mx-b.p26-more { display: none; }
+.p26-fs { display: none; }
+body.map-full .globe-stage.full .p26-fs { position: absolute; z-index: 9; right: 56px; top: 10px; display: flex; flex-direction: row;
+  border: 1px solid var(--border); border-radius: 10px; background: var(--surface); box-shadow: 0 4px 14px rgba(20, 40, 20, 0.16); overflow: hidden; }
+.p26-fs button { display: grid; place-items: center; width: 36px; height: 36px; margin: 0; padding: 0; border: 0; background: transparent; color: var(--text);
+  cursor: pointer; -webkit-tap-highlight-color: transparent; position: relative; }
+.p26-fs button + button { border-left: 1px solid var(--border); }
+.p26-fs button:hover { background: var(--surface-hover); }
+.p26-fs button:focus-visible { outline: 3px solid var(--focus-ring, #58b351); outline-offset: -3px; }
+.p26-fs button::after { content: ""; position: absolute; inset: -4px -6px; } /* a comfortable finger target */
+.p26-fs svg { width: 18px; height: 18px; }
+.p26-fs .p26-ctl[aria-expanded="false"] { color: var(--sl-primary, #2c7a57); }
+/* controls hidden: the bar above (or over) the map goes, the map takes the whole screen; zoom, Show controls and Exit stay */
+body.map-full.p26-hid .mx-fhead { display: none !important; }
+body.map-full.p26-hid .globe-stage.full { top: 0 !important; }
+body.map-full.p26-hid .globe-stage.full .globe-hint:not(.sg-hint) { display: none; }
+/* (whatever else floats on the page stays out of the full-screen map: small nudges and bars) */
+body.map-full :is(.sl-nudge, .keep-nudge, .ck-bar) { display: none !important; }
+/* the More menu (the toolbar's secondary actions) */
+.p26-pop { position: fixed; z-index: 420; min-width: 190px; max-width: calc(100vw - 16px); max-height: calc(100dvh - 16px); overflow: auto; box-sizing: border-box;
+  padding: 6px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); color: var(--text); box-shadow: 0 10px 28px rgba(20, 40, 20, 0.22);
+  font: 600 13.5px/1.2 'Inter', sans-serif; }
+.p26-pop[hidden] { display: none; }
+.p26-pop button { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 40px; margin: 0; padding: 0 12px; box-sizing: border-box; border: 0; border-radius: 8px;
+  background: transparent; color: inherit; font: inherit; text-align: left; cursor: pointer; }
+.p26-pop button:hover, .p26-pop button:focus-visible { background: var(--surface-hover); outline: none; }
+.p26-pop button:focus-visible { box-shadow: inset 0 0 0 2px var(--focus-ring, #58b351); }
+.p26-pop button svg { flex: none; width: 17px; height: 17px; color: var(--sl-primary, #2c7a57); }
+.p26-pop button .p26-on { margin-left: auto; padding: 2px 7px; border-radius: 6px; background: var(--sl-emerald-tint, rgba(63,125,67,0.12)); color: var(--sl-primary, #2c7a57);
+  font: 700 11px/1.2 'Inter', sans-serif; }
+.p26-pop button[aria-checked="false"] .p26-on { display: none; }
+
+@media (orientation: landscape) and (max-height: 540px) {
+  /* ---- the toolbar: one compact row ---- */
+  #mx-bar .mx-b.p26-sbtn, #mx-bar .mx-b.p26-more { display: inline-flex; }
+  #mx-bar .mx-in { flex-wrap: nowrap !important; align-items: center; padding: 4px 6px !important; row-gap: 0; min-height: 0; }
+  #mx-bar .mx-g { padding: 0 4px; }
+  #mx-bar .mx-row { gap: 4px; }
+  #mx-bar .mx-b { height: 32px; padding: 0 9px; font-size: 12px; }
+  #mx-bar .mx-seg .mx-b { padding: 0 8px; }
+  #mx-bar .mx-g[data-g="mine"], #mx-bar .sl-mx-fold { display: none !important; }
+  #mx-bar .layers-btn::after, #mx-bar .layers-btn .mx-caret { display: none; content: none; }
+  #mx-bar .layers-btn { padding: 0 8px; }
+  #mx-bar .p26-sbtn { order: -5; flex: none; margin: 0 2px 0 0; padding: 0; width: 34px; }
+  #mx-bar .p26-more { flex: none; margin: 0 4px; position: relative; }
+  #mx-bar .p26-more .p26-caret { width: 6px; height: 6px; margin: -3px 0 0 1px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); opacity: .7; }
+  #mx-bar .p26-more.p26-act::before { content: ""; position: absolute; top: 3px; right: 3px; width: 7px; height: 7px; border-radius: 50%; background: var(--sl-emerald, #2c7a57); transform: none; border: 0; margin: 0; }
+  #mx-bar .mx-g[data-g="view"] { margin-left: auto; }
+  .heat-panel .mx-bar { border-radius: 12px 12px 0 0; }
+  /* the search: an icon in the toolbar; open (tapped, typing, or holding a search) it is one slim line */
+  html:not(.p26-sopen) :is(#heat-panel, .mx-fhead) > .heat-search:not(:focus-within):not(:has(input:not(:placeholder-shown))) { display: none !important; }
+  :is(#heat-panel, .mx-fhead) > .heat-search { margin-bottom: 6px; }
+  :is(#heat-panel, .mx-fhead) > .heat-search input { height: 40px; min-height: 40px; padding-top: 0; padding-bottom: 0; }
+  #heat-panel > .globe-btns { margin-bottom: 6px; }
+  #heat-panel > .heat-caption { margin-top: 0; margin-bottom: 6px; }
+  /* (the map under that one row is as tall as the screen allows: its height comes from SL_MAP_SIZE_HOOK, below) */
+
+  /* ---- full screen on a phone on its side: the map is the whole screen; the controls are laid over it when shown ---- */
+  body.map-full .globe-stage.full { top: 0 !important; }
+  body.map-full .mx-fhead:not([hidden]) { display: flex; flex-flow: row wrap; align-items: center; gap: 0 8px;
+    padding: calc(6px + env(safe-area-inset-top, 0px)) calc(8px + env(safe-area-inset-right, 0px)) 6px calc(8px + env(safe-area-inset-left, 0px));
+    background: color-mix(in srgb, var(--bg, #eef3e6) 94%, transparent); animation: p26-in .16s ease-out; }
+  .mx-fhead > .heat-search { flex: 0 1 300px; order: 1; margin: 0 !important; }
+  .mx-fhead > .mx-bar { flex: 1 1 0; order: 2; min-width: 0; border-radius: 10px; }
+  .mx-fhead > .globe-btns, .mx-fhead > .heat-caption { order: 3; }
+  .mx-fhead > .globe-btns { flex: 0 1 auto; flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-top: 6px !important; }
+  .mx-fhead > .globe-btns::-webkit-scrollbar { display: none; }
+  .mx-fhead > .globe-btns > button { flex: none; }
+  .mx-fhead > .heat-caption { flex: 1 1 0; min-width: 0; margin-top: 6px !important; font-size: 12px; }
+  .mx-fhead > .globe-btns:first-of-type { flex-basis: auto; }
+  body.map-full .mx-fhead > .globe-btns { margin-left: 0; }
+  /* (the bar's second line - See islands and the caption - starts on a line of its own) */
+  .mx-fhead::after { content: ""; order: 2; flex-basis: 100%; height: 0; }
+  /* the zoom buttons and the corner group sit under the bar while it shows (it is laid over the map) */
+  body.map-full .globe-stage.full.mx-on .globe-zoom { top: calc(var(--mx-fhead-h, 0px) + 8px) !important; }
+  /* (here the corner group sits under the zoom buttons, in the column the species panel leaves free on the right) */
+  body.map-full .globe-stage.full .p26-fs { top: calc(var(--mx-fhead-h, 0px) + 120px); right: 10px; flex-direction: column; }
+  .p26-fs button + button { border-left: 0; border-top: 1px solid var(--border); }
+  body.map-full.p26-hid .globe-stage.full.mx-on .globe-zoom { top: 8px !important; }
+  body.map-full.p26-hid .globe-stage.full .p26-fs { top: 120px; }
+  body.map-full .globe-stage.full .map-tools { top: calc(var(--mx-fhead-h, 0px) + 10px) !important; }
+}
+/* a narrower toolbar (a smaller phone on its side, or one with a notch): Places goes into More too, and the four map choices
+   keep their words but drop their icons; narrower still, Full screen / Exit is its icon alone. (By the toolbar's own width.) */
+@media (orientation: landscape) and (max-height: 540px) {
+  #mx-bar .mx-in { overflow-x: auto; overflow-y: hidden; scrollbar-width: none; }
+  @container (max-width: 790px) {
+    #mx-bar #gx-toggle { display: none !important; }
+    #mx-bar .mx-seg .mx-b svg { display: none; }
+    #mx-bar .mx-seg .mx-b { padding: 0 6px; }
+  }
+  @container (max-width: 680px) {
+    .mx-bar#mx-bar #globe-full::after { content: none; }
+    #mx-bar .mx-b { padding: 0 7px; }
+  }
+}
+/* full screen: the frame that keeps the map clear of a notch is the map's own sea colour (it was almost black) */
+html body.map-full .globe-stage.full { border-color: var(--map-sea, var(--earth-void)); }
+/* while the map is full screen the page under it keeps its height, so it never scrolls by itself under the map */
+html.p26-keep body { min-height: var(--p26-keep, 0px); }
+.p26-safe { position: fixed; left: 0; top: 0; width: 0; height: env(safe-area-inset-bottom, 0px); visibility: hidden; pointer-events: none; }
+/* (the menu reads every action's real state; while it does so nothing is hidden) */
+html.p26-probe #mx-bar .mx-g[data-g="mine"] { display: flex !important; }
+html.p26-probe #mx-bar .mx-b#gx-toggle { display: inline-flex !important; }
+@keyframes p26-in { from { opacity: 0; transform: translateY(-6px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { body.map-full .mx-fhead:not([hidden]) { animation: none !important; } }
+</style>
 </head>
 <body>
 <div class="sl-root intro-on">
@@ -24312,7 +24433,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   function legendFit() {
     var lg = document.getElementById("map-legend"), st = document.getElementById("globe-stage");
     if (!lg || !st) return;
-    var r = st.getBoundingClientRect(), small = r.width < 620 || r.height < 380;
+    var r = st.getBoundingClientRect(), small = r.width < 620 || r.height < 420; // (p26: a phone on its side, full screen - 390-412 px high - gets the one-line key too)
     lg.classList.toggle("lg-compact", small);
     [].slice.call(lg.querySelectorAll(".legend-row")).forEach(function (row) {
       var tn = row.lastChild; if (!tn || tn.nodeType !== 3) return;
@@ -48727,6 +48848,326 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 })();
 </script>
 <!-- ==== map-p25 (end) ==== -->
+
+<script id="sl-map-p26">
+(function () {
+  "use strict";
+  var D = document, W = window, R = D.documentElement, B = D.body;
+  var LAND = "(orientation: landscape) and (max-height: 540px)";
+  function mq(q) { return !!(W.matchMedia && W.matchMedia(q).matches); }
+  function $(id) { return D.getElementById(id); }
+  function isFull() { return B.classList.contains("map-full"); }
+  var SVG = function (d, w) { return '<svg viewBox="0 0 24 24" width="' + (w || 18) + '" height="' + (w || 18) + '" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; };
+  var I_SEARCH = SVG('<circle cx="11" cy="11" r="7"></circle><path d="m20 20-4-4"></path>', 16);
+  var I_EYE = SVG('<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"></path><circle cx="12" cy="12" r="3"></circle>');
+  var I_EYEOFF = SVG('<path d="M3 3l18 18"></path><path d="M10.6 5.1A10.7 10.7 0 0 1 12 5c6.4 0 10 7 10 7a17.6 17.6 0 0 1-3.2 4.2M6.6 6.6C3.8 8.4 2 12 2 12s3.6 7 10 7c1.9 0 3.6-.6 5-1.4"></path><path d="M9.9 9.9a3 3 0 0 0 4.2 4.2"></path>');
+  var I_EXIT = SVG('<path d="M9 4v5H4M15 4v5h5M9 20v-5H4M15 20v-5h5"></path>');
+
+  // ---------------------------------------------------------------- leaving full screen: the page stays where it was
+  var savedY = null, lastY = W.scrollY || 0, guardUntil = 0, userMoved = false;
+  function note() { if (!isFull()) lastY = W.scrollY; }
+  W.addEventListener("scroll", note, { passive: true });
+  ["pointerdown", "keydown", "click"].forEach(function (n) { D.addEventListener(n, note, true); });
+  function put() { if (savedY === null) return; if (Math.abs(W.scrollY - savedY) > 1) { try { W.scrollTo({ top: savedY, left: W.scrollX, behavior: "instant" }); } catch (e) { W.scrollTo(W.scrollX, savedY); } } }
+  function guard() { // the browser's own full screen ends a moment later and can move the page: keep it put for a short while
+    guardUntil = Date.now() + 1200; userMoved = false;
+    var tick = function () { if (userMoved || Date.now() > guardUntil || isFull()) return; put(); requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  }
+  ["wheel", "touchstart", "keydown"].forEach(function (n) { W.addEventListener(n, function (e) { if (Date.now() < guardUntil && !(e.type === "keydown" && e.key === "Escape")) userMoved = true; }, { capture: true, passive: true }); });
+  W.addEventListener("resize", function () { if (!isFull() && !userMoved && Date.now() < guardUntil) put(); });
+
+  // ---------------------------------------------------------------- the browser's own full screen (after the tap)
+  var weFs = false;
+  function fsEl() { return D.fullscreenElement || D.webkitFullscreenElement || null; }
+  function askFs() {
+    if (fsEl()) return; // (already full screen - the site's own button, say: leave it as it is)
+    var req = R.requestFullscreen || R.webkitRequestFullscreen;
+    if (!req || !(D.fullscreenEnabled || D.webkitFullscreenEnabled)) return; // (not allowed here, an iPhone...: the page's own full-screen layout)
+    try { var p = req.call(R, { navigationUI: "hide" }); weFs = true; if (p && p.catch) p.catch(function () { weFs = false; }); } catch (e) { weFs = false; }
+  }
+  function leaveFs() {
+    if (!weFs) return; weFs = false;
+    if (!fsEl()) return;
+    try { var p = (D.exitFullscreen || D.webkitExitFullscreen).call(D); if (p && p.catch) p.catch(function () {}); } catch (e) {}
+  }
+  function onFsChange() { if (fsEl()) return; if (weFs) { weFs = false; if (isFull()) { var g = $("globe-full"); if (g) g.click(); } } }
+  D.addEventListener("fullscreenchange", onFsChange); D.addEventListener("webkitfullscreenchange", onFsChange);
+  // the Full screen button: remember the place first, then ask the browser too (it must be in the tap itself)
+  D.addEventListener("click", function (e) {
+    var g = e.target && e.target.closest && e.target.closest("#globe-full"); if (!g) return;
+    if (!isFull()) { savedY = W.scrollY; lastY = savedY; keep(true); if (e.isTrusted) askFs(); }
+  }, true);
+  function keep(on) {
+    if (on) { if (!R.classList.contains("p26-keep")) { R.style.setProperty("--p26-keep", Math.max(D.body.scrollHeight, R.scrollHeight) + "px"); R.classList.add("p26-keep"); } }
+    else R.classList.remove("p26-keep");
+  }
+
+  // ---------------------------------------------------------------- the corner group: Show/Hide controls + Exit
+  var fs = null, ctl = null, ex = null;
+  function corner() {
+    var st = $("globe-stage"); if (!st) return null;
+    if (!fs) {
+      fs = D.createElement("div"); fs.className = "p26-fs"; fs.id = "p26-fs"; fs.setAttribute("role", "group"); fs.setAttribute("aria-label", "Full-screen map");
+      ctl = D.createElement("button"); ctl.type = "button"; ctl.className = "p26-ctl"; ctl.id = "p26-ctl"; ctl.setAttribute("aria-controls", "mx-fhead");
+      ex = D.createElement("button"); ex.type = "button"; ex.className = "p26-exit"; ex.id = "p26-exit"; ex.setAttribute("aria-label", "Exit full screen"); ex.innerHTML = I_EXIT;
+      ctl.addEventListener("click", function () { setHid(!B.classList.contains("p26-hid"), true); });
+      ex.addEventListener("click", function () { var g = $("globe-full"); if (g && isFull()) g.click(); });
+      fs.appendChild(ctl); fs.appendChild(ex);
+    }
+    if (fs.parentNode !== st) st.appendChild(fs);
+    return fs;
+  }
+  function setHid(on, byUser) {
+    B.classList.toggle("p26-hid", !!on);
+    if (ctl) { ctl.setAttribute("aria-expanded", String(!on)); ctl.setAttribute("aria-label", on ? "Show map controls" : "Hide map controls"); ctl.innerHTML = on ? I_EYE : I_EYEOFF; }
+    if (on) closeMenu(false);
+    if (byUser && !on) { var f = $("mx-fhead"); if (f && f.slFit) setTimeout(f.slFit, 0); }
+    if (on && byUser && fs && fs.contains(D.activeElement) === false && $("mx-fhead") && $("mx-fhead").contains(D.activeElement)) ctl.focus({ preventScroll: true });
+  }
+  W.SL_MAP_CONTROLS = function (show) { if (show === undefined) return !B.classList.contains("p26-hid"); setHid(!show, true); };
+
+  // ---------------------------------------------------------------- entering / leaving full screen
+  var wasFull = isFull();
+  new MutationObserver(function () {
+    var f = isFull(); if (f === wasFull) return; wasFull = f;
+    if (f) {
+      if (savedY === null) savedY = lastY;
+      keep(true); corner();
+      // a phone on its side starts with the whole map in view (the controls one tap away); taller screens keep their bar
+      setHid(mq(LAND), false);
+      setTimeout(refit, 60);
+    } else {
+      B.classList.remove("p26-hid"); closeMenu(false); R.classList.remove("p26-sopen");
+      leaveFs();
+      put(); keep(false); put(); guard(); // (this runs before the browser paints: there is no frame with the page somewhere else)
+      var y = savedY; setTimeout(function () { if (savedY === y && !userMoved) put(); savedY = null; }, 1300);
+      setTimeout(refit, 60);
+    }
+  }).observe(B, { attributes: true, attributeFilter: ["class"] });
+
+  // ---------------------------------------------------------------- the toolbar's search icon and More menu
+  var sbtn = null, more = null, pop = null;
+  function bar() { return $("mx-bar"); }
+  function ensureBar() {
+    var b = bar(), inner = b && b.querySelector(".mx-in"); if (!inner) return false;
+    if (!sbtn) {
+      sbtn = D.createElement("button"); sbtn.type = "button"; sbtn.id = "p26-sbtn"; sbtn.className = "p26-sbtn mx-b"; sbtn.innerHTML = I_SEARCH;
+      sbtn.setAttribute("aria-label", "Search the map"); sbtn.setAttribute("aria-expanded", "false"); sbtn.setAttribute("aria-controls", "heat-search");
+      sbtn.addEventListener("click", function () {
+        var open = !R.classList.contains("p26-sopen"), q = $("heat-search");
+        if (!open && q && D.activeElement === q) q.blur();
+        R.classList.toggle("p26-sopen", open); sbtn.setAttribute("aria-expanded", String(open));
+        // (opened above the toolbar: when it would be above the top of the screen, the page shows it - the search, then the
+        // toolbar and the map under it - rather than leaving it out of sight)
+        if (open && q && !isFull()) { var box = q.closest(".heat-search"), t = box ? box.getBoundingClientRect().top : 0; if (t < 0) { try { W.scrollTo({ top: Math.max(0, W.scrollY + t - 6), behavior: "instant" }); } catch (e) { W.scrollBy(0, t - 6); } } }
+        if (open && q) setTimeout(function () { try { q.focus({ preventScroll: true }); } catch (e) {} }, 30);
+      });
+      more = D.createElement("button"); more.type = "button"; more.id = "p26-more"; more.className = "p26-more mx-b";
+      more.setAttribute("aria-haspopup", "menu"); more.setAttribute("aria-expanded", "false"); more.setAttribute("aria-controls", "p26-pop");
+      more.setAttribute("aria-label", "More map tools");
+      more.innerHTML = '<span>More</span><i class="p26-caret" aria-hidden="true"></i>';
+      more.addEventListener("click", function () { if (pop && !pop.hidden) closeMenu(true); else openMenu(); });
+    }
+    if (sbtn.parentNode !== inner) inner.insertBefore(sbtn, inner.firstChild);
+    var view = inner.querySelector('.mx-g[data-g="view"]');
+    if (more.parentNode !== inner || (view && more.nextElementSibling !== view)) inner.insertBefore(more, view || null);
+    return true;
+  }
+  // the actions More offers: every tool in the toolbar's "My wildlife" group (Near me, Bookmarks, Latest...), and Places on a
+  // narrower phone - the SAME buttons, pressed for you, so every one keeps its own panel, state and keyboard handling
+  function gxIn() { var gx = $("gx-toggle"); return !!(gx && !gx.hidden && mq(LAND) && !R.classList.contains("p26-probe") && getComputedStyle(gx).display === "none" && !gx.closest("[hidden]")) ? gx : null; }
+  function secondary() {
+    var b = bar(); if (!b) return [];
+    var gx = gxIn();
+    R.classList.add("p26-probe");
+    var L = [].slice.call(b.querySelectorAll('.mx-g[data-g="mine"] .mx-b'));
+    if (gx) L.push(gx);
+    L = L.filter(function (x) { return !x.hidden && getComputedStyle(x).display !== "none"; });
+    R.classList.remove("p26-probe");
+    return L;
+  }
+  function label(x) {
+    var t = "";
+    try { t = (getComputedStyle(x, "::after").content || "").replace(/^["']|["']$/g, ""); } catch (e) {}
+    if (!t || t === "none" || t === "normal") t = (x.textContent || "").replace(/\s+/g, " ").trim();
+    if (!t) t = (x.getAttribute("aria-label") || "").split(":")[0];
+    return t;
+  }
+  function on(x) { return x.getAttribute("aria-pressed") === "true" || x.classList.contains("on"); }
+  function openMenu() {
+    if (!pop) {
+      pop = D.createElement("div"); pop.id = "p26-pop"; pop.className = "p26-pop"; pop.setAttribute("role", "menu"); pop.setAttribute("aria-label", "More map tools"); pop.hidden = true;
+      pop.addEventListener("keydown", function (e) {
+        var items = [].slice.call(pop.querySelectorAll("button")), i = items.indexOf(D.activeElement);
+        if (e.key === "Escape") { e.preventDefault(); e.stopPropagation(); closeMenu(true); }
+        else if (e.key === "ArrowDown" || e.key === "ArrowUp") { e.preventDefault(); var n = items.length; if (n) items[(i + (e.key === "ArrowDown" ? 1 : -1) + n) % n].focus(); }
+        else if (e.key === "Home" || e.key === "End") { e.preventDefault(); if (items.length) items[e.key === "Home" ? 0 : items.length - 1].focus(); }
+        else if (e.key === "Tab") closeMenu(false);
+      });
+    }
+    var host = isFull() ? ($("mx-fhead") || B) : B;
+    if (pop.parentNode !== host) host.appendChild(pop);
+    pop.innerHTML = "";
+    secondary().forEach(function (x) {
+      var it = D.createElement("button"); it.type = "button";
+      var tog = x.hasAttribute("aria-pressed") || x.classList.contains("mx-tog");
+      it.setAttribute("role", tog ? "menuitemcheckbox" : "menuitem"); if (tog) it.setAttribute("aria-checked", String(on(x)));
+      it.setAttribute("data-for", x.id || "");
+      var ic = x.querySelector("svg"); if (ic) it.appendChild(ic.cloneNode(true));
+      var sp = D.createElement("span"); sp.textContent = label(x); it.appendChild(sp);
+      if (tog) { var o = D.createElement("span"); o.className = "p26-on"; o.textContent = "On"; o.setAttribute("aria-hidden", "true"); it.appendChild(o); }
+      it.addEventListener("click", function () { closeMenu(false); x.click(); setTimeout(mark, 80); setTimeout(function () { try { more.focus({ preventScroll: true }); } catch (e) {} }, 0); });
+      pop.appendChild(it);
+    });
+    pop.hidden = false; more.setAttribute("aria-expanded", "true");
+    place();
+    var f = pop.querySelector("button"); if (f) f.focus({ preventScroll: true });
+    setTimeout(function () { D.addEventListener("pointerdown", outside, true); }, 0);
+  }
+  function place() {
+    if (!pop || pop.hidden) return;
+    var r = more.getBoundingClientRect(), pw = pop.offsetWidth, ph = pop.offsetHeight, vw = R.clientWidth, vh = W.innerHeight;
+    var left = Math.max(8, Math.min(vw - pw - 8, r.right - pw)), top = r.bottom + 6;
+    if (top + ph > vh - 8 && r.top - 6 - ph >= 8) top = r.top - 6 - ph;
+    top = Math.max(8, Math.min(top, vh - ph - 8));
+    pop.style.left = Math.round(left) + "px"; pop.style.top = Math.round(top) + "px";
+  }
+  function outside(e) { if (pop && !pop.contains(e.target) && !(more && more.contains(e.target))) closeMenu(false); }
+  function closeMenu(focusBack) {
+    if (!pop || pop.hidden) return;
+    pop.hidden = true; if (more) more.setAttribute("aria-expanded", "false");
+    D.removeEventListener("pointerdown", outside, true);
+    if (focusBack && more) try { more.focus({ preventScroll: true }); } catch (e) {}
+  }
+  // More shows a dot while one of the tools inside it is switched on
+  function mark() {
+    var b = bar(); if (!more || !b) return;
+    var L = [].slice.call(b.querySelectorAll('.mx-g[data-g="mine"] .mx-b')), gx = gxIn(); if (gx) L.push(gx);
+    var a = L.some(function (x) { return !x.hidden && on(x); });
+    if (more.classList.contains("p26-act") !== a) more.classList.toggle("p26-act", a);
+  }
+  W.SL_MAP_MORE = function () { return secondary().map(function (x) { return x.id; }); };
+
+  // ---------------------------------------------------------------- landscape: the phones' fold is not used (More + the row)
+  var folded = null;
+  function landMode() {
+    var b = bar(); if (!b) return;
+    var land = mq(LAND);
+    if (land && b.classList.contains("sl-mx-folded")) { folded = true; b.classList.remove("sl-mx-folded"); }
+    else if (!land && folded) { folded = null; b.classList.add("sl-mx-folded"); var f = $("sl-mx-fold"); if (f) { f.setAttribute("aria-expanded", "false"); f.setAttribute("aria-label", "Show the map tools"); } }
+    if (!land) { if (R.classList.contains("p26-sopen")) R.classList.remove("p26-sopen"); closeMenu(false); }
+    var h = Math.round(b.getBoundingClientRect().height); if (h > 0) R.style.setProperty("--p26-bar-h", h + "px");
+  }
+
+  // ---------------------------------------------------------------- size changes: the map's canvas follows its box
+  var rt = 0;
+  function refit() {
+    var st = $("globe-stage"), g = $("globe"); if (!st || !g) return;
+    landMode(); place();
+    var cw = st.clientWidth, ch = st.clientHeight;
+    if (!cw || !ch) return;
+    // (the map redraws on the window's resize; a box that changed size without the window doing so is told the same way -
+    // once per new size, so a canvas the map keeps smaller on purpose never asks again and again)
+    var key = cw + "x" + ch;
+    if (key !== told && (Math.abs(g.clientWidth - cw) > 3 || Math.abs(g.clientHeight - ch) > 3)) {
+      told = key; try { W.dispatchEvent(new Event("resize")); } catch (e) {}
+    }
+  }
+  var told = "";
+  function soon(ms) { clearTimeout(rt); rt = setTimeout(refit, ms || 120); }
+  W.addEventListener("resize", function (e) { if (e.isTrusted) soon(150); });
+  W.addEventListener("orientationchange", function () { soon(250); setTimeout(refit, 700); });
+  if (W.visualViewport) W.visualViewport.addEventListener("resize", function () { soon(200); });
+  if (W.matchMedia) { var m = W.matchMedia(LAND); var onM = function () { landMode(); soon(60); }; if (m.addEventListener) m.addEventListener("change", onM); else if (m.addListener) m.addListener(onM); }
+
+  // a phone on its side: the map under the one-row toolbar is as tall as the screen (less that row and the bottom safe area);
+  // the map's own sizing asks this hook (it was half the width, capped at the screen less 56 px)
+  var safeEl = null;
+  function safeBottom() { if (!safeEl) { safeEl = D.createElement("div"); safeEl.className = "p26-safe"; safeEl.setAttribute("aria-hidden", "true"); B.appendChild(safeEl); } return safeEl.offsetHeight || 0; }
+  var prevHook = W.SL_MAP_SIZE_HOOK;
+  W.SL_MAP_SIZE_HOOK = function (w, h) {
+    var st = $("globe-stage"), v = prevHook ? +prevHook(w, h) : 0; if (v > 0) h = v;
+    if (st && !st.classList.contains("full") && mq(LAND)) {
+      var b = bar(), bh = b ? Math.round(b.getBoundingClientRect().height) : 46;
+      return Math.max(220, W.innerHeight - (bh || 46) - 4 - safeBottom());
+    }
+    return v > 0 ? v : 0;
+  };
+  // ---------------------------------------------------------------- the map's key (D26-MAP-LEGEND)
+  // Eduardo: "The recorded here and not recorded here thing when clicking states or whatever in the map should be at the bottom
+  // right not center right". The key (Recorded here / None recorded, Fewer / More, the range key) goes to the bottom-right corner
+  // of the part of the map you can SEE: above a bottom sheet or panel that covers the map's lower part, the bottom navigation,
+  // a map's attribution line and the screen's edge (safe area included) - it was lifted to the middle of the right edge (or
+  // left under the half sheet, out of sight).
+  var KEYS = ["map-legend", "area-key"], legRaf = 0;
+  function shown(e) { if (!e || e.hidden || !e.getClientRects().length) return false; var cs = getComputedStyle(e); return cs.display !== "none" && cs.visibility !== "hidden"; }
+  function legPlace() {
+    legRaf = 0;
+    var st = $("globe-stage"); if (!st || !B.classList.contains("tab-map")) return;
+    var list = KEYS.map($).filter(function (k) { return k && st.contains(k) && shown(k); });
+    if (!list.length) return;
+    var sr = st.getBoundingClientRect(), cs = getComputedStyle(st), bt = parseFloat(cs.borderBottomWidth) || 0, br = parseFloat(cs.borderRightWidth) || 0;
+    var inner = sr.bottom - bt, vb = inner, M = 12;
+    var wmax = Math.max.apply(null, list.map(function (k) { return k.offsetWidth; }));
+    function cut(r) { if (r && r.top < vb && r.bottom > sr.top && r.right > sr.right - br - wmax - M && r.left < sr.right - br) vb = Math.max(sr.top + 40, r.top); }
+    var cp = $("country-panel");
+    if (shown(cp)) cut(cp.getBoundingClientRect()); // (a panel below the map, in the page, does not reach into it: nothing changes)
+    var nav = $("sl-bnav"); if (shown(nav) && getComputedStyle(nav).position === "fixed") cut(nav.getBoundingClientRect());
+    [].forEach.call(st.querySelectorAll(".maplibregl-ctrl-attrib, .leaflet-control-attribution"), function (a) { if (shown(a)) cut(a.getBoundingClientRect()); });
+    var sb = W.innerHeight - safeBottom(); if (sr.top < sb && vb > sb) vb = sb;
+    var bottom = Math.round(inner - vb + M), right = M;
+    // (a map so short that the key would reach the zoom buttons or the corner group at the top: it moves left of them)
+    var hh = list.reduce(function (a, k) { return a + k.offsetHeight + 8; }, 0), ktop = vb - M - hh;
+    [st.querySelector(".globe-zoom"), $("p26-fs")].forEach(function (o) { if (!shown(o)) return; var r = o.getBoundingClientRect(); if (ktop < r.bottom + 6) right = Math.max(right, Math.round(sr.right - br - r.left + 8)); });
+    list.forEach(function (k, i) {
+      var below = 0; for (var j = 0; j < i; j++) below += list[j].offsetHeight + 8; // (two keys at once: one above the other)
+      var want = (bottom + below) + "px";
+      if (k.style.getPropertyValue("bottom") !== want || k.style.getPropertyValue("right") !== right + "px" || k.style.getPropertyPriority("bottom") !== "important") {
+        k.style.setProperty("top", "auto", "important"); k.style.setProperty("left", "auto", "important"); k.style.setProperty("transform", "none", "important");
+        k.style.setProperty("right", right + "px", "important"); k.style.setProperty("bottom", want, "important");
+        k.style.setProperty("max-width", "calc(100% - " + (2 * M) + "px)", "important");
+      }
+    });
+  }
+  function legSoon() { if (!legRaf) legRaf = requestAnimationFrame(legPlace); }
+  W.SL_MAP_LEGEND_PLACE = legPlace;
+  function legWatch() {
+    var st = $("globe-stage"); if (!st || !W.MutationObserver) return;
+    var mo = new MutationObserver(legSoon);
+    KEYS.forEach(function (id) { var k = $(id); if (k) mo.observe(k, { attributes: true, attributeFilter: ["hidden", "class"], childList: true, subtree: true, characterData: true }); });
+    var cp = $("country-panel"); if (cp) mo.observe(cp, { attributes: true, attributeFilter: ["hidden", "class", "style", "data-sheet"] });
+    mo.observe(st, { attributes: true, attributeFilter: ["class"] });
+    mo.observe(B, { attributes: true, attributeFilter: ["class"] });
+    W.addEventListener("scroll", legSoon, { passive: true });
+    W.addEventListener("resize", legSoon);
+    D.addEventListener("transitionend", function (e) { if (e.target && e.target.id === "country-panel") legSoon(); }, true);
+    if (W.ResizeObserver) { var ro = new ResizeObserver(legSoon); ro.observe(st); if (cp) ro.observe(cp); }
+    // (a sheet dragged by a finger moves without changing an attribute: look again while one is open)
+    setInterval(function () { if (!D.hidden && B.classList.contains("tab-map") && KEYS.some(function (id) { var k = $(id); return k && !k.hidden; })) legSoon(); }, 500);
+    legSoon();
+  }
+
+  function boot(n) {
+    if (!ensureBar()) { if (n < 80) setTimeout(function () { boot(n + 1); }, 500); return; }
+    landMode();
+    var st = $("globe-stage");
+    if (st && W.ResizeObserver) new ResizeObserver(function () { soon(80); }).observe(st);
+    var b = bar();
+    if (W.MutationObserver) {
+      new MutationObserver(function () { ensureBar(); mark(); }).observe(b, { attributes: true, attributeFilter: ["aria-pressed", "class"], subtree: true });
+      new MutationObserver(function () { ensureBar(); }).observe(b.querySelector(".mx-in"), { childList: true });
+    }
+    // the search icon says whether the search is open; a search typed in keeps it open
+    var q = $("heat-search");
+    if (q) q.addEventListener("blur", function () { setTimeout(function () { if (!q.value && D.activeElement !== q && R.classList.contains("p26-sopen") && !(sbtn && sbtn.matches(":focus"))) { R.classList.remove("p26-sopen"); sbtn.setAttribute("aria-expanded", "false"); } }, 200); });
+    mark(); legWatch();
+    if (isFull()) { corner(); setHid(mq(LAND), false); }
+  }
+  boot(0);
+})();
+</script>
+<!-- ==== map-p26 (end) ==== -->
 
 </body>
 </html>
