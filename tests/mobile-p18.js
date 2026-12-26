@@ -194,7 +194,14 @@ const header = (p) => p.evaluate(() => {
     }
     if (PART.includes('F')) {
       const { ctx, p } = await open(b, 844, 390);
-      await p.evaluate(() => { const bt = [...document.querySelectorAll('#grid .card .td-card-btn')].find((x) => x.offsetParent); bt.click(); });
+      // (26 Dec: the list order is shuffled each day - skip snakes that honestly have no 3D model, "3D Model Unavailable")
+      for (let k = 0; k < 8; k++) {
+        await p.evaluate((k) => { const bt = [...document.querySelectorAll('#grid .card .td-card-btn')].filter((x) => x.offsetParent)[k]; bt.click(); }, k);
+        const got = await p.waitForFunction(() => document.querySelector('.sl3d-ov .sp3d-bar') || /3D Model Unavailable/.test((document.querySelector('.sl3d-ov') || {}).textContent || ''), null, { timeout: 30000 }).then((h) => h.evaluate((x) => x === true ? 'none' : 'bar')).catch(() => 'timeout');
+        if (got === 'bar' && await p.$('.sl3d-ov .sp3d-bar')) break;
+        await p.keyboard.press('Escape'); await p.waitForTimeout(800);
+        await p.evaluate(() => { const x = document.querySelector('.sl3d-ov'); if (x) { const c = x.querySelector('button[aria-label*="lose"], .sl3d-x, .sp3d-x'); if (c) c.click(); } }); await p.waitForTimeout(600);
+      }
       await p.waitForSelector('.sl3d-ov .sp3d-bar', { timeout: 30000 }); await p.waitForTimeout(3000);
       const r = await p.evaluate(() => { const s = document.querySelector('.sl3d-ov .sp3d-stage').getBoundingClientRect(), bar = document.querySelector('.sl3d-ov .sp3d-bar').getBoundingClientRect(), hd = document.querySelector('.sl3d-ov .sp3d-hdb'); return { cover: (bar.bottom - s.top) / s.height, hdb: hd ? hd.getBoundingClientRect().bottom <= s.bottom + 1 : true, sw: document.documentElement.scrollWidth }; });
       ok(r.cover < 0.3, `844x390: the 3D buttons cover ${Math.round(r.cover * 100)}% of the stage (was ~52%)`);
