@@ -8,6 +8,8 @@
 //     visible "See precise range"; precise -> only Australia lit, 1 species; See states -> the panel lists exactly the sourced states
 //     (Reptile Database: NSW, Qld, SA, Vic, WA, Tas + the ACT enclave, which the GARD range covers whole) with how much of each the range
 //     map covers (Western Australia: a small part); the bar never overlaps the caption, toolbar or map; controls >= 40 px; no title tooltips
+//     follow-up: the states are shaded by how much of each the range covers (WA/Qld light, SA mid, NSW/Vic deep - canvas pixels),
+//     the key reads Most of it / Part of it / A small part / None recorded (bottom-right), the range's edges drawn on top
 //  U  Eastern Diamondback (Crotalus adamanteus), desktop: the Reptile Database's 7 states (Louisiana was missing before the audit)
 //  B  Jararaca (Bothrops jararaca), phone: the panel lists the card's Brazilian states + Misiones (Argentina), the same set
 //  Z  a snake with no state data (Mopanveldophis zebrinus): country level only, an honest note, no See states button
@@ -80,6 +82,16 @@ const layout = (p) => p.evaluate(() => {
   const hit = others.filter((o) => o.height > 0 && br.left < o.right - 1 && o.left < br.right - 1 && br.top < o.bottom - 1 && o.top < br.bottom - 1).length;
   return { over, hit, minH: Math.min(...ctrls.map((c) => c.height)), out: br.left < -0.5 || br.right > innerWidth + 0.5, textOver: bar.scrollWidth > bar.clientWidth + 1 };
 });
+// the colour of the map at a point inside each state (canvas pixels), and the key's rows and place
+const statePixels = (p) => p.evaluate(() => {
+  const cv = document.getElementById('globe'), g = cv.getContext('2d'), b = window.SL_MAP_BOX(), sx = cv.width / cv.clientWidth;
+  const at = (lon, lat) => { const d = g.getImageData(Math.round((b[0] + (lon + 180) / 360 * b[2]) * sx), Math.round((b[1] + (90 - lat) / 180 * b[3]) * sx), 1, 1).data; return [d[0], d[1], d[2]]; };
+  const lg = document.getElementById('map-legend'), lr = lg.getBoundingClientRect(), sr = document.getElementById('globe-stage').getBoundingClientRect();
+  const st = window.SL_RANGE_P26_API.state();
+  return { WA: at(121, -25), QLD: at(144, -22), NSW: at(146.5, -32.5), VIC: at(144.5, -36.8), SA: at(135, -29), shade: st.rangeShade, edge: st.edge,
+    legend: lg.hidden ? [] : [...lg.querySelectorAll('.legend-row')].filter((r) => !r.hidden).map((r) => r.textContent.trim()),
+    key: { r: lr.right, b: lr.bottom, sr: sr.right, sb: sr.bottom, sw: sr.width, sh: sr.height } };
+});
 async function shot(p, name) { if (SHOTS) { await p.waitForTimeout(300); await p.screenshot({ path: SHOTS + '/' + name + '.jpg', type: 'jpeg', quality: 80 }); } }
 const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
 
@@ -112,6 +124,17 @@ const same = (a, b) => a.length === b.length && a.every((x, i) => x === b[i]);
     const wa = s.share.find((x) => x[0] === 'Western Australia'), vic = s.share.find((x) => x[0] === 'Victoria');
     ok(wa && /small part/.test(wa[1]) && vic && /most of it/.test(vic[1]), `N ${tag}: the panel says how much of each the range map covers (WA "${wa && wa[1]}", Vic "${vic && vic[1]}")`);
     ok(s.api.step === 2 && /^Hide/.test(s.statesTxt), `N ${tag}: the button now hides them again ("${s.statesTxt}")`);
+    // the map itself: each state shaded by how much of it the range covers (read from the canvas), the key to match
+    await p.waitForTimeout(600);
+    const px = await statePixels(p);
+    const lum = (c) => 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+    ok(px.shade && lum(px.WA) > lum(px.NSW) + 60 && lum(px.QLD) > lum(px.VIC) + 60 && lum(px.SA) > lum(px.NSW) + 20 && lum(px.WA) > lum(px.SA) + 20,
+      `N ${tag}: WA and Qld (6%, 8% of them in the range) light, SA (25%) mid, NSW and Vic (54%, 100%) deep on the canvas (WA ${px.WA} Qld ${px.QLD} SA ${px.SA} NSW ${px.NSW} Vic ${px.VIC})`);
+    ok(px.WA.join() === px.QLD.join() && px.NSW.join() === px.VIC.join() && lum(px.WA) < 245, `N ${tag}: one light tint, one deep green, the light tint is a tint (not white)`);
+    ok(px.legend[0] && /^Most of it/.test(px.legend[0]) && /^Part of it/.test(px.legend[1]) && /^A small part/.test(px.legend[2]) && /^(No|None)/.test(px.legend[3] || ''),
+      `N ${tag}: the key reads "${px.legend.join(' / ')}"`);
+    ok(px.key && px.key.r > px.key.sr - px.key.sw * 0.5 && px.key.b > px.key.sb - px.key.sh * 0.5, `N ${tag}: the key stays in the map's bottom-right`);
+    ok(px.edge, `N ${tag}: the GARD range's own edges are drawn over the lit states`);
     if (!dark && w === 390) await shot(p, 'phone-3-states-panel');
     if (w === 1366) { await p.evaluate(() => document.getElementById('globe-stage').scrollIntoView({ block: 'start' })); await shot(p, 'desktop-tiger-states'); }
     await p.click('#slr-area').catch(() => {}); await p.waitForTimeout(2200);

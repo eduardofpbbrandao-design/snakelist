@@ -18363,6 +18363,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     document.getElementById("legend-dot-off").parentNode.hidden = false;
     // (F7: with one state tapped the others keep their shades too, so the key stays)
     document.getElementById("map-legend").hidden = !(statesMode || citiesShown || (typeof multiOn === "function" && multiOn()));
+    if (window.SL_RANGE_LEGEND) try { window.SL_RANGE_LEGEND(stateShadeColor); } catch (e) {} // (range-p26: one snake's range key)
     legendFit();
     var hint = document.querySelector(".globe-hint");
     var touchy = window.matchMedia && matchMedia("(pointer: coarse)").matches;
@@ -18390,6 +18391,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     });
   }
   if (window.ResizeObserver && document.getElementById("globe-stage")) new ResizeObserver(function () { legendFit(); }).observe(document.getElementById("globe-stage"));
+  window.SL_MAP_LEGEND = function () { updateLegend(); }; // (range-p26)
   var lon0 = 10, lat0 = 18, selected = null, ready = false;
   // real admin-1 boundaries for the handful of non-US countries this checklist has actual
   // state/province-level species data for (see data-provinces on the cards) - sourced from
@@ -19523,6 +19525,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (!areaShow) drawMultiStates();
     drawIslands(toFlat);
     if (statesMode && !areaShow) drawCountryProvinces(toFlat, statesMode);
+    if (!areaShow && window.SL_RANGE_OUTLINE) try { window.SL_RANGE_OUTLINE(ctx, viewMatrix()); } catch (e) {} // (range-p26)
     lyrEnd();
     if (areaShow) placeAreaKey();
     drawContinentShow(toFlat);
@@ -19567,6 +19570,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (!areaShow) drawMultiStates();
       drawIslands(to);
       if (statesMode && !areaShow) drawCountryProvinces(to, statesMode);
+      if (!areaShow && window.SL_RANGE_OUTLINE) try { window.SL_RANGE_OUTLINE(ctx, viewMatrix()); } catch (e) {} // (range-p26)
       lyrEnd();
       drawContinentShow(to);
       if (window.SL_GEOX_DRAW) try { window.SL_GEOX_DRAW(ctx, b, W, H); } catch (e) {}
@@ -20661,7 +20665,8 @@ window.SL_GEO_READY = new Promise(function (res) {
         var px = Math.max((it.e - it.w) * kx, (it.n - it.s) * ky);
         if (px < 1.5) return;
         var n = per[i];
-        var q = n > 0 ? Math.round(n / ms.max * 8) / 8 : "none", P = shades[q] || (shades[q] = new Path2D());
+        var rsc = n > 0 && window.SL_RANGE_SHADE ? window.SL_RANGE_SHADE(cc, it.st, stateShadeColor) : null; // (range-p26)
+        var q = rsc ? "c" + rsc : n > 0 ? Math.round(n / ms.max * 8) / 8 : "none", P = shades[q] || (shades[q] = new Path2D());
         if (clipNow) clipState(P, it.st, false, flatBox(), clipRect()); else P.addPath(provLv(it, lvl, false), M);
         if (px >= (lvl ? 6 : 14)) { if (clipNow) clipState(lines, it.st, true, flatBox(), clipRect()); else lines.addPath(provLvBig(it, lvl), M); }
         any = true;
@@ -20670,7 +20675,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (!any) return;
     ctx.save();
     if (clipP) ctx.clip(clipP);
-    if (!heatIsOn()) Object.keys(shades).forEach(function (q) { ctx.fillStyle = q === "none" ? NO_SPECIES_COLOR : stateShadeColor(+q); ctx.fill(shades[q]); });
+    if (!heatIsOn()) Object.keys(shades).forEach(function (q) { ctx.fillStyle = q === "none" ? NO_SPECIES_COLOR : q.charAt(0) === "c" ? q.slice(1) : stateShadeColor(+q); ctx.fill(shades[q]); });
     ctx.restore();
     lineStroke(1, lines, clipP);
     // the states' lines leave the coast and the country borders to the country's own line: drawn once more on
@@ -20908,6 +20913,8 @@ window.SL_GEO_READY = new Promise(function (res) {
       // turn plain grey land, or go under a grey wash with the heatmap on)
       // v6.78 (Eduardo, 7 Dec 2026: "make it show how it used to before it had orange lights on the click and really thick
       // border"): the v6.64 look is back - the G21 gold border (v6.65) and its v6.68 cased line are gone
+      // range-p26: one snake's states, shaded by how much of each its range map covers
+      if (n > 0 && !heatOn && window.SL_RANGE_SHADE) { var rsc = window.SL_RANGE_SHADE(cc, s, stateShadeColor); if (rsc) ctx.fillStyle = rsc; }
       if (fade && !heatOn && s === pickedProvince) ctx.fillStyle = mapOnColor();
       if (path) ctx.fill(path); else ctx.fill();
       if (it && lines) lines.addPath(stateOnScreen(it, lvl, M, true));
@@ -49700,7 +49707,7 @@ html[data-sl-theme="dark"] #country-panel .p26-zero button.p26-main { background
     fetch("data/ranges/" + id + ".json", { method: "HEAD" }).then(function (r) { RP.hasRange = r.ok; render(); }, function () {});
     render();
   }
-  function close() { RP.sp = null; RP.step = 0; W.SL_RANGE_EXACT = null; if (bar) bar.hidden = true; }
+  function close() { var was = RP.step === 2; RP.sp = null; RP.step = 0; W.SL_RANGE_EXACT = null; if (bar) bar.hidden = true; if (was) redraw(); }
   function search(q, id) {
     var hs = $("heat-search"); if (!hs) return;
     W.SL_RANGE_EXACT = id ? { q: String(q).trim().toLowerCase(), id: id } : null;
@@ -49722,12 +49729,12 @@ html[data-sl-theme="dark"] #country-panel .p26-zero button.p26-main { background
   function states() {
     var sp = RP.sp; if (!sp) return;
     var qb = $("see-search-states");
-    if (RP.step === 2) { RP.step = 1; precise(); return; }
+    if (RP.step === 2) { RP.step = 1; redraw(); precise(); return; }
     if (!matchedOnly()) search(sp.sci || sp.name, sp.id);
     setTimeout(function () {
       qb = $("see-search-states");
       if (qb && !qb.hidden) qb.click();
-      RP.step = 2; render(); loadShare().then(annotate);
+      RP.step = 2; render(); loadShare().then(function () { annotate(); redraw(); });
       // the map goes to where it lives (the range map's box; the states alone can sit off screen on a wide map)
       setTimeout(function () { fitRange(sp.id); }, 650);
     }, 350);
@@ -49759,7 +49766,8 @@ html[data-sl-theme="dark"] #country-panel .p26-zero button.p26-main { background
     return RP.shareP;
   }
   function shareWords(p) {
-    return p >= 70 ? "most of it" : p >= 20 ? "parts of it" : p >= 3 ? "a small part of it" : "only its edge";
+    // (the same bands as the map's shades and key: most >= 50%, part 15-50%, a small part under 15%)
+    return p >= 50 ? "most of it" : p >= 15 ? "part of it" : p >= 3 ? "a small part of it" : "only its edge";
   }
   function annotate() {
     var sp = RP.sp; if (!sp || RP.step !== 2 || !RP.share) return;
@@ -49802,7 +49810,76 @@ html[data-sl-theme="dark"] #country-panel .p26-zero button.p26-main { background
     if (!RP.sp || !e.isTrusted || !e.target || e.target.id !== "heat-search") return;
     close();
   }, true);
-  W.SL_RANGE_P26_API = { open: open, close: close, state: function () { return { id: RP.sp && RP.sp.id, step: RP.step, hasRange: RP.hasRange }; } };
+  // ---- one snake's states shaded by how much of each its range map covers (not every state painted whole) ----
+  // most of it (>= 50%): the deep green of the states ramp; part of it (15-50%): a mid green; a small part (< 15%), or a
+  // recorded state the range map does not reach / has no share for: the ramp's light sage. Its key says so. The many-species
+  // states view (shaded by species counts) is unchanged: this is only on while the bar's See states shows ONE snake.
+  RP.RAMP = { most: 1, part: 0.55, small: 0 };
+  function rangeOn() {
+    var sp = RP.sp;
+    return !!(sp && RP.step === 2 && RP.share && RP.share[sp.id] && matchedOnly());
+  }
+  function band(p) { return p == null || p < 15 ? "small" : p < 50 ? "part" : "most"; }
+  W.SL_RANGE_BAND = band;
+  W.SL_RANGE_SHADE = function (cc, st, ramp) {
+    if (!rangeOn() || !st) return null;
+    var key = String(cc).toUpperCase() + ":" + (cc === "us" ? st.code : st.name);
+    return ramp(RP.RAMP[band(RP.share[RP.sp.id][key])]);
+  };
+  var midRow = null, legOn = false;
+  W.SL_RANGE_LEGEND = function (ramp) {
+    var lo = $("legend-dot-low"), hi = $("legend-dot-high"); if (!lo || !hi) return;
+    var loRow = lo.parentNode, hiRow = hi.parentNode;
+    if (!midRow) {
+      midRow = D.createElement("div"); midRow.className = "legend-row"; midRow.id = "legend-row-mid"; midRow.hidden = true;
+      midRow.innerHTML = '<span class="legend-dot" id="legend-dot-mid"></span>';
+      midRow.appendChild(D.createTextNode("Part of it"));
+      loRow.parentNode.insertBefore(midRow, hiRow);
+    }
+    if (rangeOn()) {
+      // top to bottom: most of it, part of it, a small part, none recorded (the key stays where the map puts it)
+      lo.style.background = ramp(RP.RAMP.most); loRow.hidden = false; loRow.lastChild.textContent = "Most of it (range map)";
+      $("legend-dot-mid").style.background = ramp(RP.RAMP.part); midRow.hidden = false; midRow.lastChild.textContent = "Part of it";
+      hi.style.background = ramp(RP.RAMP.small); hiRow.lastChild.textContent = "A small part";
+      legOn = true;
+    } else {
+      midRow.hidden = true;
+      if (legOn) { lo.style.background = ramp(0); hi.style.background = ramp(1); legOn = false; }
+    }
+  };
+  // the range's own inland edges drawn over the lit states, so its real shape shows inside them
+  RP.edge = {};
+  function edgePath(id) {
+    if (RP.edge[id] !== undefined) return RP.edge[id];
+    RP.edge[id] = null;
+    fetch("data/ranges/" + id + ".json").then(function (r) { return r.ok ? r.json() : null; }).then(function (D0) {
+      if (!D0 || D0.s !== "g" || !W.Path2D) return;
+      var k = D0.k || 100, P = new Path2D(), any = false;
+      (D0.e || []).forEach(function (f) {
+        var x = 0, y = 0;
+        for (var i = 0; i + 1 < f.length; i += 2) { x += f[i]; y += f[i + 1]; if (i) P.lineTo(x / k + 180, 90 - y / k); else P.moveTo(x / k + 180, 90 - y / k); }
+        any = true;
+      });
+      RP.edge[id] = any ? P : null;
+      redraw();
+    }, function () {});
+    return null;
+  }
+  W.SL_RANGE_OUTLINE = function (g, M) {
+    if (!rangeOn() || !M) return;
+    var base = edgePath(RP.sp.id); if (!base) return;
+    var P = new Path2D(); P.addPath(base, M);
+    var dark = D.documentElement.getAttribute("data-sl-theme") === "dark";
+    g.save(); g.lineJoin = "round"; g.lineCap = "round";
+    g.strokeStyle = dark ? "rgba(20,45,24,0.7)" : "rgba(28,62,32,0.55)"; g.lineWidth = 3; g.stroke(P);
+    g.strokeStyle = dark ? "#e9f1dc" : "#f3efd9"; g.lineWidth = 1.4; g.stroke(P);
+    g.restore();
+  };
+  function redraw() {
+    if (W.SL_MAP_LEGEND) try { W.SL_MAP_LEGEND(); } catch (e) {}
+    if (W.SL_MAP_REDRAW) W.SL_MAP_REDRAW();
+  }
+  W.SL_RANGE_P26_API = { open: open, close: close, state: function () { return { id: RP.sp && RP.sp.id, step: RP.step, hasRange: RP.hasRange, rangeShade: rangeOn(), edge: !!(RP.sp && RP.edge[RP.sp.id]) }; } };
 })();
 </script>
 <!-- ==== range-p26 (end) ==== -->
