@@ -33130,6 +33130,10 @@ window.SL_welcome = function (u, back) {
   // the opening photo going away moves every card up by its height: the layer follows in that same frame (it is placed
   // in page coordinates, so until the next repaint its tags sat a screen too low, on the wrong cards)
   document.addEventListener("sl-hero-entered", function () { if (raf) { cancelAnimationFrame(raf); raf = 0; } paint(); });
+  // D26-HEART (Eduardo 26 Dec: "This glitches witb the heart"): the hearts are drawn at page coordinates measured at the
+  // last repaint; when something above the cards changed height afterwards (Picked for you, a banner, the sort bar) the
+  // cards moved and the heart stayed behind - over the 3D button. Repaint whenever the page or the list changes size.
+  if (window.ResizeObserver) { var roHeart = new ResizeObserver(function () { if (!raf) raf = requestAnimationFrame(paint); }); roHeart.observe(grid); roHeart.observe(document.body); }
   // v5.17: never while you are scrolling - re-measuring the whole list then is what made scrolling stutter.
   // The tags and badges stay put on the page; any new cards get theirs the moment the scrolling pauses.
   var lastScroll = 0, laterT = 0;
@@ -48818,3 +48822,67 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet[data-sheet="expanded"] #cp-l
 })();
 </script>
 <!-- ==== map-p25 (end) ==== -->
+
+<!-- ==== tabs-p26: tapping a tab never moves the page (Eduardo 26 Dec) ==== -->
+<script id="sl-tabs-p26-js">
+(function () {
+  var D = document, W = window;
+  function bar() { return D.querySelector(".sl-body > .tabs") || D.querySelector(".tabs"); }
+  /* Keep at least one screen of room under the tab row, so a short tab (Following, Want to see, Quiz...)
+     never makes the page shorter than where you are, which made the browser pull the page up. */
+  function room() {
+    var t = bar(), b = t && t.closest(".sl-body"); if (!b) return;
+    var need = Math.ceil(t.getBoundingClientRect().top - b.getBoundingClientRect().top + W.innerHeight);
+    if (b.__p26 !== need) { b.__p26 = need; b.style.minHeight = need + "px"; }
+  }
+  var hold = null;
+  function stop() { hold = null; }
+  function keep() {
+    if (!hold) return;
+    if (D.body.classList.contains("map-full") || performance.now() > hold.until) { hold = null; return; }
+    room();
+    var t = bar(); if (!t) { hold = null; return; }
+    var d = t.getBoundingClientRect().top - hold.top;
+    if (Math.abs(d) > 1) W.scrollBy(0, d);
+    requestAnimationFrame(keep);
+  }
+  D.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest(".tabs .tab-btn"); if (!b) return;
+    var t = bar(); if (!t) return;
+    var top = t.getBoundingClientRect().top;
+    if (top < 0 || top > W.innerHeight) return;           /* row not on screen: leave it to the bottom bar's own logic */
+    room();
+    hold = { top: top, until: performance.now() + 1500 };
+    setTimeout(keep, 0); requestAnimationFrame(keep);
+  }, true);
+  /* run again after the tab's own click handlers in this same event */
+  D.addEventListener("click", function (e) { if (hold && e.target.closest && e.target.closest(".tabs .tab-btn")) keep(); }, false);
+  ["wheel", "touchstart", "keydown", "pointerdown"].forEach(function (k) {
+    W.addEventListener(k, function (e) { if (hold && !(e.target && e.target.closest && e.target.closest(".tabs .tab-btn"))) stop(); }, { passive: true, capture: true });
+  });
+  /* Things above the tab row (cards, banners) can change height a little after the tap; a ResizeObserver
+     runs after layout and before the frame is painted, so the correction never shows as a jump. */
+  if (W.ResizeObserver) {
+    var ro = new ResizeObserver(function () { if (hold) keep(); });
+    var watch = function () {
+      var t = bar(); if (!t) return;
+      for (var e = t; e && e !== D.body; e = e.parentElement) {
+        for (var s = e.previousElementSibling; s; s = s.previousElementSibling) ro.observe(s);
+      }
+      ro.observe(t);
+    };
+    if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", watch); else watch();
+  }
+  W.addEventListener("resize", room, { passive: true });
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", room); else room();
+  W.addEventListener("load", room);
+})();
+</script>
+<!-- ==== tabs-p26 (end) ==== -->
+
+<!-- ==== caret-p26: SnakeList-green typing cursor (Eduardo 26 Dec; the phone keyboard itself can't be coloured by a website) ==== -->
+<style id="sl-caret-p26-css">
+  input, textarea, [contenteditable="true"] { caret-color: #3f7d43; }
+  html[data-sl-theme="dark"] input, html[data-sl-theme="dark"] textarea, html[data-sl-theme="dark"] [contenteditable="true"] { caret-color: #93cfa5; }
+</style>
+<!-- ==== caret-p26 (end) ==== -->

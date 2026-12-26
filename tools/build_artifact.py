@@ -743,7 +743,9 @@ CLAUDE_CHECKS = [
     ("a", ") return; // inside claude.ai: the viewer syncs it", False),  # the list is kept in this browser
     ("b", "says how many cards are light.", False),                     # light cards
     ("a", ' ? window.claude.use("downloads")', None),                   # downloads: the artifact's own capability
-    ("b", "a.hidden = true;", True),                                    # links to place pages: not in this copy
+    ("b", "a.hidden = true;", True),
+    ("b", "Not in the claude.ai copy (no iNaturalist).", True),
+    ("b", 'var nl = e.target.closest("a.cam-name"); if (nl && ', True),  # camera results: species links open in a new tab inside claude.ai         # card photos from the p24 photo table: not in this copy                                    # links to place pages: not in this copy
     ("a", ') return "https://snakelist.com/species/" + id;', True),     # species pages open on snakelist.com
     ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">View full species page", True),
     ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">See more info", True),
@@ -1156,6 +1158,13 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     site = r'\(location\.protocol === "https:" && location\.hostname\.indexOf\("snakelist\.com"\) >= 0 \? "" : "\.html"\)'
     html, k1 = re.subn(r'location\.href = "species/" \+ (\w+) \+ ' + site, r'window.open("https://snakelist.com/species/" + \1, "_blank", "noopener")', html)
     html, k2 = re.subn(r'"species/" \+ (\w+) \+ ' + site, r'"https://snakelist.com/species/" + \1', html)
+    # the card's "See more info" set location.href to a snakelist.com page: in Claude that tries to load the site
+    # inside the sandboxed frame and is blocked, so the button did nothing. Open it in a new tab like the rest.
+    html, k4 = re.subn(r'location\.href = (\(\(window\.SL_SP_PAGE_URL && window\.SL_SP_PAGE_URL\((\w+)\)\) \|\| "https://snakelist\.com/species/" \+ \2\))',
+                       r'window.open(\1, "_blank", "noopener")', html)
+    html, k5 = re.subn(r'location\.href = "install\.html#" \+ (\w+)', r'window.open("https://snakelist.com/install.html#" + \1, "_blank", "noopener")', html)
+    if k4 < 1: raise SystemExit("artifact: species page navigation pattern not found")
+    log("  species page buttons opened in a new tab: %d, install links: %d" % (k4, k5))
     html = sub_once(html, 'pc.href = "species/photo-credits.html#" + id;', 'pc.href = "https://snakelist.com/species/photo-credits.html#" + id;', "photo credits link")
     html, k3 = re.subn(r'href="(privacy|terms|about|install)\.html"', r'href="https://snakelist.com/\1.html"', html)
     log("  links to pages on snakelist.com: %d" % (k1 + k2 + k3))
@@ -1376,6 +1385,15 @@ def build(out, christmas_default=True, events_default=True, cache=DEFAULT_CACHE,
     m = re.match(r"\s*<title>[^<]*</title>\n?", html)
     at = m.end() if m else 0
     html = html[:at] + inject + html[at:]
+    # the page must stay under the 16 MB artifact limit: drop the CSS comments (notes for us, never shown) in this copy only.
+    # A style block that has a quoted "/*" anywhere is left as it is.
+    def _nocss(m):
+        body = m.group(2)
+        if re.search(r'["\'][^"\'\n]*/\*', body): return m.group(0)
+        return m.group(1) + re.sub(r"/\*.*?\*/", "", body, flags=re.S) + m.group(3)
+    _n0 = len(html)
+    html = re.sub(r"(<style[^>]*>)(.*?)(</style>)", _nocss, html, flags=re.S)
+    log("  CSS comments left out of the page: %.0f KB" % ((_n0 - len(html)) / 1e3))
     put("index.html", html)
 
     # ---- 5. manifest + publish batches ----
