@@ -15269,7 +15269,7 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
     if (sig !== lastSig) {
       if (listTab) listMem[listTab] = { sig: lastSig, limit: renderLimit, y: listY[listTab] || 0 };
       const m = listMem[tab], back = tab !== listTab && m && m.sig === sig;
-      lastSig = sig; renderLimit = back ? m.limit : PAGE; if (back) restoreY = m.y;
+      lastSig = sig; renderLimit = back ? m.limit : PAGE; /* D26-TABS-NOJUMP (Eduardo 26 Dec: "when clicking tabs you should be in the same place so never should go down or up"): the tab keeps its open pages, but the page no longer jumps back to that tab's old scroll position */
       // coming Back from a snake's page: the list as you left it (a refresh still starts at the top)
       if (listTab === null && backNav) { try { const s = JSON.parse(sessionStorage.getItem("sl-list-pos") || "null"); if (s && s.sig === sig) { renderLimit = s.limit; restoreY = s.y; } } catch (err) {} }
       listTab = tab;
@@ -48832,18 +48832,29 @@ html[data-sl-theme="dark"] #country-panel.slm-sheet[data-sheet="expanded"] #cp-l
      never makes the page shorter than where you are, which made the browser pull the page up. */
   function room() {
     var t = bar(), b = t && t.closest(".sl-body"); if (!b) return;
+    /* the map is a full-height view with its own sheet and scrolling rules: no extra room under it */
+    if (D.body.classList.contains("tab-map") || D.body.classList.contains("map-full")) { if (b.__p26) { b.__p26 = 0; b.style.minHeight = ""; } return; }
     var need = Math.ceil(t.getBoundingClientRect().top - b.getBoundingClientRect().top + W.innerHeight);
     if (b.__p26 !== need) { b.__p26 = need; b.style.minHeight = need + "px"; }
   }
   var hold = null, mo = null;
   function stop() { hold = null; }
+  /* our own correction uses the original scrollBy; any other deliberate scroll by the app (go to the map, open a
+     species...) during the hold means "move here on purpose", so the hold ends and that scroll wins */
+  var by = W.scrollBy.bind(W);
+  ["scrollTo", "scroll", "scrollBy"].forEach(function (k) {
+    var f = W[k]; if (typeof f !== "function") return;
+    W[k] = function () { hold = null; return f.apply(W, arguments); };
+  });
+  var siv = Element.prototype.scrollIntoView;
+  if (siv) Element.prototype.scrollIntoView = function () { hold = null; return siv.apply(this, arguments); };
   function keep() {
     if (!hold) return;
     if (D.body.classList.contains("map-full") || performance.now() > hold.until) { hold = null; return; }
     room();
     var t = bar(); if (!t) { hold = null; return; }
     var d = t.getBoundingClientRect().top - hold.top;
-    if (Math.abs(d) > 1) W.scrollBy(0, d);
+    if (Math.abs(d) > 1) by(0, d);
     requestAnimationFrame(keep);
   }
   D.addEventListener("click", function (e) {
