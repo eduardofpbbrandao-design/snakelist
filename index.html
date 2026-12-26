@@ -21137,8 +21137,11 @@ html.p26-probe #mx-bar .mx-b#gx-toggle { display: inline-flex !important; }
     const s0 = filterState(), b0 = {};
     Object.keys(s0).forEach((k) => { const v = s0[k]; b0[k] = Array.isArray(v) ? [] : typeof v === "boolean" ? false : v; });
     b0.tab = "guide"; b0.type = "All"; b0.q = ""; b0.origin = ""; b0.lenMin = null; b0.lenMax = null; b0.gx = "";
+    b0.pq = null; // map-p26: the checklist's own search box's place (HS7) was carried into every question the map asked
     return b0;
   };
+  // map-p26: a search handed over is read the way the checklist's own search box reads it (a place's name = that place, HS7)
+  const ckState = (st) => { const s = Object.assign(blankState(), st, { tab: "guide" }); if (s.q) s.q = String(s.q).trim().toLowerCase(); if (st && st.q && st.pq === undefined) s.pq = placeOfQuery(s.q); return s; };
   let CK_BY_ID = null;
   const cardById = (id) => { if (!CK_BY_ID) { CK_BY_ID = {}; cards.forEach((c) => { CK_BY_ID[c.dataset.id] = c; }); } return CK_BY_ID[id]; };
   const HAB_NAMES = [];
@@ -21146,7 +21149,10 @@ html.p26-probe #mx-bar .mx-b#gx-toggle { display: inline-flex !important; }
   window.SL_CK = {
     state: () => filterState(),
     blank: blankState,
-    pass: (id, st) => { const c = cardById(id); return !!c && passes(c, Object.assign(blankState(), st, { tab: "guide" })); },
+    pass: (id, st) => { const c = cardById(id); return !!c && passes(c, ckState(st)); },
+    // map-p26 (D26-MAPFILTER): the same rule, with the state worked out once for a walk over many species (the map's search and its
+    // country panel use it, so "Python" + Australia lists exactly the snakes the checklist shows for that search and country)
+    passer: (st) => { const s = ckState(st); return (id) => { const c = cardById(id); return !!c && passes(c, s); }; },
     family: (id) => { const c = cardById(id); return c ? familyOf(c) : ""; },
     extinct: (id) => !!EXTINCT[id],
     placeName: placeName,
@@ -24504,6 +24510,15 @@ window.SL_GEO_READY = new Promise(function (res) {
   var searchBtns = { all: false, states: false };
   // a species search: hyphens don't matter, and with several words each just has to appear
   // somewhere - "western diamondback rattlesnake" finds the Western Diamond-backed Rattlesnake
+  // map-p26 (D26-MAPFILTER-07): the map's species search is the checklist's own search rule (SL_CK.passer), so the countries lit
+  // up, the country panel and the checklist give the same snakes for the same words (textHit is only the fallback before it loads)
+  function searchHit(raw) {
+    raw = String(raw || "").trim().toLowerCase();
+    var P = window.SL_CK && window.SL_CK.passer ? window.SL_CK.passer({ q: raw }) : null, qq = raw.replace(/-/g, "");
+    return P ? function (sp) { return P(sp.id); } : function (sp) { return textHit(sp, qq); };
+  }
+  // a species search typed in the map's search box (not a place, city or country search): it narrows a picked country's list
+  function panelSearchQ() { return mapSearchKind === "text" && hsearch && hsearch.value.trim() ? hsearch.value.trim().toLowerCase() : ""; }
   function textHit(sp, q) {
     if (sp.text.indexOf(q) >= 0) return true;
     var qq = q.replace(/-/g, "");
@@ -25018,7 +25033,7 @@ window.SL_GEO_READY = new Promise(function (res) {
         ? INDEX.filter(function (sp) { return sp.continents.some(function (c) { return continentSet[c]; }); })
         : worldCityMatch
           ? (cityReveal ? INDEX.filter(function (sp) { return sp.countries.indexOf(countryMatch) >= 0; }) : [])
-          : q ? INDEX.filter(function (sp) { return textHit(sp, q); }) : INDEX;
+          : q ? INDEX.filter(searchHit(hsearch.value)) : INDEX;
     // the map's filters (see "Map filters" below): only the snakes that pass them
     if (MFSET) matched = matched.filter(function (sp) { return MFSET[sp.id]; });
     // living species only (v4.62): fossil and extinct snakes are counted apart. They come back in
@@ -25105,7 +25120,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var capEl2 = document.getElementById("heat-caption"); capEl2.appendChild(document.createTextNode(" · ")); capEl2.appendChild(fb);
     }
     // nothing found: the last search's country panel goes too, instead of hanging around
-    if (q && !matched.length && !worldCityMatch) {
+    if (q && !matched.length && !worldCityMatch && !(selected && mapSearchKind === "text")) { // (map-p26: a picked country stays, with "No matching species found in this region.")
       selected = null; statesMode = false; pickedProvince = null;
       document.getElementById("country-panel").hidden = true;
     }
@@ -25171,7 +25186,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     document.getElementById("see-search-cities").hidden = !q || !names.length || !!cityMatch || !!pendingCitySpecies;
     searchBtns = { all: !all.hidden, states: !document.getElementById("see-search-states").hidden };
 
-    if (q && !cityMatch && !(sgOnly && fz > 1.5)) faceResults(); // (zoomed in with Sightings on: the map stays put)
+    if (q && !cityMatch && !(sgOnly && fz > 1.5) && !(selected && mapSearchKind === "text")) faceResults(); // (map-p26: searching inside a picked country keeps it in view) // (zoomed in with Sightings on: the map stays put)
     // jump straight there and zoom in close, rather than leaving the user to find a single
     // small pin on the world map themselves after typing an exact city name
     if (cityMatch) {
@@ -27902,9 +27917,9 @@ window.SL_GEO_READY = new Promise(function (res) {
   // SnakeList's range records - each species' recorded countries and states (and records of snakes people brought in) -
   // not from sightings checked at that place, so the note says so. Anything else (invasive, fossil) follows on its own line.
   var CP_COUNT_NOTE = "(range records, not sightings)";
-  function setCpCount(n, label, more) {
+  function setCpCount(n, label, more, of) {
     var e = function (t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
-    document.getElementById("cp-sub").innerHTML = '<span class="cp-count"><b>' + e(n.toLocaleString() + " " + label) + '</b> <span class="cp-count-note">' +
+    document.getElementById("cp-sub").innerHTML = '<span class="cp-count"><b>' + e(n.toLocaleString() + " " + label) + "</b>" + (of ? '<span class="p26-of"><span class="p26-dot"> · </span>' + e(of) + "</span>" : "") + ' <span class="cp-count-note">' +
       e(CP_COUNT_NOTE) + "</span></span>" + (more ? '<span class="cp-sub-more"><span class="cp-sep"> · </span>' + e(more) + "</span>" : ""); // (the hidden dot: the line read as text, e.g. the search caption, keeps a gap)
   }
   // the living species a country's panel lists: its own (fossil and extinct apart) plus the ones people
@@ -27936,6 +27951,11 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (reset) { updateLegend(); invalidate(); }
     panelKind = "country";
     var cl = countryLiving(code), list = cl.list, extra = cl.extra;
+    // map-p26 (D26-MAPFILTER): a species search typed on the map narrows the country's list too, by the checklist's own rule - with the
+    // map's filters (countryLiving, above) that is exactly "this country + this search + these filters"; nothing is reset
+    var p26q = panelSearchQ(), p26hit = p26q ? searchHit(p26q) : null, p26on = !!(p26q || MFSET);
+    if (p26hit) { list = list.filter(p26hit); extra = extra.filter(p26hit); }
+    var p26all = p26on ? countryLiving(code, true) : null, p26total = p26all ? p26all.list.length + p26all.extra.length : 0;
     var cpTitle = document.getElementById("cp-title");
     // the title and count say what they really cover: with the map's filters narrowing it to a
     // district ("Lisbon district, Portugal") and/or other filters, it's the matching species,
@@ -27945,11 +27965,13 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (NAME[code]) pageFor = { kind: "country", key: NAME[code], name: window.SL_DISPLAY_NAME(NAME[code]) };
     var total = list.length + extra.length;
     // fossil and extinct snakes recorded here: listed apart, never in the count (v4.62)
-    var gone = ((GONE_BYCODE && GONE_BYCODE[code]) || []).filter(function (sp) { return !MFSET || MFSET[sp.id]; });
+    var gone = ((GONE_BYCODE && GONE_BYCODE[code]) || []).filter(function (sp) { return (!MFSET || MFSET[sp.id]) && (!p26hit || p26hit(sp)); });
     var nInt = extra.length, invHere = {}, nInv = 0;
     extra.forEach(function (sp) { if (window.SL_INTRO.inv(sp.id, function (pl) { return pl.code === code; })) { invHere[sp.id] = 1; nInv++; } });
     if (!total && NO_SNAKES[code]) document.getElementById("cp-sub").textContent = "Snake-free";
-    else setCpCount(total, MFSET ? "species matching your filters" : "species",
+    else if (p26on) setCpCount(total, "matching species", // "8 matching species · 214 total species" (real counts, worked out above)
+      [window.SL_INTRO.count(nInt, nInv), gone.length ? gone.length + " fossil or extinct listed apart" : ""].filter(Boolean).join(" · "), p26total.toLocaleString() + " total species");
+    else setCpCount(total, "species",
       [window.SL_INTRO.count(nInt, nInv), gone.length ? gone.length + " fossil or extinct listed apart" : ""].filter(Boolean).join(" · "));
     var rows = list.map(function (sp) { return [sp, false]; }).concat(extra.map(function (sp) { return [sp, true]; }));
     rows.sort(function (a, b) { return a[0].name.localeCompare(b[0].name); });
@@ -27979,10 +28001,14 @@ window.SL_GEO_READY = new Promise(function (res) {
             : "";
           return '<div class="cp-row cp-sp' + (r[1] ? " cp-intro" : "") + (r[1] && invHere[sp.id] ? " cp-inv" : "") + '" data-sp="' + attrEsc(sp.id) + '">' + photoBtn(sp) + "<b>" + sp.name + "</b><i>" + sp.sci + "</i>" + statesHtml + cityFactHtml + "</div>";
         }).join("")
+      : p26on && p26total
+        ? "" // (map-p26: the "No matching species found in this region." box, with its buttons, is drawn by the panel script)
       : NO_SNAKES[code]
         ? '<div class="cp-row"><b>No snakes live here.</b><i>Too cold, or too remote for snakes ever to have reached.</i></div>'
         : '<div class="cp-row"><b>No living species recorded here.</b></div>';
     if (gone.length) document.getElementById("cp-list").insertAdjacentHTML("beforeend", goneSection(gone));
+    window.SL_MAP_P26 = { cc: code, q: p26q, qText: p26q ? hsearch.value.trim() : "", filters: !!MFSET, n: total, total: p26on ? p26total : total, gone: gone.length,
+      ids: rows.map(function (r) { return r[0].id; }), intro: extra.map(function (sp) { return sp.id; }), zero: !!(p26on && p26total && !rows.length) };
     popPanel();
     document.getElementById("see-species").hidden = false;
     lastCountryCode = code;
@@ -29432,12 +29458,12 @@ window.SL_GEO_READY = new Promise(function (res) {
         onlyPicked = tapped || null; // v5.78: only the tapped country is coloured (a search's other countries step aside)
         // v5.68: a click on nothing (the sea, or no country under it) while a species or country search is
         // showing cancels that search, just as a click on another country does (a drag or zoom is never a click)
-        if (!tapped && cancelSearch()) return;
+        if (!tapped && mapSearchKind !== "text" && cancelSearch()) return; // (map-p26: a species search stays - only the pick goes)
         // a country outside what was searched (or opened from a country link) clears that search
         // for good: the search box empties and everything it showed - its pins, highlights, place
         // name, panel and lists - goes, so only the newly clicked country is on the map
         var placeSearch = !!(searchSelected || shownPlace || lastCityMatch || PINS.some(function (p) { return p.fromSearch; }));
-        if (tapped && hsearch.value.trim() && tapped !== searchSelected && !(!placeSearch && HI && HI[tapped]) &&
+        if (tapped && hsearch.value.trim() && mapSearchKind !== "text" && tapped !== searchSelected && !(!placeSearch && HI && HI[tapped]) && // (map-p26: never a species search)
             !PINS.some(function (p) { return p.fromSearch && (p.pcc !== undefined ? p.pcc : (p.pcc = pick(p.lon, p.lat) || "")) === tapped; }) &&
             !(shownPlace && (shownPlace.pcc !== undefined ? shownPlace.pcc : (shownPlace.pcc = pick(shownPlace.lon, shownPlace.lat) || "")) === tapped)) {
           clearCities();
@@ -30401,10 +30427,25 @@ window.SL_GEO_READY = new Promise(function (res) {
     return true;
   }
   window.SL_MAP_CANCEL_SEARCH = cancelSearch;
+  // map-p26: what the country panel's own buttons need - the picked country, letting go of it, the map's filters and their chips
+  window.SL_MAP_P26_API = {
+    selected: function () { return selected || null; },
+    kind: function () { return mapSearchKind; },
+    clearRegion: function () { beforeChange(); clearSelection(); },
+    openFilters: function () { mfOpen(true); },
+    chips: function () { return (mfChips._list || []).map(function (c, i) { return { i: i, k: c.k, label: c.label }; }); },
+    removeChip: function (i) {
+      var c = (mfChips._list || [])[i]; if (!c) return;
+      if (!mfMore && i >= 4) { mfMore = true; mfPaintUI(); } // (the chip under the search may be folded into "+N more")
+      var b = mfChips.querySelector('.mf-chip[data-i="' + i + '"]'); if (b) b.click();
+    },
+    clearFilters: function () { mfClear(); }
+  };
   // pick a country by its code ("br"), exactly as a tap on it on the map does (the "See snakes from" panel). false until the map is ready
   window.SL_MAP_SELECT_COUNTRY = function (code) {
     if (!ready || !code || !(NAME[code] || (BYCODE && BYCODE[code]))) return false;
-    cancelSearch(); clearCities();
+    if (mapSearchKind !== "text") cancelSearch(); // (map-p26, D26-MAPFILTER-03: a species search stays and narrows the country's list)
+    clearCities();
     if (islandsOn) { setIslands(false); islScope = null; islProv = null; }
     statesMode = false; pickedProvince = null; labelPin = null; updateLegend();
     selected = code; onlyPicked = code;
@@ -30558,6 +30599,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       var t = e.target, d = down; down = null;
       if (d && Math.abs(e.clientX - d[0]) + Math.abs(e.clientY - d[1]) > 6) return;
       if (!(t === cp || t.id === "cp-list" || t.id === "cp-sub" || t.classList.contains("cp-head") || t.classList.contains("cp-titlewrap"))) return;
+      if (mapSearchKind === "text") return; // (map-p26: a species search is only cleared by its own buttons)
       cancelSearch();
     });
   })();
@@ -48695,7 +48737,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       h += '<div class="p24-l p24-sel"><span class="p24-k">Selected</span><span class="p24-v"><b>' + esc(place) + "</b>" + (kind === "prov" ? ", " + esc(country) : "") + (typ ? ' <span class="p24-m">\u00b7 ' + esc(typ) + "</span>" : "") + "</span></div>";
       if (info && !/^(place|map|region)$/.test(info.src)) {
         var m = info.main || {}, inHere = kind === "country" ? m.cc === sel.cc : (m.cc === sel.cc && m.st && (m.st === sel.name || m.st === sel.code));
-        h += '<div class="p24-l p24-you"><span class="p24-k">Your location</span><span class="p24-v"><b>' + (inHere ? "inside" : "outside") + "</b> this " + esc(typ || "area") + ' <span class="p24-m">\u00b7 ' + locText(info).replace(/<\/?b>/g, "") + (info.stale ? ", last shared " + ago(info.t) : "") + "</span></span></div>";
+        h += '<div class="p24-l p24-you"><span class="p24-k">Your location</span><span class="p24-v"><b>' + (inHere ? "inside" : "outside") + "</b> this " + esc(typ || "area") + (info.stale ? ' <span class="p24-m">\u00b7 last shared ' + ago(info.t) + "</span>" : "") + "</span></div>"; // (map-p26: a general status - no town, district or coordinates here)
       }
     }
     var vt = viewText(); if (vt) h += '<div class="p24-l p24-view"><span class="p24-k">Map view</span><span class="p24-v">' + esc(vt) + "</span></div>";
@@ -49251,6 +49293,221 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (isFull()) { corner(); setHid(mq(LAND), false); }
   }
   boot(0);
+<!-- ==== map-p26 (26 Dec 2026, D26-PANEL + D26-MAPFILTER) - Eduardo: "FIX THE WHOLE HEADER COMPOSITION, NOT JUST THE TEXT SIZE" (the region
+     panel: "Australia" far left, the grid / Clear / Close buttons far right, an empty gap between) and "WHEN I SEARCH FOR SOMETHING AND THEN
+     CLICK A COUNTRY, ONLY THE SPECIES FROM THAT COUNTRY MATCHING MY SEARCH SHOULD APPEAR" (+ "click a country and search of that country").
+     The header: the place's name on its own row (a small pin, then its kind: Country / State / District), its species count right under it,
+     then one compact toolbar - See more info (the main action), list/cards, Clear, Close (an icon with its name read out) - aligned to the
+     name, never pushed to the far side. Under it: the search and filters that narrow the list, each removable on its own, and when nothing
+     matches "No matching species found in this region." with Clear search / Clear region / Adjust filters. The narrowing itself is in the
+     map script (fillPanel + searchHit: the checklist's own rule, SL_CK.passer); this block only draws and wires the panel's parts. ==== -->
+<style id="sl-map-p26-panel-css">
+/* the header: name (+ pin and kind) / count / toolbar, one column, left-aligned - no space-between, no fixed widths */
+#country-panel.country-panel .cp-head { display: grid !important; grid-template-columns: minmax(0, 1fr) !important; justify-content: stretch; align-items: start; gap: 4px 0 !important; margin-bottom: 6px; }
+#country-panel.country-panel .cp-head > * { grid-column: 1 / -1 !important; grid-row: auto !important; min-width: 0; }
+#country-panel.country-panel .cp-head > .cp-titlewrap { position: relative; display: flex !important; flex-wrap: wrap; align-items: center; gap: 2px 8px; min-width: 0; padding-left: 23px; }
+#country-panel .p26-pin { position: absolute; left: 0; top: .3em; width: 17px; height: 17px; color: #5b8a5f; } /* (beside the name's first line - a long name never leaves it alone on a row) */
+#country-panel.country-panel #cp-title { flex: 0 1 auto; min-width: 0; margin: 0; font-family: var(--sl-font-display, 'Fraunces'), Georgia, serif; font-weight: 600; font-size: clamp(19px, 2.2vw + 12px, 23px); line-height: 1.2; overflow-wrap: anywhere; hyphens: manual; }
+#country-panel .p26-type { flex: none; font: 600 11px/1.2 'Inter', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #5f7a63; padding: 3px 7px; border-radius: 6px; background: rgba(63,125,67,.09); }
+#country-panel .p26-type[hidden] { display: none; }
+#country-panel.country-panel .cp-head #cp-top { margin: 0; }
+#country-panel.country-panel .cp-head > #cp-sub { margin: 0 !important; line-height: 1.35; }
+#country-panel .p26-of { font-weight: 600; color: var(--text, #24382a); }
+#country-panel .p26-dot { color: var(--text-muted, #6b7d6e); }
+/* the toolbar: the main action first, then the quieter ones; every control 40 px tall, 10 px corners (not pills) */
+#country-panel.country-panel .cp-head > .cp-head-btns { display: flex !important; flex-wrap: wrap; align-items: center; justify-content: flex-start; gap: 6px; margin: 4px 0 0 !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > :is(.cp-close, .cp-page) { box-sizing: border-box; min-height: 40px !important; height: 40px; min-width: 40px; margin: 0 !important; padding: 0 12px !important; border-radius: 10px !important;
+  display: inline-flex !important; align-items: center; justify-content: center; gap: 6px; font: 600 13px/1 'Inter', sans-serif !important; white-space: nowrap; box-shadow: none !important;
+  background: rgba(63,125,67,.08) !important; border: 1px solid rgba(63,125,67,.24) !important; color: #2f6b33 !important; text-decoration: none !important; cursor: pointer; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-page { background: #3f7d43 !important; border-color: #3f7d43 !important; color: #fff !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-page[hidden] { display: none !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-page small { display: none; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-page b { color: inherit !important; font-weight: 700; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-gridv-btn { width: 40px; padding: 0 !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-gridv-btn.on { background: rgba(63,125,67,.18) !important; border-color: #3f7d43 !important; color: #23542a !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > #cp-close { width: 40px; padding: 0 !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-size:not([style*="inline"]) { display: none !important; }
+#country-panel .p26-x-t { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+#country-panel.country-panel .cp-head .cp-head-btns > :is(.cp-close, .cp-page):hover { background: rgba(63,125,67,.15) !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > .cp-page:hover { background: #356c39 !important; }
+#country-panel.country-panel .cp-head .cp-head-btns > :is(.cp-close, .cp-page):focus-visible { outline: 2px solid #3f7d43; outline-offset: 2px; }
+/* the "Selected Australia · country" line said the header again: its kind now sits beside the name (the line stays for states picked by hand) */
+#country-panel #p24-ctx .p24-sel.p26-said { display: none; }
+#country-panel #p24-ctx:not(:has(.p24-l:not(.p26-said):not([hidden]))) { display: none !important; }
+#country-panel.slm-sheet:not([data-sheet="expanded"]) #p24-ctx:not(:has(.p24-l:not(.p26-said):not(.p24-view))) { display: none !important; } /* (the Map view line waits for the pulled-up sheet) */
+/* the search and filters narrowing this list: compact, each one removable */
+#country-panel .p26-chips { flex: none; display: flex; flex-wrap: wrap; align-items: center; gap: 6px; margin: 0 0 8px; }
+#country-panel .p26-chips[hidden], #country-panel .p26-zero[hidden] { display: none; }
+@media (max-width: 640px) { #country-panel .p26-chips-k { display: none; } } /* (phones: the chips alone - the group is still named "Active filters" for screen readers) */
+#country-panel .p26-chips-k { font: 600 11px/1.2 'Inter', sans-serif; letter-spacing: .05em; text-transform: uppercase; color: #5f7a63; margin-right: 2px; }
+#country-panel .p26-chip { box-sizing: border-box; display: inline-flex; align-items: center; gap: 6px; min-height: 36px; max-width: 100%; padding: 0 6px 0 11px; border-radius: 9px; border: 1px solid rgba(63,125,67,.26);
+  background: #f4f8f1; color: #24452a; font: 600 12.5px/1.2 'Inter', sans-serif; cursor: pointer; position: relative; }
+#country-panel .p26-chip::after { content: ""; position: absolute; inset: -2px 0; } /* (a 40 px tall target around a 36 px chip) */
+#country-panel .p26-chip > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+#country-panel .p26-chip > i { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 22px; height: 22px; border-radius: 6px; font-style: normal; font-size: 15px; line-height: 1; color: #3f6b44; background: rgba(63,125,67,.10); }
+#country-panel .p26-chip:hover > i { background: rgba(63,125,67,.2); }
+#country-panel .p26-chip:focus-visible, #country-panel .p26-zero button:focus-visible, #country-panel .p26-clearall:focus-visible { outline: 2px solid #3f7d43; outline-offset: 2px; }
+#country-panel .p26-clearall { min-height: 36px; padding: 0 10px; border: 0; background: none; color: #2f6b33; font: 600 12.5px/1.2 'Inter', sans-serif; text-decoration: underline; text-underline-offset: 3px; cursor: pointer; }
+/* nothing matches here */
+#country-panel .p26-zero { flex: none; margin: 0 0 8px; padding: 12px 14px; border-radius: 12px; border: 1px solid rgba(63,125,67,.22); background: #f6f9f2; }
+#country-panel .p26-zero p { margin: 0 0 4px; font: 600 14.5px/1.35 var(--sl-font-display, 'Fraunces'), Georgia, serif; color: #24382a; }
+#country-panel .p26-zero small { display: block; margin: 0 0 10px; font: 500 12.5px/1.4 'Inter', sans-serif; color: var(--text-muted, #5f6f62); }
+#country-panel .p26-zero .p26-zacts { display: flex; flex-wrap: wrap; gap: 6px; }
+#country-panel .p26-zero button { box-sizing: border-box; min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(63,125,67,.26); background: #fff; color: #2f6b33; font: 600 13px/1 'Inter', sans-serif; cursor: pointer; }
+#country-panel .p26-zero button.p26-main { background: #3f7d43; border-color: #3f7d43; color: #fff; }
+/* the species strip (half sheet): every card the same width, and the next card always shows (about a fifth of the strip; at least 250 px a card, so its three buttons fit - on a 320 px phone the hint is ~30 px) */
+#country-panel.slm-sheet:not([data-sheet="expanded"]) #cp-list.cpc-on { grid-auto-columns: clamp(250px, calc((100% - 12px) * .8), 300px) !important; scroll-snap-type: x proximity; scroll-padding-left: 0; }
+#country-panel.slm-sheet:not([data-sheet="expanded"]) #cp-list.cpc-on > .cp-row.cp-sp { scroll-snap-align: start; min-width: 0; }
+#country-panel #cp-list .cpc-card .card-top > div { min-width: 0; }
+#country-panel #cp-list .cpc-card :is(.card-name, .card-sci) { overflow-wrap: anywhere; }
+/* night */
+html[data-sl-theme="dark"] #country-panel .p26-pin { color: #a3d4b0; }
+html[data-sl-theme="dark"] #country-panel .p26-type, html[data-sl-theme="dark"] #country-panel .p26-chips-k { color: #c3dcc8; background: rgba(255,255,255,.07); }
+html[data-sl-theme="dark"] #country-panel .p26-chips-k { background: none; }
+html[data-sl-theme="dark"] #country-panel .p26-of { color: #eef6ee; }
+html[data-sl-theme="dark"] #country-panel.country-panel .cp-head .cp-head-btns > :is(.cp-close, .cp-page) { background: rgba(255,255,255,.08) !important; border-color: rgba(220,240,226,.26) !important; color: #eef6ee !important; }
+html[data-sl-theme="dark"] #country-panel.country-panel .cp-head .cp-head-btns > .cp-page { background: #a3d4b0 !important; border-color: #a3d4b0 !important; color: #143d27 !important; }
+html[data-sl-theme="dark"] #country-panel.country-panel .cp-head .cp-head-btns > .cp-gridv-btn.on { background: rgba(163,212,176,.22) !important; border-color: #a3d4b0 !important; color: #eef6ee !important; }
+html[data-sl-theme="dark"] #country-panel .p26-chip { background: rgba(255,255,255,.07); border-color: rgba(220,240,226,.26); color: #eef6ee; }
+html[data-sl-theme="dark"] #country-panel .p26-chip > i { background: rgba(255,255,255,.1); color: #d8eedd; }
+html[data-sl-theme="dark"] #country-panel .p26-clearall { color: #cfe8d5; }
+html[data-sl-theme="dark"] #country-panel .p26-zero { background: rgba(255,255,255,.05); border-color: rgba(220,240,226,.22); }
+html[data-sl-theme="dark"] #country-panel .p26-zero p { color: #eef6ee; }
+html[data-sl-theme="dark"] #country-panel .p26-zero small { color: #c3d6c7; }
+html[data-sl-theme="dark"] #country-panel .p26-zero button { background: rgba(255,255,255,.08); border-color: rgba(220,240,226,.26); color: #eef6ee; }
+html[data-sl-theme="dark"] #country-panel .p26-zero button.p26-main { background: #a3d4b0; border-color: #a3d4b0; color: #143d27; }
+@media (prefers-reduced-motion: reduce) { #country-panel.slm-sheet #cp-list.cpc-on { scroll-behavior: auto; } }
+</style>
+<script id="sl-map-p26-panel-js">
+(function () {
+  "use strict";
+  var D = document, W = window;
+  var esc = function (t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+  var PIN = '<svg class="p26-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11z"></path><circle cx="12" cy="10" r="2.3"></circle></svg>';
+  var XICON = '<svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M18 6 6 18M6 6l12 12"></path></svg>';
+  var KIND_WORD = { fam: "Family", hab: "Habitat", iucn: "Status", cty: "Country", plc: "Place" };
+  var panel, head, tw, sub, tools, chips, zero, typeEl, hs, ck, hsPh0 = null, hsAl0 = null, ckPh0 = null, ckLast = null;
+  function api() { return W.SL_MAP_P26_API || null; }
+  function cur() { // the country panel's own state, only while it shows that country's list
+    var P = W.SL_MAP_P26, sel = W.SL_MAP_SEL || {};
+    return panel && !panel.hidden && W.SL_MAP_SEL_KIND === "country" && P && sel.cc === P.cc ? P : null;
+  }
+  function geoName(cc) { var g = W.SL_MAP_GEO ? W.SL_MAP_GEO() : null, n = g ? (g.name[cc] || g.title[cc] || "") : ""; return n ? (W.SL_DISPLAY_NAME ? W.SL_DISPLAY_NAME(n) : n) : cc.toUpperCase(); }
+  function stripTitles() { // (no hover tooltips: the name is read out from aria-label)
+    [].forEach.call(head.querySelectorAll("[title]"), function (b) { if (!b.getAttribute("aria-label")) b.setAttribute("aria-label", b.getAttribute("title")); b.removeAttribute("title"); });
+  }
+  function build() {
+    panel = D.getElementById("country-panel"); if (!panel) return false;
+    head = panel.querySelector(".cp-head"); tw = head && head.querySelector(".cp-titlewrap"); sub = D.getElementById("cp-sub"); tools = head && head.querySelector(".cp-head-btns");
+    var page = D.getElementById("cp-page"), close = D.getElementById("cp-close");
+    if (!head || !tw || !sub || !tools || !page || !close || !D.getElementById("cp-clear")) return false;
+    if (!tw.querySelector(".p26-pin")) tw.insertAdjacentHTML("afterbegin", PIN);
+    typeEl = tw.querySelector(".p26-type");
+    if (!typeEl) { typeEl = D.createElement("span"); typeEl.className = "p26-type"; typeEl.hidden = true; D.getElementById("cp-title").insertAdjacentElement("afterend", typeEl); }
+    if (sub.parentNode !== head) tw.insertAdjacentElement("afterend", sub);           // the count right under the name
+    if (tools.previousElementSibling !== sub) sub.insertAdjacentElement("afterend", tools);
+    if (page.parentNode !== tools) tools.insertBefore(page, tools.firstChild);       // See more info: the main action, first in the toolbar
+    if (!close.querySelector("svg")) { close.innerHTML = XICON + '<span class="p26-x-t">Close</span>'; close.setAttribute("aria-label", "Close"); }
+    chips = panel.querySelector(".p26-chips");
+    if (!chips) { chips = D.createElement("div"); chips.className = "p26-chips"; chips.hidden = true; chips.setAttribute("role", "group"); chips.setAttribute("aria-label", "Active filters"); head.insertAdjacentElement("afterend", chips); }
+    zero = panel.querySelector(".p26-zero");
+    if (!zero) { zero = D.createElement("div"); zero.className = "p26-zero"; zero.hidden = true; zero.setAttribute("role", "status"); chips.insertAdjacentElement("afterend", zero); }
+    stripTitles();
+    new MutationObserver(stripTitles).observe(head, { attributes: true, attributeFilter: ["title"], subtree: true });
+    chips.addEventListener("click", onChip);
+    zero.addEventListener("click", onZero);
+    return true;
+  }
+  function placeCtx() { // the Selected / Your location lines (map-p24) come after the filters, not inside the header
+    var c = D.getElementById("p24-ctx"); if (!c) return;
+    if (c.parentNode !== panel || c.previousElementSibling !== zero) zero.insertAdjacentElement("afterend", c);
+    var s = c.querySelector(".p24-sel"), k = W.SL_MAP_SEL_KIND, t = "";
+    if (s) { var m = s.querySelector(".p24-m"); t = m ? m.textContent.replace(/^[\s\u00b7]+/, "").trim() : ""; }
+    if (!t && k === "country") t = "country";
+    var said = !!(s && (k === "country" || k === "prov") && t);
+    if (s && s.classList.contains("p26-said") !== said) s.classList.toggle("p26-said", said);
+    var word = (k === "country" || k === "prov") && t ? t.charAt(0).toUpperCase() + t.slice(1) : "";
+    if (typeEl.textContent !== word) typeEl.textContent = word;
+    if (typeEl.hidden !== !word) typeEl.hidden = !word;
+  }
+  var chipList = [], chipsH = "", zeroH = "";
+  function render() {
+    if (!panel && !build()) return;
+    placeCtx();
+    var P = cur(), A = api(), list = [];
+    if (P) {
+      if (P.q) list.push({ t: "q", label: "Search", v: P.qText, nt: true });
+      if (P.q || P.filters) list.push({ t: "region", label: "Country", v: geoName(P.cc) });
+      if (P.filters && A) A.chips().forEach(function (c) { var w = KIND_WORD[c.k]; list.push({ t: "f", i: c.i, label: w || "", v: c.label }); });
+    }
+    chipList = list;
+    var h = list.length ? '<span class="p26-chips-k">Active filters</span>' + list.map(function (c, n) {
+      var txt = (c.label ? c.label + ": " : "") + (c.nt ? "\u201c" + c.v + "\u201d" : c.v);
+      return '<button type="button" class="p26-chip" data-n="' + n + '" aria-label="Remove ' + esc(txt) + '"><span>' + (c.label ? esc(c.label) + ": " : "") +
+        (c.nt ? '<b class="notranslate" translate="no">\u201c' + esc(c.v) + '\u201d</b>' : esc(c.v)) + '</span><i aria-hidden="true">\u00d7</i></button>';
+    }).join("") + (list.length > 2 ? '<button type="button" class="p26-clearall" aria-label="Clear the search and all filters (the country stays)">Clear all</button>' : "") : "";
+    if (h !== chipsH) { chipsH = h; chips.innerHTML = h; }
+    if (chips.hidden !== !list.length) chips.hidden = !list.length;
+    var z = P && P.zero ? '<p>No matching species found in this region.</p><small>' + esc(geoName(P.cc)) + " has " + P.total.toLocaleString() + " species, but none of them match " + (P.q && P.filters ? "your search and filters" : P.q ? "your search" : "your filters") + '.</small><div class="p26-zacts">' +
+      (P.q ? '<button type="button" class="p26-main" data-z="q">Clear search</button>' : "") +
+      '<button type="button" data-z="region">Clear region</button><button type="button" data-z="filters">Adjust filters</button></div>' : "";
+    if (z !== zeroH) { zeroH = z; zero.innerHTML = z; }
+    if (zero.hidden !== !z) zero.hidden = !z;
+    syncPlaceholder();
+  }
+  function clearSearch() { var s = D.getElementById("heat-search"); if (!s) return; s.value = ""; s.dispatchEvent(new Event("input", { bubbles: true })); }
+  function onChip(e) {
+    var A = api(); if (!A) return;
+    if (e.target.closest(".p26-clearall")) { var P = cur(); if (P && P.filters) A.clearFilters(); clearSearch(); return; }
+    var b = e.target.closest(".p26-chip"); if (!b) return;
+    var c = chipList[+b.getAttribute("data-n")]; if (!c) return;
+    if (c.t === "q") clearSearch();
+    else if (c.t === "region") A.clearRegion();
+    else A.removeChip(c.i);
+  }
+  function onZero(e) {
+    var b = e.target.closest("[data-z]"), A = api(); if (!b || !A) return;
+    var z = b.getAttribute("data-z");
+    if (z === "q") clearSearch();
+    else if (z === "region") A.clearRegion();
+    else A.openFilters();
+  }
+  // "Search snakes in Australia…": the search box says where it searches while a country is picked (the map's box), or while the
+  // checklist is filtered to one country (the checklist's box)
+  function syncPlaceholder() {
+    hs = hs || D.getElementById("heat-search"); ck = ck || D.getElementById("search");
+    var A = api();
+    if (hs) {
+      if (hsPh0 === null) { hsPh0 = hs.getAttribute("placeholder") || ""; hsAl0 = hs.getAttribute("aria-label") || ""; }
+      var cc = A ? A.selected() : null, ph = cc ? "Search snakes in " + geoName(cc) + "\u2026" : hsPh0, al = cc ? "Search snakes in " + geoName(cc) : hsAl0;
+      if (hs.getAttribute("placeholder") !== ph) hs.setAttribute("placeholder", ph);
+      if (hs.getAttribute("aria-label") !== al) hs.setAttribute("aria-label", al);
+    }
+    if (ck && W.SL_CK) {
+      var cph = ck.getAttribute("placeholder") || "";
+      if (ckPh0 === null || (cph !== ckLast && !/^Search snakes in /.test(cph))) ckPh0 = cph; // (the page's own words, whatever it set last)
+      var st = W.SL_CK.state(), one = st.countries && st.countries.length === 1 && !(st.places || []).length && !(st.cities || []).length ? st.countries[0] : "";
+      var p2 = one ? "Search snakes in " + (W.SL_DISPLAY_NAME ? W.SL_DISPLAY_NAME(one) : one) + "\u2026" : ckPh0;
+      if (ck.getAttribute("placeholder") !== p2) ck.setAttribute("placeholder", p2);
+      ckLast = p2;
+    }
+  }
+  var rt = 0; function later(ms) { clearTimeout(rt); rt = setTimeout(render, ms || 0); }
+  function boot(n) {
+    if (!build()) { if (n < 120) setTimeout(function () { boot(n + 1); }, 500); return; }
+    D.addEventListener("sl-map-panel", function () { render(); setTimeout(render, 80); });
+    new MutationObserver(function () { later(20); }).observe(panel, { attributes: true, attributeFilter: ["hidden"] });
+    (function ctxWatch(k) { var c = D.getElementById("p24-ctx"); if (!c) { if (k < 120) setTimeout(function () { ctxWatch(k + 1); }, 500); return; } new MutationObserver(function () { later(10); }).observe(c, { childList: true, subtree: true, characterData: true }); later(0); })(0);
+    var hp = D.getElementById("heat-panel"); if (hp) hp.addEventListener("click", function () { setTimeout(syncPlaceholder, 30); setTimeout(syncPlaceholder, 400); }, true);
+    D.addEventListener("focusin", function (e) { if (e.target && (e.target.id === "heat-search" || e.target.id === "search")) syncPlaceholder(); });
+    W.addEventListener("sl-refreshed", function () { setTimeout(syncPlaceholder, 0); });
+    // (the v6.99 script shortens the checklist box's words on phones at load and on a resize: ours is written again after it)
+    W.addEventListener("load", function () { setTimeout(syncPlaceholder, 60); });
+    W.addEventListener("resize", function () { setTimeout(syncPlaceholder, 60); });
+    render(); setTimeout(syncPlaceholder, 1500);
+  }
+  W.SL_MAP_P26_RENDER = render;
+  if (D.readyState === "loading") D.addEventListener("DOMContentLoaded", function () { boot(0); }); else boot(0);
 })();
 </script>
 <!-- ==== map-p26 (end) ==== -->
