@@ -1599,3 +1599,20 @@ Request: docs/requests/2026-12-25/10-mobile-map-scroll-and-qa-overhaul.md. Audit
 | D25-QA-14 | Species pages: console errors from Wikipedia summary (CORS on 429) + "unload" policy warning on genus pages | NOT STARTED | all | third-party rate limit / handler | - | - | live console log |
 | D25-QA-15 | Install page dark: light app screenshots in white frames | NOT STARTED | dark | only light screenshots exist | - | needs dark screenshots | inst/ |
 | D25-QA-TEST | Regression tests + re-runs | VERIFIED LIVE 25 Dec (main bcdf5dbe9; tests/qa-p25.js against https://snakelist.com 102 passed / 0 failed; combined local run with map/seasonal/mobile/no-overlap all 0 failed) | - | - | tests/qa-p25.js | A-J: translated photo band, translated card buttons, bottom bar, 3D, sideways viewer, top strip, no sideways scroll (6 sizes x 6 pages), species URLs after a language change, language/theme/search remembered, a11y basics | Built page, local server, 25 Dec: qa-p25 129/0 (A-I 99 + J 30 after fixing the test's own name check to count link text; on live v7.19 A-F fail: A 1, B 6, C 1, D 1, E 13, F 9); no-overlap-p24 300/0 at 320/390/844x390/768/1366 (the earlier 1 failure, 844x390 photo viewer "Compare" words outside, now passes); buttons-p18 264/0; mobile-p18 221/0 (first run 168/2 "More lists" timing under load 24, re-run clean); home-p23 94/0; shell-v698 173/0; neon-p23 63/0; logo-theme-p24 1762/0; ui-approved-p25 165/0; gallery-p24 76/0; quiz-p17 130/0; about-snakes 90/0; seo-p19 53/0; lang-fix-p23b 47/0; lang-cards-p23c 20/0; lang-p23 43/10 - D1/D2 updated (translated long labels now wrap to two lines, no fade - D25-QA-02); the 10 failures are A4 (4) and C (6), which need clean addresses and the 404.html fallback that the local ghserve does not serve (same pages with .html stay Portuguese, checked); install-v705 61/8 - the 8 "header buttons in exactly 2 rows" fail the same on the base page (pre-existing, app header not touched). Not deployed. |
+
+## 26 Dec 2026 requests (docs/requests/2026-12-26/01-mobile-landscape-fullscreen-map.md)
+
+| ID | Request | Status | Evidence |
+|---|---|---|---|
+| D26-TABS-NOJUMP | Eduardo (verbatim): "In snakelist wjen clicking tabs you should be in the same place so never should go down or up unless its not about tabs" | IN PROGRESS | measuring scroll before/after every tab click, desktop + phone |
+| D26-MAP-FSEXIT | Eduardo (verbatim): "In map when you exit full-screen it should never go up and down it should always just be in the place you were" | IN PROGRESS | helper on the map brief |
+| D26-MAP-LAND-01 | Landscape phone: the map gets maximum space, toolbar not several rows, no huge search bar, no empty space, not cut off, no overlaps, real landscape design | IN PROGRESS | helper |
+| D26-MAP-LAND-02 | True full screen: hide search, toolbar, headers, bottom nav, decorative panels; Fullscreen API after a tap, viewport fallback; safe areas | IN PROGRESS | helper |
+| D26-MAP-LAND-03 | Small corner Hide/Show Controls icon; zoom / exit / restore stay reachable; never trapped | IN PROGRESS | helper |
+| D26-MAP-LAND-04 | Full screen in landscape starts unobstructed; controls reveal as an overlay; no auto-hide while in use | IN PROGRESS | helper |
+| D26-MAP-LAND-05 | Toolbar organized: essentials visible, secondary in one compact menu, expandable search, no wrapping; no feature removed | IN PROGRESS | helper |
+| D26-MAP-LAND-06 | Map sizing, initial zoom, aspect ratio, wrapping, fit, resize + orientation recalculation | IN PROGRESS | helper |
+| D26-MAP-LAND-07 | Portrait / landscape / desktop each have their own proper layout | IN PROGRESS | helper |
+| D26-MAP-LAND-08 | Bottom nav, safe areas, notches, browser bars never cover the map; proper viewport units | IN PROGRESS | helper |
+| D26-MAP-LAND-09 | Test Android + iPhone landscape, rotation both ways, full screen in/out, hide/show, search, filters, zoom, drag, markers, sheets, 3D, back | NOT STARTED | - |
+| D26-MAP-LAND-10 | Screenshots: current vs improved landscape, full screen with/without controls, portrait, desktop, rotation; verify on the live site | NOT STARTED | - |
