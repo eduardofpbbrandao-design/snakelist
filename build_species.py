@@ -994,6 +994,9 @@ FOSSIL_FILE = "data/fossil-additions.json"   # fossil snakes: age, find site, si
 AUTH_FILE = "data/authorities.json"          # verified "Author, year" for species without an account
 TAXO_FILE = "data/taxonomy/names.json"       # D19-CAT: accepted names, older names, additions (tools/taxonomy_sync.py)
 FOSSIL_PBDB_FILE = "data/fossil-pbdb.json"   # fossil ages and find places from the Paleobiology Database (tools/fossil_pbdb.py)
+IUCN_FILE = "data/iucn-status.json"          # iucn-p26: global IUCN Red List categories as recorded on iNaturalist (tools/iucn_status.py)
+IUCN_NAME = {"LC": "Least Concern", "NT": "Near Threatened", "VU": "Vulnerable", "EN": "Endangered", "CR": "Critically Endangered",
+             "EW": "Extinct in the Wild", "EX": "Extinct", "DD": "Data Deficient"}
 MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"]
 
 
@@ -1372,9 +1375,19 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
     def venom_short(x):
         v, k = venom_label(x), dg_cat(x)  # v7.06 pages2: + its Danger to humans category (data/danger.json)
         return v + (" · " + DG_LABEL[k].lower() if k in DG_CHIP else "")
-    def iucn_of(info):
+    try: IUCN_T = {k: v for k, v in json.load(open(IUCN_FILE, encoding="utf-8")).items() if not k.startswith("_")}
+    except (OSError, ValueError): IUCN_T = {}
+    def iucn_of(info, sid=None):
+        """iucn-p26: the hand-checked species-info facts.iucn first, else the IUCN Red List category recorded on iNaturalist
+        (data/iucn-status.json, cited as source "iucn-inat"), else None"""
         f = ((info or {}).get("facts") or {}).get("iucn")
-        return f if f and f.get("code") else None
+        if f and f.get("code"): return f
+        t = IUCN_T.get(sid or (info or {}).get("id"))
+        if not t or t.get("code") not in IUCN_NAME: return None
+        y, m, d = (t.get("checked") or "").split("-") if t.get("checked") else ("", "", "")
+        when = (" (checked %d %s %s)" % (int(d), MONTHS[int(m) - 1][:3], y)) if y else ""
+        return {"code": t["code"], "text": IUCN_NAME[t["code"]], "src": ["iucn-inat"], "inat": t,
+                "long": "Status as recorded on iNaturalist from the IUCN Red List%s." % when}
     def size_ruler(x):
         """a to-scale bar of the sourced typical adult length (and hatchling / newborn size), or ''"""
         a = ADULT_LEN.get(x["id"])
@@ -1401,7 +1414,7 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
         ln = ("Typical adults " + cm_txt(a["min_cm"], a["max_cm"])) if a and a.get("max_cm") else (short(XF["length"]["text"], 90) if XF.get("length") else "")
         rg = (("Native to " if x.get("cadd") else "Recorded in ") + places_txt(x["countries"])) if x["countries"] else ""
         if rg and x["continents"]: rg += " · " + ", ".join(x["continents"])
-        iu = iucn_of(xi)
+        iu = iucn_of(xi, x["id"])
         return {"n": x["name"], "s": "" if x["is_sci"] else x["sci"], "u": page_name(x), "i": tile_of(x) or "",
                 "v": "Fossil snake" if x["fossil"] else venom_short(x), "l": ln, "r": rg,
                 "a": short(XF["activity"]["text"], 90) if XF.get("activity") else "",
@@ -1746,7 +1759,10 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             HAB_STATS["venom: " + re.sub(r"&ndash;.*", "", vt).strip()] += 1
             HAB_STATS["with_account" if info else "without_account"] += 1
         # field guide: activity, habitat and conservation in the quick facts too - each only from the sourced account
-        IU = iucn_of(info)
+        IU = iucn_of(info, c["id"])
+        if IU and IU.get("inat"):  # iucn-p26: the iNaturalist record it came from, in the page's numbered sources
+            R.add("iucn-inat", {"title": "%s: conservation status (IUCN Red List)" % c["sci"], "publisher": "iNaturalist",
+                                "url": "https://www.inaturalist.org/taxa/%d" % IU["inat"]["inat_taxon"]})
         if not c["fossil"]:
             if F.get("activity"): kf.append(("Activity", fact("activity")))
             if S.get("habitat"):
@@ -1952,6 +1968,11 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
             if IU:
                 con = ('<div class="sp-iucn"><span class="sp-cat cat-%s" aria-hidden="true">%s</span><div><p><b>IUCN Red List: %s</b>%s</p>%s</div></div>') % (
                     esc(IU["code"]), esc(IU["code"]), esc(IU["text"]), R.cite(IU.get("src")), ('<p class="sp-note">%s</p>' % R.rich(IU["long"])) if IU.get("long") else "")
+                if IU.get("inat"):  # iucn-p26: a category taken from iNaturalist's record keeps the link to check it at the source
+                    con = con.replace('</p></div></div>', ' <a href="https://www.iucnredlist.org/search?query=%s&amp;searchType=species" rel="noopener">Search the IUCN Red List</a> '
+                                      'for its current assessment.</p></div></div>' % quote(sci), 1)
+                if c["extinct"] and IU["code"] != "EX":  # iucn-p26: SnakeList lists it as extinct; the IUCN category is shown below that
+                    con = '<p><b>%s.</b></p>' % esc(c["extinct"].split(" - ")[0]) + con
             elif c["extinct"]:
                 con = '<p><b>%s.</b></p>' % esc(c["extinct"].split(" - ")[0])
             else:
@@ -2561,6 +2582,8 @@ def pages(cards, by_genus, by_family, photos, iso, hab_names, invasive, intro_ll
                     (' <small>&middot; %s</small>' % esc(", ".join(c["continents"]))) if c["continents"] else "")) if c["countries"] else '<span class="sv-nd">Not yet documented</span>'
             _st = ('<span class="sp-cat cat-%s">%s</span> %s%s' % (esc(IU["code"]), esc(IU["code"]), esc(IU["text"]), R.cite(IU.get("src")))) if IU else (
                 esc(c["extinct"].split(" - ")[0]) if c["extinct"] else '<a href="#conservation">Not evaluated in our data</a>')
+            if IU and c["extinct"] and IU["code"] != "EX":  # iucn-p26: SnakeList's "Extinct since ..." first, then the IUCN category
+                _st = '%s <small>&middot; IUCN Red List:</small> %s' % (esc(c["extinct"].split(" - ")[0]), _st)
             famline += '<dl class="sx-meta"><div><dt>Range</dt><dd>%s</dd></div><div><dt>Status</dt><dd>%s</dd></div></dl>%s' % (_rng, _st, hero_fact)
         kw = dict(
             robots="noindex,follow" if thin else "index,follow,max-image-preview:large,max-snippet:-1",
@@ -3892,7 +3915,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,su
 .sp-sim{padding-left:18px;margin:0}.sp-sim li{margin:0 0 8px}.sp-sim i{color:var(--muted)}
 .sp-links{display:flex;flex-wrap:wrap;gap:6px 18px}.sp-links a{font-weight:600}
 .sp-iucn{display:flex;gap:12px;align-items:center}.sp-cat{flex:none;display:inline-grid;place-items:center;width:44px;height:44px;border-radius:50%;font:700 15px Inter,sans-serif;color:#fff;background:#6b7d72}
-.sp-cat.cat-LC{background:#3d8b55}.sp-cat.cat-NT{background:#7d9a2e}.sp-cat.cat-VU{background:#c9a400;color:#1c1c1c}.sp-cat.cat-EN{background:#d9741a}.sp-cat.cat-CR{background:#c4302b}.sp-cat.cat-DD{background:#8a8f8c}.sp-cat.cat-NE{background:#a3aaa6;color:#1c1c1c}
+.sp-cat.cat-LC{background:#3d8b55}.sp-cat.cat-NT{background:#7d9a2e}.sp-cat.cat-VU{background:#c9a400;color:#1c1c1c}.sp-cat.cat-EN{background:#d9741a}.sp-cat.cat-CR{background:#c4302b}.sp-cat.cat-DD{background:#8a8f8c}.sp-cat.cat-NE{background:#a3aaa6;color:#1c1c1c}.sp-cat.cat-EW{background:#6d3b6a}.sp-cat.cat-EX{background:#2f2f2f}
 .sp-tax{display:grid;gap:4px;margin:0 0 10px}.sp-tax div{display:flex;gap:10px;flex-wrap:wrap}.sp-tax dt{min-width:70px;color:var(--muted);font-size:14px}.sp-tax dd{margin:0;flex:1 1 220px;min-width:0}.sp-ety{color:var(--muted)}
 .sp-det{margin:10px 0 0}.sp-det summary{cursor:pointer;color:var(--link);font-size:14.5px;font-weight:600}.sp-det ul{margin:8px 0;padding-left:20px;font-size:14.5px}
 .sp-refs{padding-left:22px;font-size:14px;margin:0 0 10px}.sp-refs li{margin:0 0 6px;overflow-wrap:anywhere}.sp-refs li:target{background:var(--tag);border-radius:6px}
