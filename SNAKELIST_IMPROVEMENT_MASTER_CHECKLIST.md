@@ -1616,3 +1616,19 @@ Request: docs/requests/2026-12-25/10-mobile-map-scroll-and-qa-overhaul.md. Audit
 | D26-MAP-LAND-08 | Bottom nav, safe areas, notches, browser bars never cover the map; proper viewport units | IN PROGRESS | helper |
 | D26-MAP-LAND-09 | Test Android + iPhone landscape, rotation both ways, full screen in/out, hide/show, search, filters, zoom, drag, markers, sheets, 3D, back | NOT STARTED | - |
 | D26-MAP-LAND-10 | Screenshots: current vs improved landscape, full screen with/without controls, portrait, desktop, rotation; verify on the live site | NOT STARTED | - |
+| D26-PANEL-01 | Region panel header redesign: name is the focus, optional icon + admin type, controls organized (own row below if awkward), short + long names (docs/requests/2026-12-26/02-region-panel-header.md) | IN PROGRESS | helper |
+| D26-PANEL-02 | No awkward empty gap around the country name (space-between / fixed widths / spacers) | IN PROGRESS | helper |
+| D26-PANEL-03 | Grid / Clear / Close: consistent hierarchy, main action clear, compact but tappable | IN PROGRESS | helper |
+| D26-PANEL-04 | Region info organized: name + count connected, extinct info, selected region, general Your Location status (no coordinates), See More Info | IN PROGRESS | helper |
+| D26-PANEL-05 | Panel species cards: correct horizontal scroll, consistent widths, aligned photos, no overflow/clipping, deliberate next-card hint | IN PROGRESS | helper |
+| D26-PANEL-06 | Test names Australia, Brazil, United States, United Kingdom, Papua New Guinea, Saint Vincent and the Grenadines + translated | NOT STARTED | - |
+| D26-PANEL-07 | Test portrait, landscape, small/large Android, iPhone, tablets | NOT STARTED | - |
+| D26-MAPFILTER-01 | Search + selected country: only matching species of that country (Python + Australia, Naja + India) (docs/requests/2026-12-26/03-map-search-filters.md) | IN PROGRESS | helper |
+| D26-MAPFILTER-02 | Every active filter (family, habitat, venom, status, others) combined with the same logic as the checklist | IN PROGRESS | helper |
+| D26-MAPFILTER-03 | Selecting a country never clears the search or filters; changing country keeps the search | IN PROGRESS | helper |
+| D26-MAPFILTER-04 | Real count "N matching species · M total species" | IN PROGRESS | helper |
+| D26-MAPFILTER-05 | Active search/filters shown in the panel, each removable on its own, compact on mobile | IN PROGRESS | helper |
+| D26-MAPFILTER-06 | Zero matches: "No matching species found in this region." + Clear search / Clear region / Adjust filters | IN PROGRESS | helper |
+| D26-MAPFILTER-07 | Map and checklist give consistent sets (shared logic, canonical ids) | IN PROGRESS | helper |
+| D26-MAPFILTER-08 | Mobile: search kept, sheet opens, only matching cards, right count, aligned, no overlap | IN PROGRESS | helper |
+| D26-MAPFILTER-09 | Test all 11 scenarios in the brief; verify on the live site | NOT STARTED | - |
