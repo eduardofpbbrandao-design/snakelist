@@ -70,6 +70,6 @@ now the screen's own shape (2.16:1) only thin edges of the next world show, inst
   47/47/21 px via `Emulation.setSafeAreaInsetsOverride`), R (rotation 390x844 <-> 844x390, normal and full screen), D (1366x900),
   P (390x844), K (the key: portrait half + lowered sheet, landscape, desktop, full screen with controls shown and hidden).
 - Re-run: map-p24 129/2 (the 2 fails, "A 360: top tabs visible -> bottom bar hidden", fail the same way on HEAD's index.html - the tabs'
-  bottom bar, not the map), map-scroll-p25 92/0, mobile-p18 221/0, buttons-p18 264/0, qa-p25 102/0, no-overlap-p24 (see report).
+  bottom bar, not the map), map-scroll-p25 92/0, mobile-p18 221/0, buttons-p18 264/0, qa-p25 102/0, no-overlap-p24 618/0 (438 in the first run, whose last 81 states lost the local server at its 2 h limit; those three viewports - 1024x1366, 1366x900, 1920x1080 - re-run: 180/0).
 - Not possible here: a real iPhone/Android device (emulated with isMobile + hasTouch + safe-area override), the deployed site (this branch
   is not deployed - the "verify live" part of D26-MAP-LAND-10 stays open).
