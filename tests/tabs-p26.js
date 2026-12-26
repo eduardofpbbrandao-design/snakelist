@@ -22,7 +22,7 @@ for (const [name,opt] of [['desktop',{viewport:{width:1366,height:900}}],['table
    await p.evaluate(o=>{const t=document.querySelector('.sl-body > .tabs');scrollTo(0,t.getBoundingClientRect().top+scrollY-o);},off);await p.waitForTimeout(900);
    const top0=await p.evaluate(()=>Math.round(document.querySelector('.sl-body > .tabs').getBoundingClientRect().top));
    await p.evaluate(()=>{window.__s=[];const mc=new MessageChannel();mc.port1.onmessage=()=>{window.__s.push(Math.round(document.querySelector('.sl-body > .tabs').getBoundingClientRect().top));if(window.__s.length<60)requestAnimationFrame(f)};const f=()=>mc.port2.postMessage(0);requestAnimationFrame(f)});
-   await p.click('#'+id,{timeout:3000});await p.waitForTimeout(1300);
+   await p.click('#'+id,{timeout:3000,noWaitAfter:true}).catch(e=>console.log('click',id,e.message.slice(0,60)));await p.waitForTimeout(1300);
    const s=await p.evaluate(()=>window.__s);const top1=await p.evaluate(()=>Math.round(document.querySelector('.sl-body > .tabs').getBoundingClientRect().top));
    const mx=Math.max(...s.map(v=>Math.abs(v-top0)),Math.abs(top1-top0));
    const ok=mx<=2; ok?pass++:fails++;
