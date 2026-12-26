@@ -127,3 +127,20 @@ Local build (index.html served by tools/perf/ghserve.js), 26 Dec 2026:
 - `phone-1-tag-opens-map.jpg`, `phone-2-precise-countries.jpg`, `phone-3-states-panel.jpg`, `phone-4-range-map.jpg`,
   `phone-dark-range-map.jpg`, `phone-brazil-jararaca.jpg`, `phone-no-state-data.jpg`, `desktop-tiger-states.jpg`,
   `desktop-tiger-states-panel.jpg`, `desktop-us-diamondback.jpg`
+
+## 8. Follow-up: the states map shaded by the range (26 Dec 2026)
+
+On a phone, "See states" for the Mainland Tiger Snake still filled WA, Qld and SA solid dark green, which still read as "wrong
+state data". Now, while the bar's See states shows ONE snake and `data/state-range-share.json` has its shares:
+- each state is shaded from the existing states ramp (`stateShadeColor`) by how much of it the GARD range covers: **most of it**
+  (≥ 50%) the ramp's deep green, **part of it** (15–50%) its mid green, **a small part** (< 15%, or recorded with no share / 0%) its
+  light sage. Tiger snake: NSW (54%), Vic (100%), Tas, ACT deep; SA (25%) mid; WA (6%), Qld (8%) light.
+- the key reads "Most of it (range map) / Part of it / A small part / None recorded" (a third row is added for the mid green; the
+  key stays in the bottom-right);
+- the GARD range's own inland edges (`e` lines of `data/ranges/<id>.json`) are drawn over the lit states, so its real shape shows;
+- the panel's words use the same bands ("most of it", "part of it", "a small part of it").
+The many-species states view (shaded by species counts) is unchanged. Code: marked `range-p26` lines in `drawCountryProvinces`,
+`drawMultiStates`, `updateLegend` (+ `window.SL_MAP_LEGEND`) and after the states are drawn in both draw passes
+(`SL_RANGE_OUTLINE`); the logic is in `sl-range-p26-js` (`SL_RANGE_SHADE`, `SL_RANGE_LEGEND`).
+Tests: tests/range-p26.js now reads the canvas pixels inside WA, Qld, SA, NSW and Vic at every viewport (light / mid / deep) and the
+key's rows and position: 87/87. Evidence: `states-shading-before-after-390.jpg`, `states-shading-before-after-1366.jpg`.
