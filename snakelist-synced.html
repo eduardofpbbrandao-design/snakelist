@@ -34472,7 +34472,7 @@ window.SL_welcome = function (u, back) {
   document.body.appendChild(top);
   var B = document.body.classList;
   // (no title: SnakeList has no hover tooltips - its name for screen readers is the aria-label above)
-  function paintTop() { var want = !(window.scrollY > Math.max(900, window.innerHeight * 1.5) && !B.contains("tab-map") && !B.contains("tab-quiz") && !B.contains("tab-ach") && !B.contains("tab-cam")); var hide = want;
+  function paintTop() { if (window.SL_FLOAT_P27) return; /* float-p27 places it now (only near the end of a long list, on a free spot) */ var want = !(window.scrollY > Math.max(900, window.innerHeight * 1.5) && !B.contains("tab-map") && !B.contains("tab-quiz") && !B.contains("tab-ach") && !B.contains("tab-cam")); var hide = want;
     // (written only when it changes - no style work on every scroll event; it comes in once the scrolling pauses, never mid-scroll)
     // D24-NOOVERLAP (no-overlap-p24): when the scrolling pauses it stays (or comes in) only if no button, link or field is under its
     // spot - so it never rests on a card's "See more info", a tag or a footer link; it comes back at the next pause where the spot is free
@@ -48524,7 +48524,10 @@ html[data-sl-theme="dark"] .p24-btn:hover { background: rgba(255,255,255,.13); }
     if (!tabs || !W.IntersectionObserver) { if (n < 40) setTimeout(function () { watchTabs(n + 1); }, 500); return; }
     // (seen = most of one row of tabs on screen (36 px): a sliver at an edge can't be used, so the bar is there instead)
     var th = []; for (var i = 0; i <= 20; i++) th.push(i / 20);
-    new IntersectionObserver(function (es) { var e = es[es.length - 1], vis = e.intersectionRect ? e.intersectionRect.height : 0; setTabsVis(!!(e.isIntersecting && vis >= Math.min(36, e.boundingClientRect.height * 0.5))); }, { threshold: th }).observe(tabs);
+    // D27-BNAV-360 (float-p27): the root reaches far below the screen, so a row still BELOW the screen counts as "not passed yet" too.
+    // At 360x780 the hero pushed the row to y 775 (5 px on screen): the bar showed over the page's top and covered the row's edge.
+    // Now the bar shows only once the row has gone up out of sight - the same at 320, 360, 375, 390, 412 and 430 wide.
+    new IntersectionObserver(function (es) { var e = es[es.length - 1], vis = e.intersectionRect ? e.intersectionRect.height : 0; setTabsVis(!!(e.isIntersecting && vis >= Math.min(36, e.boundingClientRect.height * 0.5))); }, { threshold: th, rootMargin: "0px 0px 100000px 0px" }).observe(tabs);
   })(0);
 
   /* ======================= D24-MAP 3: where a point is, from the official boundaries in geo/admin ======================= */
@@ -49884,3 +49887,240 @@ html[data-sl-theme="dark"] #country-panel .p26-zero button.p26-main { background
 })();
 </script>
 <!-- ==== range-p26 (end) ==== -->
+
+<!-- ==== float-p27 (Eduardo 27 Dec 2026: "Stop the floating button from covering species photographs or other important content.
+     Tapping the currently selected bottom navigation tab again should scroll to the top. The separate Back to Top button should only
+     appear when useful ... and must not cover other controls. Achievement notifications covering map buttons. Overlapping floating
+     controls.") D27-TOP-01..03, D27-TOAST-MAP, D27-FLOAT-OVERLAP, D27-SPACING. tests/float-p27.js, docs/quality/float-p27.md ==== -->
+<style id="sl-float-p27-css">
+/* the achievement pop-ups never take a tap (nothing in them is a button) and are placed by sl-float-p27-js in a free part of the screen */
+#ach-toast-region, #ach-toast-region * { pointer-events: none !important; }
+#ach-toast-region.p27-placed { right: auto; transition: none; }
+/* the map's "Drag to explore" caption waits while a bottom sheet (a country's snakes, a sighting) is open over the map - it was under it */
+body:has(#country-panel.slm-sheet:not([hidden]):not(.slm-away)) #globe-stage .globe-hint,
+body:has(#sg-pop.slm-sheet:not([hidden]):not(.slm-away)) #globe-stage .globe-hint { visibility: hidden; }
+/* the "ACHIEVEMENT UNLOCKED" pop-up was a near-black green gradient: now the same calm card as "Achievement earned" */
+#ach-toast-region .ac-toast { background: var(--surface, #fbfaf3); color: var(--text, #1d3524); border: 1px solid var(--gold-soft, rgba(63,125,67,.28));
+  box-shadow: var(--menu-shadow, 0 8px 22px rgba(20,60,25,.16)); }
+#ach-toast-region .ac-toast small { color: var(--sl-emerald, #2f7d32); font-weight: 600; }
+#ach-toast-region .ac-toast b { color: var(--text, #1d3524); }
+#ach-toast-region .ac-toast .ac-rtag { --rc: var(--sl-emerald, #2f7d32); }
+#ach-toast-region .ac-toast.r-legendary, #ach-toast-region .ac-toast.r-epic, #ach-toast-region .ac-toast.is-egg { border-color: #d9b44a; }
+#ach-toast-region .ac-toast.r-legendary .ac-rtag, #ach-toast-region .ac-toast.r-epic .ac-rtag { --rc: #9a7414; }
+#ach-toast-region .ac-toast.is-egg { background: var(--surface, #fbfaf3); box-shadow: var(--menu-shadow, 0 8px 22px rgba(20,60,25,.16)); }
+html[data-sl-theme="dark"] #ach-toast-region .ac-toast small, html[data-sl-theme="dark"] #ach-toast-region .ac-toast .ac-rtag { color: #cfe8c6; --rc: #cfe8c6; }
+/* back to top: placed by sl-float-p27-js in a free spot (never over a photo, a card, a button or text) */
+button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
+/* the map's corner buttons while a bottom sheet covers them in full screen (sl-float-p27-js 4) */
+#globe-stage .p27-undersheet { visibility: hidden !important; pointer-events: none !important; }
+</style>
+<script id="sl-float-p27-js">
+(function () {
+  "use strict";
+  var D = document, W = window, R = D.documentElement, B = D.body;
+  if (W.SL_FLOAT_P27) return;
+  var CONTROL = "button, a[href], input, select, textarea, label, summary, [role=button], [role=tab], [role=link]";
+  var FLOATS = "#bm-corner, #mx-fhead, #p26-fs, .sl-bnav, #sl-top, #sl-map-down, .globe-zoom, .globe-hint, [data-sl-float], .ck-bar, .sl-nudge, .keep-nudge, .sl-undo, .ff-toast, #sl-sync-toast, .sl-offline, .ed-bar, .sl-welcome, .slm-sheet, .sl-tour-tip";
+  var CARDS = ".card, .cpc-card";
+  var calm = function () { return !!(W.matchMedia && W.matchMedia("(prefers-reduced-motion: reduce)").matches); };
+  function bnavTop() {
+    var n = D.getElementById("sl-bnav"); if (!n) return innerHeight;
+    var cs = getComputedStyle(n); if (cs.display === "none" || R.classList.contains("sl-bnav-tabsvis")) return innerHeight;
+    /* where it is once its slide has finished (mid-slide it is lower), so nothing is placed where it is about to be */
+    return innerHeight - n.offsetHeight;
+  }
+  var rng = D.createRange();
+  function onText(el, x, y) {
+    for (var c = el.firstChild; c; c = c.nextSibling) {
+      if (c.nodeType !== 3 || !/\S/.test(c.nodeValue)) continue;
+      rng.selectNodeContents(c); var rs = rng.getClientRects();
+      for (var i = 0; i < rs.length; i++) { var q = rs[i]; if (x >= q.left - 2 && x <= q.right + 2 && y >= q.top - 2 && y <= q.bottom + 2) return true; }
+    }
+    return false;
+  }
+  /* what is under a point: 0 nothing that matters, 1 text or a card's words, 2 a photo, 3 another floating thing (bar, panel), 4 a control */
+  function what(x, y, skip) {
+    if (x < 0 || y < 0 || x >= innerWidth || y >= innerHeight) return 4;
+    var st = D.elementsFromPoint(x, y);
+    for (var i = 0; i < st.length; i++) {
+      var el = st[i]; if (skip(el)) continue;
+      if (el.closest(CONTROL)) return 4;
+      if (el.closest(FLOATS)) return 3;
+      if (el.closest("img, picture, video")) return 2;
+      var c = el.closest(CARDS);
+      if (c) { var cr = c.getBoundingClientRect(), ph = parseFloat(getComputedStyle(c, "::before").height) || 0; return y < cr.top + ph ? 2 : 1; }
+      return onText(el, x, y) ? 1 : 0;
+    }
+    return 0;
+  }
+  /* the worst thing under a box (sampled on a grid) */
+  function worst(l, t, w, h, skip, cols, rows) {
+    var m = 0;
+    for (var i = 0; i < cols; i++) for (var j = 0; j < rows; j++) {
+      var v = what(l + w * i / (cols - 1), t + h * j / (rows - 1), skip); if (v > m) { m = v; if (m === 4) return 4; }
+    }
+    return m;
+  }
+
+  /* ======================= 1. back to top: only near the end of a long list, only on a free spot ======================= */
+  var top = D.getElementById("sl-top");
+  var skipTop = function (el) { return el === top || (top && top.contains(el)); };
+  var NOTAB = ["tab-map", "tab-quiz", "tab-ach", "tab-cam"];
+  function topWanted() {
+    if (!top || R.classList.contains("sl-modal-on") || B.classList.contains("map-full")) return false;
+    for (var i = 0; i < NOTAB.length; i++) if (B.classList.contains(NOTAB[i])) return false;
+    var se = D.scrollingElement || R, H = innerHeight, sh = se.scrollHeight, y = W.scrollY;
+    if (sh < H * 4 || y < H * 2) return false;                 /* a long list, well down it */
+    return sh - (y + H) < H * 1.5;                              /* near its end */
+  }
+  function topSpot() {
+    var s = 48, pad = 6, bt = bnavTop(), b = (bt < innerHeight ? bt - 14 : innerHeight - 20);
+    var xs = [Math.round(innerWidth / 2 - s / 2)];
+    if (innerWidth >= 700) xs.push(innerWidth - 16 - s);       /* a wide screen: the right-hand margin too */
+    for (var i = 0; i < xs.length; i++) {
+      if (worst(xs[i] - pad, b - s - pad, s + pad * 2, s + pad * 2, skipTop, 5, 5) === 0) return { x: xs[i], b: innerHeight - b };
+    }
+    return null;
+  }
+  var tRaf = 0, tT = 0, where = "";
+  function setTop(sp) {
+    if (!sp) { clearTimeout(tT); if (!top.hidden) top.hidden = true; return; }
+    var k = sp.x + "," + sp.b;
+    if (k !== where) { where = k; top.classList.add("p27-at"); top.style.left = sp.x + "px"; top.style.bottom = sp.b + "px"; }
+    if (top.hidden) top.hidden = false;
+  }
+  function paint() {
+    tRaf = 0;
+    if (!top) return;
+    if (!topWanted()) { setTop(null); return; }
+    var sp = topSpot();
+    if (!sp) { setTop(null); return; }
+    if (!top.hidden) { setTop(sp); return; }
+    /* it comes in once the scrolling pauses (nothing starts moving mid-scroll); it goes at once when its spot is taken */
+    clearTimeout(tT); tT = setTimeout(function () { if (topWanted()) setTop(topSpot()); }, 180);
+  }
+  function soon() { if (!tRaf) tRaf = requestAnimationFrame(paint); }
+  if (top) {
+    W.addEventListener("scroll", soon, { passive: true }); W.addEventListener("resize", soon); W.addEventListener("sl-refreshed", soon);
+    new MutationObserver(soon).observe(B, { attributes: true, attributeFilter: ["class"] });
+    new MutationObserver(soon).observe(R, { attributes: true, attributeFilter: ["class"] }); /* (the bottom bar comes or goes) */
+    top.hidden = true; soon();
+  }
+
+  /* ======================= 2. tapping the tab you are on (bottom bar) again: up to the top of that tab ======================= */
+  function tabTop() {
+    var t = D.querySelector(".sl-body > .tabs") || D.querySelector(".tabs"); if (!t) return 0;
+    return Math.max(0, Math.round(t.getBoundingClientRect().top + W.scrollY - 8));
+  }
+  D.addEventListener("click", function (e) {
+    var b = e.target && e.target.closest && e.target.closest("#sl-bnav button[data-tab]"); if (!b) return;
+    var tb = D.getElementById("tab-" + b.getAttribute("data-tab"));
+    if (!tb || !tb.classList.contains("active")) return;        /* another tab: the bar's own handler */
+    e.stopPropagation();
+    var y = tabTop();
+    if (W.scrollY > y + 1) W.scrollTo({ top: y, behavior: calm() ? "auto" : "smooth" });
+  }, true);
+
+  /* ======================= 3. achievement pop-ups: in a free part of the screen, never over a button ======================= */
+  var reg = D.getElementById("ach-toast-region");
+  var skipReg = function (el) { return reg.contains(el) || el === top; };
+  var last = null;
+  /* a quicker look for the pop-up's scan: only the top thing at the point (the pop-up itself takes no taps, so it is never it) */
+  function quick(x, y) {
+    var el = D.elementFromPoint(x, y); if (!el) return 0;
+    if (el.closest(CONTROL)) return 4;
+    if (el.closest(FLOATS)) return 3;
+    if (el.closest("img, picture, video")) return 2;
+    var c = el.closest(CARDS);
+    if (c) { var cr = c.getBoundingClientRect(), ph = parseFloat(getComputedStyle(c, "::before").height) || 0; return y < cr.top + ph ? 2 : 1; }
+    return 0;
+  }
+  function placeToast() {
+    if (!reg || !reg.firstElementChild) return;
+    var t0 = performance.now(), k0 = reg.firstElementChild;
+    /* measured at its natural width (left:50% let it be only half the screen wide) */
+    reg.classList.add("p27-placed"); reg.style.transform = "none"; reg.style.left = "0px";
+    var w = Math.max(k0.offsetWidth || 0, 160), h = reg.offsetHeight || k0.offsetHeight; if (!h) return;
+    var Wd = innerWidth, safe = 10, lim = bnavTop() - 8, step = 8, NC = Math.max(24, Math.round(Wd / 10)), xs = [], c;
+    for (c = 0; c < NC; c++) xs.push(4 + (Wd - 8) * c / (NC - 1));
+    var nRows = Math.max(0, Math.floor((lim - safe) / step)) + 1, grid = [];
+    function row(i) { if (grid[i]) return grid[i]; var y = safe + i * step, r = []; for (var k = 0; k < NC; k++) r.push(quick(xs[k], y)); return (grid[i] = r); }
+    /* where it may go across: the middle (as before), else further left or right */
+    var mid = Math.round(Wd / 2 - w / 2), opts = [{ x: mid, pen: 0 }];
+    for (var ox = 12; ox <= Wd - 12 - w; ox += 8) if (Math.abs(ox - mid) > 3) opts.push({ x: ox, pen: 0.3 + Math.abs(ox - mid) * 0.002 });
+    opts.forEach(function (o) { o.cols = []; for (var k = 0; k < NC; k++) if (xs[k] >= o.x - 10 && xs[k] <= o.x + w + 10) o.cols.push(k); });
+    var need = Math.ceil((h + 8) / step) + 1, best = null;
+    function rc(i, o) { var r = row(i), m = 0; for (var k = 0; k < o.cols.length; k++) if (r[o.cols[k]] > m) m = r[o.cols[k]]; return m === 4 ? 5000 : m === 3 ? 1000 : m === 2 ? 30 : m === 1 ? 1 : 0; }
+    for (var s = 0; s + need <= nRows; s++) {
+      for (var q = 0; q < opts.length; q++) {
+        var o = opts[q], cost = o.pen + s * 0.02;
+        for (var k = s; k < s + need && (!best || cost < best.cost); k++) cost += rc(k, o);
+        if (!best || cost < best.cost) best = { cost: cost, x: o.x, y: Math.round(safe + s * step + 4), s: s };
+      }
+      if (best && best.cost < 1 && s > best.s + 16) break;      /* a free place was found and nothing higher can beat it */
+    }
+    if (!best) return;
+    reg.style.top = best.y + "px"; reg.style.bottom = "auto"; reg.style.left = best.x + "px";
+    last = { x: best.x, y: best.y, w: w, h: h, cost: Math.round(best.cost * 100) / 100, ms: Math.round(performance.now() - t0) };
+  }
+  if (reg) {
+    var pT = 0, sT = 0;
+    new MutationObserver(function () { if (reg.firstElementChild) { clearTimeout(pT); placeToast(); } }).observe(reg, { childList: true });
+    /* its size settles a moment later (the Achievements look loads the first time): placed again then */
+    var rSz = "", rRaf = 0;
+    if (W.ResizeObserver) new ResizeObserver(function () { var k = reg.firstElementChild; if (!k) return; var z = k.offsetWidth + "x" + reg.offsetHeight; if (z === rSz) return; rSz = z; if (!rRaf) rRaf = requestAnimationFrame(function () { rRaf = 0; placeToast(); }); }).observe(reg);
+    /* the screen changed under it (full screen, a panel, the window): it moves only if something it must not cover is under it now */
+    var recheck = function () { clearTimeout(pT); pT = setTimeout(function () { if (!reg.firstElementChild) return; var r = reg.firstElementChild.getBoundingClientRect(); if (worst(r.left, r.top, r.width, r.height, skipReg, 7, 3) >= 2) placeToast(); }, 350); };
+    new MutationObserver(function () { if (reg.firstElementChild) recheck(); }).observe(B, { attributes: true, attributeFilter: ["class"] });
+    W.addEventListener("resize", function () { if (reg.firstElementChild) recheck(); });
+    /* the page moved under it: once the scrolling pauses, it moves only if something it must not cover is under it now */
+    W.addEventListener("scroll", function () {
+      if (!reg.firstElementChild) return; clearTimeout(sT);
+      sT = setTimeout(function () { if (!reg.firstElementChild) return; var r = reg.firstElementChild.getBoundingClientRect(); if (worst(r.left, r.top, r.width, r.height, skipReg, 7, 3) >= 2) placeToast(); }, 160);
+    }, { passive: true });
+  }
+
+  /* ======================= 4. the map in full screen on a phone with a bottom sheet open ======================= */
+  // (a) the sheet kept the bottom bar's 62 px under it after going full screen (the bar is not there): it is measured again
+  // (b) the zoom buttons and the Show controls / Exit pair at the map's top corner were under the sheet's top (unreachable,
+  //     drawn half over it): while the sheet covers them they step aside; they come back when the sheet is lowered
+  //     (Exit stays in the toolbar above; pinch still zooms)
+  var CORNER = "#globe-stage .globe-zoom, #p26-fs";
+  function underSheet() {
+    var full = B.classList.contains("map-full");
+    var corners = [].slice.call(D.querySelectorAll(CORNER));
+    corners.forEach(function (el) { el.classList.remove("p27-undersheet"); });
+    var sh = D.querySelector("#country-panel.slm-sheet:not([hidden]):not(.slm-away):not(.slm-under), #sg-pop.slm-sheet:not([hidden]):not(.slm-away):not(.slm-under)");
+    if (sh && !sh.getClientRects().length) sh = null;
+    /* (c) in full screen the sheet never rises over the toolbar at the top (at 320x640 it reached into it), and when it would
+       only just reach the zoom buttons it stops a little lower (at most 10 % shorter) so they stay usable */
+    var fh = D.getElementById("mx-fhead"), fb = full && fh && fh.getClientRects().length && getComputedStyle(fh).visibility !== "hidden" ? Math.ceil(fh.getBoundingClientRect().bottom) : 0;
+    var cb = 0; if (full) corners.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && getComputedStyle(el).visibility !== "hidden") cb = Math.max(cb, r.bottom); });
+    var top = Infinity;
+    [].forEach.call(D.querySelectorAll("#country-panel, #sg-pop"), function (el) {
+      var v = "";
+      if (full && el === sh) {
+        var r = el.getBoundingClientRect(), h0 = parseFloat(el.style.getPropertyValue("--slm-h")) || r.height, cap = fb ? r.bottom - fb - 2 : Infinity;
+        if (cb && r.bottom - Math.min(h0, cap) < cb + 8) { var c2 = r.bottom - cb - 8; if (c2 >= h0 * 0.9) cap = Math.min(cap, c2); }
+        if (cap < h0) v = Math.max(120, Math.floor(cap)) + "px";
+        top = r.bottom - Math.min(h0, cap < h0 ? Math.max(120, Math.floor(cap)) : h0);
+      }
+      if (el.style.getPropertyValue("max-height") !== v) { if (v) el.style.setProperty("max-height", v, "important"); else el.style.removeProperty("max-height"); }
+    });
+    /* (b) what the sheet still covers steps aside until the sheet is lowered */
+    if (top < Infinity) corners.forEach(function (el) { var r = el.getBoundingClientRect(); if (r.height && r.bottom > top - 4) el.classList.add("p27-undersheet"); });
+  }
+  var uRaf = 0; function soonU() { if (!uRaf) uRaf = requestAnimationFrame(function () { uRaf = 0; underSheet(); }); }
+  var lastFull = B.classList.contains("map-full");
+  new MutationObserver(function () {
+    var f = B.classList.contains("map-full");
+    if (f !== lastFull) { lastFull = f; var S = W.SL_MAP_SHEET, cur = S && S.current && S.current(); if (cur && cur.apply) try { cur.apply(); } catch (e) {} }
+    soonU(); setTimeout(soonU, 320);
+  }).observe(B, { attributes: true, attributeFilter: ["class"] });
+  ["country-panel", "sg-pop"].forEach(function (id) { var el = D.getElementById(id); if (el) new MutationObserver(function () { soonU(); setTimeout(soonU, 320); }).observe(el, { attributes: true, attributeFilter: ["class", "style", "data-sheet", "hidden"] }); });
+  W.addEventListener("resize", soonU);
+
+  W.SL_FLOAT_P27 = { placeToast: placeToast, paintTop: paint, what: what, topWanted: topWanted, lastToast: function () { return last; } };
+})();
+</script>
+<!-- ==== float-p27 (end) ==== -->
