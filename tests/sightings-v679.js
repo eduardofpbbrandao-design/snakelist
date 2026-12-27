@@ -47,7 +47,9 @@ async function open(b, vp, opts) {
 async function toSightings(p, sub) {
   await p.evaluate(() => { document.getElementById('tab-sightings').click(); });
   await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.ready, null, { timeout: 20000 });
-  if (sub) await p.click('#sj-tab-' + sub);
+  // (p27: since p25b Sightings opens on Explore; this test is about My Sightings, so open it first)
+  await p.click('#sj-tab-mine'); await p.waitForTimeout(300);
+  if (sub && sub !== 'mine') await p.click('#sj-tab-' + sub);
   await p.waitForTimeout(400);
 }
 const recs = (p) => p.evaluate(() => window.SL_SJ.all());
@@ -77,7 +79,7 @@ async function exifJpeg(p) {
     ok(await p.evaluate(() => document.getElementById('sj-host').hidden), 'the inner tabs are not shown on the Species Checklist');
     await toSightings(p);
     // v6.94: three sections (My Sightings, Community Sightings, Species Discovered); My Sightings keeps Journal / Map / Favourites / Seen list as chips
-    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 4 && document.querySelectorAll('#sj-subnav [data-sub]').length === 4), 'Sightings has 4 sections (p22), and My Sightings has Journal, Map, Favourites, Seen list');
+    ok(await p.evaluate(() => !document.getElementById('sj-host').hidden && document.querySelectorAll('#sj-nav [role=tab]').length === 2 && document.querySelectorAll('#sj-subnav [data-sub]').length === 4), 'Sightings has 2 sections (p25b: Explore, My Sightings), and My Sightings has Journal, Map, Favourites, Seen list');
     ok(await p.evaluate(() => getComputedStyle(document.getElementById('grid')).display === 'none'), 'My Sightings (the journal) puts the Seen list cards away');
     // ---- migration: the 4 encounters logged with Mark seen are in the journal, and nothing saved changed
     let R = await recs(p);
@@ -226,7 +228,7 @@ async function exifJpeg(p) {
     await p.click('#sj-tab-favs'); await p.waitForTimeout(300);
     ok(await p.evaluate((id) => !!document.querySelector('.sj-favv .sj-card[data-id="' + id + '"]') && /Viperine Water Snake/.test(document.querySelector('.sj-favv').textContent), r2.id), 'Favourites shows the favourite sighting and the favourite iNaturalist observation');
     // ---- S10: eligible public sightings (Community) - honest "coming soon", nothing uploaded
-    await p.click('#sj-tab-community'); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
+    (await p.click('#sj-tab-explore'), await p.evaluate(() => { const b = document.querySelector('#sj-root [data-ix="xview"][data-v="feed"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); })); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
     await p.waitForSelector('.sjc-soon', { timeout: 15000 });
     const comm = await p.evaluate(() => document.querySelector('#sj-root').textContent);
     ok(/Community sharing opens soon/.test(comm) && /nothing is uploaded/.test(comm) && /1\s*of your sightings is marked Public/.test(comm.replace(/\s+/g, ' ')), 'Community says sharing is not live yet, nothing is uploaded, and counts your Public sightings', 10);
@@ -308,8 +310,8 @@ async function exifJpeg(p) {
     void noPhoto;
     await p.click('#sj-tab-journal'); await p.waitForTimeout(300);
     ok(await p.evaluate(() => [...document.querySelectorAll('.sj-card .sj-ph')].every((e) => e.classList.contains('none') ? !!e.querySelector('.sj-ph-q') : true)), tag + ': cards without any photo show a placeholder, not a broken image', 17);
-    for (const s of ['favs', 'community', 'seen']) { if (s === 'seen') await p.click('#sj-tab-mine'); await p.click('#sj-tab-' + s); await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth); ok(o <= 391, tag + ': ' + s + ' fits the phone (' + o + 'px)', 16); }
-    await p.click('#sj-tab-community'); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
+    for (const s of ['favs', 'community', 'seen']) { if (s === 'community') (await p.click('#sj-tab-explore'), await p.evaluate(() => { const b = document.querySelector('#sj-root [data-ix="xview"][data-v="feed"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); })); else { await p.click('#sj-tab-mine'); await p.click('#sj-tab-' + s); } await p.waitForTimeout(300); const o = await p.evaluate(() => document.documentElement.scrollWidth); ok(o <= 391, tag + ': ' + s + ' fits the phone (' + o + 'px)', 16); }
+    (await p.click('#sj-tab-explore'), await p.evaluate(() => { const b = document.querySelector('#sj-root [data-ix="xview"][data-v="feed"]'); if (b && b.getAttribute('aria-pressed') !== 'true') b.click(); })); await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 20000 }); await p.click('#sj-root [data-ix="src"][data-v="sl"]'); // (p22: the members' part of Community Sightings)
     await shot(p, 'phone-community' + (dark ? '-dark' : ''));
     ok(p.errs.length === 0, tag + ': no page errors (' + p.errs.join(' | ').slice(0, 300) + ')');
     await ctx.close();

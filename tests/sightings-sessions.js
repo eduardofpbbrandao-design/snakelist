@@ -57,13 +57,16 @@ async function toSightings(p) {
   await p.evaluate(() => document.getElementById('tab-sightings').scrollIntoView({ block: 'center' }));
   await p.click('#tab-sightings');
   await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.ready && document.querySelector('#sj-root .sj-wrap'), null, { timeout: 60000 });
+  // (p27: since p25b Sightings opens on Explore; this test is about My Sightings, so open it)
+  await p.click('#sj-tab-mine'); await p.waitForFunction(() => document.querySelector('#sj-root .sj-journal'), null, { timeout: 30000 });
   await p.waitForTimeout(300);
 }
 async function pick(p, sel, q) { await p.fill(sel, q); await p.waitForTimeout(200); await p.keyboard.press('Enter'); await p.waitForTimeout(120); }
 const S = (p) => p.evaluate(() => window.SL_SIGHT_STATS());
 const recs = (p) => p.evaluate(() => window.SL_SJ.all());
 const closeAll = async (p) => { for (let i = 0; i < 4; i++) { if (!(await p.$('.sj-sheet-wrap'))) break; await p.keyboard.press('Escape'); await p.waitForTimeout(200); } await p.evaluate(() => localStorage.removeItem('sl-sj-draft')); };
-const overflow = (p) => p.evaluate(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('.sj-sheet *, #sj-root *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1) && getComputedStyle(e).position !== 'fixed' && !e.closest('.sj-ses-gal, .sj-seg, .sj-det-gal, .sj-sheet-wrap .sj-pins, #globe-stage'); }).slice(0, 4).map((e) => (e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().right)); return { doc: document.documentElement.scrollWidth > w + 1, bad }; });
+// (p27: .sjl-row = the Latest snake sightings strip, which scrolls sideways inside its own box by design - p24 C4)
+const overflow = (p) => p.evaluate(() => { const w = document.documentElement.clientWidth; const bad = [...document.querySelectorAll('.sj-sheet *, #sj-root *')].filter((e) => { const r = e.getBoundingClientRect(); return r.width && (r.right > w + 1 || r.left < -1) && getComputedStyle(e).position !== 'fixed' && !e.closest('.sj-ses-gal, .sj-seg, .sj-det-gal, .sj-sheet-wrap .sj-pins, #globe-stage, .sjl-row'); }).slice(0, 4).map((e) => (e.className || e.tagName) + ':' + Math.round(e.getBoundingClientRect().right)); return { doc: document.documentElement.scrollWidth > w + 1, bad }; });
 // an independent count of the saved data (not the app's own code): outings, snakes, species...
 function expected(R, X) {
   const ses = {}; R.forEach((r) => { const o = X.ox[r.id], k = o && o.s && X.ses[o.s] ? o.s : 'R:' + r.id; (ses[k] = ses[k] || []).push(r); });

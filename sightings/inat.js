@@ -207,12 +207,13 @@
   function keep(list) { list.forEach(function (o) { OBS[o.id] = o; }); return list; }
 
   // ------------------------------------------------------------------ the filters (shared by the three views)
-  var F = { place: null, taxon: null, grade: "any", fam: 0, all: false, d1: "", d2: "" };
+  // (p27: Explore opens on Research Grade - observations the iNaturalist community has agreed on; Any ID / Needs ID stay one tap away)
+  var F = { place: null, taxon: null, grade: "research", fam: 0, all: false, d1: "", d2: "" };
   try { var f0 = JSON.parse(ssGet("sl-sji-f") || "null"); if (f0 && typeof f0 === "object") F = Object.assign(F, f0); } catch (e) {}
   function saveF() { ssSet("sl-sji-f", JSON.stringify(F)); }
   function taxonParam() { return F.taxon ? F.taxon.id : F.fam || SNAKES; }
   function baseQuery() {
-    var q = "taxon_id=" + taxonParam() + "&verifiable=true";
+    var q = "taxon_id=" + taxonParam() + "&verifiable=true&captive=false"; // (p27: never captive / cultivated)
     if (F.grade === "research" || F.grade === "needs_id") q += "&quality_grade=" + F.grade;
     if (F.place) q += "&place_id=" + F.place.id;
     // p24: observed between two days (iNaturalist's d1 / d2 = the observation date, not the upload date)
@@ -224,8 +225,8 @@
     var famOpt = '<option value="">All snake families</option>' + FAMS.map(function (f) { return '<option value="' + f[0] + '"' + (+F.fam === f[0] ? " selected" : "") + ">" + esc(f[2] + " (" + f[1] + ")") + "</option>"; }).join("");
     var g = function (v, l) { return '<button type="button" data-ix="grade" data-v="' + v + '" aria-pressed="' + (F.grade === v) + '">' + l + "</button>"; };
     // phones: the filters fold under one "Filters" row (open by itself on wider screens), so the observations come first
-    var n = (F.place ? 1 : 0) + (F.d1 || F.d2 ? 1 : 0) + (F.taxon || F.fam ? 1 : 0) + (listMode() && F.grade !== "any" ? 1 : 0) + (listMode() && F.all ? 1 : 0);
-    var open = W.innerWidth > 700 || fdOpen;
+    var n = (F.place ? 1 : 0) + (F.d1 || F.d2 ? 1 : 0) + (F.taxon || F.fam ? 1 : 0) + (listMode() && F.grade !== "research" ? 1 : 0) + (listMode() && F.all ? 1 : 0);
+    var open = !foldF() || fdOpen;
     return '<details class="sji-fd"' + (open ? " open" : "") + '><summary class="sji-fsum">' + I.search + "<span>Filters" + (n ? ' <b class="sji-fn">' + n + "</b>" : "") + "</span>" +
       (n ? '<small>' + esc(filterWords().trim()) + "</small>" : "<small>Place, snake, family, date, ID</small>") + "</summary>" +
       '<div class="sji-filters" role="search" aria-label="Filter the observations">' +
@@ -245,7 +246,8 @@
       '<ul class="sji-ac-list" role="listbox" hidden></ul></div>';
   }
   var acT = 0, fdOpen = false;
-  D.addEventListener("toggle", function (e) { if (e.target && e.target.classList && e.target.classList.contains("sji-fd") && W.innerWidth <= 700) fdOpen = e.target.open; }, true);
+  D.addEventListener("toggle", function (e) { if (e.target && e.target.classList && e.target.classList.contains("sji-fd") && foldF()) fdOpen = e.target.open; }, true);
+  function foldF() { return W.innerWidth <= 700 || W.innerHeight <= 500; } // (p27: + phones held sideways - same as inat.css)
   function acInput(inp) {
     var kind = inp.getAttribute("data-acin"), box = inp.parentNode, ul = box.querySelector(".sji-ac-list"), q = inp.value.trim();
     clearTimeout(acT);
@@ -550,6 +552,23 @@
   }
   // the map moved (sj.js calls every listener of SL_MAP_DREW): load the new area once it has stopped for 700 ms
   (function () { var prev = W.SL_MAP_DREW; W.SL_MAP_DREW = function () { if (prev) try { prev(); } catch (e) {} if (view === "explore" && EM.map && root && root.isConnected) { clearTimeout(EM.t); EM.t = setTimeout(mapLoad, 700); } }; })();
+  // p27: the sheet remembers what opened it; opened from the keyboard (a list row or a marker in focus), the focus moves into it
+  var popFrom = null;
+  function closePop() {
+    var box = D.getElementById("sji-map"), p = box && box.querySelector(".sji-pop"); if (p) p.remove(); EM.hl = 0; if (EM.map) EM.map.redraw();
+    var f = popFrom; popFrom = null;
+    if (f && f.isConnected) try { f.focus({ preventScroll: true }); } catch (e) {}
+    else { var r = f && f.getAttribute && f.getAttribute("data-id") && D.querySelector('.sjx-row[data-id="' + f.getAttribute("data-id") + '"]'); if (r) try { r.focus({ preventScroll: true }); } catch (e) {} }
+  }
+  function popFocus(el) {
+    var a = D.activeElement; if (!a || a === D.body || el.contains(a)) return;
+    if (!popFrom || !popFrom.isConnected) popFrom = a;
+    if (byKeys) { var x = el.querySelector(".sj-pop-x"); if (x) setTimeout(function () { try { x.focus({ preventScroll: true }); } catch (e) {} }, 0); }
+  }
+  // (only after a key press: a tap or a click leaves the focus where it is, so nothing on a phone moves)
+  var byKeys = false;
+  D.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " " || e.key === "Tab") byKeys = true; }, true);
+  D.addEventListener("pointerdown", function () { byKeys = false; }, true);
   function popEl() { var box = D.getElementById("sji-map"); if (!box) return null; var old = box.querySelector(".sji-pop"); if (old) old.remove(); var el = D.createElement("div"); el.className = "sj-pop sji-pop"; el.setAttribute("role", "dialog"); el.setAttribute("aria-label", "Observation"); box.appendChild(el); setTimeout(sheetInView, 0);
     ["pointerdown", "pointerup", "wheel", "dblclick", "touchstart"].forEach(function (t) { el.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
     return el; }
@@ -562,6 +581,7 @@
       obs.slice(0, 40).map(function (o) {
         return '<button type="button" class="sj-pop-row" data-ix="pop1" data-id="' + o.id + '"><span class="sj-pop-ph"' + (o.photo ? ' style="background-image:url(\'' + esc(size(o.photo, "square")) + '\')"' : "") + "></span><span><b>" + esc(title(o)) + "</b><small>" + esc(dateText(o.date)) + " · " + esc(o.user) + " · " + esc(GRADE[o.grade] || "") + (o.approx ? " · approximate" : "") + "</small></span></button>";
       }).join("") + (obs.length > 40 ? '<p class="sj-muted">+' + (obs.length - 40) + " more - zoom in to see them.</p>" : "");
+    popFocus(el);
   }
   function popOne(o) {
     var el = popEl(); if (!el) return;
@@ -573,6 +593,7 @@
       '<div class="sji-chips">' + gradeChip(o) + "</div>" + credit(o) +
       '<div class="sji-acts">' + (o.sl ? '<button type="button" class="sj-btn sj-sm" data-ix="info" data-id="' + o.id + '">' + I.info + "See More Info</button>" : "") +
       '<a class="sj-btn sj-sm sji-orig" href="' + esc(o.url) + '" target="_blank" rel="noopener">' + I.ext + "Original observation</a></div></div>";
+    popFocus(el);
   }
   function highlight(id, pop) { var o = OBS[id]; if (!o) return; EM.hl = id; EM.focus = id; if (EM.map) EM.map.redraw(); if (pop) popOne(o); }
   // "View on Map" from a card or a feed post
@@ -600,7 +621,7 @@
     var u = {}; return names.filter(function (n) { if (u[n]) return false; u[n] = 1; return true; });
   }
   function feedQuery() {
-    var q = "taxon_id=" + taxonParam() + "&quality_grade=research&photos=true&photo_license=cc0,cc-by&per_page=" + PER_FEED;
+    var q = "taxon_id=" + taxonParam() + "&quality_grade=research&captive=false&photos=true&photo_license=cc0,cc-by&per_page=" + PER_FEED;
     if (F.place) q += "&place_id=" + F.place.id;
     if (/^\d{4}-\d\d-\d\d$/.test(F.d1 || "")) q += "&d1=" + F.d1;
     if (/^\d{4}-\d\d-\d\d$/.test(F.d2 || "")) q += "&d2=" + F.d2;
@@ -664,7 +685,7 @@
   var ST = { mode: "world", near: null, nearErr: "", locating: false, list: [], total: 0, state: "", err: null, key: "", el: null };
   var PER_STRIP = 8, STRIP_DAYS = 14;
   function stripQuery() {
-    var q = "taxon_id=" + SNAKES + "&verifiable=true&photos=true&photo_license=cc0,cc-by&order_by=observed_on&order=desc&d2=" + isoDaysAgo(0) + "&per_page=" + PER_STRIP;
+    var q = "taxon_id=" + SNAKES + "&verifiable=true&captive=false&photos=true&photo_license=cc0,cc-by&order_by=observed_on&order=desc&d2=" + isoDaysAgo(0) + "&per_page=" + PER_STRIP;
     if (ST.mode === "near" && ST.near) q += "&lat=" + ST.near[0] + "&lng=" + ST.near[1] + "&radius=50";
     else q += "&d1=" + isoDaysAgo(STRIP_DAYS);
     return q;
@@ -757,6 +778,8 @@
     root.addEventListener("input", function (e) { var t = e.target; if (t && t.hasAttribute && t.hasAttribute("data-acin")) acInput(t); });
     root.addEventListener("change", onChange);
     root.addEventListener("keydown", function (e) {
+      // p27: Escape closes the map's observation sheet and puts the focus back where it was opened from (keyboard users)
+      if (e.key === "Escape") { var pop = root.querySelector(".sji-pop"); if (pop && !(e.target && e.target.hasAttribute && e.target.hasAttribute("data-acin"))) { e.preventDefault(); e.stopPropagation(); closePop(); return; } }
       var t = e.target; if (!t || !t.hasAttribute || !t.hasAttribute("data-acin")) return;
       var ul = t.parentNode.querySelector(".sji-ac-list");
       if (e.key === "Escape") { ul.hidden = true; return; }
@@ -809,7 +832,7 @@
     else if (k === "mode") { FD.mode = b.getAttribute("data-v"); FD.key = ""; FD.list = []; FD.state = ""; renderCommunity(); }
     else if (k === "info" && o && o.sl) { if (K.openSpecies) K.openSpecies(o.sl); }
     else if (k === "onmap") viewOnMap(id);
-    else if (k === "popx") { var p = b.closest(".sji-pop"); if (p) p.remove(); EM.hl = 0; if (EM.map) EM.map.redraw(); }
+    else if (k === "popx") closePop();
     else if (k === "pop1" && o) popOne(o);
     else if (k === "save" && o) {
       var on = W.SL_SJ && W.SL_SJ.favToggle ? W.SL_SJ.favToggle("inat:" + o.id, { id: o.id, url: o.url, name: title(o), sci: o.sci, date: o.date, grade: o.grade, place: o.place, photo: o.photo ? size(o.photo, "medium") : "", license: o.photoLic, who: o.photoBy, user: o.user, species: o.sl }) : false;

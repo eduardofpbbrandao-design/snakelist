@@ -12063,7 +12063,7 @@ html[data-sl-theme="dark"] #country-panel .p26-zero button.p26-main { background
     // achievements. The journal saved on two devices is joined by the account sync with SL_SJ_MERGE (every sighting from
     // both, the newer copy of one edited on both, deletions kept).
     (function () {
-      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p25b", P = null; // (p22: new sj.js / sj.css; p24: Latest sightings strip; p24b: sj.css chips may wrap; p25b: two sections, Explore + My Sightings)
+      var D = document, W = window, de = D.documentElement, host = D.getElementById("sj-host"), V = "p27", P = null; // (p22: new sj.js / sj.css; p24: Latest sightings strip; p24b: sj.css chips may wrap; p25b: two sections, Explore + My Sightings)
       if (!host) return;
       W.SL_SJ_MERGE = function (a, b) {
         var A = null, B = null; try { A = JSON.parse(a || "null"); } catch (e) {} try { B = JSON.parse(b || "null"); } catch (e) {}
@@ -35122,7 +35122,7 @@ window.SL_LIC = (function () {
 <script id="sl-map-p23">
 (function () {
   "use strict";
-  var D = document, W = window, V = "p25"; // (lang-fix-p23b: latest.js / latest.css changed; p24: inat.js changed)
+  var D = document, W = window, V = "p27"; // (p27: inat.js / inat.css changed; lang-fix-p23b: latest.js / latest.css changed; p24: inat.js changed)
   // ---------------------------------------------------------------- the phones' bottom sheet
   var Q = W.matchMedia ? W.matchMedia("(max-width: 767px) and (orientation: portrait)") : null;
   var cur = null, stack = []; // (one sheet shows at a time: one opened over another hides it until it closes)

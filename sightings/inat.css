@@ -205,6 +205,17 @@ html[data-sl-theme="dark"] .sji-sd.in { background: #8fd0a0; } html[data-sl-them
   html[data-sl-theme="dark"] .sji-fn { background: rgba(214,240,200,.16); color: #eaf7e1; }
   .sji .sji-head .sj-lead { font-size: 14px; }
 }
+/* p27: phones held sideways (844 x 390) fold the filters too, so the first photos are on the first screen */
+@media (min-width: 701px) and (max-height: 500px) {
+  .sji-fd { margin: 0 0 10px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); }
+  .sji-fsum { display: flex; align-items: center; flex-wrap: wrap; gap: 4px 8px; min-height: 44px; padding: 6px 12px; box-sizing: border-box; cursor: pointer; list-style: none; font: 600 14px 'Inter', sans-serif; color: var(--text); }
+  .sji-fsum svg { color: var(--sl-primary, #3f7d43); }
+  .sji-fsum small { flex: 1 1 100%; margin: -2px 0 2px 23px; font: 500 12px/1.35 'Inter', sans-serif; color: var(--text-muted); }
+  .sji-fsum::after { content: ""; margin-left: auto; width: 8px; height: 8px; border-right: 2px solid var(--text-muted); border-bottom: 2px solid var(--text-muted); transform: rotate(45deg); position: absolute; right: 18px; }
+  .sji-fd { position: relative; }
+  .sji-fd[open] .sji-fsum::after { transform: rotate(-135deg); }
+  .sji-fd .sji-filters { padding: 2px 10px 12px; margin: 0; }
+}
 
 .sji-ls { display: none; }
 @media (max-width: 700px) { .sji-lw { display: none; } .sji-ls { display: inline; } .sji-modes { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); width: 100%; box-sizing: border-box; } .sji-modes button { padding: 5px 4px; } }
@@ -321,7 +332,7 @@ html[data-sl-theme="dark"] .sjx-honest { background: rgba(226,184,103,.08); } ht
 .sjx-card .sji-acts { display: grid; grid-template-columns: repeat(auto-fill, minmax(124px, 1fr)); gap: 6px; padding-top: 10px; }
 .sjx-card .sji-acts .sj-btn { justify-content: center; min-height: 38px; padding: 6px 8px; white-space: nowrap; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
 .sjx-card .sji-acts .sj-btn[hidden] { display: none; }
-.sjx-heart { position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: rgba(255,255,255,.92); color: #2f5d3a; box-shadow: 0 1px 3px rgba(0,0,0,.2); cursor: pointer; }
+.sjx-heart { font: 600 14px 'Inter', sans-serif; position: absolute; top: 8px; right: 8px; display: grid; place-items: center; width: 40px; height: 40px; padding: 0; border: 0; border-radius: 10px; background: rgba(255,255,255,.92); color: #2f5d3a; box-shadow: 0 1px 3px rgba(0,0,0,.2); cursor: pointer; }
 .sjx-heart:hover { background: #fff; }
 .sjx-heart.on { color: #a24b34; }
 .sjx-heart.on svg { fill: currentColor; }

@@ -153,8 +153,10 @@ const stripCards = (p) => p.$$eval('#sj-latest .sjl-card[data-oid]', (l) => l.ma
     {
       const { ctx, p } = await open(b, { w: 412, h: 915, m: 1 }, '?tab=sightings&sj=journal', st);
       await p.waitForSelector('#sj-latest .sjl-card[data-oid]', { timeout: 45000 }).catch(() => {});
-      const top = await p.evaluate(() => { const c = document.querySelector('#sj-latest .sjl-card[data-oid]'); return c ? Math.round(c.getBoundingClientRect().top - document.getElementById('sj-nav').getBoundingClientRect().top) : -1; });
-      ok(top > 0 && top < 700, 'D1 412x915: the first real observation card is ' + top + ' px under the Sightings tabs (on the first screen)');
+      // p27 (27 Dec 2026): Sightings opens on Explore's live feed, so My Sightings starts with the visitor's OWN journal (the empty
+      // card with Add your first sighting) and the public strip follows it; it still loads real observations
+      const top = await p.evaluate(() => { const c = document.querySelector('#sj-latest .sjl-card[data-oid]'), e = document.querySelector('#sj-root .sj-empty, #sj-root #sj-jbody'); return c && e ? { strip: Math.round(c.getBoundingClientRect().top), own: Math.round(e.getBoundingClientRect().top) } : null; });
+      ok(top && top.own < top.strip, 'D1 412x915: My Sightings shows your own journal first, then the real public strip (' + JSON.stringify(top) + ')');
       await p.evaluate(() => document.getElementById('sj-nav').scrollIntoView({ block: 'start' }));
       await sleep(500); await shot(p, 'mysightings-android');
       // (p25b: the old Wild Feed is Explore > Feed's Discover; its photos fill a sage 4:3 frame)

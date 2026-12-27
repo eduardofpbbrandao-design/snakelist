@@ -30,7 +30,7 @@
   if (W.SL_SJ && W.SL_SJ.ready) return;
   var KEY = "sl-sj-records", FKEY = "sl-sj-favs", FMETA = "sl-sj-fav-meta", PKEY = "sl-sj-photo:", SUBKEY = "sl-sj-sub";
   // Community sharing (v6.94) is in sightings/community.js; it shows "opens soon" by itself until the rules are deployed
-  var COMMUNITY_LIVE = false, CV = "p25b", IV = "p25b"; // (IV: sightings/inat.js + inat.css, p22; p23: helpers shared with the main map's Latest Sightings)
+  var COMMUNITY_LIVE = false, CV = "p25b", IV = "p27"; // (IV: sightings/inat.js + inat.css, p22; p23: helpers shared with the main map's Latest Sightings)
   var MAX_PHOTOS = 4, PHOTO_PX = 1280, PHOTO_Q = 0.8;
   var INAT = "https://api.inaturalist.org/v1/", SNAKES = 85553;
 
@@ -712,20 +712,20 @@
   // stays reachable from the members part.
   var SUBS = ["journal", "map", "favs", "seen", "discovered", "feed", "explore"], MINE = ["journal", "map", "favs", "seen"], SECS = ["explore", "mine"];
   var ALIAS = { community: "feed", members: "feed", wild: "feed", "explore-map": "explore", xmap: "explore", xfeed: "feed" };
-  var XKEY = "sl-sj-xview", wantSrc = "";
+  var XVKEY = "sl-sj-xview", wantSrc = ""; // (p27: was a second "var XKEY", which silently replaced the outings key "sl-sj-sessions" above - outings would have been saved under, and then overwritten by, the Explore view)
   function secOf(s) { return MINE.indexOf(s) >= 0 ? "mine" : "explore"; }
   function show(which, how) {
     host = D.getElementById("sj-host"); root = D.getElementById("sj-root");
     if (!root) return;
     if (which === "mine") which = lsGet("sl-sj-mine") || "journal";
-    if (which === "x") which = lsGet(XKEY) === "explore" ? "explore" : "feed"; // (the Explore tab: the view you used last in it)
+    if (which === "x") which = lsGet(XVKEY) === "explore" ? "explore" : "feed"; // (the Explore tab: the view you used last in it)
     if (which === "members") wantSrc = "sl"; else if (which === "community") wantSrc = "inat";
     if (ALIAS[which]) which = ALIAS[which];
     if (SUBS.indexOf(which) >= 0) sub = which;
     if (sub !== "map") fromMap = false;
     if (!(how && how.pop)) setUrl(sub, !!(how && how.push));
     else if (urlSub() && urlSub() !== sub && ALIAS[urlSub()]) setUrl(sub, false); // (an old link: the address names the new place)
-    lsSet(SUBKEY, sub); if (MINE.indexOf(sub) >= 0) lsSet("sl-sj-mine", sub); if (sub === "feed" || sub === "explore") lsSet(XKEY, sub);
+    lsSet(SUBKEY, sub); if (MINE.indexOf(sub) >= 0) lsSet("sl-sj-mine", sub); if (sub === "feed" || sub === "explore") lsSet(XVKEY, sub);
     var de = D.documentElement, sec = secOf(sub);
     SUBS.forEach(function (s) { de.classList.toggle("sj-sub-" + s, s === sub); });
     de.classList.toggle("sj-panel", sub !== "seen");
@@ -868,9 +868,11 @@
       // sighting needs: the same three things the form asks for (species, date, place), the place kept private
       h = h.replace('<div class="sj-wrap sj-journal">', '<div class="sj-wrap sj-journal sj-isempty">');
       // p24: on an empty journal the real public sightings come first, so the first screen of Sightings is never empty
-      h += LATEST + '<div class="sj-empty">' + IC.snake + "<h3>No sightings yet</h3><p>Seen a snake - in the wild, in your garden, on a walk? Add it here with when and roughly where - one snake or many, of one species or several. A photo is nice, but you don't need one.</p>" +
+      // (p27: Sightings now opens on Explore's live feed, so My Sightings starts with YOUR sightings; the public strip comes after)
+      h += '<div class="sj-empty">' + IC.snake + "<h3>No sightings yet</h3><p>Seen a snake - in the wild, in your garden, on a walk? Add it here with when and roughly where - one snake or many, of one species or several. A photo is nice, but you don't need one.</p>" +
         '<ul class="sj-empty-needs" aria-label="What a sighting needs"><li>' + IC.snake + '<span><b>Which snake</b>or &ldquo;not sure&rdquo;</span></li><li>' + IC.cal + '<span><b>When</b>the day you saw it</span></li><li>' + IC.lock + '<span><b>Where</b>roughly - kept private</span></li></ul>' +
         '<button type="button" class="sj-btn sj-primary" data-act="add">' + IC.plus + 'Add your first sighting</button><p class="sj-muted sj-small">Going on a trip? <button type="button" class="sj-link" data-act="trip-new" data-live="1">Start a trip</button></p></div>';
+      h += LATEST;
     } else {
       // (v7.02) outings, snakes and species are three different numbers
       var tiles = [[S.sessions, S.sessions === 1 ? "Outing" : "Outings"], [S.snakes, S.snakes === 1 ? "Snake" : "Snakes", S.unknownCounts ? "+" : ""], [S.species, "Species"], [S.countries, S.countries === 1 ? "Country" : "Countries"], [S.needsId, "Need an ID"]];
@@ -879,9 +881,9 @@
         (S.maxInSession && S.maxInSession.n > 1 && S.sessions > 1 ? "<span>Most in one outing <b>" + (S.maxInSession.est ? "≈ " : "") + S.maxInSession.n + "</b></span>" : "") +
         (S.countryList.length ? "<span>Countries <b>" + esc(S.countryList.slice(0, 4).join(", ")) + (S.countryList.length > 4 ? " +" + (S.countryList.length - 4) : "") + "</b></span>" : "") +
         "<span>Status <b>" + S.unverified + "</b> user-reported · <b>" + S.photoSupported + "</b> photo-supported · <b>" + S.needsId + "</b> needs ID" + (S.countryList.length ? "" : "<span class=\"sj-narrow\"> · <b>" + S.countries + "</b> " + (S.countries === 1 ? "country" : "countries") + "</span>") + "</span></p>"; // (phones show 3 tiles; the countries are in the line above)
-      h += LATEST + numbersHTML(S) + yearCardHTML();
+      h += numbersHTML(S) + yearCardHTML();
       h += '<section class="sj-mapcard sj-mapcard-s" aria-label="Your sightings on the map"><div class="sj-mapcard-h"><h3>' + IC.map + 'Your sightings on the map</h3><button type="button" class="sj-btn" data-sub-go="map">Open the map</button></div><p class="sj-maphint" id="sj-mini-hint"></p></section>';
-      h += modesHTML() + '<div id="sj-jbody"></div>';
+      h += modesHTML() + '<div id="sj-jbody"></div>' + LATEST; // (p27: your own sightings first, then the public strip)
     }
     if (seenOnly) h += '<p class="sj-seenhint">You also marked <b>' + seenOnly + "</b> snake" + (seenOnly === 1 ? "" : "s") + ' Seen without adding when or where. <button type="button" class="sj-link" data-sub-go="seen">Open your Seen list</button></p>';
     h += helpHTML() + "</div>";
