@@ -4,7 +4,7 @@
 
 The detailed history (every request since 30 Nov with its row id, e.g. D24-SEO, F12, R45) stays in `SNAKELIST_IMPROVEMENT_MASTER_CHECKLIST.md`; each item below links to those row ids. Requests: `docs/requests/`; quality write-ups: `docs/quality/`; evidence: `docs/evidence/`.
 
-Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site v7.19
+Last updated: 2026-12-27 (UTC), + P0 3D map removal (helper no-3dmap-p27, tested, not deployed); live site v7.19
 
 ## How to use (every session)
 - Before: read this file, review the P0/P1 items and the Top 10, pick items, check dependencies.
@@ -14,20 +14,20 @@ Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site 
 - Never claim "everything is fixed", "all snakes have 3D models", "all species have photographs", "Google indexing is complete", "every page works" or "every feature is finished" unless demonstrably true.
 - Statuses: NOT STARTED / IN PROGRESS / BLOCKED / IMPLEMENTED, NOT VERIFIED / VERIFIED COMPLETE. Priorities: P0 critical broken (routes, lost data, language resets, broken filters/search, false location claims, navigation failures); P1 important incomplete; P2 big UX; P3 refinement. Real deadlines (Christmas, New Year, Three Kings) raise an item; decoration never permanently displaces major bugs.
 
-## PROGRESS SUMMARY (computed from the 248 entries below)
+## PROGRESS SUMMARY (computed from the 253 entries below)
 
 | Status | Items |
 |---|---|
 | NOT STARTED | 28 |
 | IN PROGRESS | 94 |
 | BLOCKED | 6 |
-| IMPLEMENTED, NOT VERIFIED | 103 |
+| IMPLEMENTED, NOT VERIFIED | 108 |
 | VERIFIED COMPLETE | 17 |
-| **Total** | **248** |
+| **Total** | **253** |
 
-- Critical unresolved (P0, not VERIFIED COMPLETE): **12** - A09, E10, I10, J05, J06, K01, M04, M05, N01, N19, N20, U13
-- By priority: P0 20, P1 103, P2 105, P3 20
-- Per part (verified / total): A 3/10; B 0/6; C 0/10; D 1/12; E 3/19; F 3/24; G 3/8; H 1/13; I 0/12; J 0/11; K 0/9; L 0/5; M 0/12; N 1/20; O 0/6; P 0/9; Q 0/11; R 0/7; S 0/9; T 0/7; U 1/17; V 0/6; W 1/5
+- Critical unresolved (P0, not VERIFIED COMPLETE): **17** - A09, E10, I10, J05, J06, K01, M04, M05, P0-3DMAP-01, P0-3DMAP-02, P0-3DMAP-03, P0-3DMAP-04, P0-3DMAP-05, N01, N19, N20, U13
+- By priority: P0 25, P1 103, P2 105, P3 20
+- Per part (verified / total): A 3/10; B 0/6; C 0/10; D 1/12; E 3/19; F 3/24; G 3/8; H 1/13; I 0/12; J 0/11; K 0/9; L 0/5; M 0/17; N 1/20; O 0/6; P 0/9; Q 0/11; R 0/7; S 0/9; T 0/7; U 1/17; V 0/6; W 1/5
 - Legacy rows still open in the old tracker (appendix, not counted above): 453 (79 of them in helper sections whose work a later release shipped)
 
 ## TOP 10 UNRESOLVED SNAKELIST PROBLEMS (ranked by impact and urgency)
@@ -322,7 +322,12 @@ Last updated: 2026-12-25 (UTC), audit by the master-checklist helper; live site 
 | M09 | Aligned species photos in map cards/sheets (no distortion) | P1 | IN PROGRESS |  | snakelist-synced.html |  | D24-MAP |
 | M10 | Brighter natural sheet colours, smooth | P2 | IN PROGRESS |  | snakelist-synced.html |  | D24-MAP |
 | M11 | Older map one-liners (city list order F1, region greying F7, tooltips F8, cities F9-F10, islands F11, satellite F13, enclaves F14, legend F22-F23) | P2 | IN PROGRESS | Each re-checked on the live map and closed or fixed. | snakelist-synced.html | Old tracker still says NOT STARTED for these; many may have been fixed by later map rounds - not re-checked. | F1, F7, F8, F9, F10, F11, F13, F14, F22, F23 |
-| M12 | 3D map: sightings as pins; smoother | P2 | IMPLEMENTED, NOT VERIFIED |  |  | MP1 pins done; smoothness partly measured. | MP1, R14 |
+| M12 | 3D map: sightings as pins; smoother | P2 | IMPLEMENTED, NOT VERIFIED |  |  | Superseded 27 Dec: the 3D map is INTENTIONALLY REMOVED (P0-3DMAP-01..05, Eduardo's P0 brief). Earlier: MP1 pins done; smoothness partly measured. | MP1, R14 |
+| P0-3DMAP-01 | No 3D map button in any map context or size; toolbar re-flows with no gap | P0 | IMPLEMENTED, NOT VERIFIED | Eduardo 27 Dec: remove the 3D map from main, mobile, desktop, tablet, toolbars, full screen, Sightings map, Explore map, settings, menus. | snakelist-synced.html (mx-bar, td-toggle CSS/JS) | INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). tests/no-3dmap-p27.js part B: 360/390/844x390/768/1366, light+dark, map / full screen / country panel / Layers / Heatmap / Habitats / Sightings / Sightings tab - no 3D button, no empty group, phone rows filled (gap 0 px); map-landscape-p26 178/0 asserts it absent in row + More. Screenshots docs/evidence/no-3dmap-p27/. | P0-3DMAP-01 |
+| P0-3DMAP-02 | Old routes / links / saved settings cannot launch the 3D map | P0 | IMPLEMENTED, NOT VERIFIED | An old route or saved preference falls back to the 2D map without error. | snakelist-synced.html (guide idxOf) | INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). No route or saved pref ever existed; tests/no-3dmap-p27.js part R: ?map=3d, ?view=3d, ?3d=1, #3d, #map3d, ?tab=map#3d, saved map-3D keys -> 2D map, 0 errors; tutorial saved at map-3d resumes at map-near. | P0-3DMAP-02 |
+| P0-3DMAP-03 | 3D map code and exclusive assets removed | P0 | IMPLEMENTED, NOT VERIFIED | Remove the implementation code where safe and dependencies/assets used only by the 3D map. | snakelist-synced.html, sightings/latest.js, sightings/sj.js, vendor/maplibre/ (deleted), tools/build_artifact.py, events/cursor.js | INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). ~60 KB of 3D-map script/CSS + hooks removed; vendor/maplibre (1.1 MB) deleted; ESLint no-undef before/after: no new undefined names; part N: no maplibre / habitat-photos / terrain request when using the map, vendor/maplibre 404. | P0-3DMAP-03 |
+| P0-3DMAP-04 | Tutorials, tours, help and info pages no longer mention the 3D map | P0 | IMPLEMENTED, NOT VERIFIED | Tutorials, help pages and any other location. | snakelist-synced.html (tour + guide), privacy.html, about-snakelist.html, docs/MAP-INVENTORY.md, tools/map-review.md | INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). 3D map step removed from the tour and guides (part R checks SL_TOUR); privacy 3D map paragraph and MapLibre credit removed; historical NEWS kept as history. | P0-3DMAP-04 |
+| P0-3DMAP-05 | Individual 3D snake models kept | P0 | IMPLEMENTED, NOT VERIFIED | DO NOT REMOVE THE INDIVIDUAL 3D SNAKE MODELS: Explore in 3D, species models, anatomy, viewer controls. | snakelist-synced.html (3D snakes on the map script kept), species/3d/ (untouched) | KEPT - TESTED, NOT DEPLOYED (27 Dec). tests/no-3dmap-p27.js part S: map species box Explore in 3D opens + draws (non-blank canvas) + Back to map closes; SL_3D.panel opens/draws/closes; species page 3D button opens and draws; 0 page errors. | P0-3DMAP-05 |
 
 ## Part N - Sightings and Wild Feed (P0 brief 09)
 

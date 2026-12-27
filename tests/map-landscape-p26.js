@@ -26,7 +26,7 @@ const SHOTS = process.argv[2] || '';
 let fails = 0, passes = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
 const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
-const ALL = ['mx-plain', 'hm-toggle', 'hab-toggle', 'sg-toggle', 'mf-toggle', 'gx-toggle', 'layers-btn', 'td-toggle', 'globe-full', 'nm-toggle', 'globe-bm', 'lt-toggle'];
+const ALL = ['mx-plain', 'hm-toggle', 'hab-toggle', 'sg-toggle', 'mf-toggle', 'gx-toggle', 'layers-btn', 'globe-full', 'nm-toggle', 'globe-bm', 'lt-toggle'];
 
 async function open(b, w, h, o) {
   o = o || {};
@@ -161,17 +161,10 @@ async function enterFull(p) { await p.click('#globe-full'); await p.waitForTimeo
         const mf = await p.evaluate(() => { const x = document.getElementById('mf-panel'); return !!(x && !x.hidden && x.getClientRects().length); });
         ok(mf, `${T}: Filters opens its panel`);
         await p.evaluate(() => { const x = document.querySelector('#mf-panel .mf-done, #mf-panel .mf-x'); if (x) x.click(); }); await p.waitForTimeout(400);
-        // 3D still works
-        await atBar(p);
-        // (this test runs offline: the 3D map's terrain can't load, so it either switches on or says it went back to the flat map)
-        await p.click('#td-toggle'); await p.waitForTimeout(250);
-        const d3 = await p.evaluate(() => ({ on: !!(window.SL_MAP3D && window.SL_MAP3D.on()), pressed: document.getElementById('td-toggle').getAttribute('aria-pressed') }));
-        await p.waitForTimeout(1500);
-        const note3 = await p.evaluate(() => (document.querySelector('.m3d-note') || {}).textContent || '');
-        ok(d3.on || /flat map/.test(note3), `${T}: the 3D button still works (3D on: ${d3.on}, pressed ${d3.pressed}${note3 ? ', offline note: "' + note3.trim().slice(0, 60) + '"' : ''})`);
-        if (await p.evaluate(() => !!(window.SL_MAP3D && window.SL_MAP3D.on()))) { await p.evaluate(() => document.getElementById('td-toggle').click()); await p.waitForTimeout(1500); }
-        ok(!(await p.evaluate(() => !!(window.SL_MAP3D && window.SL_MAP3D.on()))), `${T}: and back to the flat map`);
-        await p.evaluate(() => { const n = document.querySelector('.m3d-note'); if (n) n.remove(); });
+        // no-3dmap-p27 (27 Dec 2026, Eduardo: "I NO LONGER WANT THE 3D MAP FEATURE"): the 3D map button is gone - in the row and in More
+        const no3 = await p.evaluate(() => ({ btn: !!document.getElementById('td-toggle') || !!document.querySelector('.td-toggle, #map3d, .map3d, #m3d-flat'), lib: !!window.maplibregl || !!window.SL_MAP3D,
+          more: [...document.querySelectorAll('#globe-stage button, #mx-bar button')].some((x) => /^\s*3D( map)?\s*$/i.test(x.textContent || '') || /3D map|map in 3D/i.test(x.getAttribute('aria-label') || '')) }));
+        ok(!no3.btn && !no3.lib && !no3.more, `${T}: no 3D map button (row or More) and no 3D map code (${JSON.stringify(no3)})`);
 
         // ---- full screen
         await atBar(p);
@@ -289,7 +282,7 @@ async function enterFull(p) { await p.click('#globe-full'); await p.waitForTimeo
       const { ctx, p } = await open(b, 1366, 900, { mobile: false });
       await toMap(p);
       let m = await M(p);
-      const want = ['mx-plain', 'hm-toggle', 'hab-toggle', 'sg-toggle', 'mf-toggle', 'gx-toggle', 'nm-toggle', 'globe-bm', 'layers-btn', 'td-toggle', 'globe-full'];
+      const want = ['mx-plain', 'hm-toggle', 'hab-toggle', 'sg-toggle', 'mf-toggle', 'gx-toggle', 'nm-toggle', 'globe-bm', 'layers-btn', 'globe-full'];
       ok(m.rows === 1 && want.every((id) => m.ids.includes(id)) && m.hits['p26-more'] === 'hidden' && m.hits['p26-sbtn'] === 'hidden', `${T}: the full toolbar stays, in one row, no More / search icon (${m.ids.join(' ')})`);
       ok(m.search && m.canvasFits, `${T}: the search bar stays; the canvas fits`);
       await shot(p, 'after-desktop');

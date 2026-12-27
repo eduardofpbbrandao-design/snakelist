@@ -782,7 +782,6 @@ CLAUDE_CHECKS = [
     ("a", " ? ' target=\"_blank\" rel=\"noopener\"' : \"\") + \">Open full species page", True),
     ("a", ') { note("Translation works on snakelist.com', True),
     ("b", 'if (cur !== "en" && !(', True),
-    ("a", ') { note("The 3D map works on snakelist.com', True),          # the 3D map: outside picture and height servers
     ("b", "= window.SL_PAGE_URL(", True),
     ("b", "var inClaude = !!(", True),
     ("b", "if (a.failed) { factsFail(", False),                         # Following tab facts: the snapshot answers here, so the normal messages

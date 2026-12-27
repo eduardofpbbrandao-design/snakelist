@@ -58,7 +58,7 @@ async function open(b, w, h, touch, q) {
         const vis = (e) => e && e.offsetParent && e.getBoundingClientRect().width > 0;
         const tools = [...document.querySelectorAll('#mx-bar .mx-b:not(.mx-segb)')].filter(vis);
         const fs = (e, pseudo) => parseFloat(getComputedStyle(e, pseudo).fontSize);
-        const sizes = tools.map(e => e.id === 'td-toggle' ? fs(e, '::after') : fs(e));
+        const sizes = tools.map(e => fs(e));
         const rows = {}; tools.forEach(e => { const k = Math.round(e.getBoundingClientRect().top); rows[k] = (rows[k] || 0) + 1; });
         const cut = tools.filter(e => e.scrollWidth > e.clientWidth + 1 || [...e.querySelectorAll('span')].some(s => s.offsetParent && s.scrollWidth > s.clientWidth + 1)).map(e => e.id);
         const hint = document.querySelector('.globe-hint'), mt = [...document.querySelectorAll('.mt-n small')].filter(vis);

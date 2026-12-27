@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25 (UTC), audit by the master-checklist helper; live site v7.19",
+ "updated": "2026-12-27 (UTC), + P0 3D map removal (helper no-3dmap-p27, tested, not deployed); live site v7.19",
  "statuses": [
   "NOT STARTED",
   "IN PROGRESS",
@@ -2116,10 +2116,75 @@
      "title": "3D map: sightings as pins; smoother",
      "requirement": "",
      "files": "",
-     "evidence": "MP1 pins done; smoothness partly measured.",
+     "evidence": "Superseded 27 Dec: the 3D map is INTENTIONALLY REMOVED (P0-3DMAP-01..05, Eduardo's P0 brief). Earlier: MP1 pins done; smoothness partly measured.",
      "rows": [
       "MP1",
       "R14"
+     ],
+     "checked": ""
+    },
+    {
+     "id": "P0-3DMAP-01",
+     "priority": "P0",
+     "status": "IMPLEMENTED, NOT VERIFIED",
+     "title": "No 3D map button in any map context or size; toolbar re-flows with no gap",
+     "requirement": "Eduardo 27 Dec: remove the 3D map from main, mobile, desktop, tablet, toolbars, full screen, Sightings map, Explore map, settings, menus.",
+     "files": "snakelist-synced.html (mx-bar, td-toggle CSS/JS)",
+     "evidence": "INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). tests/no-3dmap-p27.js part B: 360/390/844x390/768/1366, light+dark, map / full screen / country panel / Layers / Heatmap / Habitats / Sightings / Sightings tab - no 3D button, no empty group, phone rows filled (gap 0 px); map-landscape-p26 178/0 asserts it absent in row + More. Screenshots docs/evidence/no-3dmap-p27/.",
+     "rows": [
+      "P0-3DMAP-01"
+     ],
+     "checked": ""
+    },
+    {
+     "id": "P0-3DMAP-02",
+     "priority": "P0",
+     "status": "IMPLEMENTED, NOT VERIFIED",
+     "title": "Old routes / links / saved settings cannot launch the 3D map",
+     "requirement": "An old route or saved preference falls back to the 2D map without error.",
+     "files": "snakelist-synced.html (guide idxOf)",
+     "evidence": "INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). No route or saved pref ever existed; tests/no-3dmap-p27.js part R: ?map=3d, ?view=3d, ?3d=1, #3d, #map3d, ?tab=map#3d, saved map-3D keys -> 2D map, 0 errors; tutorial saved at map-3d resumes at map-near.",
+     "rows": [
+      "P0-3DMAP-02"
+     ],
+     "checked": ""
+    },
+    {
+     "id": "P0-3DMAP-03",
+     "priority": "P0",
+     "status": "IMPLEMENTED, NOT VERIFIED",
+     "title": "3D map code and exclusive assets removed",
+     "requirement": "Remove the implementation code where safe and dependencies/assets used only by the 3D map.",
+     "files": "snakelist-synced.html, sightings/latest.js, sightings/sj.js, vendor/maplibre/ (deleted), tools/build_artifact.py, events/cursor.js",
+     "evidence": "INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). ~60 KB of 3D-map script/CSS + hooks removed; vendor/maplibre (1.1 MB) deleted; ESLint no-undef before/after: no new undefined names; part N: no maplibre / habitat-photos / terrain request when using the map, vendor/maplibre 404.",
+     "rows": [
+      "P0-3DMAP-03"
+     ],
+     "checked": ""
+    },
+    {
+     "id": "P0-3DMAP-04",
+     "priority": "P0",
+     "status": "IMPLEMENTED, NOT VERIFIED",
+     "title": "Tutorials, tours, help and info pages no longer mention the 3D map",
+     "requirement": "Tutorials, help pages and any other location.",
+     "files": "snakelist-synced.html (tour + guide), privacy.html, about-snakelist.html, docs/MAP-INVENTORY.md, tools/map-review.md",
+     "evidence": "INTENTIONALLY REMOVED - TESTED, NOT DEPLOYED (27 Dec, worktree branch no-3dmap-p27). 3D map step removed from the tour and guides (part R checks SL_TOUR); privacy 3D map paragraph and MapLibre credit removed; historical NEWS kept as history.",
+     "rows": [
+      "P0-3DMAP-04"
+     ],
+     "checked": ""
+    },
+    {
+     "id": "P0-3DMAP-05",
+     "priority": "P0",
+     "status": "IMPLEMENTED, NOT VERIFIED",
+     "title": "Individual 3D snake models kept",
+     "requirement": "DO NOT REMOVE THE INDIVIDUAL 3D SNAKE MODELS: Explore in 3D, species models, anatomy, viewer controls.",
+     "files": "snakelist-synced.html (3D snakes on the map script kept), species/3d/ (untouched)",
+     "evidence": "KEPT - TESTED, NOT DEPLOYED (27 Dec). tests/no-3dmap-p27.js part S: map species box Explore in 3D opens + draws (non-blank canvas) + Back to map closes; SL_3D.panel opens/draws/closes; species page 3D button opens and draws; 0 page errors.",
+     "rows": [
+      "P0-3DMAP-05"
      ],
      "checked": ""
     }
