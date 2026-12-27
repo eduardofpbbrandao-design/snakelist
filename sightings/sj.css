@@ -794,3 +794,26 @@ html[data-sl-theme="dark"] #sj-root input[type="checkbox"]:checked, html[data-sl
 #sj-root .sji-dates input[type="date"] { border-radius: 8px; }
 /* sightings-p25 ui: the Explore map's markers and clusters (buttons) in Inter, not the browser's Arial */
 .sj-pins button, .lt-pins button { font-family: 'Inter', sans-serif; }
+
+/* ==== p25b sightings (25 Dec 2026, Eduardo: "Keep just two main tabs: Explore ... My Sightings ... Do not create a
+   complicated maze of tabs"): TWO sections. Same quiet look as before (soft sage rounded rectangle for the open one, no
+   pill, no underline, no glow, the weight never changes); on phones the two share the row, icon and words side by side.
+   My Sightings' chips become rounded rectangles too (no ovals). ==== */
+#sj-nav { display: inline-flex; }
+#sj-nav button { min-height: 40px; }
+.sj-subnav button { border-radius: 9px; }
+@media (max-width: 700px) {
+  #sj-nav { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; gap: 4px; padding: 3px; border: 1px solid var(--border); border-radius: 12px; background: var(--surface); box-sizing: border-box; }
+  html[data-sl-theme="dark"] #sj-nav { background: var(--surface); }
+  #sj-nav button { flex-direction: row; justify-content: center; gap: 7px; padding: 9px 8px; min-height: 42px; font-size: 14px; line-height: 1.2; white-space: nowrap; border-radius: 9px; }
+  #sj-nav .sj-nl { display: inline; } #sj-nav .sj-ns { display: none; }
+  #sj-nav .sj-nav-n { position: static; margin: 0; }
+  .sj-subnav { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; gap: 6px; }
+  .sj-subnav::-webkit-scrollbar { display: none; }
+  .sj-subnav button { flex: none; }
+}
+/* p25b: My Sightings' four chips on a phone - one line each, never a word broken in two ("Favourite s" before); the small
+   icons step aside on narrow phones, and the smallest phones get two rows of two */
+@media (max-width: 560px) { .sj-subnav button { white-space: nowrap; overflow-wrap: normal; overflow: hidden; text-overflow: ellipsis; } }
+@media (max-width: 430px) { .sj-subnav button svg { display: none; } .sj-subnav button { padding: 6px 3px; } }
+@media (max-width: 370px) { .sj-subnav { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

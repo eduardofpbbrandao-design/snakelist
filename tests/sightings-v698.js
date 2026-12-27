@@ -49,6 +49,8 @@ async function toSightings(p) {
   await p.evaluate(() => document.getElementById('tab-sightings').scrollIntoView({ block: 'center' }));
   await p.click('#tab-sightings');
   await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.ready && document.querySelector('#sj-root .sj-wrap'), null, { timeout: 30000 });
+  // (p27: since p25b Sightings opens on Explore; this test is about My Sightings, so open it)
+  await p.click('#sj-tab-mine'); await p.waitForFunction(() => document.querySelector('#sj-root .sj-journal'), null, { timeout: 30000 });
   await p.waitForTimeout(300);
 }
 const recs = (p) => p.evaluate(() => window.SL_SJ.all());

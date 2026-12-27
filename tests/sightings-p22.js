@@ -1,4 +1,9 @@
 // Sightings p22 (22 Dec 2026): Community Sightings, Explore Map and Wild Feed with REAL iNaturalist observations.
+// Updated for p25b (25 Dec 2026, docs/requests/2026-12-25/10-mobile-map-scroll-and-qa-overhaul.md section 5, Eduardo: "Keep
+// just two main tabs: Explore ... My Sightings ... Within Explore, provide an easy Feed/Map switch"): Sightings has two
+// sections, Explore (opens first) and My Sightings. The old Community list is Explore > Feed (Newest), the old Wild Feed is
+// Explore > Feed (Discover / Featured / For you, the same cards), the old Explore Map is Explore > Map. The old links
+// (?sj=community / feed / explore) are still used below on purpose: they must keep working. The real checks stay.
 // Run: python3 build-site.py (restore the date-only files), serve the repo, then
 //   PORT=<port> PAGE=index.html node tests/sightings-p22.js [screenshot-dir]
 // This test talks to the real iNaturalist API (api.inaturalist.org): no mocks, no made-up observations. It writes the
@@ -42,13 +47,13 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
       ok(firstLoad.length === 0, 'A1 the homepage loads no Sightings iNaturalist code or data (' + firstLoad.length + ' requests)');
       await p.click('#tab-sightings'); await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.sub, null, { timeout: 30000 });
       await sleep(800);
-      ok(await p.evaluate(() => window.SL_SJ.sub() === 'journal' && document.querySelector('#sj-tab-mine').getAttribute('aria-selected') === 'true'), 'A2 Sightings opens on My Sightings');
+      ok(await p.evaluate(() => window.SL_SJ.sub() === 'feed' && document.querySelector('#sj-tab-explore').getAttribute('aria-selected') === 'true'), 'A2 Sightings opens on Explore (its feed) - p25b');
       const tabs = await p.$$eval('#sj-nav [data-sec]', (l) => l.map((x) => x.getAttribute('data-sec')));
-      ok(tabs.join() === 'mine,community,explore,feed', 'A3 four sections: ' + tabs.join());
+      ok(tabs.join() === 'explore,mine', 'A3 two sections (p25b): ' + tabs.join());
       // the selected section: no pill (radius <= 10), no underline, no glow, same size as before
-      const box0 = await p.$eval('#sj-tab-community', (e) => { const r = e.getBoundingClientRect(); return [r.x, r.width, r.height].map(Math.round).join(); });
-      await p.click('#sj-tab-community'); await sleep(500);
-      const st = await p.$eval('#sj-tab-community', (e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { rad: parseFloat(s.borderTopLeftRadius), td: s.textDecorationLine, bb: s.borderBottomWidth, sh: s.boxShadow, box: [r.x, r.width, r.height].map(Math.round).join() }; });
+      const box0 = await p.$eval('#sj-tab-mine', (e) => { const r = e.getBoundingClientRect(); return [r.x, r.width, r.height].map(Math.round).join(); });
+      await p.click('#sj-tab-mine'); await sleep(500);
+      const st = await p.$eval('#sj-tab-mine', (e) => { const s = getComputedStyle(e), r = e.getBoundingClientRect(); return { rad: parseFloat(s.borderTopLeftRadius), td: s.textDecorationLine, bb: s.borderBottomWidth, sh: s.boxShadow, box: [r.x, r.width, r.height].map(Math.round).join() }; });
       ok(st.rad <= 10 && st.td === 'none' && (st.bb === '0px') && st.sh === 'none', 'A4 selected section: soft surface, radius ' + st.rad + 'px, no underline, no glow');
       ok(st.box === box0, 'A5 no size change or layout jump when selected (' + box0 + ' -> ' + st.box + ')');
       await toNav(p); await shot(p, 'after-nav-desk-light');
@@ -58,8 +63,9 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
     {
       const { ctx, p } = await open(b, { w: 1366, h: 768 }, 'community');
       await p.waitForSelector('.sji-card[data-oid] .sji-name', { timeout: 45000 });
-      const cards = await p.$$eval('.sji-card[data-oid]', (l) => l.map((c) => ({ id: +c.dataset.oid, name: c.querySelector('.sji-name').textContent, user: c.querySelector('.sji-meta li span').textContent,
-        date: c.querySelectorAll('.sji-meta li span')[1].textContent, orig: (c.querySelector('a.sji-orig') || {}).href, img: (c.querySelector('.sji-ph img') || {}).src || '', credit: (c.querySelector('.sji-credit') || {}).textContent || '',
+      ok(await p.evaluate(() => window.SL_SJ.sub() === 'feed' && /sj=feed/.test(location.search)), 'B0 the old link ?sj=community opens Explore > Feed (address: ' + await p.evaluate(() => location.search) + ')');
+      const cards = await p.$$eval('.sji-card[data-oid]', (l) => l.map((c) => ({ id: +c.dataset.oid, name: c.querySelector('.sji-name').textContent, user: c.querySelector('.sji-mu span').textContent,
+        date: c.querySelector('.sji-md span').textContent, orig: (c.querySelector('a.sji-orig') || {}).href, img: (c.querySelector('.sji-ph img') || {}).src || '', credit: (c.querySelector('.sji-credit') || {}).textContent || '',
         badge: (c.querySelector('.sji-badge') || {}).textContent, grade: (c.querySelector('.sji-grade') || {}).textContent, sci: (c.querySelector('.sji-sci i') || c.querySelector('.sji-sci') || {}).textContent || '' })));
       IDS.community = cards.map((c) => c.id); IDS.cards = {}; cards.forEach((c) => { IDS.cards[c.id] = { user: c.user, sci: c.sci, date: c.date, credit: c.credit, img: c.img }; });
       ok(cards.length >= 12, 'B1 ' + cards.length + ' real observation cards');
@@ -84,7 +90,7 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
       await p.click('[data-ix="pick-place"]');
       await p.waitForFunction(() => /Costa Rica/.test((document.getElementById('sji-count') || {}).textContent || ''), null, { timeout: 30000 });
       await p.waitForSelector('.sji-card[data-oid]', { timeout: 30000 });
-      const crPlaces = await p.$$eval('.sji-card[data-oid]', (l) => l.map((c) => c.querySelectorAll('.sji-meta li span')[2].textContent));
+      const crPlaces = await p.$$eval('.sji-card[data-oid]', (l) => l.map((c) => c.querySelector('.sji-mp span').textContent));
       IDS.filters.costaRica = await p.$$eval('.sji-card[data-oid]', (l) => l.slice(0, 6).map((c) => +c.dataset.oid));
       ok(/Costa Rica/.test(firstPlace) && crPlaces.filter((t) => /Costa Rica|CR\b|Puntarenas|Lim[oó]n|Guanacaste|Alajuela|Heredia|Cartago|San Jos/i.test(t)).length >= crPlaces.length * 0.7, 'B9 place filter (Costa Rica): ' + crPlaces.length + ' cards, places like "' + crPlaces[0] + '"');
       await p.click('[data-ix="grade"][data-v="research"]');
@@ -166,36 +172,43 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
       ok(p.errs.length === 0, 'C4 no page errors on the map (' + p.errs.slice(0, 2).join(' | ') + ')');
       await ctx.close();
     }
-    // ---------------------------------------------------------------- D. Wild Feed
+    // ---------------------------------------------------------------- D. Wild Feed (p25b: Explore > Feed, Discover / Featured / For you)
     {
       const { ctx, p } = await open(b, { w: 1366, h: 900 }, 'feed');
-      await p.waitForSelector('.sji-post[data-oid] img', { timeout: 45000 });
-      const n0 = await p.$$eval('.sji-post[data-oid]', (l) => l.length);
-      const posts = await p.$$eval('.sji-post[data-oid]', (l) => l.map((x) => ({ id: +x.dataset.oid, credit: x.querySelector('.sji-credit').textContent, img: x.querySelector('img').src })));
-      ok(posts.length > 0 && posts.every((x) => /Photo: .+ · (CC0|CC BY 4\.0) · observed by .+ on iNaturalist/.test(x.credit) && /large\./.test(x.img)), 'D1 ' + n0 + ' feed posts, each a CC0 / CC BY photo with photographer, licence and source');
-      ok(await p.evaluate(() => !document.querySelector('.sji-feed video, .sji-feed iframe')) && await p.evaluate(() => window.SL_SJI.VIDEO_ON === false), 'D2 no videos in the feed (VIDEO_ON is false)');
-      ok(await p.$eval('#sji-feed', (e) => getComputedStyle(e).scrollSnapType.indexOf('y') === 0), 'D3 vertical scroll-snap feed');
+      await p.waitForSelector('.sji-card[data-oid]', { timeout: 45000 });
+      await p.click('[data-ix="mode"][data-v="discover"]');
+      await p.waitForFunction(() => window.SL_SJI.feedState().mode === 'discover' && document.querySelector('.sji-card[data-oid] img'), null, { timeout: 45000 });
+      const n0 = await p.$$eval('.sji-card[data-oid]', (l) => l.length);
+      const posts = await p.$$eval('.sji-card[data-oid]', (l) => l.map((x) => ({ id: +x.dataset.oid, credit: (x.querySelector('.sji-credit') || {}).textContent || '', img: (x.querySelector('.sji-ph img') || {}).src || '', grade: x.querySelector('.sji-grade').textContent })));
+      ok(posts.length > 0 && posts.every((x) => /Photo: .+ · (CC0|CC BY 4\.0) · iNaturalist/.test(x.credit) && /inaturalist/.test(x.img) && x.grade === 'Research Grade'), 'D1 Discover: ' + n0 + ' research-grade cards, each a CC0 / CC BY photo with photographer, licence and source');
+      ok(await p.evaluate(() => !document.querySelector('#sj-root video, #sj-root iframe')) && await p.evaluate(() => window.SL_SJI.VIDEO_ON === false), 'D2 no videos in the feed (VIDEO_ON is false)');
+      // p25b: the photos line up - every photo the same 4:3 frame, cropped to fill it; a row of cards starts at one height
+      const al = await p.evaluate(() => { const L = [...document.querySelectorAll('.sji-card[data-oid] .sji-ph')].slice(0, 6).map((e) => { const r = e.getBoundingClientRect(), i = e.querySelector('img'); return { t: Math.round(r.top), w: r.width, h: r.height, fit: i ? getComputedStyle(i).objectFit : 'cover' }; });
+        return { ratioOk: L.every((x) => Math.abs(x.w / x.h - 4 / 3) < 0.03), fit: L.every((x) => x.fit === 'cover'), rows: L.slice(0, 3).every((x) => x.t === L[0].t), cols: new Set(L.map((x) => x.t)).size }; });
+      ok(al.ratioOk && al.fit && al.rows, 'D3 photos aligned: same 4:3 frame, cropped (cover), 3 cards per row on a desktop (' + JSON.stringify(al) + ')');
       await toNav(p); await shot(p, 'after-feed-desk-light');
-      // scroll to the end: more load
-      for (let i = 0; i < n0 + 2; i++) { await p.$eval('#sji-feed', (e) => e.scrollBy(0, e.clientHeight)); await sleep(500); }
-      await p.waitForFunction((n) => document.querySelectorAll('.sji-post[data-oid]').length > n, n0, { timeout: 30000 }).catch(() => {});
-      const n1 = await p.$$eval('.sji-post[data-oid]', (l) => l.length);
-      ok(n1 > n0, 'D4 scrolling loads more photos (' + n0 + ' -> ' + n1 + ')');
-      IDS.feed = await p.$$eval('.sji-post[data-oid]', (l) => l.map((x) => +x.dataset.oid));
+      // scroll to the end: more load (by themselves, or with Load more)
+      await p.evaluate(() => document.getElementById('sji-more').scrollIntoView({ block: 'end' })); await sleep(1500);
+      const more = await p.$('[data-ix="more"]'); if (more && await p.evaluate(() => window.SL_SJI.feedState().state !== 'loading')) await more.click().catch(() => {});
+      await p.waitForFunction((n) => document.querySelectorAll('.sji-card[data-oid]').length > n, n0, { timeout: 30000 }).catch(() => {});
+      const n1 = await p.$$eval('.sji-card[data-oid]', (l) => l.length);
+      ok(n1 > n0, 'D4 scrolling to the end loads more photos (' + n0 + ' -> ' + n1 + ')');
+      IDS.feed = await p.$$eval('.sji-card[data-oid]', (l) => l.map((x) => +x.dataset.oid));
       // Save -> favourites (sl-sj-favs), never Seen
       const seen0 = await p.evaluate(() => document.querySelectorAll('#grid .card.done').length);
-      await p.$eval('#sji-feed', (e) => e.scrollTo(0, 0)); await sleep(400);
-      await p.click('.sji-post [data-ix="save"]'); await sleep(400);
+      await p.evaluate(() => window.scrollTo(0, 0)); await sleep(300);
+      await p.click('.sji-card [data-ix="save"]'); await sleep(400);
       const fav = await p.evaluate(() => JSON.parse(localStorage.getItem('sl-sj-favs') || '[]'));
       const seen1 = await p.evaluate(() => document.querySelectorAll('#grid .card.done').length);
       ok(fav.some((k) => /^inat:\d+$/.test(k)) && seen1 === seen0, 'D5 Save keeps it in favourite sightings; nothing added to Seen (' + seen0 + ' -> ' + seen1 + ')');
       // modes
-      await p.click('[data-ix="mode"][data-v="featured"]'); await p.waitForSelector('.sji-post[data-oid] img', { timeout: 30000 });
-      const feat = await p.$$eval('.sji-post[data-oid]', (l) => l.slice(0, 3).map((x) => +x.dataset.oid));
-      ok(feat.length > 0, 'D6 Featured Photography: ' + feat.join(', '));
+      await p.click('[data-ix="mode"][data-v="featured"]');
+      await p.waitForFunction(() => window.SL_SJI.feedState().mode === 'featured' && window.SL_SJI.feedState().state === 'ok' && document.querySelector('.sji-card[data-oid]'), null, { timeout: 30000 }).catch(() => {});
+      const feat = await p.$$eval('.sji-card[data-oid]', (l) => l.slice(0, 3).map((x) => +x.dataset.oid));
+      ok(feat.length > 0, 'D6 Featured: ' + feat.join(', '));
       IDS.featured = feat;
       await p.click('[data-ix="mode"][data-v="picked"]'); await sleep(500);
-      ok(await p.evaluate(() => !document.querySelector('.sji-post[data-oid]') && /Turn on/.test(document.getElementById('sji-feed').textContent)), 'D7 Picked for You stays off until the switch is turned on');
+      ok(await p.evaluate(() => !document.querySelector('.sji-card[data-oid]') && /Turn on/.test(document.getElementById('sji-list').textContent)), 'D7 For you stays off until the switch is turned on');
       ok(p.errs.length === 0, 'D8 no page errors in the feed (' + p.errs.slice(0, 2).join(' | ') + ')');
       await ctx.close();
     }
@@ -204,12 +217,12 @@ const noHScroll = (p) => p.evaluate(() => document.documentElement.scrollWidth <
       for (const th of vp.n === 'phone390' ? ['light', 'dark'] : ['light']) {
         for (const part of ['community', 'explore', 'feed']) {
           const { ctx, p } = await open(b, vp, part, th);
-          const sel = part === 'community' ? '.sji-card[data-oid]' : part === 'feed' ? '.sji-post[data-oid] img' : '.sj-pins .sji-m, .sj-pins .sji-c';
+          const sel = part === 'explore' ? '.sj-pins .sji-m, .sj-pins .sji-c' : '.sji-card[data-oid]';
           await p.waitForSelector(sel, { timeout: 45000 }).catch(() => {});
           await sleep(1200);
           const navOk = await p.evaluate(() => { const n = document.getElementById('sj-nav'); const r = n.getBoundingClientRect(); return r.right <= window.innerWidth + 1 && [...n.querySelectorAll('button')].every((b) => { const q = b.getBoundingClientRect(); return q.right <= window.innerWidth + 1 && q.width > 40; }); });
           const has = await p.$(sel);
-          ok(!!has && await noHScroll(p) && navOk, 'E ' + vp.n + ' ' + th + ' ' + part + ': content shown, four tabs fit, no sideways scroll');
+          ok(!!has && await noHScroll(p) && navOk, 'E ' + vp.n + ' ' + th + ' ' + part + ': content shown, the two tabs fit, no sideways scroll');
           await toNav(p); await shot(p, 'after-' + part + '-' + vp.n + '-' + th);
           await ctx.close();
         }

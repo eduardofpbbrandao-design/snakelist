@@ -460,21 +460,23 @@
   }
 
   // ------------------------------------------------------------------ events
-  function rerender() { var r = K.root(); if (r && !r.hidden && (K.sub() === "community" || K.sub() === "discovered")) render(r, K.sub()); }
+  // (p25b: the members' part lives inside Explore > Feed (sub "feed", drawn by sightings/inat.js into its own box), so a
+  // redraw there goes through Sightings; Species Discovered still fills the root)
+  function rerender() { var r = K.root(); if (!r || r.hidden) return; if (K.sub() === "discovered") render(r, "discovered"); else if (K.sub() === "feed" && W.SL_SJ && W.SL_SJ.render) W.SL_SJ.render(); }
   D.addEventListener("click", function (e) {
     var b = e.target.closest("[data-c], [data-ct]"); if (!b || !(b.closest("#sj-root") || b.closest(".sj-sheet"))) return;
     if (b.hasAttribute("data-ct")) { view.tab = b.getAttribute("data-ct"); renderCommunity(); return; }
     var c = b.getAttribute("data-c");
     if (c === "settings") openSettings();
     else if (c === "reload") { DATA = null; rerender(); }
-    else if (c === "profile") { view.uid = b.getAttribute("data-uid"); if (K.sub() !== "community") K.show("community"); else rerender(); scrollTop(); }
+    else if (c === "profile") { view.uid = b.getAttribute("data-uid"); if (K.sub() !== "feed") K.show("members"); else rerender(); scrollTop(); }
     else if (c === "back") { view.uid = ""; rerender(); scrollTop(); }
     else if (c === "sp") K.openSpecies(b.getAttribute("data-id"));
-    else if (c === "obs") { view.species = b.getAttribute("data-id"); view.tab = "sightings"; view.uid = ""; K.show("community"); scrollTop(); }
+    else if (c === "obs") { view.species = b.getAttribute("data-id"); view.tab = "sightings"; view.uid = ""; K.show("members"); scrollTop(); }
     else if (c === "clear-sp") { view.species = ""; paintList(); }
   });
-  // the Community Sightings tab itself always goes back to the list (out of a profile)
-  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sj-tab-community")) view.uid = ""; }, true);
+  // the Explore tab itself (p25b; before: the Community Sightings tab) always goes back to the list (out of a profile)
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sj-tab-explore, [data-ix=\"xview\"]")) view.uid = ""; }, true);
   function scrollTop() { try { D.getElementById("sj-nav").scrollIntoView({ block: "nearest" }); } catch (e) {} }
   D.addEventListener("input", function (e) {
     var id = e.target.id;

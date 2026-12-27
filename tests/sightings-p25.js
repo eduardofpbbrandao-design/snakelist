@@ -232,7 +232,15 @@ async function staticPage(b, rel, vp, check) {
         await sleep(1200);
         const bad = []; let famFirst = null;
         for (const sec of ['community', 'mine', 'explore', 'feed']) {
-          await p.evaluate((s) => document.getElementById('sj-tab-' + s).click(), sec);
+          // p25b (25 Dec 2026, request 10 section 5: "Keep just two main tabs: Explore ... My Sightings"): the same four views,
+          // reached through the two tabs - 'community' = Explore > Feed (Newest), 'explore' = Explore > Map, 'feed' = Explore >
+          // Feed > Discover (the old Wild Feed), 'mine' = My Sightings
+          if (sec === 'mine') await p.evaluate(() => document.getElementById('sj-tab-mine').click());
+          else {
+            await p.evaluate(() => document.getElementById('sj-tab-explore').click()); await sleep(800);
+            await p.evaluate((v) => { const b2 = document.querySelector('#sj-root [data-ix="xview"][data-v="' + v + '"]'); if (b2 && b2.getAttribute('aria-pressed') !== 'true') b2.click(); }, sec === 'explore' ? 'explore' : 'feed'); await sleep(800);
+            if (sec !== 'explore') await p.evaluate((m) => { const b2 = document.querySelector('#sj-root [data-ix="mode"][data-v="' + m + '"]'); if (b2 && b2.getAttribute('aria-pressed') !== 'true') b2.click(); }, sec === 'feed' ? 'discover' : 'newest');
+          }
           await sleep(7000);
           // open the collapsed filter panel on phones
           await p.evaluate(() => { document.querySelectorAll('#sj-root details').forEach((d) => { d.open = true; }); const t = document.querySelector('#sj-root [aria-controls][aria-expanded="false"].sji-fbtn, #sj-root .sji-ftog[aria-expanded="false"]'); if (t) t.click(); });
@@ -264,7 +272,7 @@ async function staticPage(b, rel, vp, check) {
         ok(famFirst && famFirst.bg !== 'rgb(239, 239, 239)' && parseFloat(famFirst.rad) >= 8 && /Inter/.test(famFirst.ff), 'E ' + dn + (dark ? ' dark' : ' light') + ': family dropdown styled when Community first draws with a late stylesheet (' + JSON.stringify(famFirst) + ')');
         ok(bad.length === 0, 'E ' + dn + (dark ? ' dark' : ' light') + ': every visible Sightings control in SnakeList\'s look, even with the stylesheet late (' + bad.length + ')' + (bad.length ? ': ' + bad.slice(0, 6).join(' | ') : ''));
         // the family dropdown itself
-        const fam = await p.evaluate(() => { const c = document.getElementById('sj-tab-community'); c.click(); return null; }).then(() => sleep(2500)).then(() => p.evaluate(() => {
+        const fam = await p.evaluate(() => { document.getElementById('sj-tab-explore').click(); setTimeout(() => { const m = document.querySelector('#sj-root [data-ix="mode"][data-v="newest"]'); if (m) m.click(); }, 600); return null; }).then(() => sleep(2500)).then(() => p.evaluate(() => {
           const b2 = document.querySelector('.sji-sel .sl-dd-btn'); if (!b2) return null; const s = getComputedStyle(b2); return { bg: s.backgroundColor, rad: s.borderTopLeftRadius, ff: s.fontFamily, h: b2.getBoundingClientRect().height }; }));
         ok(fam && fam.bg !== 'rgb(239, 239, 239)' && parseFloat(fam.rad) >= 8 && /Inter/.test(fam.ff) && fam.h >= 36, 'E ' + dn + (dark ? ' dark' : ' light') + ': "All snake families" is a SnakeList dropdown (' + JSON.stringify(fam) + ')');
         await ctx.close();
