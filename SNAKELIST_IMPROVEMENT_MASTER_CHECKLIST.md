@@ -1683,3 +1683,18 @@ Request: docs/requests/2026-12-26/01-mobile-landscape-fullscreen-map.md (B + C) 
 | D26-MAPFILTER-10 | Search inside a picked country; the box says "Search snakes in Australia…" (map box while a country is picked; checklist box while filtered to one country) | VERIFIED LIVE 26 Dec: tests/map-panel-p26.js against https://snakelist.com 434 passed / 0 failed (7 sizes incl. 320, 360, 390, 430, 844x390, 768, 1366; dark mode; long/translated names; "Python"+Australia = 16 matching of 214, same ids as the checklist; "Naja"+India 4 of 394; "Python"+UK = honest zero state with Clear search / Clear region / Adjust filters; "Search snakes in <country>..." placeholder). Screenshots scratchpad livepanel26/ | F 3, 11 (placeholder back after Clear region), F checklist |
 | D26-MAP-COUNTRYPHOTO | "The map glitches sometimes and doesn't show the country image when showing a country" | NOT REPRODUCED - regression test added | P: 30 countries + burst of 8 + same country twice, phone + computer, also with every request delayed 1.8 s in a probe: country always drawn, each card its own photo; needs Eduardo's screenshot/steps |
 | D26-ASK-REPORTS | Eduardo 26 Dec: "Has anybody in snakelist reported or give ideas to anything yet? How many people n used snakelist today" | ANSWERED: reports/ideas are sent as an email from the visitor's own mail app to the SnakeList inbox (mailto), so only Eduardo's inbox shows them; the site's "Helpers" list is still empty. The site has no visitor counter and GitHub Pages gives none, so today's visitor number is unknown. Offered: a privacy-friendly, cookie-free visit counter (needs Eduardo's OK) or Google Search Console (his account) | snakelist-synced.html SL_REPORT_OPEN (mailto); no analytics script in the page |
+| D27-NO-COUNTER | Eduardo 27 Dec: "Visitor counter: NO. Do not add a visitor counter." | DECIDED: no visitor counter will be added | docs/requests/2026-12-27/01-answers-sightings-backtotop-mobile.md |
+| D27-SIGHT-DEPLOY | Deploy the new 2-tab Sightings (Explore + My Sightings) | IN PROGRESS | brief 2026-12-27/01 |
+| D27-SIGHT-INAT | Real public iNaturalist snake observations actually appear (verified on the live site) | IN PROGRESS | |
+| D27-SIGHT-FEED | Explore: beautiful photography feed + accessible map view | IN PROGRESS | |
+| D27-SIGHT-MINE | My Sightings displays and saves real personal observations | IN PROGRESS | |
+| D27-SIGHT-LOOK | Sightings cards, buttons, typography, spacing professional; mobile works | IN PROGRESS | |
+| D27-SIGHT-HONEST | No fake observations or empty feeds presented as working features | IN PROGRESS | |
+| D27-TOP-01 | Floating Back to Top never covers species photos or important content | IN PROGRESS | |
+| D27-TOP-02 | Tapping the selected bottom-nav tab again scrolls to the top | IN PROGRESS | |
+| D27-TOP-03 | Back to Top only appears when useful (near the end of a long list) and never covers other controls | IN PROGRESS | |
+| D27-BNAV-360 | Bottom navigation problems on 360 px phones (bar over the top tabs; map-p24 A 360) | IN PROGRESS | was D26-BNAV-360 |
+| D27-TOAST-MAP | Achievement notifications must not cover map buttons (also: the toast is near-black - fix to SnakeList colours) | IN PROGRESS | was D26-MAP-TOAST |
+| D27-FLOAT-OVERLAP | No overlapping floating controls anywhere on mobile | IN PROGRESS | |
+| D27-SPACING | Poor spacing and positioning on mobile fixed | IN PROGRESS | |
+| D27-LIVE-TEST | Test the actual mobile website (live) | IN PROGRESS | |
