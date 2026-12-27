@@ -30,7 +30,7 @@
   if (W.SL_SJ && W.SL_SJ.ready) return;
   var KEY = "sl-sj-records", FKEY = "sl-sj-favs", FMETA = "sl-sj-fav-meta", PKEY = "sl-sj-photo:", SUBKEY = "sl-sj-sub";
   // Community sharing (v6.94) is in sightings/community.js; it shows "opens soon" by itself until the rules are deployed
-  var COMMUNITY_LIVE = false, CV = "702t", IV = "p25"; // (IV: sightings/inat.js + inat.css, p22; p23: helpers shared with the main map's Latest Sightings)
+  var COMMUNITY_LIVE = false, CV = "p25b", IV = "p25b"; // (IV: sightings/inat.js + inat.css, p22; p23: helpers shared with the main map's Latest Sightings)
   var MAX_PHOTOS = 4, PHOTO_PX = 1280, PHOTO_Q = 0.8;
   var INAT = "https://api.inaturalist.org/v1/", SNAKES = 85553;
 
@@ -702,19 +702,30 @@
 
   // ------------------------------------------------------------------ UI: the inner tabs
   var root = null, sub = "journal", host = null;
-  // the three sections (#sj-nav) and My Sightings' chips (#sj-subnav)
-  // p22 (22 Dec, docs/quality/sightings-p22.md): four sections - My Sightings, Community Sightings (real iNaturalist
-  // observations + the members' part), Explore Map, Wild Feed. Species Discovered stays reachable from Community.
-  var SUBS = ["journal", "map", "favs", "seen", "community", "discovered", "explore", "feed"], MINE = ["journal", "map", "favs", "seen"], SECS = ["mine", "community", "explore", "feed"];
-  function secOf(s) { return MINE.indexOf(s) >= 0 ? "mine" : s === "discovered" ? "community" : s; }
+  // the sections (#sj-nav) and My Sightings' chips (#sj-subnav)
+  // p22 (22 Dec, docs/quality/sightings-p22.md): four sections - My Sightings, Community Sightings, Explore Map, Wild Feed.
+  // p25b (25 Dec, Eduardo: "Keep just two main tabs: Explore ... My Sightings ... Within Explore, provide an easy Feed/Map
+  // switch ... Do not create a complicated maze of tabs"): TWO sections. Explore (first, the default) has two views, Feed
+  // ("feed": iNaturalist observations - newest, Discover, Featured, For you - and the SnakeList members' part) and Map
+  // ("explore", the old Explore Map id, so old links still open the map). My Sightings keeps its chips. The old ids still
+  // work: "community" opens the Explore feed, "members" the feed's SnakeList members part, Species Discovered ("discovered")
+  // stays reachable from the members part.
+  var SUBS = ["journal", "map", "favs", "seen", "discovered", "feed", "explore"], MINE = ["journal", "map", "favs", "seen"], SECS = ["explore", "mine"];
+  var ALIAS = { community: "feed", members: "feed", wild: "feed", "explore-map": "explore", xmap: "explore", xfeed: "feed" };
+  var XKEY = "sl-sj-xview", wantSrc = "";
+  function secOf(s) { return MINE.indexOf(s) >= 0 ? "mine" : "explore"; }
   function show(which, how) {
     host = D.getElementById("sj-host"); root = D.getElementById("sj-root");
     if (!root) return;
     if (which === "mine") which = lsGet("sl-sj-mine") || "journal";
+    if (which === "x") which = lsGet(XKEY) === "explore" ? "explore" : "feed"; // (the Explore tab: the view you used last in it)
+    if (which === "members") wantSrc = "sl"; else if (which === "community") wantSrc = "inat";
+    if (ALIAS[which]) which = ALIAS[which];
     if (SUBS.indexOf(which) >= 0) sub = which;
     if (sub !== "map") fromMap = false;
     if (!(how && how.pop)) setUrl(sub, !!(how && how.push));
-    lsSet(SUBKEY, sub); if (MINE.indexOf(sub) >= 0) lsSet("sl-sj-mine", sub);
+    else if (urlSub() && urlSub() !== sub && ALIAS[urlSub()]) setUrl(sub, false); // (an old link: the address names the new place)
+    lsSet(SUBKEY, sub); if (MINE.indexOf(sub) >= 0) lsSet("sl-sj-mine", sub); if (sub === "feed" || sub === "explore") lsSet(XKEY, sub);
     var de = D.documentElement, sec = secOf(sub);
     SUBS.forEach(function (s) { de.classList.toggle("sj-sub-" + s, s === sub); });
     de.classList.toggle("sj-panel", sub !== "seen");
@@ -737,7 +748,7 @@
   }
   W.addEventListener("popstate", function () {
     if (!D.documentElement.classList.contains("sl-in-sightings")) return;
-    var s = urlSub(); if (s && SUBS.indexOf(s) >= 0 && s !== sub) show(s, { pop: true });
+    var s = urlSub(); if (s && ALIAS[s]) s = ALIAS[s]; if (s && SUBS.indexOf(s) >= 0 && s !== sub) show(s, { pop: true });
   });
   // from the main map (its Sightings view): the sightings map, on the same map at the same place
   var fromMap = false;
@@ -764,7 +775,7 @@
     else if (sub === "map") renderMap();
     else if (sub === "favs") renderFavs();
     else if (sub === "discovered") renderComm();
-    else if (sub === "community" || sub === "explore" || sub === "feed") renderInat(); // (p22)
+    else if (sub === "explore" || sub === "feed") renderInat(); // (p22; p25b: Explore's Feed and Map)
   }
   // ==== p22 sightings (start): Community Sightings / Explore Map / Wild Feed - sightings/inat.js + inat.css, loaded the
   // first time one of them is opened (nothing on the first page load) ====
@@ -784,7 +795,8 @@
   function renderInat() {
     var want = sub;
     if (!W.SL_SJI) root.innerHTML = '<div class="sj-wrap"><p class="sjc-loading" role="status">Loading…</p></div>';
-    loadInat().then(function (M) { if (sub === want && root && !root.hidden) M.render(root, want); }, function () {
+    var o = { src: wantSrc }; wantSrc = "";
+    loadInat().then(function (M) { if (sub === want && root && !root.hidden) M.render(root, want, o); }, function () {
       if (sub === want) root.innerHTML = '<div class="sj-wrap"><p class="sj-none">This part of Sightings couldn\'t load - check your connection and try again.</p></div>';
     });
   }
@@ -889,7 +901,7 @@
     return '<details class="sj-help"><summary>How sightings work</summary><div class="sj-help-b">' +
       "<p><b>What is a sighting?</b> A record of a snake you found: which snake (or \"Unknown snake\"), when, and roughly where. Add as much or as little as you like.</p>" +
       "<p><b>Adding one.</b> Press <i>Add sighting</i>. Pick the snake, the date (exact, month, year or \"don't know\") and the place - your location, a tap on the map, a place you search for, or just a few words.</p>" +
-      "<p><b>Privacy.</b> New sightings are <b>Private</b>: only you see them, on your devices. A Public sighting is shared only if you also switch on <i>Share my collection</i> (Community Sightings &gt; Sharing settings) - and then others see only the snake, the country (and region, unless Extra-safe is on) and the month: never the exact place, the time or your notes. Photos have their hidden GPS and camera data removed and are shared only if you choose.</p>" +
+      "<p><b>Privacy.</b> New sightings are <b>Private</b>: only you see them, on your devices. A Public sighting is shared only if you also switch on <i>Share my collection</i> (Sightings &gt; Explore &gt; SnakeList members &gt; Sharing settings) - and then others see only the snake, the country (and region, unless Extra-safe is on) and the month: never the exact place, the time or your notes. Photos have their hidden GPS and camera data removed and are shared only if you choose.</p>" +
       "<p><b>Several snakes at once.</b> One outing (a walk, a visit) can hold several species, each with how many you saw - tick <i>About</i> when it's an estimate. Under <i>Photo &amp; details</i> and later in each sighting you can describe each snake, and mark one that may be a snake you saw before (it stays counted in both; your numbers say it may be the same snake).</p>" +
       "<p><b>Trips.</b> A trip groups the outings of one journey. Start it when you set off, add encounters as you go (no GPS tracking; it's saved on this device at once and works offline), pause and finish it. You can also add sightings you already saved - nothing is copied, so nothing is counted twice.</p>" +
       "<p><b>Labels.</b> <i>User-reported</i>: your own record, not checked. <i>Estimated</i>: the count is your estimate. <i>Photo-supported</i>: it has a photo (supporting evidence, not proof - a photo of one snake doesn't show ten). <i>Needs ID</i>: you're not sure which snake. <i>Expert-reviewed</i>: only a SnakeList reviewer can give it, never the person who posted it.</p>" +
@@ -1757,7 +1769,7 @@
       indHTML(r) +
       '<div class="sj-det-priv"><h3>Who can see it</h3><div class="sj-seg sj-privseg" role="radiogroup" aria-label="Privacy">' +
       PRIV.map(function (v) { var dis = v === "public-exact" && (sens || r.loc.lat == null); return '<button type="button" role="radio" data-priv="' + v + '" aria-checked="' + (r.privacy === v) + '"' + (dis ? " disabled" : "") + ">" + esc(PRIV_L[v]) + "</button>"; }).join("") + "</div>" +
-      '<p class="sj-muted">' + (r.privacy === "private" ? "Only you, on your own devices." : "Shared only while your community sharing is on (Community Sightings > Sharing settings). Others see the country (and region) and month - never the place, time or notes.") + "</p></div>" +
+      '<p class="sj-muted">' + (r.privacy === "private" ? "Only you, on your own devices." : "Shared only while your community sharing is on (Sightings > Explore > SnakeList members > Sharing settings). Others see the country (and region) and month - never the place, time or notes.") + "</p></div>" +
       '<details class="sj-hist"><summary>Identification history (' + r.idHistory.length + ")</summary><ol>" + r.idHistory.map(function (x) { return "<li><b>" + esc(x.name || (x.species ? x.species : "Unknown snake")) + "</b> <span class=\"sj-muted\">· " + esc(when(x.at)) + " · by you" + (x.why ? " · " + esc(x.why) : "") + "</span></li>"; }).join("") + "</ol>" +
       '<h4>Changes</h4><ol class="sj-audit">' + r.audit.slice().reverse().map(function (a) { return "<li>" + esc(a.what) + ' <span class="sj-muted">· ' + esc(when(a.at)) + "</span></li>"; }).join("") + "</ol></details>" +
       '<p class="sj-muted sj-small">Added ' + esc(when(r.createdAt)) + (r.updatedAt !== r.createdAt ? " · updated " + esc(when(r.updatedAt)) : "") + (r.legacy ? " · copied from your Seen list" : "") + "</p></div>";
@@ -2316,10 +2328,10 @@
     if (root) root.addEventListener("click", onRootClick);
     var nav = D.getElementById("sj-nav");
     if (nav) {
-      nav.addEventListener("click", function (e) { var b = e.target.closest("[data-sec]"); if (b) show(b.getAttribute("data-sec"), { push: true }); });
+      nav.addEventListener("click", function (e) { var b = e.target.closest("[data-sec]"); if (!b) return; var k = b.getAttribute("data-sec"); show(k === "explore" ? "x" : k, { push: true }); });
       nav.addEventListener("keydown", function (e) {
         if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-        var i = SECS.indexOf(secOf(sub)) + (e.key === "ArrowRight" ? 1 : -1); i = (i + SECS.length) % SECS.length; show(SECS[i]);
+        var i = SECS.indexOf(secOf(sub)) + (e.key === "ArrowRight" ? 1 : -1); i = (i + SECS.length) % SECS.length; show(SECS[i] === "explore" ? "x" : SECS[i]);
         var b = nav.querySelector('[data-sec="' + SECS[i] + '"]'); if (b) b.focus();
       });
     }

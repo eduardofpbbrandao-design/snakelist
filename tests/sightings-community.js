@@ -84,12 +84,16 @@ async function open(b, vp, opts) {
 async function toSightings(p) {
   await p.evaluate(() => document.getElementById('tab-sightings').click());
   await p.waitForFunction(() => window.SL_SJ && window.SL_SJ.ready, null, { timeout: 20000 });
+  // p25b (25 Dec 2026, request 10 section 5): Sightings opens on Explore now - these checks start in My Sightings
+  await p.click('#sj-tab-mine');
   await p.waitForTimeout(300);
 }
 async function section(p, id, wait) {
   // p22 (22 Dec): Community Sightings opens on real iNaturalist observations; the members' part is its "SnakeList members"
   // switch, and Species Discovered is reached from there (no longer a section of its own)
   if (id === 'discovered') await p.evaluate(() => window.SL_SJ.show('discovered', { push: true }));
+  // p25b: the members' part is Explore > Feed > "SnakeList members" (Community Sightings is no longer a tab of its own)
+  else if (id === 'community') { await p.click('#sj-tab-explore'); await p.waitForSelector('#sj-root [data-ix="xview"][data-v="feed"]', { timeout: 15000 }); if (await p.getAttribute('#sj-root [data-ix="xview"][data-v="feed"]', 'aria-pressed') !== 'true') await p.click('#sj-root [data-ix="xview"][data-v="feed"]'); }
   else await p.click('#sj-tab-' + id);
   if (id === 'community') { await p.waitForSelector('#sj-root [data-ix="src"][data-v="sl"]', { timeout: 15000 }); if (await p.getAttribute('#sj-root [data-ix="src"][data-v="sl"]', 'aria-pressed') !== 'true') await p.click('#sj-root [data-ix="src"][data-v="sl"]'); }
   if (wait) await p.waitForFunction((w) => !!document.querySelector(w), wait, { timeout: 15000 });
@@ -123,7 +127,7 @@ async function saveSettings(p) {
     const before = await p.evaluate(() => [localStorage.getItem('sl-web-state'), localStorage.getItem('sl-sj-records')]);
     await toSightings(p);
     const tabs = await p.evaluate(() => [...document.querySelectorAll('#sj-nav [role=tab]')].map((b) => b.textContent.replace(/\s+/g, ' ').trim()));
-    ok(tabs.length === 4 && /^My Sightings/.test(tabs[0]) && /^Community Sightings/.test(tabs[1]) && /^Explore Map/.test(tabs[2]) && /^Wild Feed/.test(tabs[3]), 'p22: four main sections: My Sightings, Community Sightings, Explore Map, Wild Feed (Species Discovered inside Community) (' + tabs.join(' / ') + ')');
+    ok(tabs.length === 2 && /^Explore/.test(tabs[0]) && /^My Sightings/.test(tabs[1]), 'p25b: two main sections: Explore (Feed / Map: iNaturalist + SnakeList members), My Sightings (' + tabs.join(' | ') + ')');
     const chips = await p.evaluate(() => [...document.querySelectorAll('#sj-subnav [data-sub]')].map((b) => b.textContent.trim()));
     ok(chips.join(',') === 'Journal,Map,Favourites,Seen list' && await p.isVisible('#sj-subnav'), 'My Sightings keeps Journal / Map / Favourites / Seen list as chips (no extra tabs)');
     await p.click('#sj-tab-map'); await p.waitForTimeout(300);
@@ -279,7 +283,7 @@ async function saveSettings(p) {
     await p.evaluate(() => document.getElementById('sj-nav').scrollIntoView());
     ok(await noScroll(p), tag + ': My Sightings fits (no horizontal scroll)');
     const navOk = await p.evaluate(() => [...document.querySelectorAll('#sj-nav [role=tab]')].every((b) => { const r = b.getBoundingClientRect(); return r.left >= 0 && r.right <= window.innerWidth; }));
-    ok(navOk, tag + ': all three section tabs are fully on screen');
+    ok(navOk, tag + ': both section tabs are fully on screen');
     await section(p, 'community', '.sjc-card'); await p.evaluate(() => document.getElementById('sj-nav').scrollIntoView());
     ok(await noScroll(p), tag + ': Community Sightings fits');
     await shot(p, 'after-community-phone' + (dark ? '-dark' : '-light'));
