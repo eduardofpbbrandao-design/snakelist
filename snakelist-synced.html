@@ -50076,7 +50076,7 @@ button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
     var watchI = 0; new MutationObserver(function () {
       if (reg.firstElementChild && !watchI) watchI = setInterval(function () {
         var k = reg.firstElementChild; if (!k) { clearInterval(watchI); watchI = 0; return; }
-        var r = k.getBoundingClientRect(); if (r.height && worst(r.left - 2, r.top - 2, r.width + 4, r.height + 4, skipReg, 16, 5) >= 4) placeToast();
+        var r = k.getBoundingClientRect(); if (r.height && worst(r.left - 2, r.top - 2, r.width + 4, r.height + 4, skipReg, 16, 5) >= 2) placeToast();
       }, 300);
     }).observe(reg, { childList: true });
     W.addEventListener("resize", function () { if (reg.firstElementChild) recheck(); });
