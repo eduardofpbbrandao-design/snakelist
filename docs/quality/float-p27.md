@@ -71,7 +71,27 @@ Brazil, Map full screen, Sightings, Sightings scrolled, Quiz and a species page 
 another, none covers a card photo / card button / toolbar button (a pop-up may sit over a photo only when the screen has no place
 free of photos and buttons; it never covers a button); A pop-up colours and no taps; S the end of the list above the bottom bar.
 
-See the result table in the checklist rows and the report of this change.
+Results (local build of this branch, `PAGE=index.html`, 27 Dec 2026), each with 0 failures:
+
+| Test | Passed | Failed |
+|---|---|---|
+| float-p27 (new) | 324 | 0 |
+| map-p24 (all parts, incl. A 360) | 131 | 0 |
+| tabs-p26 | 42 | 0 |
+| heart-p26 | 6 | 0 |
+| map-scroll-p25 | 92 | 0 |
+| map-landscape-p26 | 181 | 0 |
+| map-panel-p26 | 434 | 0 |
+| range-p26 | 87 | 0 |
+| mobile-p18 | 221 | 0 |
+| buttons-p18 | 264 | 0 |
+| qa-p25 | 102 | 0 |
+| home-p23 | 94 | 0 |
+| no-overlap-p24 (run last) | 600 | 0 |
+
+no-overlap-p24 found one 2 px overlap on the first run (390x844 home-bottom: back to top placed while the bottom bar was still
+sliding in); back to top now uses the bar's final position and is placed again when the bar comes or goes. Re-run: 600 / 0.
+All 140 inline scripts of index.html pass `node --check`.
 
 Not changed: the dark slate zoom stack on the map, the Sightings tab (being redesigned in parallel), species pages (no floating
 back-to-top there; their floats passed).
