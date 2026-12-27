@@ -1,5 +1,5 @@
 // Run: python3 build-site.py, serve the repo (python3 -m http.server $PORT --bind 127.0.0.1), then
-//   PORT=<port> node tests/map-v679.js [screenshot-dir]          (NO3D=1 skips the 3D map part, which needs software WebGL)
+//   PORT=<port> node tests/map-v679.js [screenshot-dir]
 // v6.79 map (Eduardo, 8 Dec 2026 - checklist "8 Dec - Map (MP-rows)"):
 //  MP2  a sighting's card is wider and bigger on a laptop/computer (440 px, taller photo); a phone keeps its bottom sheet
 //  MP3/MP10 Sightings is a tab of the map's choice (Plain | Species Heatmap | Habitats | Sightings) - no on/off switch
@@ -11,8 +11,7 @@
 //  MP8  Near me doesn't scroll the page down to the list under the map
 //  MP9  Bookmarks > Checklist on the map says "Go to the Checklist to add one" and takes you there
 //  MP11 in full screen on a phone the map's toolbar is at the top (it was pushed to the middle under the zoom buttons) - 3D too
-//  MP1  3D map: sightings are standing pins (groups with a number), a tapped pin opens its card, See the spot flies the 3D map
-//       down to the exact place; no dots painted flat into the land picture; at most 1.25 drawn pixels per screen pixel
+//  MP1  (27 Dec 2026) the 3D map was removed: no button, no 3D map code or library
 // Outside sites are blocked; iNaturalist and the 3D map's picture/height tiles are answered here with made-up data.
 const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const zlib = require('zlib');
@@ -86,12 +85,13 @@ const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: SHOTS + 
     const T = await p.evaluate(() => {
       const seg = [...document.querySelectorAll('#mx-bar .mx-seg .mx-b')].map(b => b.id), sg = document.getElementById('sg-toggle');
       const bc = id => { const e = document.getElementById(id); return e ? getComputedStyle(e).borderTopColor : ''; };
-      return { seg, sw: sg.classList.contains('mx-sw'), after: getComputedStyle(sg, '::after').content, borders: ['nm-toggle', 'globe-bm', 'layers-btn', 'td-toggle', 'globe-full', 'mf-toggle'].map(bc) };
+      return { seg, sw: sg.classList.contains('mx-sw'), after: getComputedStyle(sg, '::after').content, borders: ['nm-toggle', 'globe-bm', 'layers-btn', 'globe-full', 'mf-toggle'].map(bc), td: !!document.getElementById('td-toggle') };
     });
     ok(T.seg.join() === 'mx-plain,hm-toggle,hab-toggle,sg-toggle', label + ': Sightings is the fourth tab of the map\'s choice (' + T.seg + ')');
     ok(!T.sw && (T.after === 'none' || T.after === 'normal'), label + ': no on/off switch drawn on Sightings');
     const clear = c => /rgba\(0, 0, 0, 0\)|transparent/.test(c);
-    if (!phone) ok(T.borders.every(c => !clear(c)), 'desktop: Near me, Bookmarks, map style, 3D, Full screen and Filters all have a border (' + T.borders.join(' | ') + ')');
+    if (!phone) ok(T.borders.every(c => !clear(c)), 'desktop: Near me, Bookmarks, map style, Full screen and Filters all have a border (' + T.borders.join(' | ') + ')');
+    ok(!T.td, label + ': no 3D map button (removed 27 Dec 2026)');
     await p.evaluate(() => document.getElementById('mx-bar').scrollIntoView({ block: 'start' })); await p.waitForTimeout(300);
     await shot(p, label + '-toolbar');
 
@@ -199,36 +199,13 @@ const shot = async (p, name) => { if (SHOTS) await p.screenshot({ path: SHOTS + 
     await ctx.close();
   }
 
-  // ---- MP1: the 3D map (software WebGL) ----
-  if (!process.env.NO3D) {
+  // ---- MP1 (27 Dec 2026): the 3D map was removed (Eduardo: "I NO LONGER WANT THE 3D MAP FEATURE") - See the spot still takes the
+  // flat map to the sighting's place (SL_SG_3D.cur) and there is nothing left of the 3D map to switch on (tests/no-3dmap-p27.js covers the rest)
+  {
     const { ctx, p, errs } = await open(browser, { width: 1280, height: 900 }, {});
-    await p.evaluate(() => window.SL_FLY_BOX(-10, 4, 36, 44)); await p.waitForTimeout(600);
-    await p.click('#sg-toggle'); await p.waitForTimeout(3000);
-    await p.evaluate(() => document.getElementById('mx-bar').scrollIntoView({ block: 'start' }));
-    await p.evaluate(() => document.getElementById('td-toggle').click());
-    await p.waitForFunction(() => window.SL_MAP3D && window.SL_MAP3D.map() && window.SL_MAP3D.map().loaded(), null, { timeout: 120000 });
-    await p.waitForTimeout(7000);
-    const Q = await p.evaluate(() => { const m = window.SL_MAP3D.map(), f = m.queryRenderedFeatures({ layers: ['sgp-pin', 'sgp-cl'] }), r = m.getCanvas().getBoundingClientRect();
-      const single = f.filter(x => x.properties.cluster_id == null).map(x => { const q = m.project(x.geometry.coordinates); return { id: x.properties.id, x: r.left + q.x, y: r.top + q.y - 14, ok: q.x > 60 && q.x < r.width - 480 && q.y > 90 && q.y < r.height - 60 }; });
-      return { pins: window.SL_MAP3D.pins(), single: single.length, groups: f.length - single.length, pick: single.filter(o => o.ok)[0] || null, pr: m.getPixelRatio(), hill: !!m.getLayer('shade') }; });
-    ok(Q.pins.on && Q.single + Q.groups > 5, '3D: sightings are pins / numbered groups on the 3D map (' + Q.single + ' pins, ' + Q.groups + ' groups)');
-    ok(Q.pr <= 1.25 && !Q.hill, '3D: at most 1.25 drawn pixels per screen pixel, no extra hillshade pass (' + Q.pr + ')');
-    // the land picture under the pins no longer gets the flat dots: drawn now with the pins on, no sighting dot pixel (#58b351-ish ring)
-    const flatDots = await p.evaluate(() => { const c = document.createElement('canvas'); c.width = 600; c.height = 400; const g = c.getContext('2d'); window.SL_OV3D_PINS = true; let n = -1;
-      try { window.SL_OVERLAY_DRAW(g, [-(-10 + 180) / 360 * 600 * 360 / 14, -(90 - 44) / 180 * 400 * 180 / 8, 600 * 360 / 14, 400 * 180 / 8], 600, 400); const d = g.getImageData(0, 0, 600, 400).data; n = 0; for (let i = 3; i < d.length; i += 4) if (d[i] > 0) n++; } finally { window.SL_OV3D_PINS = false; } return n; });
-    ok(flatDots === 0, '3D: the see-through land picture carries no flat sighting dots (' + flatDots + ' painted pixels)');
-    await shot(p, '3d-pins');
-    if (Q.pick) {
-      await p.mouse.click(Q.pick.x, Q.pick.y); await p.waitForTimeout(1500);
-      const O = await p.evaluate(() => ({ id: window.SL_SG_3D.openId(), card: !document.getElementById('sg-pop').hidden }));
-      ok(O.card && String(O.id) === String(Q.pick.id), '3D: tapping a pin opens that sighting (' + Q.pick.id + ')');
-      await shot(p, '3d-pin-open');
-      await p.click('#sg-pop .sgv-spot'); await p.waitForTimeout(3600);
-      const S = await p.evaluate(() => { const m = window.SL_MAP3D.map(), c = window.SL_SG_3D.cur(), ll = m.getCenter(); return { z: m.getZoom(), pitch: m.getPitch(), d: Math.hypot(ll.lng - c.lon, ll.lat - c.lat), sl3d: document.body.classList.contains('sl3d-on') }; });
-      ok(S.z > 15 && S.pitch > 40 && S.d < 0.01, '3D: See the spot flies the 3D map down to the sighting\'s exact place ' + JSON.stringify(S));
-      await shot(p, '3d-see-the-spot');
-    } else ok(false, '3D: a single pin in view to tap');
-    ok(errs.length === 0, '3D: no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
+    const G = await p.evaluate(() => ({ map3d: !!window.SL_MAP3D, lib: !!window.maplibregl, btn: !!document.getElementById('td-toggle'), cur: !!(window.SL_SG_3D && window.SL_SG_3D.cur) }));
+    ok(!G.map3d && !G.lib && !G.btn && G.cur, 'MP1: no 3D map (button, code or library); See the spot\'s place lookup kept ' + JSON.stringify(G));
+    ok(errs.length === 0, 'MP1: no page errors' + (errs.length ? ': ' + errs.join(' | ') : ''));
     await ctx.close();
   }
   await browser.close();

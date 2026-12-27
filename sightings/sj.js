@@ -930,7 +930,6 @@
     var top = smTop();
     if (top) {
       if (st.classList.contains("full")) { var gf = D.getElementById("globe-full"); if (gf) gf.click(); }
-      try { if (W.SL_MAP3D && W.SL_MAP3D.on && W.SL_MAP3D.on() && W.SL_MAP3D.set) W.SL_MAP3D.set(false); } catch (e) {}
       if (st.parentNode !== top.box) top.box.insertBefore(st, top.box.firstChild);
       st.classList.add("sj-lent"); st.setAttribute("data-sj-view", top.view);
     } else {
@@ -1003,10 +1002,10 @@
       ["pointerdown", "pointerup", "dblclick", "wheel"].forEach(function (t) { el.addEventListener(t, function (e) { if (e.target.closest("[data-ck]")) e.stopPropagation(); }, { passive: true }); });
     }
     if (el.parentNode !== st) st.appendChild(el);
-    var w = smWhich(), cv = D.getElementById("globe"), pr = smProj(), three = W.SL_MAP3D && W.SL_MAP3D.on && W.SL_MAP3D.on();
+    var w = smWhich(), cv = D.getElementById("globe"), pr = smProj();
     // (v7.04 map: written only when it changes - "hidden" written again on every frame of a drag woke the map's observers,
     // which laid out the whole page each time: the main map stuttered while dragged even with Sightings off)
-    if (!w || !pr || !cv || three || !W.SL_MAP_GEO_DONE) { if (!el.hidden) el.hidden = true; SM.key = ""; return; }
+    if (!w || !pr || !cv || !W.SL_MAP_GEO_DONE) { if (!el.hidden) el.hidden = true; SM.key = ""; return; }
     if (el.hidden) el.hidden = false; SM.open = w.open;
     var inner = el.firstChild, P = w.pts, cell = 30;
     var box = cv.offsetLeft + "|" + cv.offsetTop + "|" + cv.clientWidth + "|" + cv.clientHeight;

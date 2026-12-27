@@ -17,7 +17,7 @@ landscape 844x390 (touch) and in the map's full screen. Screenshots: `batch100/m
 | Sightings | on/off, dots, tap a dot, big view (photo, species, date, observer, licence/credit, place, accuracy, quality, link to original, exact spot, Show on the map), Back/X, fanned-out stacks, failure + Retry, offline | worked; **problem 6** (no key; dots lost on green shading) |
 | Map styles | Map layers menu, SnakeList map, Satellite (and its offline note), Heatmap style | worked; **problem 1** on satellite |
 | Show colours / Hide colours | per species card in the map list, key, Close, with Sightings on top, close up, satellite | **problems 1, 2** |
-| 3D map | 3D toggle; offline it falls back to the flat map with a message | fallback message is clear; full 3D covered by `tests/map-3d-mode.js` |
+| 3D map | REMOVED 27 Dec 2026 (P0) - no button, code or MapLibre; the snakes' own 3D models stay | `tests/no-3dmap-p27.js` checks it is absent everywhere and that the 3D snakes still open |
 | See near me | signed in (record present), signed out, permission denied, Time on/off, Turn off location, Clear/Close | **problem 5** |
 | How to find it | open from the near-me list, best spot + Show on map, sections, Compare, Escape/X, desktop/phone/landscape | content already species-specific with "no guarantee" wording; **problems 7, 8** |
 | Full screen | toolbar, zoom column, panels, observation view | no overlaps found |

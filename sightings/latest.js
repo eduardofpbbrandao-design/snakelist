@@ -367,8 +367,8 @@
       ["pointerdown", "pointerup", "dblclick", "wheel"].forEach(function (t) { pinsEl.addEventListener(t, function (e) { if (e.target.closest("[data-lk]")) e.stopPropagation(); }, { passive: true }); });
     }
     if (pinsEl.parentNode !== stage) stage.appendChild(pinsEl);
-    var pr = proj(), three = W.SL_MAP3D && W.SL_MAP3D.on && W.SL_MAP3D.on();
-    if (!S.on || !pr || three || stage.classList.contains("sj-lent")) { if (!pinsEl.hidden) pinsEl.hidden = true; pinKey = ""; return; }
+    var pr = proj();
+    if (!S.on || !pr || stage.classList.contains("sj-lent")) { if (!pinsEl.hidden) pinsEl.hidden = true; pinKey = ""; return; }
     if (pinsEl.hidden) pinsEl.hidden = false;
     var box = cv.offsetLeft + "|" + cv.offsetTop + "|" + cv.clientWidth + "|" + cv.clientHeight;
     if (box !== pinsEl._box) { pinsEl._box = box; pinsEl.style.cssText = "left:" + cv.offsetLeft + "px;top:" + cv.offsetTop + "px;width:" + cv.clientWidth + "px;height:" + cv.clientHeight + "px"; }

@@ -64,7 +64,8 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     ok(L.barAbove, 'desktop: the toolbar sits above the map, not over it');
     // (v6.68 toolbar: Plain | Species Heatmap | Habitats is one segmented choice, Sightings a switch after it; "My lists" went -
     // it was the same as Filters > My lists)
-    ok(L.groups.join(' ') === 'explore:mx-plain,hm-toggle,hab-toggle,sg-toggle filter:mf-toggle mine:nm-toggle,globe-bm view:layers-btn,td-toggle,globe-full', 'desktop: four groups in order - ' + L.groups.join(' '));
+    ok(L.groups.join(' ') === 'explore:mx-plain,hm-toggle,hab-toggle,sg-toggle filter:mf-toggle mine:nm-toggle,globe-bm view:layers-btn,globe-full', 'desktop: four groups in order - ' + L.groups.join(' '));
+    ok(await p.evaluate(() => !document.getElementById('td-toggle')), 'desktop: no 3D map button in the toolbar (removed 27 Dec 2026)');
     ok(L.zoom.join(',') === 'globe-in,globe-out,globe-reset', 'desktop: only zoom in / zoom out / Reset view stay on the map (' + L.zoom.join(',') + ')');
     ok(L.over.length === 0, 'desktop: no other button floats over the map (' + L.over.join(',') + ')');
     ok(L.words.every(w => w.length >= 2), 'desktop: every toolbar button has words (' + L.words.join(' | ') + ')');
@@ -97,7 +98,7 @@ const onLook = (p, id) => p.evaluate(id => { const b = document.getElementById(i
     ok(await p.evaluate(() => document.getElementById('layers-btn').getAttribute('data-mx-style')) === 'Satellite', 'picking Satellite: the button says Satellite');
     await p.click('#layers-btn'); await p.waitForTimeout(300); await p.click('#layers-pop button[data-style="heatonly"]'); await p.waitForTimeout(1500);
     L = await layout(p);
-    ok(!/sg-toggle|hab-toggle|mf-toggle|nm-toggle|td-toggle/.test(L.groups.join(' ')) && /hm-toggle/.test(L.groups.join(' ')), 'Heatmap style: the layers that don\'t go with it step aside (' + L.groups.join(' ') + ')');
+    ok(!/sg-toggle|hab-toggle|mf-toggle|nm-toggle/.test(L.groups.join(' ')) && /hm-toggle/.test(L.groups.join(' ')), 'Heatmap style: the layers that don\'t go with it step aside (' + L.groups.join(' ') + ')');
     await p.click('#layers-btn'); await p.waitForTimeout(300); await p.click('#layers-pop button[data-style="classic"]'); await p.waitForTimeout(1200);
     if (await p.evaluate(() => document.getElementById('hm-toggle').getAttribute('aria-pressed') === 'true')) { await p.click('#hm-toggle'); await p.waitForTimeout(600); }
     // My lists (My sightings, Want to see, Following) are in the Filters (v6.68: no second toolbar button for them)

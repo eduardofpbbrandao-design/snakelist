@@ -22,7 +22,7 @@ sightings, near-me and de-overlap code).
 | My lists (seen / want to see) | - (was only inside Filters) | - | NEW button in toolbar, My wildlife |
 | Bookmarks (saved views) | `#globe-bm` | round button in the zoom column | toolbar, My wildlife |
 | Map style (Heatmap, Satellite, Terrain...) | `.layers-wrap` / `#layers-btn` | icon over the map | toolbar, View, with the style's name on it |
-| 3D view | `#td-toggle` | bottom-right corner of the map | toolbar, View |
+| ~~3D view~~ | ~~`#td-toggle`~~ | removed 27 Dec 2026 (P0: the 3D map is intentionally removed; snakes' own 3D models stay) | - |
 | Full screen | `#globe-full` | zoom column | toolbar, View (labelled "Full screen" / "Exit") |
 | Zoom in / out / reset | `.globe-zoom` | 6-button column | 3-button joined column, top right |
 | Undo zoom | `#map-undo` | over the map | unchanged |

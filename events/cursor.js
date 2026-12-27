@@ -448,8 +448,8 @@
   // hands (also while dragging); disabled controls keep "not-allowed"
   var INTER = "a[href], button, [role=button], [role=tab], [role=switch], summary, label[for], select, .card";
   var TEXTY = 'input:not([type=button]):not([type=submit]):not([type=reset]):not([type=checkbox]):not([type=radio]):not([type=range]):not([type=color]):not([type=file]), textarea, [contenteditable=""], [contenteditable="true"]';
-  var GRAB = ".leaflet-grab, .maplibregl-canvas-container.maplibregl-interactive, .mapboxgl-canvas-container.mapboxgl-interactive, .sp3d-canvas";
-  var GRABBING = ".leaflet-dragging .leaflet-grab, .maplibregl-canvas-container.maplibregl-interactive:active, .mapboxgl-canvas-container.mapboxgl-interactive:active, .sp3d-canvas:active";
+  var GRAB = ".leaflet-grab, .mapboxgl-canvas-container.mapboxgl-interactive, .sp3d-canvas";
+  var GRABBING = ".leaflet-dragging .leaflet-grab, .mapboxgl-canvas-container.mapboxgl-interactive:active, .sp3d-canvas:active";
   function pageCss(p, scope) {
     var root = scope || "html.sl-ev-cur";
     var sel = function (list) { return list.split(",").map(function (x) { return root + " " + x.trim(); }).join(", "); };

@@ -2246,10 +2246,8 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
   [data-sl-theme="dark"] .globe-stage.full .globe-btns .heat-caption { background: rgba(10,20,32,0.84); border-color: rgba(255,255,255,0.18); }
   .globe-stage.full .globe-btns .heat-caption:empty, .globe-stage.full .globe-btns .heat-caption.hc-plain { display: none; }
   /* a phone on its side (short screen), full screen: the species panel stops before the map's own button column on the
-     right, so zoom, Reset view, Leave full screen and 3D stay reachable (they were under the panel) */
+     right, so zoom, Reset view and Leave full screen stay reachable (they were under the panel) */
   @media (max-height: 520px) { .globe-stage.full .country-panel:not(.cp-small) { right: 64px; } }
-  /* (the 3D button stays on top of the search's row of buttons, whose box reaches under it on a phone) */
-  .globe-stage.full .td-toggle { z-index: 7; }
   /* a phone: two lines at most (the rest is in the list below) */
   @media (max-width: 640px) { .globe-stage.full .globe-btns .heat-caption { text-align: left; display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow: hidden;
     padding-top: 0; padding-bottom: 0; border-top: 5px solid transparent; border-bottom: 5px solid transparent; } }
@@ -13292,7 +13290,6 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
       { sel: "#mf-toggle", title: "Filters", text: "The same filters as the checklist, but for the map." },
       { sel: ".layers-btn", title: "Map style", text: "Change how the map looks, like the satellite view." },
       { sel: ".globe-zoom", act: "hover", tryIt: "Try it: point at these buttons.", title: "Zoom, reset and full screen", text: "Zoom in and out, go back to the whole world, or make the map fill the screen." },
-      { sel: "#td-toggle", title: "3D map", text: "See the map in 3D - real mountains, forests and deserts you can tilt and turn. With Habitats on, tap a place to fly down, see real photos of what it looks like, then see the snakes that live there in 3D." },
       { sel: "#tab-quiz", title: "Quiz", text: "Guess where snakes live and test what you've learned." },
       { sel: "#tab-cam", title: "Camera", text: "Take or upload a photo of a snake and SnakeList helps you work out which one it is." },
       { sel: ".brand, h1, .eyebrow-row", center: true, go: goTab("guide"), wait: 500, title: "You're ready!", text: "That's everything. Start by searching for a snake you know, or open the map and see what lives near you.", last: true },
@@ -19351,7 +19348,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   var DC = { ok: false, x: 0, y: 0, fz: 0, w: 0, h: 0, dark: "" };
   function dcKeep(b) { DC.ok = true; DC.x = b[0]; DC.y = b[1]; DC.fz = fz; DC.w = cv.width; DC.h = cv.height; DC.dark = document.documentElement.getAttribute("data-sl-theme") || ""; }
   function dcSlide() {
-    if (!dragging || pinch || !DC.ok || DC.fz !== fz || DC.w !== cv.width || DC.h !== cv.height || OVB || window.SL_MAP_NO_SLIDE ||
+    if (!dragging || pinch || !DC.ok || DC.fz !== fz || DC.w !== cv.width || DC.h !== cv.height || window.SL_MAP_NO_SLIDE ||
         DC.dark !== (document.documentElement.getAttribute("data-sl-theme") || "")) return false;
     var b = flatBox(), k = cv.width / (sizeW || 1);
     var ddx = Math.round((b[0] - DC.x) * k), ddy = Math.round((b[1] - DC.y) * k);
@@ -19374,7 +19371,6 @@ window.SL_GEO_READY = new Promise(function (res) {
 
   function render() {
     if (!ready || !texReady) return;
-    if (window.SL_MAP3D && window.SL_MAP3D.on()) { DC.ok = false; syncPanelBtns(); window.SL_MAP3D.redraw(); return; } // v6.09: the 3D map is showing
     if (dirty) { if (!resize()) return; dirty = false; DC.ok = false; }
     if (dcSlide()) { window.SL_MAP_SLID = (window.SL_MAP_SLID || 0) + 1; return; } // v7.04 map: a drag - slid, only the new edge drawn
     renderFlat();
@@ -19409,7 +19405,6 @@ window.SL_GEO_READY = new Promise(function (res) {
     fy = Math.max(-my, Math.min(my, fy));
   }
   function flatBox() {
-    if (OVB) return OVB; // (v6.09: the 3D map's own box - see SL_MAP_OVERLAY)
     // read the canvas, so a click before the first flat frame still maps correctly
     var w = cv.clientWidth || sizeW, h = cv.clientHeight || sizeH;
     clampPan(); // every zoom, fly-to and drag ends up here, so none of them can push it off
@@ -19428,7 +19423,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // coasts carry on. Drawing only: taps, pins and colours belong to the real map in the middle, as before.
   function drawWrapEdges(b, w, h) {
     var left = b[0] > 0.5, right = b[0] + b[2] < w - 0.5;
-    if ((!left && !right) || OVB || !(b[2] > 0)) return;
+    if ((!left && !right) || !(b[2] > 0)) return;
     var cs = getComputedStyle(document.documentElement);
     var sea = cs.getPropertyValue("--map-sea").trim() || "#dbe4ea";
     ctx.save();
@@ -19543,65 +19538,15 @@ window.SL_GEO_READY = new Promise(function (res) {
     ctx.restore();
     if (!dragging) liftOverPanel(); // (v7.04 map: it measured ~10 boxes on every frame of a drag; nothing it places moves with the map - it runs on the frame after you let go)
   }
-  // ---- v6.09: the 3D map (its own script, "3D map - BEGIN") shows SnakeList's own colours on the real landscape:
-  // everything this map paints over the land - borders, the picked place, a search's countries, the Habitats and
-  // heatmap colours, a snake's range (Show colours), states, islands, city dots, sightings and the rest of the
-  // overlays - drawn the same way into a picture of a lon/lat box (g: its 2D context, W x H pixels, plate carree),
-  // with no land, sea or names of its own. Nothing else changes: the flat map's own view stays where it was.
-  var OVB = null;
-  function withBox(W, H, w, e, s, n, fn) {
-    var bw = W * 360 / Math.max(1e-6, e - w), bh = H * 180 / Math.max(1e-6, n - s);
-    var keep = [ctx, sizeW, sizeH, fz, dragging], bs = baseSize(cv.clientWidth || sizeW || 800, cv.clientHeight || sizeH || 400);
-    OVB = [-(w + 180) / 360 * bw, -(90 - n) / 180 * bh, bw, bh];
-    sizeW = W; sizeH = H; dragging = false;
-    fz = Math.max(1, Math.min(4000, bw / Math.max(200, bs[0]))); // (line detail and dot sizes go by how far in this box is)
-    try { return fn(OVB); } finally { ctx = keep[0]; sizeW = keep[1]; sizeH = keep[2]; fz = keep[3]; dragging = keep[4]; OVB = null; }
-  }
-  window.SL_MAP_OVERLAY = function (g, W, H, w, e, s, n) {
-    if (!ready || !POLY || !POLY.length) return false;
-    return withBox(W, H, w, e, s, n, function (b) {
-      ctx = g; ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.clearRect(0, 0, W, H);
-      var to = function (lon, lat) { return [b[0] + (lon + 180) / 360 * b[2], b[1] + (90 - lat) / 180 * b[3]]; };
-      window.SL_DETAIL_COVER = 0;
-      ctx.save();
-      if (areaShow) window.SL_HEAT_LINE = null;
-      else if (window.SL_HEAT_DRAW) window.SL_HEAT_DRAW(ctx, b, W, H, heatFill);
-      lyrBegin();
-      borders(to);
-      if (!areaShow) drawMultiStates();
-      drawIslands(to);
-      if (statesMode && !areaShow) drawCountryProvinces(to, statesMode);
-      if (!areaShow && window.SL_RANGE_OUTLINE) try { window.SL_RANGE_OUTLINE(ctx, viewMatrix()); } catch (e) {} // (range-p26)
-      lyrEnd();
-      drawContinentShow(to);
-      if (window.SL_GEOX_DRAW) try { window.SL_GEOX_DRAW(ctx, b, W, H); } catch (e) {}
-      ctx.restore();
-      drawPins();
-      if (window.SL_OVERLAY_DRAW) window.SL_OVERLAY_DRAW(ctx, b, W, H);
-      if (window.SL_OVERLAY_TOP) window.SL_OVERLAY_TOP(ctx, b, W, H);
-      return true;
-    });
-  };
-  // a tap on the 3D map at lon/lat, with the box of its last overlay picture: the same as a tap on this map there
-  window.SL_MAP_TAP_LL = function (lon, lat, W, H, w, e, s, n) {
-    if (!ready || !POLY) return;
-    withBox(W, H, w, e, s, n, function (b) { tapAt(b[0] + (lon + 180) / 360 * b[2], b[1] + (90 - lat) / 180 * b[3]); });
-    invalidate();
-  };
-  // what is under a point (the country's code and, with its states shown, the state)
-  window.SL_MAP_PLACE_AT = function (lon, lat) {
-    var cc = POLY ? pick(lon, lat) : null, st = cc ? provinceNear(cc, lon, lat) : null;
-    return cc ? { cc: cc, name: NAME[cc] || TITLE[cc] || cc.toUpperCase(), ids: ((BYCODE && BYCODE[cc]) || []).map(function (sp) { return sp.id; }), st: st ? (cc === "us" && window.STATE_NAME && window.STATE_NAME[st.code]) || st.name : null, stKey: st ? st.code || st.name : null } : null;
-  };
-  // v5.78: in the full screen map the species panel across the bottom covered the 3D button and the colour key
-  // in the corner: while the panel is over that corner they sit just above it (back down once it closes)
+  // v5.78: in the full screen map the species panel across the bottom covered the colour key
+  // in the corner: while the panel is over that corner it sits just above it (back down once it closes)
   function liftOverPanel() {
     var cp = document.getElementById("country-panel"), sr = stage.getBoundingClientRect();
     var on = cp && !cp.hidden && stage.classList.contains("full") && getComputedStyle(cp).position === "absolute";
     var q = on ? cp.getBoundingClientRect() : null;
     var hits = function (a, b) { return !(a.right <= b.left || a.left >= b.right || a.bottom <= b.top || a.top >= b.bottom); };
     var zoomCol = stage.querySelector(".globe-zoom"), btnRowEl = document.getElementById("globe-btns");
-    ["td-toggle", "map-legend"].forEach(function (id) {
+    ["map-legend"].forEach(function (id) {
       var el = document.getElementById(id); if (!el) return;
       if (el.style.bottom) el.style.bottom = "";
       if (el.style.top) el.style.top = "";
@@ -19609,13 +19554,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       if (!q || el.hidden || !el.offsetParent) return;
       var k = el.getBoundingClientRect();
       if (k.right <= q.left || k.left >= q.right || k.bottom <= q.top) return;
-      el.style.bottom = Math.max(6, sr.bottom - q.top + 6) + (id === "map-legend" ? 46 : 0) + "px"; // (ui-pass: the 3D button right on the panel's edge - as low as it can go)
-      // the 3D button lifted onto the search's row of buttons (a phone): it goes under the zoom buttons instead
-      if (id === "td-toggle") {
-        k = el.getBoundingClientRect();
-        var clash = [btnRowEl, zoomCol, stage.querySelector(".map-tools")].some(function (o) { return o && o.offsetParent && o.getBoundingClientRect().height && hits(k, o.getBoundingClientRect()); });
-        if (clash && zoomCol) { el.style.bottom = "auto"; el.style.top = Math.round(zoomCol.getBoundingClientRect().bottom - sr.top + 8) + "px"; }
-      }
+      el.style.bottom = Math.max(6, sr.bottom - q.top + 6) + (id === "map-legend" ? 46 : 0) + "px";
     });
     // v7.02 (full screen): the colour key, lifted over the panel, landed on the zoom / Reset buttons - it moves left of them;
     // and on a phone, with no room left between the search's buttons and the panel, it peeked out from under those buttons -
@@ -19675,7 +19614,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   function lblTake(x, y, tw, name) {
     var bx = lblBox(x, y, tw); LBL.push(bx);
     // v6.28: a name on the map can be clicked - the map centres on it and zooms closer (see tapAt)
-    if (name && window.SL_LBL_HITS && !OVB) { var fb = flatBox(); window.SL_LBL_HITS.push({ b: bx, lon: (x + tw / 2 - fb[0]) / fb[2] * 360 - 180, lat: 90 - (y - fb[1]) / fb[3] * 180, name: name }); }
+    if (name && window.SL_LBL_HITS) { var fb = flatBox(); window.SL_LBL_HITS.push({ b: bx, lon: (x + tw / 2 - fb[0]) / fb[2] * 360 - 180, lat: 90 - (y - fb[1]) / fb[3] * 180, name: name }); }
   }
   // does a name (left edge x, middle y, tw wide) lie wholly on its own place? Checked at its
   // corners, edge middles and centre - for a thin or curved country (Chile, Gambia) the box
@@ -19958,7 +19897,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // white, and nothing gets two different lines along the same edge
   function BORDER() {
     if (window.SL_HEAT_LINE) return window.SL_HEAT_LINE;
-    if (window.SL_MAP_SAT || OVB) return "rgba(255,255,255,0.55)";
+    if (window.SL_MAP_SAT) return "rgba(255,255,255,0.55)";
     return document.documentElement.getAttribute("data-sl-theme") === "dark" ? "rgba(190,224,200,0.34)" : "#7f8c74";
   }
   window.SL_BORDER = BORDER;
@@ -19976,7 +19915,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   }
   window.SL_BORDER_W = lineW;
   // a dark shadow under the light lines on the satellite photo, so a border still reads on pale desert or snow
-  function lineHalo(g) { if (window.SL_MAP_SAT || OVB) { g.shadowColor = "rgba(0,0,0,0.95)"; g.shadowBlur = 2 * ((g.getTransform && g.getTransform().a) || 1); } }
+  function lineHalo(g) { if (window.SL_MAP_SAT) { g.shadowColor = "rgba(0,0,0,0.95)"; g.shadowBlur = 2 * ((g.getTransform && g.getTransform().a) || 1); } }
   // Lines drawn over colours that were laid on top of the first borders (states, lit-up countries'
   // coasts, islands) go through two see-through layers instead of straight onto the map, each drawn
   // solid and laid on once at the level's own transparency: where two of these lines meet or run along
@@ -19985,7 +19924,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   var LYR = [{}, {}], lyrOn = false;
   // v6.52 (memory): the map's own canvas goes too while another tab is open - it is made
   // again at its size, and drawn, the moment the map is back (SL_MAP_WAKE, below)
-  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (document.body.classList.contains("tab-map") || (window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on())) return; if (cv.width > 1) { cv.width = cv.height = 1; dirty = true; } });
+  (window.SL_MAP_IDLE = window.SL_MAP_IDLE || []).push(function () { if (document.body.classList.contains("tab-map")) return; if (cv.width > 1) { cv.width = cv.height = 1; dirty = true; } });
   (window.SL_MAP_WAKE = window.SL_MAP_WAKE || []).push(function () { if (cv.width <= 1) { dirty = true; invalidate(); } });
   // v6.50: the drawing layers (each as big as the map's canvas) are let go while the map is off screen (SL_MAP_IDLE, below);
   // lyrBegin makes them again at the next drawing
@@ -20123,7 +20062,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     // thin dark edge - stroked ONCE over the whole outline path (so shared borders are not doubled), the same width at every
     // zoom: it reads on the palest and the darkest greens, on the greys and along the coast.
     if (heatNow && window.SL_HEAT_LINE && dCover < 1) {
-      var hcN = document.documentElement.getAttribute("data-sl-theme") === "dark", hcS = window.SL_MAP_SAT || OVB;
+      var hcN = document.documentElement.getAttribute("data-sl-theme") === "dark", hcS = window.SL_MAP_SAT;
       ctx.save(); ctx.globalAlpha = 1 - dCover; ctx.lineJoin = "round"; ctx.lineCap = "round";
       ctx.strokeStyle = hcN || hcS ? "rgba(0,10,4,0.62)" : "rgba(16,42,24,0.55)"; ctx.lineWidth = 2.1; STROKE();
       ctx.strokeStyle = hcN ? "rgba(226,240,220,0.9)" : "rgba(250,252,246,0.94)"; ctx.lineWidth = 0.85; STROKE();
@@ -20136,7 +20075,7 @@ window.SL_GEO_READY = new Promise(function (res) {
       shapePath(to, function (r) { return (r.code === selected || ENCLAVE[r.code] === selected) && (r.e - r.w) / 360 * vb[2] > 8; }, stride, true);
       // a green of its own, not the grey of the other borders - grey on the green fill read as a pale halo
       // (light mode: the map's own SnakeList green, #3f7d43 - the old #1f4a26 read as an almost black line)
-      ctx.strokeStyle = window.SL_MAP_SAT || OVB ? lineColor : document.documentElement.getAttribute("data-sl-theme") === "dark" ? "rgba(225,245,215,0.8)" : "#3f7d43"; ctx.lineWidth = lineW(0) + 0.55; ctx.lineJoin = "round";
+      ctx.strokeStyle = window.SL_MAP_SAT ? lineColor : document.documentElement.getAttribute("data-sl-theme") === "dark" ? "rgba(225,245,215,0.8)" : "#3f7d43"; ctx.lineWidth = lineW(0) + 0.55; ctx.lineJoin = "round";
       STROKE();
     }
   }
@@ -20950,7 +20889,7 @@ window.SL_GEO_READY = new Promise(function (res) {
   // fill in the picked green and the map's own border line, a touch wider, in SnakeList green (borders()); a tapped state
   // the picked green with a thin light-green line (drawCountryProvinces()). For the tests: the picked country's line now.
   window.SL_MAP_PICK_LINE = function () {
-    var sat = !!(window.SL_MAP_SAT || OVB), dark = document.documentElement.getAttribute("data-sl-theme") === "dark";
+    var sat = !!(window.SL_MAP_SAT), dark = document.documentElement.getAttribute("data-sl-theme") === "dark";
     return { color: sat ? null : dark ? "rgba(225,245,215,0.8)" : "#3f7d43", width: lineW(0) + 0.55, ring: false };
   };
 
@@ -21265,7 +21204,6 @@ window.SL_GEO_READY = new Promise(function (res) {
   cv.addEventListener("pointerdown", function () { if (contShow) { contShow = null; invalidate(); } });
   function flyToLonLatBox(w, e, s, n, animate) {
     contShow = null;
-    if (window.SL_MAP3D && window.SL_MAP3D.on()) window.SL_MAP3D.fit(w, e, s, n); // v6.09
     var cw = cv.clientWidth || sizeW, ch = cv.clientHeight || sizeH;
     if (!cw || !ch) return;
     var bsz = baseSize(cw, ch), baseDw = bsz[0], baseDh = bsz[1];
@@ -21601,7 +21539,7 @@ window.SL_GEO_READY = new Promise(function (res) {
           if (clash(box)) { var lb = [s[0] - 12 - lw, box[1], s[0] - 8, box[3]]; if (clash(lb)) continue; box = lb; tx = s[0] - 10 - lw; }
         }
         placed.push(box); if (!isCity) LBL.push(box);
-        if (window.SL_LBL_HITS && !OVB) window.SL_LBL_HITS.push({ b: box, lon: PINS[i].lon, lat: PINS[i].lat, name: PINS[i].area });
+        if (window.SL_LBL_HITS) window.SL_LBL_HITS.push({ b: box, lon: PINS[i].lon, lat: PINS[i].lat, name: PINS[i].area });
         ctx.textAlign = "left";
         ctx.lineJoin = "round";
         ctx.lineWidth = haloW();                     // a dark rim so the name reads over anything
@@ -21614,14 +21552,14 @@ window.SL_GEO_READY = new Promise(function (res) {
     // F9: every city dot's name beside it, in smaller type - right of the dot, else left, above or below - wherever
     // it covers no other name, dot or the map's own names; the cities with the most snakes come first, so when names
     // have to give way it's the smaller ones'. The tapped city keeps its big name (above).
-    if (!cityN.length || OVB) return;
+    if (!cityN.length) return;
     var cpx = Math.max(10.5, Math.min(sizeW < 520 ? 12 : 14, labelPx() - 3)), chh = cpx * 0.62;
     ctx.save();
     ctx.font = "600 " + cpx + "px Inter, sans-serif"; ctx.textAlign = "left"; ctx.lineJoin = "round";
     ctx.lineWidth = Math.max(2.6, cpx / 3.6); ctx.strokeStyle = "rgba(0,0,0,0.6)"; ctx.fillStyle = "#ffffff";
     // (and never under the map's own buttons, panels or key)
     var sr0 = stage.getBoundingClientRect();
-    [].slice.call(stage.querySelectorAll(".hm-panel, .map-tools, .layers-wrap, .globe-zoom, .country-panel, .heat-search, .globe-btns, .sg-pop, .sp-info-wrap, .globe-hint, .map-legend, .sg-note, .sg-key, .td-toggle, #td-toggle")).forEach(function (el) {
+    [].slice.call(stage.querySelectorAll(".hm-panel, .map-tools, .layers-wrap, .globe-zoom, .country-panel, .heat-search, .globe-btns, .sg-pop, .sp-info-wrap, .globe-hint, .map-legend, .sg-note, .sg-key")).forEach(function (el) {
       if (el.hidden || el.classList.contains("docked") || el.offsetParent === null) return;
       var r = el.getBoundingClientRect(); if (r.width && r.height) placed.push([r.left - sr0.left - 3, r.top - sr0.top - 3, r.right - sr0.left + 3, r.bottom - sr0.top + 3]);
     });
@@ -22186,11 +22124,6 @@ window.SL_GEO_READY = new Promise(function (res) {
     spScroll = null;
   }
   var spScroll = null;
-  // v6.09: the 3D button now makes the map 3D - a species picked from the list opens its box over the 3D map, and
-  // the box's 3D action opens the snake's model
-  function sp3d(id, from) {
-    return !!(window.SL_3D_ON && window.SL_3D_ON()) && spOpen(id);
-  }
   window.SL_MAP_SPECIES_INFO = spOpen;
   // ==== See near me (map side) - BEGIN ==========================================================
   // The "See near me" button (its own script, "See near me - BEGIN" further down) asks here which
@@ -22507,12 +22440,12 @@ window.SL_GEO_READY = new Promise(function (res) {
     if (!row || row.hasAttribute("data-city") || row.hasAttribute("data-country") || row.hasAttribute("data-prov") || row.hasAttribute("data-island")) return;
     // a species row: anywhere on it (not its buttons) opens that snake's own page
     // (3D mode on: it opens the snake's 3D model in the map area straight away; a snake with no model yet gets its box)
-    if (row.dataset.sp) { if (sp3d(row.dataset.sp, row)) return; spGoPage(row.dataset.sp); return; }
+    if (row.dataset.sp) { spGoPage(row.dataset.sp); return; }
     if (!e.target.closest("b, i")) return;
     var nmEl = row.querySelector("b"), sciEl = row.querySelector("i");
     var nm = nmEl ? nmEl.textContent.trim() : "", sci = sciEl ? sciEl.textContent.trim() : "";
     var sp = INDEX && (INDEX.find(function (x) { return x.name === nm && x.sci === sci; }) || INDEX.find(function (x) { return x.sci === sci; }));
-    if (sp) { if (sp3d(sp.id, row)) return; spGoPage(sp.id); }
+    if (sp) { spGoPage(sp.id); }
   });
   function showProvinces() {
     if (!lastCountryCode) return;
@@ -23325,7 +23258,7 @@ window.SL_GEO_READY = new Promise(function (res) {
     drag = null;
     invalidate();
   });
-  // a tap (or click) on the map at mx, my (v6.09: a function of its own - the 3D map taps through it too)
+  // a tap (or click) on the map at mx, my
   // v6.28 (Eduardo: "when you click a name ... center it and zoom in closer"): a name written on the map - a country,
   // state, city or town - is a button: the map centres on that place and zooms in closer (Undo goes back)
   function labelHit(mx, my) {
@@ -24433,11 +24366,10 @@ window.SL_GEO_READY = new Promise(function (res) {
     var cc = pick(c.lon, c.lat);
     return cc && nm(cc) ? "Near " + nm(cc) : "Map at " + Math.abs(c.lat).toFixed(1) + "\u00b0" + (c.lat >= 0 ? "N" : "S") + " " + Math.abs(c.lon).toFixed(1) + "\u00b0" + (c.lon >= 0 ? "E" : "W");
   }
-  // a small picture of what the map shows right now (the map's own canvas - or the 3D map's - cut to 16:10)
+  // a small picture of what the map shows right now (the map's own canvas, cut to 16:10)
   function bmThumb(W, H) {
     W = W || 192; H = H || 120;
     var src = cv;
-    if (window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on()) { var c3 = stage.querySelector("canvas:not(#globe):not([hidden])"); if (c3 && c3.width > 1) src = c3; }
     if (!src || src.width < 2 || src.height < 2) return null;
     var k = Math.min(src.width / W, src.height / H), sw = W * k, sh = H * k;
     try {
@@ -26969,7 +26901,7 @@ window.SL_LIC = (function () {
     }
     var pal = vtPalette(), keep = [], cr = ctx.canvas.getBoundingClientRect(), stg = document.getElementById("globe-stage");
     // names stay clear of the buttons over the map and of the credit line
-    if (stg) [].forEach.call(stg.querySelectorAll(".map-tools, .layers-wrap, .globe-zoom, #globe-btns, #td-toggle, #map-legend, .globe-hint, #sg-note"), function (el) {
+    if (stg) [].forEach.call(stg.querySelectorAll(".map-tools, .layers-wrap, .globe-zoom, #globe-btns, #map-legend, .globe-hint, #sg-note"), function (el) {
       var r = el.offsetParent && el.getBoundingClientRect();
       if (r && r.width) keep.push([r.left - cr.left - 4, r.top - cr.top - 4, r.right - cr.left + 4, r.bottom - cr.top + 4]);
     });
@@ -26977,7 +26909,7 @@ window.SL_LIC = (function () {
     keep.push([L.w - 62 - cw - 4, L.h - 20, L.w, L.h]);
     if (under) under(); // (the sightings dots: over the water, under the names)
     vtLabels(ctx, L.b, L.w, L.h, L.Zc, L.alpha, L.places, pal, keep);
-    vtCredit(ctx, L.w - 62, L.h - 6, "right", pal); // (left of the 3D button)
+    vtCredit(ctx, L.w - 62, L.h - 6, "right", pal); // (clear of the bottom-right corner)
   };
   function setStyle(style) {
     var prev = st.style;
@@ -28163,14 +28095,8 @@ window.SL_LIC = (function () {
   document.addEventListener("sl-previews-changed", function () { sgStatus(); SG.ver = (SG.ver || 0) + 1; SG.cl = null; if (!sgPop.hidden && SG.openM && SG.vo) sgFill(SG.openM, SG.vo); window.SL_MAP_REDRAW && window.SL_MAP_REDRAW(); });
   window.SL_SG_COUNT = function () { return sgDots().length; };
   window.SL_SG_ON = function () { return !!SG.on && onCanvas(); };
-  // v6.79: what the 3D map's pins need - the markers loaded now, a key that changes with them, the one opened, and opening one
-  // by its id (the pins are on the 3D map, so a tap there can't be matched to a dot on this flat one)
+  // the sighting open now, for See the spot (its own place in 3D round the snake's model)
   window.SL_SG_3D = {
-    on: function () { return !!SG.on && onCanvas(); },
-    points: function () { return sgDots(); },
-    key: function () { return (SG.ver || 0) + ":" + sgDots().length + ":" + SG.mode; },
-    openId: function () { return SG.openM ? SG.openM.id : null; },
-    open: function (id) { var D = sgDots(); for (var i = 0; i < D.length; i++) if (String(D[i].id) === String(id)) { sgOpen(D[i]); return true; } return false; },
     // the sighting open now: its own place (the full record's point when it has come, else the marker's)
     cur: function () {
       var so = SG.vo, c = so && so.geojson && so.geojson.coordinates, m = SG.openM;
@@ -28384,7 +28310,6 @@ window.SL_LIC = (function () {
     var A = window.SL_MAP_PLACE_AREA ? window.SL_MAP_PLACE_AREA() : null;
     if ((A ? A.key : "") !== (SG.areaKey || "")) { SG.areaKey = A ? A.key : ""; clearTimeout(SG.t); SG.t = setTimeout(function () { sgLoad(true); }, 60); }
     if (!sgPop.hidden) sgPlaceSoon();
-    if (window.SL_OV3D_PINS) return; // v6.79: the 3D map shows the sightings as pins of its own, not as dots in its picture
     if (!sgDots().length) return;
     var dpr = ctx.getTransform ? ctx.getTransform().a : Math.min(2, window.devicePixelRatio || 1), R = b[2] > 60 * w ? 5 : b[2] < 2.2 * w && sgDots().length > 3000 ? 3.4 : 4.2; // (the whole world full of dots: a little smaller)
     var key = [b[2].toFixed(4), w, h, dpr, R, SG.ver].join("|"), now = performance.now();
@@ -28431,7 +28356,7 @@ window.SL_LIC = (function () {
   };
   // the dot you opened: bigger, in a white ring with a green halo, drawn over the names (the one thing that may cover one)
   window.SL_OVERLAY_TOP = function (ctx, b, w, h) {
-    if (!SG.on || !onCanvas() || window.SL_OV3D_PINS) return;
+    if (!SG.on || !onCanvas()) return;
     var open = SG.openM || (sgPV() ? SG.selM : null), R = b[2] > 60 * w ? 5 : 4.2, TAU = Math.PI * 2;
     if (open && sgPos(open, b, w, h) != null) {
       ctx.save();
@@ -28563,8 +28488,8 @@ window.SL_LIC = (function () {
       document.documentElement.classList.toggle("sg-sheet-on", !pv);
       if (!pv && SG.openM && sgPop._sgFor !== SG.openM && !stage.classList.contains("full")) {
         sgPop._sgFor = SG.openM;
-        var mm = SG.openM, in3 = window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on();
-        if (mm.sx != null && sgCv && !in3) {
+        var mm = SG.openM;
+        if (mm.sx != null && sgCv) {
           // (the sheet's full height, not its height now - its photo and facts may still be loading)
           var cr3 = sgCv.getBoundingClientRect(), dy = cr3.top + mm.sy, top3 = innerHeight - Math.max(sgPop.offsetHeight, Math.min(innerHeight * 0.66, 600)) - 16;
           if (dy > top3 - 36 || dy < 70) window.scrollBy({ top: dy - Math.max(90, top3 / 2), behavior: "auto" });
@@ -28575,7 +28500,7 @@ window.SL_LIC = (function () {
     document.documentElement.classList.remove("sg-sheet-on");
     if (pv) { // docked on the right of the map, under its own buttons' column; on the left (below the map's buttons) when the dot is there
       var pw2 = sgPop.offsetWidth, m2 = SG.openM, dx2 = null;
-      if (m2 && m2.sx != null && sgCv && !(window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on())) { var cr2 = sgCv.getBoundingClientRect(); dx2 = cr2.left - sr.left + m2.sx; }
+      if (m2 && m2.sx != null && sgCv) { var cr2 = sgCv.getBoundingClientRect(); dx2 = cr2.left - sr.left + m2.sx; }
       var right = W > 700 ? 58 : 12, L2 = W - pw2 - right, T2 = 12;
       if (dx2 != null && dx2 > L2 - 18) {
         var tl = stage.querySelector(".map-tools"), tb = tl ? tl.getBoundingClientRect().bottom - sr.top : 0;
@@ -28586,10 +28511,9 @@ window.SL_LIC = (function () {
     }
     sgPop.style.maxHeight = "";
     var pw = sgPop.offsetWidth, ph = sgPop.offsetHeight, m = SG.openM, x = null, y = null;
-    var in3d = window.SL_MAP3D && window.SL_MAP3D.on && window.SL_MAP3D.on();
-    if (m && m.sx != null && sgCv && !in3d) { var cr = sgCv.getBoundingClientRect(); x = cr.left - sr.left + m.sx; y = cr.top - sr.top + m.sy; }
+    if (m && m.sx != null && sgCv) { var cr = sgCv.getBoundingClientRect(); x = cr.left - sr.left + m.sx; y = cr.top - sr.top + m.sy; }
     var left, top;
-    if (x == null) { left = W - pw - (W > 700 ? 58 : 12); top = 60; } // (no dot on screen - the 3D map: the top-right corner)
+    if (x == null) { left = W - pw - (W > 700 ? 58 : 12); top = 60; } // (no dot on screen: the top-right corner)
     else {
       var R0 = W > 700 ? W - 58 : W - 8; // (clear of the map's own buttons down the right side)
       left = x + 20; if (left + pw > R0) left = x - 20 - pw;
@@ -29331,12 +29255,6 @@ window.SL_LIC = (function () {
   });
   // ?hab=<habitat> links (and anything else that wants one habitat shown on the map)
   window.SL_MAP_HABITAT = showHabitat;
-  // v6.09: the 3D map asks which habitat is showing (null: Habitats is off), and whether a country is coloured for it
-  window.SL_HAB_NOW = function () {
-    if (!habOn) return null;
-    var h = st.hab && HAB_IDX[st.hab.toLowerCase()], R = CH.on ? rangeReady() : null;
-    return { hab: h ? h.name : "", sec: h ? h.sec : "", n: h ? h.n : -1, has: function (code) { return !!(R && R.counts && R.counts[code]); } };
-  };
   ["hm-time", "hm-measure"].forEach(function (id) {
     document.getElementById(id).addEventListener("click", function (e) {
       var b = e.target.closest("[data-v]"); if (!b) return;
@@ -33980,7 +33898,7 @@ window.SL_welcome = function (u, back) {
 // pages) and for everyone 20 versions after they came in (read from the version label) ----
 (function () {
   var NEW = {
-    "3d": { v: "4.80", sel: ".td-card-btn, .td-toggle, .sp-info-3d, .pl-real, .sl3d-ov, .sl3d-bd" }
+    "3d": { v: "4.80", sel: ".td-card-btn, .sp-info-3d, .pl-real, .sl3d-ov, .sl3d-bd" }
   };
   var n = function (t) { var m = /(\d+)\.(\d+)/.exec(t || ""); return m ? +m[1] * 100 + +m[2] : 0; };
   var vEl = document.querySelector(".sl-ver"), cur = n(vEl && vEl.textContent), root = document.documentElement;
@@ -36387,26 +36305,12 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
 })();
 </script>
 <style>
-  /* ---- 3D mode on the map (v4.63): one small "3D" button in the map's bottom-right corner. On, it
-     only lights up; a species box then shows a "3D" action for snakes that have a model, and that
-     opens the model right in the map area, with "Back to map". ---- */
-  .td-toggle { position: absolute; right: 10px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); z-index: 5;
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px; min-width: 44px; min-height: 36px; padding: 0 12px; box-sizing: border-box;
-    border-radius: 10px; border: 1px solid rgba(255,255,255,.28); background: rgba(22,34,28,.86); color: #fff;
-    font: 700 13px/1 Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-  .td-toggle:hover { background: rgba(32,48,40,.94); }
-  .td-toggle.on, .td-toggle.on:hover { background: #2c7a57; border-color: #a3d4b0; box-shadow: 0 0 0 2px rgba(163,212,176,.35), 0 2px 8px rgba(0,0,0,.25); }
-  .td-toggle:focus-visible { outline: 3px solid #a3d4b0; outline-offset: 2px; }
-  .globe-stage.heat-only .td-toggle { display: none; }
-  /* level with the "Drag to explore" words: on wide screens they fit on one short line, so the button sits a little lower to share their middle */
-  @media (min-width: 641px) { .td-toggle { bottom: calc(3px + env(safe-area-inset-bottom, 0px)); } }
-  /* ui-pass (Eduardo: "the 3D button lower, in the bottom right corner"): right down in the corner on phones too */
-  @media (max-width: 640px) { .td-toggle { right: 8px; bottom: calc(6px + env(safe-area-inset-bottom, 0px)); } }
+  /* (27 Dec 2026, P0: the map's "3D" button and the 3D map are gone - Eduardo: "I NO LONGER WANT THE 3D MAP FEATURE";
+     the snakes' own 3D models stay: "Explore in 3D" in a species box, the photo viewer and species pages) */
   /* the colour key and the hint keep clear of it */
   .globe-stage .map-legend { bottom: calc(56px + env(safe-area-inset-bottom, 0px)); }
   .globe-stage .globe-hint { max-width: calc(100% - 90px); border-radius: 10px; }
   @media (max-width: 640px) {
-    .globe-stage.full:has(.country-panel:not([hidden])) .td-toggle { bottom: calc(48% + 8px); }
     .globe-stage.full:has(.country-panel:not([hidden])) .map-legend { bottom: calc(48% + 54px); }
   }
   /* the 3D action in the species box */
@@ -36417,17 +36321,17 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     --bg:#f1f6ee; --card:#fbfdf9; --text:#183020; --muted:#55705b; --line:#d5e4cf; --g:#2f8a3a; --tag:#e3f0dc; --tagline:#a9cf9c;
     background: var(--card); color: var(--text); font-family: Inter, system-ui, sans-serif; overflow-y: auto; border-radius: inherit; }
   [data-sl-theme="dark"] .sl3d-ov { --bg:#1a4630; --card:#1f5338; --text:#e3eedf; --muted:#b3c9b5; --line:#2c3d30; --g:#4fa64a; --tag:#1f3323; --tagline:#3f6a45; }
-  .globe-stage.sl3d-open .sp-info-wrap, .globe-stage.sl3d-open .td-toggle { display: none; }
+  .globe-stage.sl3d-open .sp-info-wrap { display: none; }
   /* v4.73: with a model open in the map, only the model shows - the map's own buttons above it (See provinces, See species, the search...) step aside */
   body.sl3d-on .globe-btns, body.sl3d-on .heat-search, body.sl3d-on .map-caption, body.sl3d-on #map-chip { display: none !important; }
   /* v4.80: a little "NEW" tag on everything to do with 3D. v4.81: blue, and only while <html> has
      the class sl-new-3d - the NEW-tags script (SL_NEW) takes it away once 3D has been used, and for
      everyone 20 versions after the tag came in */
-  .td-card-btn, .td-toggle, .sp-info-acts .sp-info-3d, .photo-lightbox .pl-real { overflow: visible; }
-  html.sl-new-3d .td-card-btn::after, html.sl-new-3d .td-toggle::after, html.sl-new-3d .sp-info-acts .sp-info-3d::after, html.sl-new-3d .photo-lightbox .pl-real::after, html.sl-new-3d .sl3d-hd h2::after {
+  .td-card-btn, .sp-info-acts .sp-info-3d, .photo-lightbox .pl-real { overflow: visible; }
+  html.sl-new-3d .td-card-btn::after, html.sl-new-3d .sp-info-acts .sp-info-3d::after, html.sl-new-3d .photo-lightbox .pl-real::after, html.sl-new-3d .sl3d-hd h2::after {
     content: "NEW"; font: 800 8.5px/1 'Inter', sans-serif; letter-spacing: .06em; color: #fff; background: #2563eb;
     padding: 2.5px 4px 2px; border-radius: 999px; box-shadow: 0 1px 3px rgba(0,0,0,.25); pointer-events: none; white-space: nowrap; }
-  html.sl-new-3d .td-card-btn::after, html.sl-new-3d .td-toggle::after, html.sl-new-3d .sp-info-acts .sp-info-3d::after, html.sl-new-3d .photo-lightbox .pl-real::after { position: absolute; top: -7px; right: -9px; z-index: 2; }
+  html.sl-new-3d .td-card-btn::after, html.sl-new-3d .sp-info-acts .sp-info-3d::after, html.sl-new-3d .photo-lightbox .pl-real::after { position: absolute; top: -7px; right: -9px; z-index: 2; }
   .sp-info-acts .sp-info-3d, .photo-lightbox .pl-real { position: relative; }
   html.sl-new-3d .sl3d-hd h2::after { display: inline-block; vertical-align: middle; margin-left: 8px; position: relative; top: -2px; }
   .sl3d-hd { display: flex; align-items: center; gap: 10px; }
@@ -36485,14 +36389,13 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   html.sl3d-lock #fav-layer, html.sl3d-lock #td-layer, body.sl3d-on #fav-layer, body.sl3d-on #td-layer { visibility: hidden !important; }
 </style>
 <script>
-/* 3D on the map. The bottom-right "3D" button switches the 3D map on and off (v6.09: the map itself goes 3D - the
-   "3D map" script below). With it on, a species box (open now or opened later) shows a "3D" action when that snake
-   has a model; the model opens over the map itself, and "Back to map" leaves the map, its zoom and the species box
-   exactly as they were.
+/* 3D snakes on the map. A species box shows "Explore in 3D" when that snake has a model; the model opens over the map
+   itself, and "Back to map" leaves the map, its zoom and the species box exactly as they were. (27 Dec 2026, P0: the
+   map's own "3D" button and the 3D map it switched on are gone - Eduardo: "Only remove the 3D geographic map view".)
    The viewer (species/3d/) is only downloaded when a model is opened. */
 (function () {
   "use strict";
-  var BASE = "species/3d/", models = null, modP = null, viewer = null, on = false, ov = null, lastFocus = null, tries = 0;
+  var BASE = "species/3d/", models = null, modP = null, viewer = null, ov = null, lastFocus = null, tries = 0;
   var stage = document.querySelector(".globe-stage");
   if (!stage) return;
   function slug(s) { return String(s || "").trim().toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-+|-+$/g, ""); }
@@ -36522,24 +36425,6 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     // (the test context is let go at once: Safari keeps only a few WebGL contexts and each holds GPU memory)
     var x = g && g.getExtension && g.getExtension("WEBGL_lose_context"); if (x) x.loseContext(); return !!g; } catch (e) { return false; } }
 
-  // ---- the corner button: on/off, nothing else ----
-  var btn = document.createElement("button");
-  btn.type = "button"; btn.className = "td-toggle"; btn.id = "td-toggle";
-  btn.setAttribute("aria-pressed", "false"); // (v5.74: no title - SnakeList has no hover tooltips)
-  btn.textContent = "3D"; // just the word, no picture
-  stage.appendChild(btn);
-  function setOn(v) {
-    on = !!v; btn.classList.toggle("on", on); btn.setAttribute("aria-pressed", String(on));
-    btn.setAttribute("aria-label", on ? "3D map on - press to go back to the flat map" : "See the map in 3D");
-    if (on) getModels().then(decorate, function () {}); else decorate();
-    // v6.09 (Eduardo: "make the map 3d instead of the snakes"): the button turns the map itself into a 3D landscape
-    // (the "3D map" script below); a species box still has its 3D action for the snake's model while it is on
-    if (window.SL_MAP3D && window.SL_MAP3D.on() !== on) window.SL_MAP3D.set(on);
-  }
-  btn.addEventListener("click", function (e) { e.stopPropagation(); setOn(!on); });
-  ["pointerdown", "pointerup", "dblclick", "wheel", "touchstart"].forEach(function (t) { btn.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-  window.SL_3D_ON = function () { return on; };
-
   // ---- the 3D action inside the species box ----
   function boxSci() {
     var b = stage.querySelector(".sp-info-wrap:not([hidden]) .sp-info-body"); if (!b) return null;
@@ -36551,16 +36436,10 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var bx = boxSci(), acts = bx && bx.body.querySelector(".sp-info-acts");
     var old = document.querySelector(".sp-info-3d");
     var id = bx ? slug(bx.sci.split(/\s+/).slice(0, 2).join(" ")) : "";
-    // v7.04 map: a snake with a 3D model gets "Explore in 3D" in its box whether or not the 3D map is on (it was only offered in
-    // 3D mode, so most people never saw it); the list of models is fetched the first time a box opens
+    // v7.04 map: a snake with a 3D model gets "Explore in 3D" in its box; the list of models is fetched the first time a box opens
     if (!models && acts && id) { getModels().then(decorate, function () {}); return; }
     var want = models && acts && id && models[id];
     var no = document.querySelector(".sp-info-no3d");
-    if (on && models && acts && id && !models[id]) { // 3D mode on, but this snake has no model yet: say so in its box
-      if (old) old.remove();
-      if (!no || !acts.contains(no)) { if (no) no.remove(); no = document.createElement("span"); no.className = "sp-info-no3d"; no.textContent = "No 3D model yet"; acts.appendChild(no); }
-      return;
-    }
     if (no) no.remove();
     if (!want) { if (old) old.remove(); return; }
     if (old && old.getAttribute("data-td") === id && acts.contains(old)) return;
@@ -36574,12 +36453,6 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   // v7.04 map: for other cards on the map (a sighting's card): the model's id for a scientific name (null without one), and open it
   window.SL_3D_FOR = function (sci) { return getModels().then(function (m) { var id = slug(String(sci || "").split(/\s+/).slice(0, 2).join(" ")); return m && m[id] ? id : null; }); };
   window.SL_3D_OPEN = function (id, from) { if (models && models[id]) open(id, from); };
-  // 3D mode: a species picked from the map list opens its model straight away (true when it has one)
-  window.SL_3D_SHOW = function (from) {
-    var bx = boxSci(), id = bx ? slug(bx.sci.split(/\s+/).slice(0, 2).join(" ")) : "";
-    if (!on || !models || !id || !models[id]) return false;
-    open(id, from); return true;
-  };
   var decSeen = true, decMissed = false; // v5.17: only while the map is on screen (not while you scroll the checklist)
   if (window.IntersectionObserver) new IntersectionObserver(function (es) { decSeen = es[es.length - 1].isIntersecting; if (decSeen && decMissed) { decMissed = false; decorate(); } }).observe(stage);
   if (window.MutationObserver) new MutationObserver(function (ms) {
@@ -36656,7 +36529,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     ov.querySelector(".sl3d-back").focus({ preventScroll: true });
     start(id);
   }
-  var nextHab = null; // v6.09: the habitat look to open the next model in (the 3D map's "See snakes here in 3D")
+  var nextHab = null; // the habitat look to open the next model in (SL_3D.panel's 4th argument)
   // v4.81: the snake's photo (the same tile its card shows) and its species page's map, for the panel beside the model
   function photoOf(id) {
     var P = window.SL_PHOTOS, it = P && P.items && P.items[id];
@@ -36759,7 +36632,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
       say(navigator.onLine === false ? "You seem to be offline, and the 3D viewer hasn't been downloaded yet." : "The 3D viewer couldn't be loaded just now.", function () { start(id, spot); });
     });
   }
-  window.SL_3D = { open: function (id) { return getModels().then(function () { open(id); }); }, close: close, setOn: setOn,
+  window.SL_3D = { open: function (id) { return getModels().then(function () { open(id); }); }, close: close,
     // a panel over the whole app (the photo viewer's Explore in 3D); id = the scientific name as a slug
     panel: function (id, from, name, hab) { nextHab = hab || null; open(id, from, name || true); return true; },
     // v6.14: See the spot - a sighting's own place in 3D round the model (spot.js starts its downloads at once)
@@ -36772,624 +36645,6 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     if (!spotP) { var imp; try { imp = new Function("u", "return import(u)"); } catch (e) { return Promise.reject(e); } spotP = imp(abs("spot.js")).catch(function (e) { spotP = null; throw e; }); }
     return spotP;
   }
-})();
-</script>
-<style>
-  /* ---- v6.09: the 3D map (Eduardo: "make the 3d button in the map make the map 3d") - the map's own 3D button turns
-     the map into a real landscape: satellite pictures on real heights, tilted and turned like Google Earth ---- */
-  .globe-stage .map3d, .globe-stage .map3d.maplibregl-map { position: absolute; inset: 0; z-index: 2; overflow: hidden; border-radius: inherit; background: #0d2131; }
-  .map3d .maplibregl-canvas { outline: none; }
-  .map3d .maplibregl-ctrl-bottom-left { bottom: calc(env(safe-area-inset-bottom, 0px)); }
-  .map3d .maplibregl-ctrl-attrib { font: 500 10.5px/1.35 Inter, system-ui, sans-serif; background: rgba(255,255,255,.86); color: #24342a; max-width: calc(100% - 240px); }
-  @media (max-width: 640px) { .map3d .maplibregl-ctrl-attrib.maplibregl-compact-show { max-width: calc(100% - 24px); position: relative; z-index: 6; } }
-  .map3d .maplibregl-ctrl-attrib a { color: #1e5f3a; }
-  [data-sl-theme="dark"] .map3d .maplibregl-ctrl-attrib { background: rgba(14,30,22,.82); color: #d5e6d2; }
-  [data-sl-theme="dark"] .map3d .maplibregl-ctrl-attrib a { color: #a3d4b0; }
-  .map3d-load { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; gap: 12px; color: #e8f3e6;
-    font: 600 15px/1.3 Inter, system-ui, sans-serif; background: radial-gradient(circle at 50% 45%, #1d4a3a 0%, #0d2131 70%); z-index: 1; }
-  .map3d-load i { width: 30px; height: 30px; border-radius: 50%; border: 4px solid rgba(163,212,176,.25); border-top-color: #a3d4b0; animation: sl-spin .8s linear infinite; box-sizing: border-box; }
-  .globe-stage.m3d-on .globe-hint, .globe-stage.m3d-on .layers-wrap, .globe-stage.m3d-on #globe-full + .m3d-none { display: none !important; }
-  /* the flat map's own buttons stay over the 3D map */
-  .globe-stage.m3d-on .globe-zoom { z-index: 3; }
-  .m3d-btn { position: absolute; z-index: 5; display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 36px; padding: 0 12px;
-    box-sizing: border-box; border-radius: 10px; border: 1px solid rgba(255,255,255,.28); background: rgba(22,34,28,.86); color: #fff;
-    font: 700 13px/1 Inter, system-ui, sans-serif; cursor: pointer; box-shadow: 0 2px 8px rgba(0,0,0,.25); }
-  .m3d-btn:hover { background: rgba(32,48,40,.94); }
-  .m3d-btn:focus-visible { outline: 3px solid #a3d4b0; outline-offset: 2px; }
-  .m3d-flat { right: 70px; bottom: calc(10px + env(safe-area-inset-bottom, 0px)); }
-  @media (min-width: 641px) { .m3d-flat { bottom: calc(3px + env(safe-area-inset-bottom, 0px)); } }
-  .globe-zoom .m3d-compass { padding: 0; }
-  .globe-zoom .m3d-compass svg { transition: transform .08s linear; }
-  .m3d-tip { position: absolute; z-index: 4; left: 50%; bottom: calc(54px + env(safe-area-inset-bottom, 0px)); transform: translateX(-50%); max-width: calc(100% - 28px);
-    padding: 7px 12px; border-radius: 10px; background: rgba(16,28,22,.82); color: #f0f7ee; font: 600 12.5px/1.35 Inter, system-ui, sans-serif; text-align: center;
-    pointer-events: none; box-shadow: 0 2px 10px rgba(0,0,0,.25); transition: opacity .4s; }
-  .m3d-tip[hidden] { display: none; }
-  .m3d-note { position: absolute; z-index: 30; left: 50%; top: 50%; transform: translate(-50%, -50%); width: min(340px, calc(100% - 32px)); box-sizing: border-box;
-    padding: 14px 16px; border-radius: 14px; background: #fbfdf9; color: #183020; font: 500 14px/1.4 Inter, system-ui, sans-serif; text-align: center;
-    box-shadow: 0 10px 30px rgba(0,0,0,.3); }
-  [data-sl-theme="dark"] .m3d-note { background: #1f5338; color: #e3eedf; }
-  /* "What it looks like": real photos of the habitat the camera flew down to */
-  .m3d-panel { position: absolute; z-index: 30; top: 54px; right: 50px; bottom: 54px; width: min(360px, calc(100% - 70px)); box-sizing: border-box;
-    display: flex; flex-direction: column; gap: 8px; padding: 12px; border-radius: 14px; overflow-y: auto; overscroll-behavior: contain;
-    --card:#fbfdf9; --text:#183020; --muted:#55705b; --line:#d5e4cf; --chip:#e3f0dc;
-    background: var(--card); color: var(--text); font: 500 13.5px/1.4 Inter, system-ui, sans-serif; box-shadow: 0 12px 36px rgba(0,0,0,.35); }
-  [data-sl-theme="dark"] .m3d-panel { --card:#1f5338; --text:#e3eedf; --muted:#a9c4ab; --line:#2f6a48; --chip:#1a4630; }
-  .m3d-panel[hidden] { display: none; }
-  .m3d-ph { display: flex; align-items: flex-start; gap: 8px; }
-  .m3d-ph div { flex: 1; min-width: 0; }
-  .m3d-kick { margin: 0; font: 700 11px/1.2 Inter, system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; color: #2f8a3a; }
-  [data-sl-theme="dark"] .m3d-kick { color: #a3d4b0; }
-  .m3d-ph h3 { margin: 2px 0 0; font: 700 17px/1.25 Inter, system-ui, sans-serif; color: #1f7a3a; }
-  [data-sl-theme="dark"] .m3d-ph h3 { color: #a8ef94; }
-  .m3d-ph h3 span { display: block; font-weight: 500; font-size: 13px; color: var(--muted); }
-  .m3d-x { flex: none; width: 36px; height: 36px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--text); cursor: pointer; display: inline-flex; align-items: center; justify-content: center; }
-  .m3d-x:focus-visible, .m3d-panel button:focus-visible { outline: 3px solid #a3d4b0; outline-offset: 2px; }
-  .m3d-fig { position: relative; margin: 0; border-radius: 10px; overflow: hidden; background: #2a3a30; aspect-ratio: 3 / 2; flex: none; }
-  .m3d-fig img { display: block; width: 100%; height: 100%; object-fit: cover; }
-  .m3d-fig .m3d-nav { position: absolute; top: 50%; transform: translateY(-50%); width: 36px; height: 36px; border-radius: 50%; border: 0; background: rgba(0,0,0,.5); color: #fff; font: 700 18px/1 Inter, sans-serif; cursor: pointer; }
-  .m3d-fig .m3d-prev { left: 6px; } .m3d-fig .m3d-next { right: 6px; }
-  .m3d-fig .m3d-n { position: absolute; right: 8px; bottom: 8px; padding: 2px 7px; border-radius: 999px; background: rgba(0,0,0,.55); color: #fff; font: 600 11px/1.5 Inter, sans-serif; }
-  .m3d-cap { margin: 0; font-size: 12.5px; color: var(--muted); }
-  .m3d-cap b { color: var(--text); font-weight: 650; }
-  .m3d-cap a { color: inherit; }
-  .m3d-thumbs { display: flex; gap: 6px; overflow-x: auto; flex: none; padding-bottom: 2px; }
-  .m3d-thumbs button { flex: none; width: 62px; height: 42px; padding: 0; border-radius: 7px; border: 2px solid transparent; overflow: hidden; cursor: pointer; background: #2a3a30; }
-  .m3d-thumbs button[aria-pressed="true"] { border-color: #57ab45; }
-  .m3d-thumbs img { width: 100%; height: 100%; object-fit: cover; display: block; }
-  .m3d-acts { display: flex; flex-wrap: wrap; gap: 8px; }
-  .m3d-go { flex: 1 1 auto; min-height: 40px; padding: 0 14px; border-radius: 10px; border: 0; background: #2c7a57; color: #fff; font: 700 14px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
-  .m3d-go:hover { background: #256846; }
-  .m3d-fly { min-height: 40px; padding: 0 12px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--text); font: 600 13px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
-  .m3d-sn { margin: 0; font-size: 12.5px; color: var(--muted); }
-  .m3d-chips { display: flex; flex-wrap: wrap; gap: 6px; }
-  .m3d-chips button { min-height: 32px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--chip); color: var(--text); font: 600 12.5px/1.2 Inter, system-ui, sans-serif; cursor: pointer; }
-  .m3d-chips button[aria-pressed="true"] { border-color: #57ab45; box-shadow: 0 0 0 1px #57ab45 inset; }
-  .m3d-empty { margin: 0; padding: 18px 10px; text-align: center; color: var(--muted); }
-  @media (max-width: 640px) {
-    .m3d-panel { top: auto; left: 0; right: 0; bottom: 0; width: auto; max-height: 64%; border-radius: 16px 16px 0 0; padding: 10px 12px calc(12px + env(safe-area-inset-bottom, 0px)); }
-    .m3d-fig { aspect-ratio: 16 / 9; }
-    .globe-stage.m3d-panel-on .td-toggle, .globe-stage.m3d-panel-on .m3d-flat, .globe-stage.m3d-panel-on .m3d-tip { display: none; }
-  }
-</style>
-<script>
-/* ==== 3D map - BEGIN (v6.09) ====================================================================================
-   The map's "3D" button turns the map itself into a 3D landscape: real satellite pictures (Esri World Imagery, the
-   Satellite map's own pictures) laid over the real height of the land (AWS Terrain Tiles - open elevation data),
-   with sky and haze, tilted and turned with two fingers (phones) or a right-drag / Ctrl-drag (computers), on a
-   globe when zoomed out. MapLibre GL JS (BSD-3-Clause, vendor/maplibre, 5.24.0) draws it; it is only downloaded
-   when the button is pressed, and the map, its pictures and its memory are let go when you leave.
-   SnakeList's own colours stay on it: the map script paints its borders, the picked place, Habitats and heatmap
-   colours, a snake's range, sightings and the rest into a picture of the area in view (SL_MAP_OVERLAY), and that
-   picture is laid over the landscape, see-through, so the real forests and deserts show under it.
-   With Habitats on, clicking a coloured place flies the camera down low over a real spot of that habitat there,
-   and a panel shows real photos of what it looks like (data/habitat-photos.json, tools/habitat_photos.py) with
-   "See snakes here in 3D": a snake that lives there, in that habitat's 3D scene. */
-(function () {
-  "use strict";
-  var stage = document.getElementById("globe-stage");
-  if (!stage || window.SL_MAP3D) return;
-  var ML = "vendor/maplibre/", ESRI = "https://server.arcgisonline.com/ArcGIS/rest/services/";
-  var DEM = "https://s3.amazonaws.com/elevation-tiles-prod/terrarium/{z}/{x}/{y}.png";
-  var libP = null, map = null, host = null, on = false, ui = null, ovEq = null, ovCv = null, ovBox = null, ovT = 0, drawing = false;
-  var photosP = null, looksP = null, panel = null, orbitOn = false, tipT = 0, failT = 0, tilesOK = 0, tileErr = 0, ro = null;
-  function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
-  function dark() { return document.documentElement.getAttribute("data-sl-theme") === "dark"; }
-  function phone() { return Math.min(screen.width, screen.height) < 700 || !!(window.matchMedia && matchMedia("(pointer: coarse)").matches); }
-  function webgl() { try { var c = document.createElement("canvas"), g = c.getContext("webgl2") || c.getContext("webgl"); if (g && g.getExtension("WEBGL_lose_context")) g.getExtension("WEBGL_lose_context").loseContext(); return !!g; } catch (e) { return false; } }
-  function lib() {
-    if (window.maplibregl) return Promise.resolve(window.maplibregl);
-    if (libP) return libP;
-    libP = new Promise(function (res, rej) {
-      if (!document.getElementById("ml-css")) { var css = document.createElement("link"); css.id = "ml-css"; css.rel = "stylesheet"; css.href = ML + "maplibre-gl.css"; document.head.appendChild(css); }
-      var sc = document.createElement("script"); sc.src = ML + "maplibre-gl.js"; sc.async = true;
-      sc.onload = function () { if (window.maplibregl) res(window.maplibregl); else { libP = null; rej(new Error("MapLibre missing")); } };
-      sc.onerror = function () { libP = null; sc.remove(); rej(new Error("MapLibre didn't load")); };
-      document.head.appendChild(sc);
-    });
-    return libP;
-  }
-  // ---- the regions the habitat photos are kept by (the same boxes as region_of() in tools/habitat_photos.py) ----
-  function regionOf(lat, lon) {
-    if (lon >= 92 && lon <= 141 && lat >= -11 && lat <= 23 && !(lon >= 130.5 && lat < -1)) return "sea";
-    if ((lon >= 110 && lon <= 180 && lat >= -50 && lat <= 0) || lon < -140 || (lon > 150 && lat < 25)) return "au";
-    if (lon >= -18 && lon <= 63 && lat >= 12 && lat <= 37.5 && !(lon < -5 && lat > 36)) return "me";
-    if (lon >= -25 && lon <= 50 && lat > 35) return "eu";
-    if (lon >= -20 && lon <= 60 && lat < 15) return "af";
-    if (lon >= 60 && lon <= 92 && lat >= 5 && lat <= 37) return "sas";
-    if (lon >= 40) return "eas";
-    if (lon < -30) return lat >= 24 ? "na" : lat >= 13.5 || (lat >= 7 && lon < -77.3) ? "ca" : "sa";
-    return "eu";
-  }
-  function km(a, b, c, d) { var p = Math.PI / 180, x = (d - b) * p * Math.cos((a + c) / 2 * p); return 6371 * Math.hypot(x, (c - a) * p); }
-
-  // ---- a short message over the map ----
-  function note(t, ms) {
-    var old = stage.querySelector(".m3d-note"); if (old) old.remove();
-    var d = document.createElement("div"); d.className = "m3d-note"; d.setAttribute("role", "status"); d.textContent = t;
-    stage.appendChild(d); setTimeout(function () { d.remove(); }, ms || 5000);
-  }
-  function backToFlat() { if (window.SL_3D && window.SL_3D.setOn) window.SL_3D.setOn(false); else leave(); }
-  function fail(t) { if (!on) return; leave(); backToFlat(); note(t, 6500); }
-
-  // ---- the landscape ----
-  function style(ph) {
-    var dk = dark();
-    return {
-      version: 8, projection: { type: "globe" },
-      sources: {
-        sat: { type: "raster", tiles: [ESRI + "World_Imagery/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 19,
-          attribution: 'Imagery &copy; <a href="https://www.esri.com/" target="_blank" rel="noopener">Esri</a>, Maxar, Earthstar Geographics, and the GIS User Community' },
-        names: { type: "raster", tiles: [ESRI + "Reference/World_Boundaries_and_Places/MapServer/tile/{z}/{y}/{x}"], tileSize: 256, maxzoom: 19 },
-        dem: { type: "raster-dem", tiles: [DEM], encoding: "terrarium", tileSize: 256, maxzoom: ph ? 10 : 12,
-          attribution: '<a href="https://registry.opendata.aws/terrain-tiles/" target="_blank" rel="noopener">Terrain: AWS Terrain Tiles</a> (<a href="https://github.com/tilezen/joerd/blob/master/docs/attribution.md" target="_blank" rel="noopener">USGS SRTM, 3DEP &amp; GMTED2010, NOAA ETOPO1, Copernicus EU-DEM, Geoscience Australia, NRCan, INEGI, LINZ, Kartverket and others</a>)' },
-        // v6.79 (Eduardo: "the 3d on the map ... is too laggy"): no second land-height source just for a hillshade layer - the
-        // satellite pictures already carry the real light and shade, and it doubled the height downloads and added a pass per tile
-      },
-      layers: [
-        { id: "bg", type: "background", paint: { "background-color": dk ? "#08141d" : "#0d2131" } },
-        { id: "sat", type: "raster", source: "sat", paint: { "raster-fade-duration": 0, "raster-brightness-max": dk ? 0.8 : 1 } },
-        { id: "names", type: "raster", source: "names", paint: { "raster-opacity": 0.9, "raster-fade-duration": 0 } }
-      ],
-      terrain: { source: "dem", exaggeration: ph ? 1.2 : 1.35 },
-      sky: dk ? { "sky-color": "#0c2338", "sky-horizon-blend": 0.7, "horizon-color": "#2a4b66", "horizon-fog-blend": 0.6, "fog-color": "#18303f", "fog-ground-blend": 0.3,
-                  "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 0.8, 5, 0.8, 7, 0] }
-                : { "sky-color": "#78b4ea", "sky-horizon-blend": 0.6, "horizon-color": "#dcefff", "horizon-fog-blend": 0.55, "fog-color": "#d2e6f5", "fog-ground-blend": 0.22,
-                  "atmosphere-blend": ["interpolate", ["linear"], ["zoom"], 0, 1, 5, 1, 7, 0] }
-    };
-  }
-  function enter() {
-    // (claude.ai's copy can't reach the picture and height servers)
-    if (window.claude && window.claude.use) { note("The 3D map works on snakelist.com - this claude.ai copy can't load the satellite pictures and land heights it needs.", 6500); backToFlat(); return; }
-    if (navigator.onLine === false) { note("The 3D map needs the internet - you seem to be offline, so here is the flat map.", 6000); backToFlat(); return; }
-    if (!webgl()) { note("This device can't show 3D maps (WebGL is off or not supported), so here is the flat map.", 6000); backToFlat(); return; }
-    on = true; tilesOK = 0; tileErr = 0;
-    var v = window.SL_MAP_VIEW ? window.SL_MAP_VIEW() : { w: -170, e: 170, s: -60, n: 75 };
-    host = document.createElement("div"); host.className = "map3d"; host.id = "map3d";
-    host.innerHTML = '<div class="map3d-load" role="status"><i></i><span>Loading the 3D map&hellip;</span></div>';
-    var cv = document.getElementById("globe");
-    stage.insertBefore(host, cv && cv.nextSibling);
-    stage.classList.add("m3d-on");
-    addUI();
-    lib().then(function (ml) { if (on) build(ml, v); }, function () { fail("The 3D map couldn't be loaded just now - here is the flat map."); });
-  }
-  function build(ml, v) {
-    var ph = phone();
-    try {
-      map = new ml.Map({
-        container: host, style: style(ph), bounds: [[Math.max(-180, v.w), Math.max(-85, v.s)], [Math.min(180, v.e), Math.min(85, v.n)]], fitBoundsOptions: { padding: 0 },
-        // v6.79 (less lag): at most 1 drawn pixel per screen pixel on a phone and 1.25 on a computer - a 2x/3x screen drew 4-9 times
-        // the pixels for every frame of a turn or a drag (the satellite pictures are only 256 px tiles anyway); no fades (each one
-        // kept the map redrawing for a while after it stopped)
-        maxPitch: 80, pixelRatio: Math.min(window.devicePixelRatio || 1, ph ? 1 : 1.25), attributionControl: false, fadeDuration: 0,
-        maxTileCacheSize: ph ? 80 : 220, renderWorldCopies: false, canvasContextAttributes: { antialias: false, powerPreference: "default" },
-        dragRotate: true, touchPitch: true, pitchWithRotate: true, keyboard: true, locale: { "AttributionControl.ToggleAttribution": "Map credits" }
-      });
-    } catch (e) { fail("This device couldn't start the 3D map - here is the flat map."); return; }
-    map.addControl(new ml.AttributionControl({ compact: true, customAttribution: '<a href="https://maplibre.org/" target="_blank" rel="noopener">MapLibre</a>' }), "bottom-left");
-    map.on("error", function (e) {
-      if (!on || !e || !e.sourceId || e.sourceId === "ov") return;
-      tileErr++;
-      if (!tilesOK && tileErr >= 6) fail(navigator.onLine === false ? "The 3D map needs the internet - here is the flat map." : "The 3D map's pictures couldn't be loaded just now - here is the flat map.");
-    });
-    map.on("data", function (e) { if (e.dataType === "source" && e.tile && e.sourceId === "sat") tilesOK++; });
-    map.on("load", function () {
-      if (!map) return;
-      var ld = host.querySelector(".map3d-load"); if (ld) ld.remove();
-      overlaySetup();
-      pinsSetup();
-      map.easeTo({ pitch: ph ? 50 : 58, bearing: -12, zoom: map.getZoom() + 0.35, duration: 1600 });
-      // the credits start folded (the (i) button opens them), so they never sit over the buttons
-      var at = host.querySelector(".maplibregl-ctrl-attrib"); if (at) at.classList.remove("maplibregl-compact-show");
-      showTip();
-      clearTimeout(failT);
-      failT = setTimeout(function () { if (on && map && !tilesOK) fail("The 3D map's pictures didn't arrive - here is the flat map."); }, 20000);
-    });
-    map.getCanvas().addEventListener("webglcontextlost", function () { fail("The 3D map stopped (the device ran short of graphics memory) - here is the flat map."); });
-    map.on("moveend", function () { if (!drawing) overlaySoon(180); });
-    map.on("rotate", compass); map.on("pitch", compass);
-    map.on("click", onTap);
-    ["mousedown", "touchstart", "wheel"].forEach(function (t) { map.on(t, function () { stopOrbit(); hideTip(); }); });
-    if (window.ResizeObserver) { ro = new ResizeObserver(function () { if (map) map.resize(); }); ro.observe(host); }
-  }
-  function leave() {
-    if (!on) return;
-    on = false; stopOrbit(); closePanel(); clearTimeout(failT); clearTimeout(ovT); clearTimeout(tipT); pinsOn = false; pinsKey = "";
-    var c = null, z = 0;
-    if (map) { try { c = map.getCenter(); z = map.getZoom(); } catch (e) {} try { map.remove(); } catch (e) {} map = null; }
-    if (ro) { ro.disconnect(); ro = null; }
-    if (host) { host.remove(); host = null; }
-    [ovEq, ovCv].forEach(function (k) { if (k) { k.width = 0; k.height = 0; } }); ovEq = ovCv = null; ovBox = null;
-    removeUI(); stage.classList.remove("m3d-on", "m3d-panel-on");
-    // the flat map shows the same place
-    if (c && window.SL_MAP_FIT) {
-      var W = stage.clientWidth || 800, H = stage.clientHeight || 400, span = 360 * W / (512 * Math.pow(2, z)) * 0.82;
-      var lat = Math.max(-80, Math.min(80, c.lat)), hs = span * H / W * Math.cos(lat * Math.PI / 180);
-      if (span < 300) window.SL_MAP_FIT(c.lng - span / 2, c.lng + span / 2, Math.max(-85, lat - hs / 2), Math.min(85, lat + hs / 2), false);
-      else window.SL_MAP_FIT(-180, 180, -85, 85, false);
-    }
-    if (window.SL_MAP_REDRAW) window.SL_MAP_REDRAW();
-  }
-
-  // ---- SnakeList's colours over the landscape ----
-  function overlaySetup() {
-    ovEq = document.createElement("canvas"); ovCv = document.createElement("canvas"); ovCv.width = ovCv.height = 2;
-    map.addSource("ov", { type: "canvas", canvas: ovCv, coordinates: [[-180, 85], [180, 85], [180, -85], [-180, -85]], animate: false });
-    map.addLayer({ id: "ov", type: "raster", source: "ov", paint: { "raster-opacity": ["interpolate", ["linear"], ["zoom"], 6, 0.72, 9, 0.45, 11.5, 0.12], "raster-fade-duration": 0 } }, "names"); // (close to the ground the real land shows through)
-    overlayNow();
-  }
-  function overlaySoon(ms) { clearTimeout(ovT); ovT = setTimeout(overlayNow, ms); }
-  var mercY = function (lat) { var r = lat * Math.PI / 180; return Math.log(Math.tan(Math.PI / 4 + r / 2)); };
-  function overlayNow() {
-    if (!on || !map || !ovCv || !window.SL_MAP_OVERLAY || !map.getSource("ov")) return;
-    var b = map.getBounds(), w = b.getWest(), e = b.getEast(), s = b.getSouth(), n = b.getNorth();
-    if (e - w > 300 || map.getZoom() < 2.2) { w = -180; e = 180; s = -85; n = 85; }
-    else {
-      var dw = (e - w) * 0.12, dh = (n - s) * 0.12;
-      w = Math.max(-180, w - dw); e = Math.min(180, e + dw); s = Math.max(-85, s - dh); n = Math.min(85, n + dh);
-      if (e - w < 0.02 || n - s < 0.02) return;
-    }
-    // v6.79 (less lag): a smaller picture (it was up to 2600 px wide, redrawn after every move - a long freeze on each stop);
-    // the sightings are no longer in it (they are pins on the 3D map, below), so it only carries the colours and lines
-    var big = phone() ? 1100 : 1800, cw = Math.max(320, host.clientWidth), W = Math.round(Math.min(big, cw * 1.4));
-    var my = mercY(n) - mercY(s), mx = (e - w) * Math.PI / 180;
-    var H = Math.round(Math.max(128, Math.min(big, W * my / mx)));
-    var He = Math.round(Math.max(128, Math.min(big, W * (n - s) / (e - w)))); // the plate carree picture
-    ovEq.width = W; ovEq.height = He;
-    drawing = true;
-    var ok = false;
-    window.SL_OV3D_PINS = !!pinsOn; // (the sightings' own dots are left out of the picture: they are pins)
-    try { ok = window.SL_MAP_OVERLAY(ovEq.getContext("2d"), W, He, w, e, s, n); } catch (err) { ok = false; }
-    window.SL_OV3D_PINS = false;
-    drawing = false;
-    pinsSync();
-    if (!ok) return;
-    ovBox = [W, He, w, e, s, n];
-    // plate carree -> Web Mercator, a few rows at a time
-    ovCv.width = W; ovCv.height = H;
-    // (v6.79: in strips of about 1/220 of the picture - each strip is stretched smoothly, so the join is not visible - instead of one
-    // copy per 2 rows: ~800 copies after every move became ~220)
-    var g = ovCv.getContext("2d"), y0 = mercY(n), step = Math.max(3, Math.round(H / 220));
-    g.clearRect(0, 0, W, H);
-    var srcY = function (row) { var la = Math.atan(Math.sinh(y0 - row / H * my)) * 180 / Math.PI; return Math.max(0, Math.min(He, (n - la) / (n - s) * He)); };
-    for (var j = 0, a = srcY(0); j < H; j += step) {
-      var h2 = Math.min(step, H - j), b2 = srcY(j + h2);
-      if (b2 - a > 0.01) g.drawImage(ovEq, 0, a, W, b2 - a, 0, j, W, h2); // (each strip stretched from exactly the rows it covers)
-      a = b2;
-    }
-    var src = map.getSource("ov");
-    try { src.setCoordinates([[w, n], [e, n], [e, s], [w, s]]); src.play(); map.once("render", function () { if (map && map.getSource("ov")) map.getSource("ov").pause(); }); map.triggerRepaint(); } catch (err) {}
-  }
-  // the flat map asks for a redraw (something changed: a picked country, a habitat, sightings arriving...)
-  var redrawT = 0;
-  function redraw() { if (drawing || !map) return; pinsSync(); if (!redrawT) redrawT = setTimeout(function () { redrawT = 0; overlayNow(); }, 90); }
-
-  // ---- v6.79 the sightings as pins (Eduardo: "when you have sightings on it should show as a marker the sightings instead of
-  // a dot because you can't see the dot on 3d"): the dots used to be painted into the see-through picture laid on the land,
-  // so a tilted view squashed them into faint flat rings. Now each sighting is a standing map pin (drawn upright, always
-  // facing you, the same size near and far), and close pins join into one round marker with how many there are (tap it to
-  // zoom in). The pin you opened is bigger and gold. Data: the Sightings layer's own list (SL_SG_3D) - nothing new loaded.
-  var pinsOn = false, pinsKey = "";
-  function pinImg(on) {
-    var r = 2, W = 30 * r, H = 40 * r, c = document.createElement("canvas"); c.width = W; c.height = H;
-    var g = c.getContext("2d"), cx = W / 2, cy = 14 * r, R = 11 * r;
-    g.shadowColor = "rgba(0,0,0,0.45)"; g.shadowBlur = 4 * r; g.shadowOffsetY = 1.5 * r;
-    g.beginPath(); g.moveTo(cx, H - 3 * r); g.bezierCurveTo(cx - 3 * r, cy + R * 0.9, cx - R, cy + R * 0.55, cx - R, cy);
-    g.arc(cx, cy, R, Math.PI, 0); g.bezierCurveTo(cx + R, cy + R * 0.55, cx + 3 * r, cy + R * 0.9, cx, H - 3 * r); g.closePath();
-    g.fillStyle = on ? "#f2b632" : "#3f9a46"; g.fill(); g.shadowColor = "transparent";
-    g.lineWidth = 2.2 * r; g.strokeStyle = "#fff"; g.stroke();
-    g.beginPath(); g.arc(cx, cy, R * 0.42, 0, Math.PI * 2); g.fillStyle = "#fff"; g.fill();
-    return { width: W, height: H, data: new Uint8Array(g.getImageData(0, 0, W, H).data.buffer) };
-  }
-  function clusterImg(label) {
-    var r = 2, n = parseFloat(label) || 2, D = Math.round((n >= 100 || /k/i.test(label) ? 42 : n >= 10 ? 36 : 32) * r), c = document.createElement("canvas"); c.width = c.height = D;
-    var g = c.getContext("2d"), cx = D / 2;
-    g.beginPath(); g.arc(cx, cx, cx - 1 * r, 0, Math.PI * 2); g.fillStyle = "rgba(63,154,70,0.38)"; g.fill();
-    g.beginPath(); g.arc(cx, cx, cx - 5 * r, 0, Math.PI * 2); g.fillStyle = "#2f7d39"; g.fill(); g.lineWidth = 2 * r; g.strokeStyle = "#fff"; g.stroke();
-    g.fillStyle = "#fff"; g.font = "700 " + (12.5 * r) + "px Inter, system-ui, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillText(String(label), cx, cx + 0.5 * r);
-    return { width: D, height: D, data: new Uint8Array(g.getImageData(0, 0, D, D).data.buffer) };
-  }
-  function pinsSetup() {
-    if (!map || map.getSource("sgp")) return;
-    try {
-      map.addImage("sl-pin", pinImg(false), { pixelRatio: 2 }); map.addImage("sl-pin-on", pinImg(true), { pixelRatio: 2 });
-      map.on("styleimagemissing", function (e) { var id = e && e.id; if (map && id && id.indexOf("sl-cl-") === 0 && !map.hasImage(id)) map.addImage(id, clusterImg(id.slice(6)), { pixelRatio: 2 }); });
-      map.addSource("sgp", { type: "geojson", data: { type: "FeatureCollection", features: [] }, cluster: true, clusterRadius: 42, clusterMaxZoom: 13 });
-      map.addLayer({ id: "sgp-cl", type: "symbol", source: "sgp", filter: ["has", "point_count"],
-        layout: { "icon-image": ["concat", "sl-cl-", ["get", "point_count_abbreviated"]], "icon-allow-overlap": true, "icon-ignore-placement": true } });
-      map.addLayer({ id: "sgp-pin", type: "symbol", source: "sgp", filter: ["!", ["has", "point_count"]],
-        layout: { "icon-image": "sl-pin", "icon-anchor": "bottom", "icon-allow-overlap": true, "icon-ignore-placement": true, "icon-size": ["interpolate", ["linear"], ["zoom"], 3, 0.85, 9, 1] } });
-      map.addLayer({ id: "sgp-on", type: "symbol", source: "sgp", filter: ["==", ["get", "id"], "__none__"],
-        layout: { "icon-image": "sl-pin-on", "icon-anchor": "bottom", "icon-size": 1.3, "icon-allow-overlap": true, "icon-ignore-placement": true } });
-      ["sgp-cl", "sgp-pin", "sgp-on"].forEach(function (L) {
-        map.on("mouseenter", L, function () { map.getCanvas().style.cursor = "pointer"; });
-        map.on("mouseleave", L, function () { map.getCanvas().style.cursor = ""; });
-      });
-      pinsOn = true;
-    } catch (err) { pinsOn = false; }
-    pinsKey = ""; pinsSync();
-    if (pinsOn) overlaySoon(30); // (the picture again, without the flat dots)
-  }
-  function pinsSync() {
-    if (!map || !pinsOn || !map.getSource("sgp")) return;
-    var S = window.SL_SG_3D, on = !!(S && S.on()), key = on ? S.key() + "#" + S.openId() : "off";
-    if (key === pinsKey) return;
-    var oldList = pinsKey.split("#")[0], newList = key.split("#")[0];
-    pinsKey = key;
-    try {
-      if (oldList !== newList) {
-        var pts = on ? S.points() : [], f = new Array(pts.length);
-        for (var i = 0; i < pts.length; i++) f[i] = { type: "Feature", properties: { id: String(pts[i].id) }, geometry: { type: "Point", coordinates: [pts[i].lon, pts[i].lat] } };
-        map.getSource("sgp").setData({ type: "FeatureCollection", features: f });
-      }
-      var oid = on && S.openId() != null ? String(S.openId()) : "__none__";
-      map.setFilter("sgp-on", ["==", ["get", "id"], oid]);
-      map.setFilter("sgp-pin", ["all", ["!", ["has", "point_count"]], ["!=", ["get", "id"], oid]]);
-    } catch (err) {}
-  }
-  // a tap on a pin opens its sighting; on a group of pins, the map zooms in until they come apart
-  function pinTap(e) {
-    if (!pinsOn || !map || !e.point) return false;
-    var pad = phone() ? 14 : 8, box = [[e.point.x - pad, e.point.y - pad - 10], [e.point.x + pad, e.point.y + pad]], hit = null;
-    try { hit = map.queryRenderedFeatures(box, { layers: ["sgp-on", "sgp-pin", "sgp-cl"] })[0]; } catch (err) { hit = null; }
-    if (!hit) return false;
-    if (hit.properties && hit.properties.cluster_id != null) {
-      var cid = hit.properties.cluster_id, at = hit.geometry.coordinates.slice(), done = false;
-      var go = function (z) { if (done || !map) return; done = true; map.easeTo({ center: at, zoom: Math.min(16, (typeof z === "number" ? z : map.getZoom() + 2) + 0.4), duration: 700 }); };
-      try { var r = map.getSource("sgp").getClusterExpansionZoom(cid, function (err, z) { go(err ? null : z); }); if (r && r.then) r.then(go, function () { go(null); }); } catch (err) { go(null); }
-      return true;
-    }
-    var S = window.SL_SG_3D; if (S && hit.properties && S.open(hit.properties.id)) { pinsSync(); return true; }
-    return false;
-  }
-  // v6.79 "See the spot" with the 3D map showing (Eduardo: "make see it in spot button show you the snake exactly like the image
-  // of where it was found"): the camera flies down to the sighting's own place, low and tilted, the real satellite ground round
-  // its pin (an obscured sighting: its approximate area, and it says so)
-  function flySpot(lon, lat, obsc) {
-    if (!map) return false;
-    stopOrbit(); closePanel(true);
-    // (the sighting's card stays open: the spot is put in the free part of the map, beside it or above it)
-    var card = document.getElementById("sg-pop"), pad = { top: 40, bottom: 20, left: 20, right: 20 };
-    if (card && !card.hidden && host) {
-      var hr = host.getBoundingClientRect(), cr = card.getBoundingClientRect();
-      if (card.classList.contains("sgc-sheet")) pad.bottom = Math.max(20, Math.min(hr.height * 0.6, hr.bottom - cr.top + 10));
-      else if (cr.left > hr.left + hr.width / 2 - 40) pad.right = Math.min(hr.width * 0.6, hr.right - cr.left + 10);
-      else pad.left = Math.min(hr.width * 0.6, cr.right - hr.left + 10);
-    }
-    map.flyTo({ center: [lon, lat], zoom: obsc ? 12.5 : 16.2, pitch: phone() ? 55 : 60, bearing: map.getBearing(), padding: pad, duration: 2600, essential: true });
-    note(obsc ? "The approximate area of this sighting - iNaturalist hides its exact place." : "The exact place this snake was found, on real satellite pictures.", 5000);
-    return true;
-  }
-  function fit(w, e, s, n) {
-    if (!map || panel) return;
-    try { map.fitBounds([[w, s], [e, n]], { padding: 40, pitch: map.getPitch(), bearing: map.getBearing(), duration: 1400, maxZoom: 9 }); } catch (err) {}
-  }
-
-  // ---- controls: back to the flat map, a compass, the zoom buttons ----
-  function addUI() {
-    ui = {};
-    var flat = document.createElement("button"); flat.type = "button"; flat.className = "m3d-btn m3d-flat"; flat.id = "m3d-flat";
-    flat.innerHTML = '<svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6.5 9 4l6 2.5L21 4v13.5L15 20l-6-2.5L3 20Z"/><path d="M9 4v13.5M15 6.5V20"/></svg><span>Flat map</span>';
-    flat.setAttribute("aria-label", "Back to the flat map");
-    flat.addEventListener("click", function (e) { e.stopPropagation(); backToFlat(); });
-    stage.appendChild(flat); ui.flat = flat;
-    var zc = stage.querySelector(".globe-zoom");
-    var cp = document.createElement("button"); cp.type = "button"; cp.className = "m3d-compass"; cp.id = "m3d-compass"; cp.setAttribute("aria-label", "Point north");
-    cp.innerHTML = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M12 3 15.2 12H8.8Z" fill="#e0493b"/><path d="M12 21 8.8 12h6.4Z" fill="currentColor" opacity=".75"/></svg>';
-    cp.addEventListener("click", function (e) {
-      e.stopPropagation(); if (!map) return; stopOrbit();
-      if (Math.abs(map.getBearing()) > 0.5) map.easeTo({ bearing: 0, duration: 700 }); else map.easeTo({ pitch: map.getPitch() > 5 ? 0 : 58, duration: 900 });
-    });
-    if (zc) { var rs = document.getElementById("globe-reset"); zc.insertBefore(cp, rs ? rs.nextSibling : null); } else stage.appendChild(cp);
-    ui.compass = cp;
-    var tip = document.createElement("p"); tip.className = "m3d-tip"; tip.hidden = true; tip.setAttribute("aria-live", "polite"); stage.appendChild(tip); ui.tip = tip;
-    // the map's own zoom buttons work the 3D map while it shows
-    ui.zoom = function (e) {
-      if (!on || !map) return;
-      var id = e.currentTarget.id; e.stopImmediatePropagation(); e.preventDefault(); stopOrbit();
-      if (id === "globe-in") map.zoomIn({ duration: 400 }); else if (id === "globe-out") map.zoomOut({ duration: 400 });
-      else { closePanel(); map.flyTo({ center: [10, 18], zoom: 1.3, pitch: 30, bearing: 0, duration: 1600 }); }
-    };
-    ["globe-in", "globe-out", "globe-reset"].forEach(function (id) { var b = document.getElementById(id); if (b) b.addEventListener("click", ui.zoom, true); });
-    ["pointerdown", "pointerup", "dblclick", "wheel", "touchstart", "click"].forEach(function (t) { [flat, cp].forEach(function (b) { b.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); }); });
-    compass();
-  }
-  function removeUI() {
-    if (!ui) return;
-    if (ui.flat) ui.flat.remove(); if (ui.compass) ui.compass.remove(); if (ui.tip) ui.tip.remove();
-    ["globe-in", "globe-out", "globe-reset"].forEach(function (id) { var b = document.getElementById(id); if (b) b.removeEventListener("click", ui.zoom, true); });
-    var nt = stage.querySelector(".m3d-note"); if (nt && !on) { /* (a message about leaving stays a moment) */ }
-    ui = null;
-  }
-  function compass() {
-    if (!ui || !ui.compass) return;
-    var bz = map ? map.getBearing() : 0, pt = map ? map.getPitch() : 0, sv = ui.compass.querySelector("svg");
-    if (sv) sv.style.transform = "rotateX(" + (pt * 0.6).toFixed(1) + "deg) rotate(" + (-bz).toFixed(1) + "deg)";
-  }
-  function tipText() {
-    var H = window.SL_HAB_NOW && window.SL_HAB_NOW(), touch = phone();
-    if (H && H.hab) return (touch ? "Tap" : "Click") + " a green place to fly down and see what " + H.hab + " looks like there";
-    if (H) return "Pick a habitat in the list, then " + (touch ? "tap" : "click") + " a green place to fly down to it";
-    return touch ? "Two fingers: tilt and turn the land" : "Right-drag (or Ctrl + drag) to tilt and turn the land";
-  }
-  function showTip(t, ms) {
-    if (!ui || !ui.tip) return;
-    ui.tip.textContent = t || tipText(); ui.tip.hidden = false; ui.tip.style.opacity = "1";
-    clearTimeout(tipT); tipT = setTimeout(hideTip, ms || 6000);
-  }
-  function hideTip() { if (ui && ui.tip && !ui.tip.hidden) { ui.tip.style.opacity = "0"; clearTimeout(tipT); tipT = setTimeout(function () { if (ui && ui.tip) ui.tip.hidden = true; }, 400); } }
-
-  // ---- taps on the 3D map ----
-  function onTap(e) {
-    if (!map || !e || !e.lngLat) return;
-    stopOrbit();
-    if (pinTap(e)) return;
-    var lon = e.lngLat.lng, lat = e.lngLat.lat, H = window.SL_HAB_NOW && window.SL_HAB_NOW();
-    var pl = window.SL_MAP_PLACE_AT ? window.SL_MAP_PLACE_AT(lon, lat) : null;
-    if (H && H.hab && pl && H.has(pl.cc)) { habitatHere(H, pl, lon, lat); return; }
-    if (H && !H.hab && pl) showTip("Pick a habitat in the Habitats list first", 4000);
-    closePanel();
-    if (ovBox && window.SL_MAP_TAP_LL) window.SL_MAP_TAP_LL(lon, lat, ovBox[0], ovBox[1], ovBox[2], ovBox[3], ovBox[4], ovBox[5]);
-  }
-
-  // ---- Habitats in 3D: fly down to the real place, and what it looks like ----
-  function photos() {
-    if (!photosP) photosP = fetch("data/habitat-photos.json").then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); }).catch(function (e) { photosP = null; throw e; });
-    return photosP;
-  }
-  function looks() {
-    if (!looksP) looksP = fetch("species/3d/habitats.json?r=587").then(function (r) { return r.ok ? r.json() : null; }).catch(function () { looksP = null; return null; });
-    return looksP;
-  }
-  // the 3D scene for a habitat (species/3d/habitats.json "map", tools/habitat_looks.py), suited to the region
-  function lookFor(L, hab, reg) {
-    var o = L && L.map && L.map[hab]; o = o ? { k: o.k, l: o.l, f: o.f } : { k: "forest", l: hab };
-    if (!o.f) delete o.f;
-    if ((o.k === "clay" || o.k === "gibber") && reg !== "au") o.k = o.k === "clay" ? "riverbank" : "arid";
-    if (o.k === "forest" && !o.f && reg === "au") o.f = "eucalypt";
-    if (o.k === "forest" && !o.f && reg === "af" && /dry|wood|savanna|thorn/i.test(hab)) o.f = "savanna";
-    if (o.k === "swamp" && o.f === "cypress" && reg !== "na") o.f = "tropic";
-    return o;
-  }
-  function photoList(P, hab, reg, lon, lat) {
-    var all = P.photos, ids = (P.sets["n:" + hab] || []).slice(), g = P.group[hab] || (P.named && P.named[hab] && P.named[hab][2]);
-    if (!ids.length && g) ids = (P.sets["g:" + g + ":" + reg] || []).slice();
-    if (ids.length < 4 && g) { // too few here: the nearest of the same kind of place elsewhere
-      var more = [];
-      Object.keys(P.sets).forEach(function (k) { if (k.indexOf("g:" + g + ":") === 0) P.sets[k].forEach(function (i) { if (ids.indexOf(i) < 0 && more.indexOf(i) < 0) more.push(i); }); });
-      more.sort(function (a, b) { return km(lat, lon, all[a][2], all[a][3]) - km(lat, lon, all[b][2], all[b][3]); });
-      ids = ids.concat(more.slice(0, 6 - ids.length));
-    }
-    return ids.map(function (i) { var p = all[i]; return { file: p[0], src: p[1], lat: p[2], lon: p[3], by: p[4], lic: p[5], eco: p[6] }; });
-  }
-  function habitatHere(H, pl, lon, lat) {
-    var reg = regionOf(lat, lon);
-    var place = pl.st ? pl.st + ", " + pl.name : pl.name;
-    openPanel(H.hab, place, null);
-    flyLow(lon, lat);
-    Promise.all([photos(), looks()]).then(function (r) {
-      if (!panel || panel.hab !== H.hab) return;
-      var P = r[0], L = r[1], list = photoList(P, H.hab, reg, lon, lat);
-      // the real spot to fly to: the named place (Sonoran Desert...) or the nearest photo's spot, when it is in the place tapped
-      var to = null, nm = P.named && P.named[H.hab];
-      var inPlace = function (la, lo) { var q = window.SL_MAP_PLACE_AT && window.SL_MAP_PLACE_AT(lo, la); return !!(q && q.cc === pl.cc); };
-      if (nm && inPlace(nm[0], nm[1])) to = [nm[1], nm[0]];
-      var near = list.filter(function (p) { return km(lat, lon, p.lat, p.lon) < 1800 && inPlace(p.lat, p.lon); })
-        .sort(function (a, b) { return km(lat, lon, a.lat, a.lon) - km(lat, lon, b.lat, b.lon); });
-      if (near.length) { list = near.concat(list.filter(function (p) { return near.indexOf(p) < 0; })); if (!to) to = [near[0].lon, near[0].lat]; }
-      if (to) flyLow(to[0], to[1]);
-      var look = lookFor(L, H.hab, reg);
-      fillPanel(list, near.length ? near[0] : null, snakesHere(H, pl, L, look), look);
-    }).catch(function () {
-      if (!panel) return;
-      fillPanel([], null, snakesHere(H, pl), null, navigator.onLine === false ? "The photos need the internet." : "The photos couldn't be loaded just now.");
-    });
-  }
-  function flyLow(lon, lat) {
-    if (!map) return;
-    stopOrbit();
-    var ph = phone();
-    map.flyTo({ center: [lon, lat], zoom: ph ? 12.6 : 13.2, pitch: ph ? 70 : 74, bearing: map.getBearing() + 35, duration: 4200, curve: 1.5, essential: true,
-      padding: !ph && panel ? { right: Math.min(380, host.clientWidth * 0.4), left: 0, top: 0, bottom: 0 } : ph && panel ? { bottom: host.clientHeight * 0.45, top: 0, left: 0, right: 0 } : undefined });
-    map.once("moveend", function () { if (panel && map) startOrbit(); });
-  }
-  // a slow turn round the spot, until you touch the map
-  function startOrbit() {
-    if (!map || orbitOn || (window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches)) return;
-    orbitOn = true;
-    var spin = function () { if (!orbitOn || !map) return; map.easeTo({ bearing: map.getBearing() + 40, duration: 16000, easing: function (t) { return t; } }); map.once("moveend", function () { if (orbitOn) spin(); }); };
-    spin();
-  }
-  function stopOrbit() { if (orbitOn) { orbitOn = false; if (map) map.stop(); } }
-  // snakes of this habitat recorded in this place (best known first)
-  function snakesHere(H, pl, L, look) {
-    var HB = window.SL_HABITATS, ids = HB && H.n >= 0 ? HB.ids(H.n) : [], here = {}, out = [], grid = document.getElementById("grid");
-    (pl.ids || []).forEach(function (id) { here[id] = 1; });
-    ids.forEach(function (id) {
-      if (!here[id]) return;
-      var c = grid && grid.querySelector('.card[data-id="' + id + '"]'); if (!c) return;
-      // in the state or province tapped, when the snake's own states/provinces there are known
-      if (pl.st) {
-        var CC = pl.cc.toUpperCase(), sts = pl.cc === "us" ? (c.getAttribute("data-states") || "").split("|") : null;
-        if (sts && sts[0] && sts.indexOf(String(pl.stKey)) < 0) return;
-        if (!sts) { var pv = (c.getAttribute("data-provinces") || "").split("|").filter(function (k) { return k.indexOf(CC + ":") === 0; }); if (pv.length && pv.indexOf(CC + ":" + pl.st) < 0) return; }
-      }
-      var nmEl = c.querySelector(".card-name"), sciEl = c.querySelector(".card-sci");
-      var sci = (nmEl && nmEl.classList.contains("is-sci") ? nmEl.textContent : sciEl && sciEl.textContent || "").trim();
-      var spots = window.SL_FACTS && window.SL_FACTS.spotsOf ? window.SL_FACTS.spotsOf(c) : 0;
-      var sid = sci.toLowerCase().split(/\s+/).slice(0, 2).join("-").replace(/[^a-z-]/g, ""), own = L && L.sp && L.sp[sid];
-      // snakes whose own 3D habitats include this kind of place first (a cottonmouth for the Everglades' cypress swamp)
-      var fits = look && Array.isArray(own) && own.some(function (o) { return o.k === look.k; }) ? 1e7 : 0;
-      out.push({ id: id, sid: sid, name: (nmEl && nmEl.textContent || sci).trim(), spots: fits + spots + (window.SL_PHOTOS && window.SL_PHOTOS.items && window.SL_PHOTOS.items[id] ? 1e6 : 0) });
-    });
-    out.sort(function (a, b) { return b.spots - a.spots; });
-    return out.slice(0, 5);
-  }
-  function openPanel(hab, place) {
-    closePanel(true);
-    var d = document.createElement("div"); d.className = "m3d-panel"; d.id = "m3d-panel"; d.setAttribute("role", "dialog"); d.setAttribute("aria-label", "What " + hab + " looks like");
-    d.innerHTML = '<div class="m3d-ph"><div><p class="m3d-kick">What it looks like</p><h3>' + esc(hab) + '<span>in ' + esc(place) + '</span></h3></div>' +
-      '<button type="button" class="m3d-x" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button></div>' +
-      '<div class="m3d-body"><p class="m3d-empty">Flying down&hellip;</p></div>';
-    ["pointerdown", "pointerup", "wheel", "touchstart", "dblclick", "click", "mousedown"].forEach(function (t) { d.addEventListener(t, function (e) { e.stopPropagation(); }, { passive: true }); });
-    d.querySelector(".m3d-x").addEventListener("click", function () { closePanel(); });
-    stage.appendChild(d); stage.classList.add("m3d-panel-on");
-    panel = { el: d, hab: hab, place: place };
-    hideTip();
-  }
-  function closePanel(quiet) {
-    if (!panel) return;
-    panel.el.remove(); panel = null; stage.classList.remove("m3d-panel-on");
-    if (!quiet) stopOrbit();
-  }
-  function thumb(src, w) { return String(src).replace(/\/\d+px-/, "/" + w + "px-"); }
-  function fillPanel(list, here, snakes, look, err) {
-    if (!panel) return;
-    var b = panel.el.querySelector(".m3d-body"), i = 0, ph = phone(), pick = 0;
-    var html = "";
-    if (list.length) {
-      html += '<figure class="m3d-fig"><img alt="" decoding="async"><button type="button" class="m3d-nav m3d-prev" aria-label="Previous photo">&#8249;</button><button type="button" class="m3d-nav m3d-next" aria-label="Next photo">&#8250;</button><span class="m3d-n"></span></figure>' +
-        '<p class="m3d-cap"></p><div class="m3d-thumbs">' + list.map(function (p, k) { return '<button type="button" aria-label="Photo ' + (k + 1) + '" aria-pressed="false"><img alt="" loading="lazy" src="' + esc(thumb(p.src, 250)) + '"></button>'; }).join("") + "</div>";
-    } else html += '<p class="m3d-empty">' + esc(err || "No photos of this habitat here yet.") + "</p>";
-    html += '<div class="m3d-acts">' + (snakes.length ? '<button type="button" class="m3d-go">See snakes here in 3D</button>' : "") + (list.length ? '<button type="button" class="m3d-fly">Fly to this photo</button>' : "") + "</div>";
-    if (snakes.length) html += '<p class="m3d-sn">Snakes of this habitat here:</p><div class="m3d-chips">' + snakes.map(function (s, k) { return '<button type="button" data-k="' + k + '" aria-pressed="' + (k === 0) + '">' + esc(s.name) + "</button>"; }).join("") + "</div>";
-    b.innerHTML = html;
-    var img = b.querySelector(".m3d-fig img"), cap = b.querySelector(".m3d-cap"), n = b.querySelector(".m3d-n");
-    function show(k) {
-      if (!list.length) return;
-      i = (k + list.length) % list.length; var p = list[i];
-      img.src = thumb(p.src, ph ? 960 : 1280); img.alt = "Photo: " + (p.eco || panel.hab);
-      n.textContent = (i + 1) + " / " + list.length;
-      var page = "https://commons.wikimedia.org/wiki/File:" + encodeURIComponent(p.file.replace(/ /g, "_"));
-      cap.innerHTML = "<b>" + esc(p.eco || "") + "</b>" + (p === here ? " &middot; near here" : "") + '<br>Photo: <a href="' + esc(page) + '" target="_blank" rel="noopener">' + esc(p.by) + "</a>, " + esc(p.lic) + " &middot; Wikimedia Commons";
-      [].forEach.call(b.querySelectorAll(".m3d-thumbs button"), function (t, k2) { t.setAttribute("aria-pressed", String(k2 === i)); });
-    }
-    show(0);
-    if (list.length) {
-      b.querySelector(".m3d-prev").addEventListener("click", function () { show(i - 1); });
-      b.querySelector(".m3d-next").addEventListener("click", function () { show(i + 1); });
-      [].forEach.call(b.querySelectorAll(".m3d-thumbs button"), function (t, k) { t.addEventListener("click", function () { show(k); }); });
-      b.querySelector(".m3d-fly").addEventListener("click", function () { var p = list[i]; flyLow(p.lon, p.lat); });
-    }
-    if (snakes.length) {
-      [].forEach.call(b.querySelectorAll(".m3d-chips button"), function (c) {
-        c.addEventListener("click", function () { pick = +c.getAttribute("data-k"); [].forEach.call(b.querySelectorAll(".m3d-chips button"), function (x) { x.setAttribute("aria-pressed", String(x === c)); }); });
-      });
-      b.querySelector(".m3d-go").addEventListener("click", function () {
-        var s = snakes[pick]; stopOrbit();
-        if (window.SL_3D && window.SL_3D.panel) window.SL_3D.panel(s.sid || s.id, this, s.name, look);
-      });
-    }
-  }
-
-  window.SL_MAP3D = {
-    on: function () { return on; },
-    set: function (v) { v = !!v; if (v === on) return; if (v) enter(); else leave(); },
-    redraw: redraw, fit: fit, flySpot: flySpot,
-    pins: function () { return { on: !!(map && pinsOn && map.getSource("sgp")), key: pinsKey }; }, // (for tests)
-    map: function () { return map; } // (for tests)
-  };
-  // a habitat picked while the 3D map shows: say what a click does now
-  document.addEventListener("click", function (e) { if (on && e.target.closest && e.target.closest("#hab-list [data-h], #hab-toggle")) setTimeout(function () { showTip(); }, 300); }, true);
 })();
 </script>
 <script>
@@ -38389,8 +37644,8 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function pickKey(e) { if (e.key === "Escape" && pickEl && !pickEl.hidden) { e.stopPropagation(); pickEnd(); } }
   function pickStart() {
     askClose();
-    if (!stage || !window.SL_MAP_BOX || stage.classList.contains("m3d-on") || stage.classList.contains("real-map")) {
-      askOpen("Picking a spot works on the flat map: turn off 3D (or switch Map style to SnakeList map) first - or type a town above."); return;
+    if (!stage || !window.SL_MAP_BOX || stage.classList.contains("real-map")) {
+      askOpen("Picking a spot works on the flat map: switch Map style to SnakeList map first - or type a town above."); return;
     }
     if (!pickEl) {
       pickEl = document.createElement("div"); pickEl.className = "mx-pick"; pickEl.hidden = true;
@@ -38816,7 +38071,6 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 #mx-bar #globe-bm::after { content: "Bookmarks"; }
 #mx-bar #globe-full::after { content: "Full screen"; }
 .globe-stage.full #mx-bar #globe-full::after { content: "Exit"; }
-#mx-bar #td-toggle { min-width: 44px; justify-content: center; } /* "3D" is short: still a comfortable target */
 #mx-bar #globe-bm.bm-flash { animation: bmFlash 1.1s ease-in-out 3; }
 #mx-bar .mx-mine::after { content: "My lists"; }
 /* the map style: a menu button that names the style showing */
@@ -38824,11 +38078,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 #mx-bar .layers-btn::after { content: attr(data-mx-style); }
 #mx-bar .layers-btn .mx-caret { width: 6px; height: 6px; margin: -3px 0 0 1px; border: solid currentColor; border-width: 0 1.8px 1.8px 0; transform: rotate(45deg); opacity: .7; order: 3; }
 #mx-bar .layers-pop { top: calc(100% + 8px); right: 0; z-index: 9; }
-#mx-bar .td-toggle { font-weight: 700; letter-spacing: .02em; }
-#mx-bar .td-toggle .sl-new, #mx-bar .td-toggle [class*="new"] { display: none; }
-/* heatmap-only style: just the heatmap (as before); the 3D map: no map styles; a 3D model open in the map: no toolbar */
+/* heatmap-only style: just the heatmap (as before); a 3D model open in the map: no toolbar */
 .mx-bar.mx-heat-only #sg-toggle, .mx-bar.mx-heat-only #hab-toggle, .mx-bar.mx-heat-only #mf-toggle, .mx-bar.mx-heat-only #nm-toggle,
-.mx-bar.mx-heat-only #td-toggle, .mx-bar.mx-heat-only .mx-mine, .mx-bar.mx-heat-only #cam-toggle, .mx-bar.mx-m3d-on .layers-wrap { display: none !important; }
+.mx-bar.mx-heat-only .mx-mine, .mx-bar.mx-heat-only #cam-toggle { display: none !important; }
 .mx-bar.mx-sl3d-open { display: none; }
 
 /* on the map itself: only zoom in, zoom out and back to the whole world, as one joined group in the top-right corner */
@@ -38935,7 +38187,6 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 #mx-bar .mx-g[data-g="mine"] .mx-b:not([aria-pressed="true"]):not(.on), #mx-bar .mx-g[data-g="view"] .mx-b:not([aria-pressed="true"]):not(.on):not([aria-expanded="true"]) { border-color: transparent; background: transparent; }
 #mx-bar .mx-g[data-g="mine"] .mx-b:hover, #mx-bar .mx-g[data-g="view"] .mx-b:hover { background: var(--surface-hover) !important; border-color: var(--border) !important; }
 #mx-bar #globe-full { padding: 0 10px; }
-#mx-bar #td-toggle { min-width: 40px; padding: 0 10px; font-weight: 700; }
 #mx-bar .layers-btn { padding: 0 10px; }
 /* the bookmarks button pointed at (see the hint below) */
 #mx-bar #globe-bm.bm-hinted { border-color: var(--gold) !important; background: var(--mx-tint) !important; }
@@ -38975,17 +38226,13 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   #mx-bar .mx-sw::after { content: none; }
   #mx-bar .mx-sw[aria-pressed="true"]::after, #mx-bar .mx-sw.on::after { content: ""; position: absolute; top: 5px; right: calc(50% - 15px); width: 7px; height: 7px; margin: 0; border-radius: 50%; background: var(--gold); }
   #mx-bar #mf-toggle .mf-n { position: absolute; top: 2px; right: calc(50% - 20px); min-width: 16px; height: 16px; font-size: 10px; line-height: 16px; padding: 0 4px; }
-  /* 3D: its two letters stand in for an icon, "3D map" underneath */
-  #mx-bar #td-toggle { font-size: 0; min-width: 0; padding: 4px 2px 3px; }
-  #mx-bar #td-toggle::before { content: "3D"; display: block; order: 0; width: auto; height: 18px; margin: 0; border: 0; transform: none; font: 800 14px/18px 'Inter', sans-serif; letter-spacing: .02em; }
-  #mx-bar #td-toggle::after { content: "3D map"; font: 600 10px/1.1 'Inter', sans-serif; }
   #mx-bar #globe-full { width: auto; }
   .mx-bar#mx-bar #globe-full::after { content: "Full screen"; }
   .globe-stage.full .mx-bar#mx-bar #globe-full::after { content: "Exit"; }
   .globe-stage.full #mx-bar #globe-full { order: 2; }
 }
 @container (max-width: 345px) {
-  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 9.5px; letter-spacing: -0.02em; }
+  #mx-bar .mx-b:not(.mx-segb) { font-size: 9.5px; letter-spacing: -0.02em; }
   .mx-in { gap: 6px 0; padding-left: 4px; padding-right: 4px; }
 }
 /* the floating bar in full screen keeps one row on a computer */
@@ -39105,7 +38352,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   // laid over any of them; "My lists" (the same as Filters > My lists) is no longer a second button; no group captions.
   // v6.79 (Eduardo: "make the sighting button switch in map not have a SWITCH SO MAKE IT JUST A BUTTON" / "instead of sightings
   // being a button make it a tab"): Sightings is the fourth tab of the same choice - Plain | Species Heatmap | Habitats | Sightings
-  var WANT = { seg: ["mx-plain", "hm-toggle", "hab-toggle", "sg-toggle"], explore: ["cam-toggle"], filter: ["mf-toggle", "gx-toggle"], mine: ["nm-toggle", "globe-bm"], view: [".layers-wrap", "td-toggle", "globe-full"] };
+  var WANT = { seg: ["mx-plain", "hm-toggle", "hab-toggle", "sg-toggle"], explore: ["cam-toggle"], filter: ["mf-toggle", "gx-toggle"], mine: ["nm-toggle", "globe-bm"], view: [".layers-wrap", "globe-full"] };
   var bar = D.createElement("div"); bar.className = "mx-bar"; bar.id = "mx-bar";
   bar.setAttribute("role", "toolbar"); bar.setAttribute("aria-label", "Map tools");
   var rows = {}, inner = D.createElement("div"); inner.className = "mx-in"; bar.appendChild(inner);
@@ -39183,7 +38430,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     b.setAttribute("aria-label", "Map style" + (name ? ": " + name : ""));
   }
   // the stage's modes, mirrored onto the toolbar (its CSS was written against the stage)
-  var MIRROR = ["heat-only", "m3d-on", "sl3d-open", "real-map", "full"];
+  var MIRROR = ["heat-only", "sl3d-open", "real-map", "full"];
   function states() {
     MIRROR.forEach(function (c) { bar.classList.toggle("mx-" + c, stage.classList.contains(c)); });
     syncPlain();
@@ -39308,7 +38555,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 .country-panel .cp-page b { font-weight: 700; color: var(--map-on, #58b351); }
 .country-panel .cp-page:hover { background: rgba(88,179,81,0.22); text-decoration: none; }
 .country-panel .cp-page:focus-visible { outline: 3px solid #a3d4b0; outline-offset: 2px; }
-/* the map's toolbar at the TOP in full screen on a phone, in the 3D map too (it was pushed down to the middle of the screen,
+/* the map's toolbar at the TOP in full screen on a phone (it was pushed down to the middle of the screen,
    under the zoom buttons, because they sat where it goes): the zoom buttons go under the toolbar instead */
 @media (max-width: 640px) { .globe-stage.full .globe-zoom { top: 196px; } }
 /* "X and Y don't go together" */
@@ -39351,13 +38598,10 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       say(NAMES[b.id] + " and " + off.join(" and ") + " don't go together, so " + off.join(" and ") + (off.length > 1 ? " are" : " is") + " off now.");
   }, true);
   // ---- See the spot (Eduardo: "make see it in spot button show you the snake exactly like the image of where it was found"):
-  // the map goes to the sighting's own place first - the 3D map flies down to it, low over the real satellite ground (and stays
-  // there, the card open); the flat map zooms right in on it, then the sighting's 3D place opens as before
+  // the map goes to the sighting's own place first - it zooms right in on it, then the sighting's 3D place opens as before
   D.addEventListener("click", function (e) {
     var b = e.target && e.target.closest && e.target.closest("#sg-pop .sgv-spot"); if (!b) return;
     var S = window.SL_SG_3D, cur = S && S.cur(); if (!cur || !isFinite(cur.lon) || !isFinite(cur.lat)) return;
-    var M3 = window.SL_MAP3D;
-    if (M3 && M3.on && M3.on() && M3.flySpot) { e.preventDefault(); e.stopImmediatePropagation(); M3.flySpot(cur.lon, cur.lat, cur.obscured); return; }
     if (window.SL_MAP_CAM && window.SL_MAP_CAM.centre) { if (window.SL_MAP_UNDO_PUSH) window.SL_MAP_UNDO_PUSH(); window.SL_MAP_CAM.centre(cur.lon, cur.lat, cur.obscured ? 400 : 1e9, 600); }
   }, true);
 })();
@@ -41582,7 +40826,7 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
     achievements: ["#sl-ach-btn"], "share-sightings": ["#sl-share-sightings"], seen: ["#sl-achrow .sl-seen", "#sl-achrow"],
     settings: ["#set-btn"], report: ["#report-btn"], help: ["#tour-replay"], share: ["#share-btn"], signin: [".auth-btn"],
     "map-stage": ["#globe-stage"], "map-zoom": [".globe-zoom"], "map-layers": [".layers-btn"], "map-heatmap": ["#hm-toggle"],
-    "map-sightings": ["#sg-toggle"], "map-habitats": ["#hab-toggle"], "map-filters": ["#mf-toggle"], "map-3d": ["#td-toggle"], "map-search": ["#map-search", ".map-search", "#hsearch"],
+    "map-sightings": ["#sg-toggle"], "map-habitats": ["#hab-toggle"], "map-filters": ["#mf-toggle"], "map-search": ["#map-search", ".map-search", "#hsearch"],
     "quiz-levels": ["#quiz-levels", "#quiz-panel"], "cam-panel": [".cam-card", "#cam-panel"], "cam-loc": ["#cam-loc"], "cam-shot": ["#cam-shot"],
     "cabin-stage": ["#xm-cabin .xc-stage", "#xm-cabin"], "events-banner": ["#sl-ev-banner"]
   };
@@ -41654,7 +40898,6 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
     "map-sightings": { stage: 3, target: "map-sightings", route: "map", title: "Sightings", text: "Real observations people have shared on iNaturalist, as dots. {Tap} one for its photos, date and place - and See the spot to see that place in 3D." },
     "map-habitats": { stage: 3, target: "map-habitats", route: "map", title: "Habitats", text: "Pick a habitat, like rainforest or desert, and see where its snakes live. Habitats are estimated from where each snake lives - a guide, not a survey." },
     "map-filters": { stage: 3, target: "map-filters", route: "map", title: "Map filters", text: "The same filters as the checklist, for the map." },
-    "map-3d": { stage: 3, target: "map-3d", route: "map", title: "3D map", text: "Real mountains, forests and deserts you can tilt and turn. With Habitats on, {tap} a place to fly down and see what it looks like." },
     "map-near": { stage: 3, place: "center", route: "map", title: "Snakes near me",
       text: "Sign in and turn on Share my location in Settings, and the map gets a See near me button: the snakes recorded around you, how to find them, and which are likely out right now. SnakeList only asks for your location when you turn it on - never during this tour." },
     // stage 5
@@ -41704,9 +40947,9 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
   var GUIDES = {
     quick: { name: "Quick Tour", steps: ["welcome", "what", "nav", "search", "card", "seen", "map-tab", "help", "done"] },
     full: { name: "Full Tutorial", steps: ["welcome", "what", "why", "cando", "nav", "checklist", "search", "filters", "sort", "card", "page", "seen", "record", "sightings", "wish", "follow",
-      "map-intro", "map-move", "map-country", "map-layers", "map-heatmap", "map-sightings", "map-habitats", "map-filters", "map-3d", "map-near",
+      "map-intro", "map-move", "map-country", "map-layers", "map-heatmap", "map-sightings", "map-habitats", "map-filters", "map-near",
       "quiz", "camera", "3d", "achievements", "cabin", "events", "settings", "report", "help", "done"] },
-    map: { name: "Map", guide: true, steps: ["map-intro", "map-move", "map-country", "map-layers", "map-heatmap", "map-sightings", "map-habitats", "map-filters", "map-3d", "map-near", "guide-done"] },
+    map: { name: "Map", guide: true, steps: ["map-intro", "map-move", "map-country", "map-layers", "map-heatmap", "map-sightings", "map-habitats", "map-filters", "map-near", "guide-done"] },
     sightings: { name: "Recording sightings", guide: true, steps: ["seen", "record", "sightings", "ach-share", "wish", "follow", "guide-done"] },
     checklist: { name: "Checklist", guide: true, steps: ["nav", "checklist", "search", "sort", "card", "page", "guide-done"] },
     filters: { name: "Filters", guide: true, steps: ["filters", "filters-try", "filters-traits", "filters-map", "guide-done"] },
@@ -41963,7 +41206,7 @@ html.sl-calm .tour-callout.tour-anim, html.sl-calm .tour-spotlight, html.sl-calm
   function next() { if (!cur) return; clearTry(); var st = cur.list[cur.i]; if (st.cleanup === "closeDetails") closeDetails(); if (cur.i >= cur.list.length - 1) { finish(true); return; } dir = 1; cur.i++; save(); show(); }
   function back() { if (!cur) return; clearTry(); var st = cur.list[cur.i]; if (st.cleanup === "closeDetails") closeDetails(); var firstIdx = cur.list[0].welcome ? 1 : 0; if (cur.i <= firstIdx) return; dir = -1; cur.i--; if (cur.list[cur.i].id === "3d-open" && open3d()) cur.i--; save(); show(); }
   function listFor(g) { return GUIDES[g].steps.map(function (id) { return STEPS[id]; }).filter(function (s) { return s && (!s.when || s.when()) && (!s.devices || (s.devices === "touch") === touch()); }); }
-  function idxOf(list, id) { for (var k = 0; k < list.length; k++) if (list[k].id === id) return k; return 0; }
+  function idxOf(list, id) { if (id === "map-3d") id = "map-near"; /* (27 Dec 2026: the 3D map step is gone) */ for (var k = 0; k < list.length; k++) if (list[k].id === id) return k; return 0; }
 
   function begin(g, opt) {
     opt = opt || {};
@@ -47393,11 +46636,11 @@ html .sl-nudge.sl-ipc.m18-inline .nd-t b { font-size: 14.5px; }
       under ~420 px, so there they sit in a tidy grid of four columns (4 + 3) instead of one cramped row (or a lone
       "Full screen" on its own row at 320 px). */
 @container (max-width: 700px) {
-  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
+  #mx-bar .mx-b:not(.mx-segb) { font-size: 11.5px; letter-spacing: 0; }
 }
 @container (max-width: 420px) {
   #mx-bar .mx-b:not(.mx-segb), #mx-bar .layers-wrap { flex: 1 1 calc(25% - 2px); }
-  #mx-bar .mx-b:not(.mx-segb), #mx-bar #td-toggle::after { font-size: 11.5px; letter-spacing: 0; }
+  #mx-bar .mx-b:not(.mx-segb) { font-size: 11.5px; letter-spacing: 0; }
 }
 /* the map's hint: 11.5 px, and it may wrap instead of being cut off with "..." */
 .globe-stage.mx-on .globe-hint:not(.sg-hint) { font-size: 11.5px; white-space: normal; overflow: visible; text-overflow: clip; max-width: calc(100% - 24px); box-sizing: border-box; border-radius: 10px; line-height: 1.35; }
@@ -49344,7 +48587,7 @@ html.p26-probe #mx-bar .mx-b#gx-toggle { display: inline-flex !important; }
     var cp = $("country-panel");
     if (shown(cp)) cut(cp.getBoundingClientRect()); // (a panel below the map, in the page, does not reach into it: nothing changes)
     var nav = $("sl-bnav"); if (shown(nav) && getComputedStyle(nav).position === "fixed") cut(nav.getBoundingClientRect());
-    [].forEach.call(st.querySelectorAll(".maplibregl-ctrl-attrib, .leaflet-control-attribution"), function (a) { if (shown(a)) cut(a.getBoundingClientRect()); });
+    [].forEach.call(st.querySelectorAll(".leaflet-control-attribution"), function (a) { if (shown(a)) cut(a.getBoundingClientRect()); });
     var sb = W.innerHeight - safeBottom(); if (sr.top < sb && vb > sb) vb = sb;
     var bottom = Math.round(inner - vb + M), right = M;
     // (a map so short that the key would reach the zoom buttons or the corner group at the top: it moves left of them)
