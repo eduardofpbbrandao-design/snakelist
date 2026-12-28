@@ -1453,7 +1453,7 @@ export function create(T, host, O) {
     const frame = mesh(rbox(.84, .68, .07, .03, 4), std({ color: 0xc89a48, roughness: .35, metalness: .6 }), 0, 2.48, .45); fire.add(frame);
     const pic = new T.Mesh(new T.PlaneGeometry(.68, .52), std({ color: 0xffffff, roughness: .7 })); pic.position.set(0, 2.48, .49); fire.add(pic);
     pic.material.map = paint(512, 400, (g, w, h) => { g.fillStyle = "#f3ead8"; g.fillRect(0, 0, w, h); g.fillStyle = "#1d5c3a"; g.font = "600 46px Georgia, serif"; g.textAlign = "center"; g.fillText("SnakeList", w / 2, h - 40); });
-    if (O.logo) { const img = new Image(); img.onload = () => { const t = pic.material.map, g = t.image.getContext("2d"); g.drawImage(img, 512 / 2 - 130, 30, 260, 260); t.needsUpdate = true; dirty = true; }; img.src = O.logo; }
+    if (O.logo) { const img = new Image(); img.onload = () => { const t = pic.material.map; if (!t || !t.image) return; const g = t.image.getContext("2d"); g.drawImage(img, 512 / 2 - 130, 30, 260, 260); t.needsUpdate = true; dirty = true; }; img.src = O.logo; }
     // a wreath above
     const wr = wreath(.38, .11); wr.position.set(0, 3.32, .38); fire.add(wr);
     const bowM = std({ color: 0xc42638, roughness: .45 }); const bw = bow3d(bowM, .22); bw.position.set(0, 3.0, .42); fire.add(bw);
@@ -3308,6 +3308,21 @@ export function create(T, host, O) {
       return { topper: { min: tb.min.toArray().map(r3), max: tb.max.toArray().map(r3), size: tb.getSize(new T.Vector3()).toArray().map(r3) }, leaderTip: r3(lead), footBelowTip: r3(lead - tb.min.y),
         beamHits: hits, gapToBeams: r3(minGap), ceilingAbove: r3(ceilY), gapToCeiling: r3(ceilY - tb.max.y), treeWidth: 2.84, screenGapToTies: Math.round(screenGap) };
     },
-    dispose() { stop(); if (ro) ro.disconnect(); renderer.dispose(); canvas.remove(); }
+    // (P0 memory, 27 Dec 2026: everything the room made is let go - geometries, materials, textures (with the canvases they
+    // were drawn on), the environment map, the WebGL context itself - so a closed Cabin holds no GPU memory)
+    dispose() {
+      stop(); if (ro) ro.disconnect(); else window.removeEventListener("resize", resize);
+      const seen = new Set(), free = (x) => { if (x && !seen.has(x) && x.dispose) { seen.add(x); try { x.dispose(); } catch (e) {} } };
+      // (a material's textures and its shader hook are also unhooked: three.js itself keeps the last InstancedMesh it hit-tested,
+      // and through a hook that one kept this whole room - every texture canvas - alive after the room was gone)
+      const mats = (m) => { (Array.isArray(m) ? m : [m]).forEach((mt) => { if (!mt || seen.has(mt)) return; for (const k in mt) { const v = mt[k]; if (v && v.isTexture) { free(v); mt[k] = null; } } if (mt.uniforms) for (const k in mt.uniforms) { const v = mt.uniforms[k] && mt.uniforms[k].value; if (v && v.isTexture) { free(v); mt.uniforms[k].value = null; } } free(mt); mt.onBeforeCompile = () => {}; }); };
+      try { scene.traverse((o) => { if (o.geometry) free(o.geometry); if (o.material) mats(o.material); if (o.customDepthMaterial) mats(o.customDepthMaterial); if (o.shadow && o.shadow.map) free(o.shadow.map); }); } catch (e) {}
+      if (scene.environment && scene.environment.isTexture) free(scene.environment);
+      if (scene.background && scene.background.isTexture) free(scene.background);
+      scene.clear && scene.clear();
+      try { const im = new T.InstancedMesh(new T.BufferGeometry(), new T.MeshBasicMaterial(), 0); im.raycast(new T.Raycaster(), []); } catch (e) {}   // (three.js's kept hit-test object now holds this empty one)
+      renderer.dispose(); if (renderer.forceContextLoss) try { renderer.forceContextLoss(); } catch (e) {}
+      canvas.remove();
+    }
   };
 }

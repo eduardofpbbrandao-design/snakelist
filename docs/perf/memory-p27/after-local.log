@@ -1,0 +1,102 @@
+[phone] load: +8s, no GC                   heap   26.5 MB | renderer  413.1 | gpu   46.7 | total  522.8 MB | nodes 28144 | lis 1266 | img 20/20.2MB | gl 0 | rAF/s 30 | intv 30
+[phone] load: +8s, after GC                heap   19.8 MB | renderer  323.4 | gpu   48.7 | total  434.6 MB | nodes 26429 | lis 1220 | img 20/20.2MB | gl 0 | rAF/s 29 | intv 31
+[phone] idle 0s                            heap   18.7 MB | renderer  314.5 | gpu   47.9 | total    417 MB | nodes 26634 | lis 1217 | img 20/18.3MB | gl 0 | rAF/s 30 | intv 30
+[phone] idle 60s, no GC                    heap   23.2 MB | renderer  496.1 | gpu   38.1 | total  650.7 MB | nodes 27216 | lis 1236 | img 20/18.3MB | gl 0 | rAF/s 43 | intv 31
+[phone] idle 120s, no GC                   heap   22.1 MB | renderer  416.6 | gpu   39.3 | total  574.7 MB | nodes 26981 | lis 1236 | img 20/18.3MB | gl 0 | rAF/s 51 | intv 31
+[phone] idle 180s, no GC                   heap     22 MB | renderer  476.2 | gpu   39.7 | total  630.5 MB | nodes 27355 | lis 1236 | img 20/18.3MB | gl 0 | rAF/s 46 | intv 31
+[phone] idle 240s, no GC                   heap     22 MB | renderer  466.1 | gpu   34.9 | total  611.7 MB | nodes 27401 | lis 1236 | img 20/18.3MB | gl 0 | rAF/s 30 | intv 31
+[phone] idle 300s, no GC                   heap   21.7 MB | renderer  440.8 | gpu   40.2 | total  591.9 MB | nodes 27334 | lis 1236 | img 20/18.3MB | gl 0 | rAF/s 28 | intv 31
+[phone] idle 300s, after GC                heap   21.7 MB | renderer  364.7 | gpu   34.6 | total  508.8 MB | nodes 27037 | lis 1236 | img 20/18.3MB | gl 0 | rAF/s 30 | intv 31
+[phone] scroll: before                     heap   24.6 MB | renderer  293.2 | gpu   29.9 | total  367.5 MB | nodes 26676 | lis 1244 | img 20/18.9MB | gl 0 | rAF/s 14 | intv 31
+[phone] scroll: end of checklist, no GC    heap   23.5 MB | renderer  347.7 | gpu   25.9 | total    483 MB | nodes 28393 | lis 1266 | img 20/18.9MB | gl 0 | rAF/s 62 | intv 31
+[phone] scroll: end of checklist, after GC heap   22.9 MB | renderer  304.8 | gpu   22.4 | total  439.5 MB | nodes 26769 | lis 1241 | img 20/18.9MB | gl 0 | rAF/s 63 | intv 31
+[phone] scroll: back to top, after GC      heap   23.4 MB | renderer  388.1 | gpu   25.6 | total  523.3 MB | nodes 26840 | lis 1241 | img 20/18.9MB | gl 0 | rAF/s 88 | intv 31
+[phone] map: before                        heap   24.2 MB | renderer  294.8 | gpu   35.4 | total  374.5 MB | nodes 26615 | lis 1226 | img 20/18.5MB | gl 0 | rAF/s 13 | intv 31
+[phone] map open #1                        heap   46.6 MB | renderer  372.6 | gpu   29.2 | total  514.1 MB | nodes 27428 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 97 | intv 32
+[phone] map closed #1                      heap   41.3 MB | renderer  352.2 | gpu   38.7 | total  502.8 MB | nodes 29138 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 10 | intv 31
+[phone] map open #2                        heap   41.2 MB | renderer  334.6 | gpu   26.1 | total  468.4 MB | nodes 27093 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 71 | intv 31
+[phone] map closed #2                      heap     41 MB | renderer  373.7 | gpu   28.7 | total  511.5 MB | nodes 29136 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 25 | intv 31
+[phone] map open #3                        heap   41.6 MB | renderer  345.3 | gpu   27.6 | total  482.6 MB | nodes 27095 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 109 | intv 31
+[phone] map closed #3                      heap   40.9 MB | renderer  378.6 | gpu   32.1 | total  518.9 MB | nodes 29138 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 6 | intv 31
+[phone] map open #4                        heap   41.6 MB | renderer    366 | gpu   30.2 | total  505.7 MB | nodes 27105 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 80 | intv 31
+[phone] map closed #4                      heap   41.2 MB | renderer  391.4 | gpu   26.8 | total  526.9 MB | nodes 29136 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 8 | intv 31
+[phone] map open #5                        heap   41.6 MB | renderer  374.6 | gpu   29.1 | total    514 MB | nodes 27095 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 99 | intv 31
+[phone] map closed #5                      heap   41.5 MB | renderer  407.2 | gpu   27.3 | total  547.7 MB | nodes 29136 | lis 1240 | img 20/18.5MB | gl 0 | rAF/s 19 | intv 31
+[phone] map3d: flat map open               heap   43.7 MB | renderer  326.8 | gpu   25.6 | total  400.6 MB | nodes 27047 | lis 1234 | img 20/18.2MB | gl 0 | rAF/s 28 | intv 31
+[phone] map3d: 3D map ON #1                heap   46.9 MB | renderer  383.1 | gpu     61 | total  555.6 MB | nodes 27193 | lis 1293 | img 20/18.2MB | gl 1 | rAF/s 93 | intv 31
+[phone] map3d: 3D map ON #1, after GC      heap   46.8 MB | renderer  352.3 | gpu   60.7 | total  524.3 MB | nodes 27116 | lis 1293 | img 20/18.2MB | gl 1 | rAF/s 99 | intv 31
+[phone] map3d: 3D map OFF #1               heap   46.2 MB | renderer  357.9 | gpu   49.7 | total  516.9 MB | nodes 27075 | lis 1249 | img 20/18.2MB | gl 0 | rAF/s 103 | intv 31
+[phone] map3d: 3D map ON #2                heap   47.3 MB | renderer  408.1 | gpu   60.9 | total  578.6 MB | nodes 27434 | lis 1335 | img 20/18.2MB | gl 1 | rAF/s 58 | intv 31
+[phone] map3d: 3D map ON #2, after GC      heap     47 MB | renderer  368.2 | gpu   61.5 | total  538.5 MB | nodes 27118 | lis 1293 | img 20/18.2MB | gl 1 | rAF/s 111 | intv 31
+[phone] map3d: 3D map OFF #2               heap   46.6 MB | renderer  369.4 | gpu     51 | total  530.7 MB | nodes 27091 | lis 1249 | img 20/18.2MB | gl 0 | rAF/s 95 | intv 31
+[phone] map3d: 3D map ON #3                heap   47.9 MB | renderer    424 | gpu   62.6 | total  596.3 MB | nodes 27439 | lis 1335 | img 20/18.2MB | gl 1 | rAF/s 100 | intv 31
+[phone] map3d: 3D map ON #3, after GC      heap     47 MB | renderer  378.1 | gpu   62.2 | total  549.5 MB | nodes 27130 | lis 1293 | img 20/18.2MB | gl 1 | rAF/s 86 | intv 31
+[phone] map3d: 3D map OFF #3               heap   46.6 MB | renderer  376.3 | gpu     51 | total  537.4 MB | nodes 27089 | lis 1249 | img 20/18.2MB | gl 0 | rAF/s 101 | intv 31
+[phone] map3d: map closed                  heap   46.6 MB | renderer  382.8 | gpu   70.3 | total  565.6 MB | nodes 29180 | lis 1249 | img 20/18.2MB | gl 0 | rAF/s 19 | intv 31
+[phone] species page crotalus atrox, no GC heap    3.7 MB | renderer   64.7 | gpu   15.3 | total  114.6 MB | nodes 3635 | lis 149 | img 4/1.2MB | gl 0 | rAF/s 0 | intv 1
+[phone] species page crotalus atrox        heap    2.9 MB | renderer   55.8 | gpu   14.4 | total  104.5 MB | nodes 3369 | lis 148 | img 4/1.2MB | gl 0 | rAF/s 0 | intv 1
+[phone] species page eunectes murinus, no GC heap      3 MB | renderer   84.4 | gpu   16.4 | total    194 MB | nodes 2485 | lis 142 | img 4/0.7MB | gl 0 | rAF/s 0 | intv 1
+[phone] species page eunectes murinus      heap    2.8 MB | renderer     72 | gpu   15.3 | total  180.5 MB | nodes 2392 | lis 142 | img 4/0.7MB | gl 0 | rAF/s 0 | intv 1
+[phone] species page ophiophagus hannah, no GC heap      3 MB | renderer    100 | gpu   16.8 | total  211.9 MB | nodes 3861 | lis 148 | img 4/0.8MB | gl 0 | rAF/s 0 | intv 1
+[phone] species page ophiophagus hannah    heap    2.8 MB | renderer   86.8 | gpu   15.7 | total  197.4 MB | nodes 3768 | lis 148 | img 4/0.8MB | gl 0 | rAF/s 0 | intv 1
+[phone] species page natrix natrix, no GC  heap      3 MB | renderer  108.4 | gpu     17 | total  223.4 MB | nodes 4731 | lis 144 | img 4/0.8MB | gl 0 | rAF/s 0 | intv 1
+[phone] species page natrix natrix         heap    2.8 MB | renderer   95.3 | gpu     16 | total  209.3 MB | nodes 4638 | lis 144 | img 4/0.8MB | gl 0 | rAF/s 0 | intv 1
+[phone] photo: before                      heap   22.6 MB | renderer  288.3 | gpu   34.3 | total    368 MB | nodes 26462 | lis 1233 | img 20/18.9MB | gl 0 | rAF/s 13 | intv 31
+[phone] photo viewer open #1               heap   22.6 MB | renderer  326.3 | gpu   28.4 | total    466 MB | nodes 27462 | lis 1244 | img 20/18.9MB | gl 0 | rAF/s 55 | intv 31
+[phone] photo viewer closed #1             heap   21.6 MB | renderer    290 | gpu   25.3 | total  426.8 MB | nodes 26587 | lis 1242 | img 20/18.9MB | gl 0 | rAF/s 63 | intv 31
+[phone] photo viewer open #2               heap   21.8 MB | renderer    334 | gpu   25.9 | total  469.1 MB | nodes 27522 | lis 1246 | img 20/18.9MB | gl 0 | rAF/s 49 | intv 31
+[phone] photo viewer closed #2             heap   21.6 MB | renderer  292.5 | gpu   25.3 | total    427 MB | nodes 26627 | lis 1242 | img 20/18.9MB | gl 0 | rAF/s 48 | intv 31
+[phone] photo viewer open #3               heap   21.8 MB | renderer  331.4 | gpu   25.9 | total    468 MB | nodes 27563 | lis 1246 | img 20/18.9MB | gl 0 | rAF/s 55 | intv 31
+[phone] photo viewer closed #3             heap   21.7 MB | renderer  294.3 | gpu   25.6 | total  429.6 MB | nodes 26637 | lis 1242 | img 20/18.9MB | gl 0 | rAF/s 40 | intv 31
+[phone] 3D model page: before              heap    2.8 MB | renderer   55.8 | gpu   15.5 | total  104.8 MB | nodes 3369 | lis 148 | img 4/1.2MB | gl 0 | rAF/s 0 | intv 1
+[phone] 3D model open #1                   heap   15.4 MB | renderer    146 | gpu  110.8 | total  350.5 MB | nodes 3808 | lis 271 | img 5/1.9MB | gl 1 | rAF/s 7 | intv 1
+[phone] 3D model closed #1                 heap     12 MB | renderer  104.7 | gpu   67.5 | total  266.3 MB | nodes 3623 | lis 187 | img 5/1.9MB | gl 0 | rAF/s 0 | intv 1
+[phone] 3D model open #2                   heap   14.2 MB | renderer  123.8 | gpu    121 | total  335.8 MB | nodes 3806 | lis 269 | img 5/1.9MB | gl 1 | rAF/s 5 | intv 1
+[phone] 3D model closed #2                 heap   12.3 MB | renderer   99.1 | gpu   58.8 | total  249.4 MB | nodes 3623 | lis 187 | img 5/1.9MB | gl 0 | rAF/s 0 | intv 1
+[phone] 3D model open #3                   heap   15.1 MB | renderer  140.4 | gpu  123.4 | total  357.1 MB | nodes 3826 | lis 269 | img 5/1.9MB | gl 2 | rAF/s 5 | intv 1
+[phone] 3D model closed #3                 heap   12.4 MB | renderer   99.9 | gpu   60.3 | total  251.4 MB | nodes 3623 | lis 187 | img 5/1.9MB | gl 0 | rAF/s 0 | intv 1
+[phone] 3D model open #4                   heap   15.2 MB | renderer  140.3 | gpu  125.8 | total  358.4 MB | nodes 3806 | lis 269 | img 5/1.9MB | gl 1 | rAF/s 4 | intv 1
+[phone] 3D model closed #4                 heap   12.5 MB | renderer  101.9 | gpu   60.7 | total  254.7 MB | nodes 3623 | lis 187 | img 5/1.9MB | gl 0 | rAF/s 0 | intv 1
+[phone] 3D model open #5                   heap   18.6 MB | renderer  143.7 | gpu  112.3 | total  346.8 MB | nodes 3825 | lis 269 | img 5/1.9MB | gl 2 | rAF/s 4 | intv 1
+[phone] 3D model closed #5                 heap   12.7 MB | renderer  101.3 | gpu   63.8 | total  255.8 MB | nodes 3623 | lis 187 | img 5/1.9MB | gl 0 | rAF/s 0 | intv 1
+[phone] app 3D panel: before               heap   22.8 MB | renderer  303.1 | gpu   75.6 | total  480.8 MB | nodes 26562 | lis 1218 | img 20/18.8MB | gl 0 | rAF/s 13 | intv 31
+[phone] app 3D panel open #1 (canvas)      heap   39.4 MB | renderer  392.1 | gpu   93.8 | total  598.2 MB | nodes 27013 | lis 1314 | img 20/18.8MB | gl 1 | rAF/s 3 | intv 32
+[phone] app 3D panel closed #1             heap   28.7 MB | renderer  329.3 | gpu   85.2 | total  528.4 MB | nodes 26657 | lis 1213 | img 20/18.8MB | gl 0 | rAF/s 24 | intv 31
+[phone] app 3D panel open #2 (canvas)      heap   36.1 MB | renderer    397 | gpu  157.1 | total  665.6 MB | nodes 27056 | lis 1326 | img 20/18.8MB | gl 1 | rAF/s 9 | intv 31
+[phone] app 3D panel closed #2             heap   28.9 MB | renderer  331.4 | gpu   92.9 | total  536.1 MB | nodes 26744 | lis 1229 | img 20/18.8MB | gl 0 | rAF/s 17 | intv 31
+[phone] app 3D panel open #3 (canvas)      heap   33.2 MB | renderer  362.4 | gpu  144.6 | total  619.1 MB | nodes 27005 | lis 1326 | img 20/18.8MB | gl 1 | rAF/s 6 | intv 31
+[phone] app 3D panel closed #3             heap   28.8 MB | renderer  303.9 | gpu   89.9 | total  507.6 MB | nodes 26780 | lis 1229 | img 20/18.8MB | gl 0 | rAF/s 17 | intv 31
+[phone] cabin: before                      heap   23.5 MB | renderer    296 | gpu   32.1 | total  372.9 MB | nodes 26324 | lis 1226 | img 20/18.9MB | gl 0 | rAF/s 10 | intv 31
+[phone] Cabin open #1                      heap   52.4 MB | renderer  437.7 | gpu   37.9 | total  586.9 MB | nodes 28378 | lis 1286 | img 21/28.4MB | gl 0 | rAF/s 59 | intv 33
+[phone] Cabin closed #1                    heap   25.8 MB | renderer  304.7 | gpu   39.3 | total  454.2 MB | nodes 27701 | lis 1271 | img 21/28.4MB | gl 0 | rAF/s 86 | intv 31
+[phone] Cabin open #2 (no 3D room)         heap   26.2 MB | renderer  538.4 | gpu   44.4 | total  693.3 MB | nodes 26310 | lis 1271 | img 21/28.4MB | gl 0 | rAF/s 69 | intv 33
+[phone] Cabin closed #2                    heap   25.4 MB | renderer  356.4 | gpu   46.5 | total  512.3 MB | nodes 27951 | lis 1271 | img 21/28.4MB | gl 0 | rAF/s 114 | intv 31
+[phone] Cabin open #3 (no 3D room)         heap   25.1 MB | renderer  609.8 | gpu   38.9 | total  759.5 MB | nodes 26216 | lis 1271 | img 21/28.4MB | gl 0 | rAF/s 107 | intv 33
+[phone] Cabin closed #3                    heap   24.7 MB | renderer  378.7 | gpu   40.8 | total  529.9 MB | nodes 28020 | lis 1271 | img 21/28.4MB | gl 0 | rAF/s 75 | intv 31
+[phone] tabs: checklist                    heap   23.5 MB | renderer  289.2 | gpu     39 | total  377.2 MB | nodes 26228 | lis 1229 | img 20/18.8MB | gl 0 | rAF/s 21 | intv 31
+[phone] tabs: tab-cabin                    heap   25.5 MB | renderer  273.9 | gpu   40.3 | total  426.8 MB | nodes 25671 | lis 1274 | img 21/28.3MB | gl 0 | rAF/s 84 | intv 33
+[phone] tabs: tab-sightings                heap   28.7 MB | renderer  288.2 | gpu   42.7 | total    444 MB | nodes 25851 | lis 1291 | img 26/31.6MB | gl 0 | rAF/s 107 | intv 31
+[phone] tabs: tab-wish                     heap   28.9 MB | renderer  291.1 | gpu   42.7 | total  446.6 MB | nodes 25799 | lis 1291 | img 26/31.6MB | gl 0 | rAF/s 116 | intv 31
+[phone] tabs: tab-follow                   heap   28.8 MB | renderer  296.8 | gpu   42.9 | total  450.7 MB | nodes 25807 | lis 1291 | img 26/31.6MB | gl 0 | rAF/s 113 | intv 31
+[phone] tabs: tab-map                      heap   49.1 MB | renderer  346.9 | gpu   44.4 | total  505.5 MB | nodes 31280 | lis 1294 | img 26/31.6MB | gl 0 | rAF/s 105 | intv 31
+[phone] tabs: tab-quiz                     heap   47.8 MB | renderer  376.4 | gpu     44 | total  537.6 MB | nodes 31256 | lis 1294 | img 26/31.6MB | gl 0 | rAF/s 93 | intv 31
+[phone] tabs: tab-cam                      heap     48 MB | renderer  382.9 | gpu   43.5 | total  544.6 MB | nodes 31246 | lis 1294 | img 27/33.6MB | gl 0 | rAF/s 113 | intv 31
+[phone] tabs: back to checklist            heap   47.9 MB | renderer  428.2 | gpu   43.2 | total  588.8 MB | nodes 33167 | lis 1294 | img 27/33.6MB | gl 0 | rAF/s 37 | intv 31
+[phone] sections: before                   heap   23.5 MB | renderer  289.8 | gpu   32.9 | total  368.9 MB | nodes 26177 | lis 1226 | img 20/18.7MB | gl 0 | rAF/s 16 | intv 31
+[phone] sections: round 1 (7 tabs)         heap     46 MB | renderer  395.6 | gpu   26.3 | total  538.4 MB | nodes 31786 | lis 1257 | img 26/24MB | gl 0 | rAF/s 11 | intv 31
+[phone] sections: round 2 (7 tabs)         heap   44.7 MB | renderer  422.9 | gpu   27.4 | total  566.3 MB | nodes 33746 | lis 1264 | img 26/24MB | gl 0 | rAF/s 24 | intv 31
+[phone] sections: round 3 (7 tabs)         heap   44.7 MB | renderer  428.1 | gpu     28 | total  574.3 MB | nodes 35706 | lis 1271 | img 26/24MB | gl 0 | rAF/s 20 | intv 31
+[phone] loop 0                             heap   23.9 MB | renderer  289.2 | gpu   34.8 | total  372.8 MB | nodes 26311 | lis 1225 | img 20/18.9MB | gl 0 | rAF/s 14 | intv 31
+[phone] loop 1                             heap   49.3 MB | renderer  543.1 | gpu   60.2 | total  721.7 MB | nodes 28898 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 7 | intv 31
+[phone] loop 2                             heap   48.8 MB | renderer  572.7 | gpu   77.4 | total  766.4 MB | nodes 28900 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 5 | intv 31
+[phone] loop 3                             heap   48.3 MB | renderer  557.8 | gpu   77.4 | total  753.5 MB | nodes 28898 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 9 | intv 31
+[phone] loop 4                             heap   48.5 MB | renderer  514.8 | gpu   75.5 | total  706.8 MB | nodes 28896 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 7 | intv 31
+[phone] loop 5                             heap   48.6 MB | renderer  521.5 | gpu   72.7 | total  709.8 MB | nodes 28896 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 5 | intv 31
+[phone] loop 6                             heap     49 MB | renderer  522.1 | gpu   71.1 | total  708.4 MB | nodes 28896 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 5 | intv 31
+[phone] loop 7                             heap   48.9 MB | renderer  520.3 | gpu   70.5 | total    707 MB | nodes 28896 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 6 | intv 31
+[phone] loop 8                             heap   49.2 MB | renderer  527.2 | gpu   74.5 | total  716.8 MB | nodes 28896 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 8 | intv 31
+[phone] loop 9                             heap     50 MB | renderer  535.9 | gpu   78.1 | total  731.6 MB | nodes 28896 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 4 | intv 31
+[phone] loop 10                            heap   50.1 MB | renderer  530.4 | gpu   80.6 | total  728.1 MB | nodes 28896 | lis 1239 | img 21/20.9MB | gl 0 | rAF/s 5 | intv 31
+[phone] first visit: +15s, no GC           heap   33.3 MB | renderer    382 | gpu   37.8 | total  465.7 MB | nodes 29529 | lis 1244 | img 20/18.6MB | gl 0 | rAF/s 3 | intv 31
+[phone] first visit: after GC              heap   22.5 MB | renderer  286.6 | gpu   38.7 | total  369.6 MB | nodes 26443 | lis 1224 | img 20/18.6MB | gl 0 | rAF/s 23 | intv 31
+wrote docs/perf/memory-p27/after-local.json

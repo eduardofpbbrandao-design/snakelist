@@ -453,6 +453,7 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
       rg.setTransform(m.a, m.b, m.c, m.d, m.e, m.f); rg.fillStyle = "#000"; rg.fill(new Path2D(l.d));
     });
     var px = rg.getImageData(0, 0, W, H * VS).data, cells = [], byCol = [];
+    rc.width = rc.height = 0;   // (P0 memory: its pixels are read; let the canvas go now)
     for (var x = 0; x < W; x++) {
       var list = [], inRun = false, top = 0;
       for (var y = 0; y <= H * VS; y++) {
@@ -483,7 +484,8 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
     // (a new logo starts with a light dusting - unless another logo already has snow: the cover's logo is a copy of the
     // opening's, made as the opening hands over to it, and it must not lose the snow that has built up meanwhile - 4 Dec 2026,
     // the hand-over looked like the page reloading when the snow on the letters vanished and started again)
-    var keep = old ? simFill(old) : SIMS.reduce(function (a, o) { return o.cells ? Math.max(a, simFill(o)) : a; }, .05);
+    var keep = old ? simFill(old) : SIMS.reduce(function (a, o) { return o.cells ? Math.max(a, simFill(o)) : a; }, Math.max(.05, simGone));
+    if (S.art && S.art !== art) S.art.width = S.art.height = 0;
     S.W = W; S.H = H; S.PAD = PAD; S.TOP = TOP; S.dpr = dpr; S.sc = sc; S.cells = cells; S.byCol = byCol; S.art = art; S.dirty = true; S.sf = null;
     S.V = cells.reduce(function (a, c) { return a + c.cap; }, 0);
     cells.forEach(function (c) { c.h = c.hd = c.cap * keep; });
@@ -494,7 +496,7 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
       var wrap = D.createElement("div"); wrap.className = "xm-sim"; wrap.setAttribute("aria-hidden", "true");
       S.pc = D.createElement("canvas"); S.pc.className = "xm-sim-pile"; S.fc = D.createElement("canvas"); S.fc.className = "xm-sim-fl";
       wrap.appendChild(S.pc); wrap.appendChild(S.fc); host.appendChild(wrap); S.wrap = wrap;
-      if ("IntersectionObserver" in window) new IntersectionObserver(function (es) { S.on = es[es.length - 1].isIntersecting; simKick(); }, { rootMargin: "40px" }).observe(host);
+      if ("IntersectionObserver" in window) (S.io = new IntersectionObserver(function (es) { S.on = es[es.length - 1].isIntersecting; simKick(); }, { rootMargin: "40px" })).observe(host);
       SIMS.push(S);
     }
     S.wrap.style.cssText = "left:" + (-PAD) + "px;top:" + (-TOP) + "px;width:" + W + "px;height:" + H + "px";
@@ -506,6 +508,16 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
   function simKill(S) {
     var i = SIMS.indexOf(S); if (i >= 0) SIMS.splice(i, 1);
     if (S.wrap) S.wrap.remove(); S.host.classList.remove("xm-simon");
+    // (P0 memory, 27 Dec 2026: its canvases are emptied and its watcher stopped, so nothing of it stays behind)
+    if (S.io) { S.io.disconnect(); S.io = null; }
+    [S.pc, S.fc, S.art].forEach(function (c) { if (c) c.width = c.height = 0; }); S.pc = S.fc = S.art = S.pg = S.fg = null;
+  }
+  // (P0 memory, 27 Dec 2026: a logo that has left the page - the header is drawn again when the map or another view opens and
+  // closes - used to keep its snowfall for ever: four canvases of 1-2 MB each and its watcher, every time. Now it is let go; how
+  // much snow it had is remembered, so the logo drawn in its place does not start bare)
+  var simGone = 0;
+  function simPrune() {
+    SIMS.slice().forEach(function (S) { if (!S.host.isConnected) { if (S.cells) simGone = Math.max(simGone, simFill(S)); simKill(S); } });
   }
   function simFill(S) { var a = 0; S.cells.forEach(function (c) { a += Math.min(c.h, c.cap); }); return S.V ? a / S.V : 0; }
   // snow arriving at cell c: it lies there (spread a little to the sides); what it cannot hold goes on down the pile
@@ -656,28 +668,35 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
         // the surface's height above where the snow lies (a full cap reaches its soft rim, 1.5 above its top)
         sf[i] = fr < .02 ? 0 : fr * c.cap + 1.5 * Math.min(1, fr * 2.5);
       }
-      var path = new Path2D(), top = new Path2D(), any = false;
-      for (i = 0; i < C.length; i++) {
-        c = C[i]; if (sf[i] <= 0 && (c.L < 0 || sf[c.L] <= 0) && (c.R < 0 || sf[c.R] <= 0)) continue;
+      // (P0 memory, 27 Dec 2026: drawn straight on the canvas's own path instead of two new Path2D objects up to 20 times a second
+      // per pile - garbage holding native memory the JS engine doesn't count)
+      var any = false;
+      var pileOK = function (i) { var c = C[i]; return !(sf[i] <= 0 && (c.L < 0 || sf[c.L] <= 0) && (c.R < 0 || sf[c.R] <= 0)); };
+      var pileQuad = function (i, topLine) {
         // a cell is a quad from its left edge to its right one; each edge's surface is the mean of the two cells meeting there
         // (one path, filled once: neighbouring quads share their edges exactly, so nothing shows between them)
+        var c = C[i];
         var hl = c.L >= 0 ? (sf[i] + sf[c.L]) / 2 : 0, hr = c.R >= 0 ? (sf[i] + sf[c.R]) / 2 : 0, hm = sf[i];
         var bl = c.L >= 0 ? (c.bot + C[c.L].bot) / 2 : c.bot, br = c.R >= 0 ? (c.bot + C[c.R].bot) / 2 : c.bot;
         var ext = 1 + Math.min(2.2, hm * 1.2);   // (the cap's soft shadow under it, only where there is snow)
         var x0 = c.x, x1 = c.x + 1;
         if (c.L < 0) { x0 -= Math.min(1.6, hm * .6); }   // a rounded end: it tapers past the last column
         if (c.R < 0) { x1 += Math.min(1.6, hm * .6); }
-        path.moveTo(x0, bl - hl); path.quadraticCurveTo(c.x + .5, 2 * (c.bot - hm) - (bl - hl + br - hr) / 2, x1, br - hr);
-        path.lineTo(x1, br + ext); path.lineTo(x0, bl + ext); path.closePath();
-        if (hm > .3) { top.moveTo(x0, bl - hl + .7); top.quadraticCurveTo(c.x + .5, 2 * (c.bot - hm) - (bl - hl + br - hr) / 2 + .7, x1, br - hr + .7); }
-        any = true;
-      }
+        if (!topLine) { g.moveTo(x0, bl - hl); g.quadraticCurveTo(c.x + .5, 2 * (c.bot - hm) - (bl - hl + br - hr) / 2, x1, br - hr);
+          g.lineTo(x1, br + ext); g.lineTo(x0, bl + ext); g.closePath(); }
+        else if (hm > .3) { g.moveTo(x0, bl - hl + .7); g.quadraticCurveTo(c.x + .5, 2 * (c.bot - hm) - (bl - hl + br - hr) / 2 + .7, x1, br - hr + .7); }
+      };
+      for (i = 0; i < C.length && !any; i++) if (pileOK(i)) any = true;
       if (any) {
-        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#000"; g.fill(path);
+        g.setTransform(dpr, 0, 0, dpr, 0, 0); g.fillStyle = "#000"; g.beginPath();
+        for (i = 0; i < C.length; i++) if (pileOK(i)) pileQuad(i, false);
+        g.fill();
         g.setTransform(1, 0, 0, 1, 0, 0); g.globalCompositeOperation = "source-in"; g.drawImage(S.art, 0, 0);
         // the snow's surface catches the light (a soft bright top, as on the finished cap), only on the snow itself
         g.setTransform(dpr, 0, 0, dpr, 0, 0); g.globalCompositeOperation = "source-atop";
-        g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,253,.92)"; g.stroke(top);
+        g.lineCap = "round"; g.lineJoin = "round"; g.lineWidth = 1.5; g.strokeStyle = "rgba(255,255,253,.92)";
+        g.beginPath(); for (i = 0; i < C.length; i++) if (pileOK(i)) pileQuad(i, true);
+        g.stroke(); g.beginPath();
         g.globalCompositeOperation = "source-over";
       }
     }
@@ -708,7 +727,7 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
       if (!S.on || !S.host.isConnected) continue;   // (hidden or off screen: its IntersectionObserver says so - nothing is measured per frame)
       any = true; if (dt) simStep(S, dt, now / 1000, rdt); simDraw(S);
     }
-    if (any) simRaf = requestAnimationFrame(simFrame); else simLast = 0;
+    if (any) simRaf = requestAnimationFrame(simFrame); else { simLast = 0; simPrune(); }
   }
   // D19-OPENING: the photo screen's logo is the opening's logo's twin (same letters, same size): while the opening is on screen the
   // snow lying on the photo's logo is kept exactly the same as on the opening's, so when the opening's logo fades away over it at
@@ -724,7 +743,7 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
     if (still()) { SIMS.slice().forEach(simKill); return; }
     if (!simRaf && !D.hidden && SIMS.length) { simLast = 0; simRaf = requestAnimationFrame(simFrame); }
   }
-  function simAll() { [].forEach.call(D.querySelectorAll(SIM_HOSTS), function (h) { if (h.querySelector(":scope > .xm-snowcap")) simBuild(h); }); }
+  function simAll() { simPrune(); [].forEach.call(D.querySelectorAll(SIM_HOSTS), function (h) { if (h.querySelector(":scope > .xm-snowcap")) simBuild(h); }); }
   D.addEventListener("visibilitychange", simKick);
   if (RM.addEventListener) RM.addEventListener("change", function () { if (still()) simKick(); else simAll(); });
   window.addEventListener("pointermove", function (e) {
@@ -3285,6 +3304,7 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
         }).then(function (info) { r.classList.remove("xc-3d-warm"); if (lb) lb.textContent = "Lighting the fire…"; window.__cabinPrep = info; if (info && info.lite) { C.lite = true; throw new Error("lite"); } return G3; });
       });
       G3P.catch(function () {});
+      (function (P) { P.then(function () { P.ok = true; }, function () { P.ok = true; }); })(G3P);
     }
     G3P.then(function () {
       r.classList.remove("xc-3d-wait");
@@ -3642,6 +3662,7 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
   }
   var mountT = 0, giftT = 0, LOOKED = false;
   function openCabin(push) {
+    clearTimeout(freeT); freeT = 0;
     // SnakeList under the opening photo is drawn only a few seconds after the photo comes to rest (content-visibility:
     // hidden until then); a Cabin opened before that (?tab=cabin, the tutorial) could not be seen, focused or pressed
     var draw = function () { if (window.__introUnhide && (window.SL_INTRO_ON ? window.SL_INTRO_ON() : D.querySelector(".sl-root.intro-on")) && C.root && !C.root.hidden) try { window.__introUnhide(); } catch (e) {} };
@@ -3669,11 +3690,22 @@ window.XM_ART={"bulbs":{"l":[[0.0448,0.2612,0,0],[0.059,0.2608,0,1],[0.0722,0.31
     }
     var tabs2 = D.querySelector(".tabs"); if (tabs2 && push) tabs2.scrollIntoView({ block: "start", behavior: RM.matches ? "auto" : "smooth" });
   }
+  var freeT = 0;
+  function free3d() {
+    freeT = 0; if (C.root && !C.root.hidden) return;   // (opened again meanwhile)
+    if (G3P && !G3P.ok) { freeT = setTimeout(free3d, 5000); return; }   // (still being made: let it finish first)
+    if (G3) { try { G3.dispose(); } catch (e) {} G3 = null; }
+    G3P = null; if (C.root) { C.root.classList.remove("xc-3d", "xc-3d-wait", "xc-3d-warm"); var gl = C.root.querySelector(".xc-gl"); if (gl) gl.innerHTML = ""; }
+  }
   function closeCabin() {
     if (!C.root || C.root.hidden) return;
     clearInterval(dayT); clearInterval(giftT);
     C.root.hidden = true; D.body.classList.remove("xm-cabin-on"); hideDlgs();
     cancelTug(false); if (G3) G3.stop(); clearInterval(pauseT); window.__xcBusy = 0;
+    // (P0 memory, 27 Dec 2026: the 3D room used to stay in memory - its WebGL context, textures and scene, 100+ MB - for as
+    // long as the page was open. Now it is let go once the Cabin has been closed for a little while; popping out and back in
+    // quickly still finds it ready, and coming back later builds it again without the entrance)
+    clearTimeout(freeT); if (G3 || G3P) freeT = setTimeout(free3d, window.XM_CABIN_FREE_MS != null ? window.XM_CABIN_FREE_MS : 20000);
     if (C.root.classList.contains("xc-fs")) toggleFull();
     var b = D.getElementById("tab-cabin"); if (b) { b.classList.remove("xm-active"); b.removeAttribute("aria-current"); }
     if (XM.audio && FIRE_MINE) { FIRE_MINE = false; XM.audio.setFire(false); }

@@ -25997,7 +25997,7 @@ window.SL_LIC = (function () {
   .lp-classic.lp-real { background-color: var(--map-sea, #dbe4ea); background-size: 300% auto; background-position: 38% 30%; background-repeat: no-repeat; }
   .lp-standard { background: #f2efe9 linear-gradient(115deg, transparent 44%, #f7c66b 44% 52%, transparent 52%),
     linear-gradient(25deg, transparent 60%, #fff 60% 66%, transparent 66%), linear-gradient(0deg, #aad3df 0 30%, transparent 30%); }
-  .lp-satellite { background: #1e3b4f url("vendor/earth/blue-marble.jpg") 38% 30% / 300% auto no-repeat; }
+  .lp-satellite { background: #1e3b4f url("vendor/earth/blue-marble-thumb.jpg") 38% 30% / 300% auto no-repeat; } /* (P0 memory: a 512 px copy for the 34 px swatch - the 4096 px photo took 32 MB decoded) */
   .lp-terrain { background: repeating-radial-gradient(circle at 60% 55%, #d9c9a0 0 3px, #b9c98f 3px 5px, #e9e3c8 5px 8px); }
   .hm-panel { position: absolute; top: 50px; left: 10px; z-index: 4; width: 262px; max-width: calc(100% - 70px);
     padding: 12px 12px 10px; border-radius: 14px; background: linear-gradient(160deg, rgba(37,104,70,0.95), rgba(34,98,63,0.95)); color: #f0f8ec;
@@ -36498,10 +36498,13 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   function slug(s) { return String(s || "").trim().toLowerCase().replace(/[^a-z]+/g, "-").replace(/^-+|-+$/g, ""); }
   function esc(t) { return String(t == null ? "" : t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
   function abs(u) { return new URL(BASE + u, location.href).href; }
+  var modelsP = null;
   function getModels() {
     if (models) return Promise.resolve(models);
-    return fetch(abs("models.json")).then(function (r) { if (!r.ok) throw new Error("models " + r.status); return r.json(); })
-      .then(function (d) { models = (d && d.species) || {}; return models; });
+    // (P0 memory, 27 Dec 2026: one download shared by every caller - the Sightings feed asked once per card while the first
+    // answer was still on its way, ~25 copies of this 1.3 MB file at once, and the tab kept 100+ MB more afterwards)
+    return modelsP || (modelsP = fetch(abs("models.json")).then(function (r) { if (!r.ok) throw new Error("models " + r.status); return r.json(); })
+      .then(function (d) { models = (d && d.species) || {}; return models; }, function (e) { modelsP = null; throw e; }));
   }
   function getViewer() {
     if (!modP) {
@@ -36609,6 +36612,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   }
   function close() {
     if (!ov) return;
+    if (actsMO) { actsMO.disconnect(); actsMO = null; } // (P0 memory: the card watcher of Mark Seen goes with the window)
     if (viewer) { try { viewer.dispose(); } catch (e) {} viewer = null; }
     if (curSpot) { curSpot.gone = true; if (curSpot.S) try { curSpot.S.dispose(); } catch (e) {} curSpot = null; } // v6.14 (See the spot's downloads stop)
     ov.remove(); ov = null; stage.classList.remove("sl3d-open"); document.body.classList.remove("sl3d-on");
@@ -36684,6 +36688,7 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
   }
   // v5.32: Mark Seen and See more info in the 3D window too - they are the snake's own card buttons, so
   // everything that happens on the card (the tick, the date and place, your counts) happens just the same
+  var actsMO = null;
   function cardActs(id) {
     var hd = ov && ov.querySelector(".sl3d-hd"); if (!hd || hd.querySelector(".sl3d-acts")) return;
     var g = document.getElementById("grid"), card = g && g.querySelector('.card[data-id="' + id + '"]'); if (!card) return;
@@ -36691,7 +36696,8 @@ html.sg-sheet-on body { padding-bottom: min(66dvh, 600px); } /* (so the page can
     var seen = document.createElement("button"); seen.type = "button"; seen.className = "sl3d-act sl3d-seen";
     var more = document.createElement("button"); more.type = "button"; more.className = "sl3d-act sl3d-more"; more.textContent = "See more info";
     var paint = function () { var on = card.classList.contains("done"); seen.classList.toggle("on", on); if (window.SL_SEEN_UI) { if (!seen.firstElementChild) { seen.classList.add("sl-sb"); seen.innerHTML = window.SL_SEEN_UI.html(); } } else seen.textContent = on ? "\u2713 Seen" : "Mark Seen"; seen.setAttribute("aria-pressed", String(on)); }; // (Mark Seen smooth: the labels stay, only the class changes)
-    paint(); new MutationObserver(paint).observe(card, { attributes: true, attributeFilter: ["class"] });
+    paint(); if (actsMO) actsMO.disconnect(); actsMO = new MutationObserver(paint); actsMO.observe(card, { attributes: true, attributeFilter: ["class"] });
+    // (P0 memory, 27 Dec 2026: the watcher was never disconnected, so the card kept every closed 3D window alive, its buttons and listeners too)
     seen.addEventListener("click", function () { var b = card.querySelector(".seen-btn"); if (b) b.click(); setTimeout(paint, 50); });
     more.addEventListener("click", function () { /* the snake's own page, like the card's See more info */ location.href = ((window.SL_SP_PAGE_URL && window.SL_SP_PAGE_URL(id)) || "species/" + id + (location.protocol === "https:" && location.hostname.indexOf("snakelist.com") >= 0 ? "" : ".html")); });
     box.append(seen, more); hd.appendChild(box);
