@@ -103,10 +103,13 @@ async function playFast(p, mode, n) {
     if (PART.includes('C')) {
       await playFast(p, 'visit', 1);
       await p.waitForSelector('.ny2-ov .ny2-skip', { timeout: T }); await p.waitForTimeout(800);
-      const t0 = Date.now(); await p.click('.ny2-ov .ny2-skip');
-      await p.waitForFunction(() => !document.querySelector('.ny2-ov'), null, { timeout: 5000 }).catch(() => {});
+      // (timed inside the page: a busy test machine makes Playwright's own click take seconds)
+      const k = await p.evaluate(() => new Promise((res) => { const ov = document.querySelector('.ny2-ov'), f0 = SL_NY2.stats().frames, t0 = performance.now();
+        ov.querySelector('.ny2-skip').click(); const stop = performance.now() - t0, out = ov.classList.contains('ny2-out');
+        const iv = setInterval(() => { if (!ov.isConnected) { clearInterval(iv); res({ out, stop: Math.round(stop), gone: Math.round(performance.now() - t0), frames: SL_NY2.stats().frames - f0 }); } }, 10); }));
       const s = await p.evaluate(() => ({ gone: !document.querySelector('.ny2-ov'), st: SL_NY2.stats(), playing: document.documentElement.classList.contains('ny2-playing') }));
-      ok(s.gone && Date.now() - t0 < 2500, 'C Skip ends it at once (' + (Date.now() - t0) + ' ms)');
+      ok(k.out && k.frames === 0 && k.stop < 1000, 'C Skip ends it at once: fading out at once, loop stopped in ' + k.stop + ' ms, ' + k.frames + ' frames after');
+      ok(s.gone && k.gone < 10000, 'C ... and the overlay is removed (after ' + k.gone + ' ms; a 340 ms fade, longer on a busy machine)');
       ok(s.st.skipped >= 1 && !s.st.running && !s.playing, 'C after Skip: counted as skipped, not running, html.ny2-playing removed');
       await playFast(p, 'opening', 1); await p.waitForSelector('.ny2-ov', { timeout: T }); await p.waitForTimeout(600);
       await p.keyboard.press('Escape');
