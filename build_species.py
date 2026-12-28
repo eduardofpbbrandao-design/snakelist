@@ -747,8 +747,8 @@ def build(app):
     # (family, "Recorded in 2 countries", "Non-poisonous") was a 19 px line; it is a 25 px target now (inline-block + padding,
     # nothing moves sideways). A photo that could not load in the thumbnail strip keeps its "Photo unavailable" name for screen
     # readers (role=img aria-label) instead of printing the words outside its 56 px square.
-    G24_CSS += ("\n/* ==== layout-p28 ==== */\n.sp-key dd>a:only-child,.sv-dl dd>a:only-child{display:inline-block;padding:3px 0}"
-                ".g24-th .sl-nophoto{display:block;width:100%;height:100%;font-size:0;line-height:0}\n")
+    G24_CSS += ("\n/* ==== layout-p28 ==== */\n.sp-key dd>a,.sv-dl dd>a,.sp-tax dd>a,.sx-meta dd>a{display:inline-block;padding:3px 0}.sp-ftag>a{padding:4px 0;margin:-4px 0}"
+                ".g24-th .sl-nophoto{display:block;width:100%;height:100%;min-height:0;font-size:0;line-height:0}\n")
     open(OUT + "/sp.css", "w").write(theme_css(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS) + G24_CSS + "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sightings", "recent.css"), encoding="utf-8").read()))  # sightings-p25; v7.06 pages2: + Fraunces; gallery-p24; logo-theme-p24
     # P17 (17 Dec 2026, rehearsal): in the app's Presentation mode (localStorage "sl-present", Settings > Presentation mode)
     # the cookie bar stays away on species pages too, so it never covers buttons in front of a class. No answer is stored:

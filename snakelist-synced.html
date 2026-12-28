@@ -35206,6 +35206,9 @@ window.SL_welcome = function (u, back) {
     if (menu.hidden) return;
     var vh = window.innerHeight, vw = window.innerWidth;
     ul.style.maxHeight = Math.max(160, Math.min(640, Math.round(vh * 0.82) - (menu.offsetHeight - ul.offsetHeight))) + "px";
+    // (layout-p28: on a short landscape phone 160 px of list + the search field + the notes were taller than the screen and
+    // the search field ended up off it: the list gives way first, down to 3 rows, so the whole panel stays on screen)
+    var over = menu.offsetHeight - (vh - 24); if (over > 0) ul.style.maxHeight = Math.max(96, ul.offsetHeight - over) + "px";
     menu.style.left = Math.round(Math.max(12, (vw - menu.offsetWidth) / 2)) + "px";
     menu.style.top = Math.round(Math.max(12, (vh - menu.offsetHeight) / 2)) + "px";
   }
@@ -35237,7 +35240,9 @@ window.SL_welcome = function (u, back) {
   });
   ul.addEventListener("click", function (e) { var li = e.target.closest("[data-c]"); if (!li) return; close(); translateTo(li.dataset.c); });
   document.addEventListener("click", function (e) { if (!menu.hidden && !menu.contains(e.target) && e.target !== btn) close(); });
-  window.addEventListener("resize", place); // (a phone's keyboard opening is a resize too: the list stays open, re-centred)
+  // (layout-p28: placed again once the page has settled - turning a phone, the first resize event can still report the old,
+  // wider page, which left the panel half off the screen)
+  var placeT = 0; window.addEventListener("resize", function () { place(); clearTimeout(placeT); placeT = setTimeout(place, 350); }); // (a phone's keyboard opening is a resize too: the list stays open, re-centred)
   menu.addEventListener("keydown", function (e) { if (e.key === "Escape" && e.target !== q) { close(); try { (menu.__from || btn).focus(); } catch (er) {} } });
   paintBtn();
   // picked on an earlier visit: SnakeList opens in that language again
@@ -49475,7 +49480,13 @@ button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
   .mx-bar#mx-bar.sl-mx-has-fold .mx-seg, .mx-bar#mx-bar .mx-seg { flex: 1 1 auto; min-width: 0; }
   .mx-bar#mx-bar .mx-in > :not(.mx-seg):not(.mx-g):not(.mx-row), .mx-bar#mx-bar .mx-b:not(.mx-segb), .mx-bar#mx-bar .layers-wrap { flex: 0 0 auto; }
   .mx-bar#mx-bar .p26-more { white-space: nowrap; }
+  .mx-bar#mx-bar #layers-btn { min-width: 40px; justify-content: center; }
 }
+/* (2b) the map toolbar on a computer stayed on one line down to 1180 px - a width measured in English. In Portuguese, German,
+   French... the same tools are ~100 px longer and Full screen went off the right edge (pt at 1280: 97 px of sideways scroll).
+   The groups of tools may now go onto a second line whenever they do not fit, in any language (in English at 1280+ they
+   still fit on one line, so nothing changes there). Full screen and landscape phones keep their own one-line rules. */
+.heat-panel > #mx-bar .mx-in { flex-wrap: wrap; row-gap: 8px; } /* (in full screen the bar moves into the map stage: not this rule) */
 /* (3) small tap targets in the header: "All about snakes" / "About creator" were 16 px lines - 24 px targets, the same look */
 .sl-root .sl-me a { display: inline-block; padding: 4px 0; }
 /* (4) the version chip in the top line: an inline chip with padding was taller than the line, so the line (one line, cut with
@@ -49483,6 +49494,9 @@ button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
    may take a second line instead of cutting words or the chip (in English it still fits on one line at 320 px). */
 .sl-root .eyebrow-row .sl-ver { display: inline-flex; align-items: center; min-height: 24px; box-sizing: border-box; vertical-align: middle; }
 .sl-root .eyebrow-row .eyebrow { white-space: normal; text-overflow: clip; }
+/* (4) the Christmas Cabin's "Simple Cabin - this device is slow for the 3D room / Try 3D" line sat on the floor, over the presents
+   you tap (presents 17/18 under it at 430-768): the same quiet line now sits at the top of the room, under the beam, where nothing is tapped */
+.xc .xc-scene > .xc-lite { top: 10px; bottom: auto; }
 /* (5) Settings tabs (7 since "Quiz & Learning"): a little less padding so the seven still fit on one line in the desktop panel;
    where they do not (a tablet's narrower panel, a longer language, bigger text) the script below lays them out as a balanced
    grid (4 + 3 ...), every tab whole and readable; on a phone they stay one sliding row, with a soft fade on the side that has

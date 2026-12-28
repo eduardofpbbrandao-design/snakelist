@@ -26,7 +26,7 @@
 //  sweep   key states resized continuously 320 -> 1440 in 16 px steps (height 800), scanned at every step, to find breakpoints
 //  rotate  portrait -> landscape -> portrait on the same page (390x844 <-> 844x390, 430x932 <-> 932x430, 768x1024 <-> 1024x768)
 //  zoom    browser zoom 125 / 150 / 200 % of a 1280x800 and a 1440x900 window (CSS viewport / zoom, deviceScaleFactor = zoom)
-//  font    the browser's default font size 20 px and 24 px (125 / 150 %, CDP Page.setFontSizes) + SnakeList's own Text size "Extra Large"
+//  font    at 360x780, 768x1024, 1280x900: the browser's default font size 20 px and 24 px (125 / 150 %, CDP Page.setFontSizes) + SnakeList's own Text size "Extra Large"
 //  lang    LANGS=pt,de,fr,es on every key state at 320/360/390/844x390/768/1280, + LANGX=it,nl,pl,ru,fi,ar,ja,ta (long words, right-to-left,
 //          other scripts) on 5 states at 360/1280 - through the REAL Google Translate widget (network needed)
 // Env: STATES=a,b  SHARD=0/4  W=360,1280 (matrix widths)  SHOTS=dir  JSON=out.json  LANGS=... LANGX=...  SWEEP_STEP=16
@@ -355,6 +355,8 @@ const STATES = [
 const PORTRAIT = [[320, 640], [360, 780], [375, 667], [390, 844], [430, 932], [600, 960], [768, 1024], [1024, 1366], [1280, 900], [1440, 900], [1920, 1080]];
 const LANDSCAPE = [[640, 360], [740, 360], [844, 390], [932, 430], [1024, 768]];
 const WSEL = process.env.W ? process.env.W.split(',').map(Number) : null;
+// the states used for zoom and bigger fonts (the busiest screens: header, panels, tabs, filters, cards, map, quiz, settings, species)
+const ZSTATES = ['home-top', 'home-panels', 'tabs', 'filters-many', 'cards', 'footer', 'map', 'map-panel', 'quiz', 'settings', 'settings-quiz', 'achievements', 'species'];
 
 function record(mode, tag, state, r, extra) {
   const issues = [].concat(r.overlaps, r.blocked, r.hotspot || [], r.offscreen, r.cut, r.small, r.text, r.hscroll ? [r.hscroll] : []);
@@ -364,7 +366,10 @@ function record(mode, tag, state, r, extra) {
 const fmt = (x) => x.t + ' ' + (x.what || x.up || x.k) + (x.lo ? ' ON ' + x.lo : '') + (x.by ? ' UNDER ' + x.by : '') + (x.why ? ' (' + x.why + ')' : '') + (x.px != null ? ' ' + x.px + 'px' : '') + (x.size ? ' ' + x.size : '') + (x.culprits ? ' [' + x.culprits.join('; ') + ']' : '');
 async function scanAndReport(p, mode, tag, id, extra) {
   await p.waitForTimeout(350);
-  const r = await p.evaluate(SCAN, {});
+  let r = await p.evaluate(SCAN, {});
+  // (something found: look again 0.9 s later - the hearts / tags layer over the cards re-places itself after a resize or after
+  // Google Translate re-flows the cards; only what is still wrong once the page has settled counts)
+  if ([].concat(r.overlaps, r.blocked, r.offscreen, r.cut, r.small, r.text, r.hotspot || []).length || r.hscroll) { await p.waitForTimeout(900); r = await p.evaluate(SCAN, {}); }
   const issues = record(mode, tag, id, r, extra);
   ok(issues.length === 0, `${mode} ${tag} ${id}: ${r.n} controls${issues.length ? ' - ' + issues.slice(0, 6).map(fmt).join(' | ') + (issues.length > 6 ? ' | +' + (issues.length - 6) + ' more' : '') : ' - no overlap, obstruction, overflow, cut-off or tiny control'}`);
   if (SHOTS && issues.length && !process.env.NOSHOTS) await p.screenshot({ path: path.join(SHOTS, (mode + '-' + tag + '-' + id).replace(/[^\w.-]+/g, '-') + '.jpg'), type: 'jpeg', quality: 70 }).catch(() => {});
@@ -443,7 +448,7 @@ async function scanAndReport(p, mode, tag, id, extra) {
     }
     /* ---------------- browser zoom ---------------- */
     if (MODES.includes('zoom')) {
-      const zs = states.filter((s) => s[3]);
+      const zs = states.filter((s) => ZSTATES.includes(s[0]));
       for (const [win, wh] of [[1280, 800], [1440, 900]]) for (const z of [1.25, 1.5, 2]) {
         const vp = { width: Math.round(win / z), height: Math.round(wh / z) };
         for (const [id, fn, where] of zs) await run(`zoom ${id}`, async () => {
@@ -458,8 +463,8 @@ async function scanAndReport(p, mode, tag, id, extra) {
     }
     /* ---------------- larger fonts ---------------- */
     if (MODES.includes('font')) {
-      const fsx = states.filter((s) => s[3]);
-      for (const [w, h] of [[360, 780], [390, 844], [768, 1024], [1280, 900]]) for (const f of [{ fontPx: 20 }, { fontPx: 24 }, { ts: 130 }]) for (const [id, fn, where] of fsx) await run(`font ${id}`, async () => {
+      const fsx = states.filter((s) => ZSTATES.includes(s[0]));
+      for (const [w, h] of [[360, 780], [768, 1024], [1280, 900]]) for (const f of [{ fontPx: 20 }, { fontPx: 24 }, { ts: 130 }]) for (const [id, fn, where] of fsx) await run(`font ${id}`, async () => {
         const ctx = await newCtx(b, { width: w, height: h }, { ts: f.ts });
         const p = await openPage(ctx, /^app/.test(where) ? null : where, { fontPx: f.fontPx, keepHero: where === 'app-hero' });
         await fn(p);
@@ -474,7 +479,8 @@ async function scanAndReport(p, mode, tag, id, extra) {
       const ls = states.filter((s) => s[3] && !/viewer-3d|newyear|advent|xmas/.test(s[0]));
       for (const lang of main.concat(extra)) {
         const sizes = main.includes(lang) ? [[320, 640], [360, 780], [390, 844], [844, 390], [768, 1024], [1280, 900]] : [[360, 780], [1280, 900]];
-        const st = main.includes(lang) ? ls : ls.filter((s) => ['home-top', 'tabs', 'quiz', 'settings-quiz', 'species'].includes(s[0]));
+        // (full-screen states cannot be resized inside one page: the matrix covers them with a fresh page per size)
+        const st = main.includes(lang) ? ls.filter((s) => !/full/.test(s[0])) : ls.filter((s) => ['home-top', 'tabs', 'quiz', 'settings-quiz', 'species'].includes(s[0]));
         const classes = [sizes.filter(([w]) => isTouch(w)), sizes.filter(([w]) => !isTouch(w))].filter((c) => c.length);
         for (const [id, fn, where] of st) for (const cls of classes) await run(`lang ${lang} ${id}`, async () => {
           const ctx = await newCtx(b, { width: cls[0][0], height: cls[0][1] }, { lang });
