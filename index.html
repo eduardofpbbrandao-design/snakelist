@@ -127,7 +127,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"27127ba373",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"999cd3a2aa",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -6777,6 +6777,26 @@ html .globe-stage.full { border-style: solid; border-color: var(--earth-void); b
 .sl-hp-own-act[hidden] { display: none; }
 .sl-hp-msg { min-height: 1.2em; margin: 8px 0 0; font: 500 12.5px 'Inter', sans-serif; color: var(--text-muted); }
 .sl-sgrp > h3, .sl-set .xm-set-audio > h3 { margin: 0 0 8px; font: 700 11.5px/1 'JetBrains Mono', monospace; letter-spacing: .07em; text-transform: uppercase; color: var(--text-muted); }
+/* ==== D28-QUIZLEVEL: Settings > Quiz & Learning > Snake Knowledge Level (the same four choices as the first visit) ==== */
+.sl-qlv-head { display: flex; align-items: center; gap: 12px; margin: 0 0 6px; }
+.sl-qlv-head .sl-sic { flex: none; width: 34px; height: 34px; border-radius: 10px; display: inline-flex; align-items: center; justify-content: center; background: rgba(63,125,67,0.12); color: var(--gold); }
+[data-sl-theme="dark"] .sl-qlv-head .sl-sic { background: rgba(163,212,176,0.12); }
+.sl-qlv-head .sl-sic svg { width: 18px; height: 18px; }
+.sl-qlv-head .sl-stx { flex: 1; min-width: 0; font-family: 'Inter', sans-serif; }
+.sl-qlv-head .sl-stx b { display: block; font-size: 14.5px; font-weight: 600; color: var(--text); }
+.sl-qlv-head .sl-stx small { display: block; margin-top: 2px; font-size: 12.5px; line-height: 1.35; color: var(--text-muted); }
+.sl-qlv-opts { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); gap: 8px; }
+.sl-qlv-opt { display: flex; flex-direction: column; align-items: flex-start; gap: 3px; min-width: 0; padding: 12px 14px; text-align: left; cursor: pointer;
+  border: 1px solid var(--border); border-radius: 12px; background: var(--bg); color: var(--text); font: inherit; transition: border-color .15s ease, background-color .15s ease; }
+.sl-qlv-opt b { font: 600 14px/1.3 'Inter', sans-serif; color: var(--text); overflow-wrap: anywhere; }
+.sl-qlv-opt small { font: 400 12.5px/1.4 'Inter', sans-serif; color: var(--text-muted); overflow-wrap: anywhere; }
+.sl-qlv-opt:hover { border-color: #8fc79a; }
+.sl-qlv-opt[aria-checked="true"] { border: 1px solid #58b351; background: rgba(88,179,81,.12); box-shadow: inset 0 0 0 1px #58b351; }
+[data-sl-theme="dark"] .sl-qlv-opt[aria-checked="true"] { background: rgba(88,179,81,.2); }
+.sl-qlv-opt:focus-visible { outline: 2px solid #58b351; outline-offset: 2px; }
+.sl-qlv-msg { margin: 10px 0 0; min-height: 1.2em; font: 500 12.5px 'Inter', sans-serif; color: var(--text-muted); }
+.sl-qlv-msg:empty { display: none; }
+/* ==== /D28-QUIZLEVEL ==== */
 .sl-sgrid { display: grid; gap: 8px; }
 @media (min-width: 900px) { .sl-set .sl-sgrid { grid-template-columns: 1fr 1fr; } }
 .sl-srow { display: flex; align-items: center; gap: 12px; padding: 12px 14px; border: 1px solid var(--border); border-radius: 12px; background: var(--bg); min-height: 30px; }
@@ -42367,9 +42387,14 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     go.textContent = asked ? "Continue" : "Accept and continue";
     ckTxt.hidden = asked; box.classList.toggle("sl-lv-asked", asked);
   }
-  function apply(level, keep) {
+  function apply(level, keep, o) {
+    o = o || {};
     window.__slLevel = level || "";
     if (keep && level) set("sl-level", level); else if (keep === false) { try { localStorage.removeItem("sl-level"); } catch (e) {} }
+    // D28-QUIZLEVEL: when it was chosen (the newest choice wins between this device and the account - events/cursor.js keeps it
+    // in prefs/{uid}.cursor.p as "lv" + "lvAt", like the language); a kept choice goes up to the account when signed in
+    if (keep && level) { set("sl-level-at", String(o.at || Date.now()));
+      if (!o.fromAccount) { try { var C = window.SL_EVENTS && window.SL_EVENTS.cursor; if (C && C.syncTap) C.syncTap(); } catch (e) {} } }
     if (window.SL_LEVEL_REORDER) window.SL_LEVEL_REORDER();
     if (window.SL_QUIZ_REC) window.SL_QUIZ_REC();
     document.dispatchEvent(new CustomEvent("sl-level-changed", { detail: level }));
@@ -42406,6 +42431,26 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       else if (!e.shiftKey && (i === -1 || i === f.length - 1)) { e.preventDefault(); f[0].focus(); }
     }
   });
+  // ==== D28-QUIZLEVEL (28 Dec 2026): Settings > Quiz & Learning > Snake Knowledge Level uses the SAME four choices and the same
+  // storage ("sl-level", window.__slLevel) - so the homepage order (SL_LEVEL_REORDER) and the quiz's "Recommended for you"
+  // (SL_QUIZ_REC) follow it at once. Changing it never touches quiz scores, completed quizzes or achievements, and never shows
+  // the first-visit chooser again (a chosen level means SL_LEVEL_NEEDED() is false). A choice made in Settings is a setting like
+  // the theme: it is saved on this device (and in the account when signed in).
+  window.SL_LEVEL_LABELS = LABEL;
+  window.SL_LEVEL_CHOICES = function () {
+    return opts.map(function (o) { var b = o.querySelector("b"), d = o.querySelector(".sl-lv-d");
+      return { v: o.dataset.level, label: b ? b.textContent : LABEL[o.dataset.level], desc: d ? d.textContent : "" }; });
+  };
+  window.SL_LEVEL_SET = function (level) {
+    if (!LABEL[level]) return false;
+    apply(level, true); window.__slLevelAsked = true; return true;
+  };
+  window.SL_LEVEL_PREF = {
+    get: function () { var lv = window.SL_LEVEL(); return { lv: lv, at: lv ? +(get("sl-level-at") || 0) : 0 }; },
+    fromAccount: function (lv, at) { at = +at || 0; if (!LABEL[lv] || at <= +(get("sl-level-at") || 0) || lv === window.SL_LEVEL()) return false;
+      apply(lv, true, { fromAccount: true, at: at }); window.__slLevelAsked = true; return true; }
+  };
+  // ==== /D28-QUIZLEVEL
   // opts.first: the first visit (the tutorial comes after); opts.onDone: what to do once it closes
   window.SL_LEVEL_OPEN = function (o) {
     o = o || {}; onDone = o.onDone || null; backTo = o.first ? null : document.activeElement;
@@ -43028,7 +43073,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   function range(id, label) { return '<input type="range" class="sl-srange" id="' + id + '" min="50" max="100" step="5" aria-label="' + esc(label) + '"><span class="sl-sval" id="' + id + '-v"></span>'; }
   var canFs = !!((de.requestFullscreen || de.webkitRequestFullscreen) && (document.fullscreenEnabled || document.webkitFullscreenEnabled));
   // v6.28 (Eduardo): Settings in tabs - one section at a time, more formal wording. Every setting keeps its id and works as before.
-  var TABS = [["display", "Display"], ["lang", "Language & Region"], ["account", "Account"], ["access", "Accessibility"], ["notify", "Notifications"], ["about", "About & Help"]];
+  var TABS = [["display", "Display"], ["lang", "Language & Region"], ["quiz", "Quiz & Learning"], ["account", "Account"], ["access", "Accessibility"], ["notify", "Notifications"], ["about", "About & Help"]];
   function tabp(id, html) { return '<div class="sl-stabp" role="tabpanel" id="ssp-' + id + '" aria-labelledby="sst-' + id + '" tabindex="-1"' + (id === "display" ? " data-sl-settings-body" : "") + ' hidden>' + html + "</div>"; }
   var HP = window.SL_HERO_PHOTOS || [];
   body.innerHTML =
@@ -43066,6 +43111,16 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       row("lang", "Language", "Display SnakeList in another language (translated by Google)", '<button type="button" class="sl-sbtn" id="ss-lang"></button>') +
       row("pin", "Share my location", { id: "ss-loc-s", t: "" }, sw("ss-loc", "Share my location")) +
     "</div></section>") +
+    // ==== D28-QUIZLEVEL: Quiz & Learning > Snake Knowledge Level - the four choices of the first-visit "How well do you know snakes?"
+    tabp("quiz",
+    '<section class="sl-sgrp sl-qlv" id="sl-qlv" data-section="quiz-level"><h3>Quiz & Learning</h3>' +
+      '<div class="sl-qlv-head"><span class="sl-sic">' + SVG(IC.tour) + '</span><span class="sl-stx"><b id="ss-qlv-h">Snake Knowledge Level</b>' +
+      '<small id="ss-qlv-now"></small></span></div>' +
+      '<p class="sl-shint">SnakeList uses it to choose which snakes to show you first and which quiz level to recommend. Your quiz scores, completed quizzes and achievements stay as they are.</p>' +
+      '<div class="sl-qlv-opts" id="ss-qlv" role="radiogroup" aria-labelledby="ss-qlv-h"></div>' +
+      '<p class="sl-qlv-msg" id="ss-qlv-s" role="status" aria-live="polite"></p>' +
+    "</section>") +
+    // ==== /D28-QUIZLEVEL
     tabp("account",
     '<section class="sl-sgrp"><h3>Account</h3><div class="sl-sgrid">' +
       row("user", "Default account", { id: "ss-acct-s", t: "" }, '<select class="sl-ssel" id="ss-acct" aria-label="Default account"></select>', " sl-wide") +
@@ -43112,10 +43167,40 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     sel.disabled = !many; sel.closest(".sl-srow").classList.toggle("is-off", !many);
     $("ss-acct-s").textContent = many ? "SnakeList opens with this account" : "Sign in with more than one account on this device to choose";
     setSw("ss-calm", lg("sl-calm") === "1"); setSw("ss-sound", lg("sl-sounds") !== "off"); setSw("ss-present", !!(window.SL_PRESENT && window.SL_PRESENT.on)); /* P17 */
+    paintLevel(); // D28-QUIZLEVEL
     $("ss-ver-s").textContent = "SnakeList " + (((document.querySelector(".sl-ver") || {}).textContent || "").trim());
     paintHero();
   }
   function changed(k) { document.dispatchEvent(new CustomEvent("sl-settings-changed", { detail: k })); }
+  // ==== D28-QUIZLEVEL: the Snake Knowledge Level choices (built from the first-visit chooser, so the labels are the same everywhere)
+  function paintLevel() {
+    var box = $("ss-qlv"); if (!box) return;
+    var CH = window.SL_LEVEL_CHOICES ? window.SL_LEVEL_CHOICES() : [], cur = window.SL_LEVEL ? window.SL_LEVEL() : "";
+    if (!box.children.length) box.innerHTML = CH.map(function (c) {
+      return '<button type="button" role="radio" class="sl-qlv-opt" data-v="' + esc(c.v) + '" aria-checked="false"><b>' + esc(c.label) + "</b><small>" + esc(c.desc) + "</small></button>"; }).join("");
+    var any = false;
+    [].forEach.call(box.querySelectorAll("[role=radio]"), function (b, i) { var on = b.dataset.v === cur; any = any || on; b.setAttribute("aria-checked", String(on)); b.tabIndex = on ? 0 : -1; });
+    if (!any && box.firstElementChild) box.firstElementChild.tabIndex = 0;
+    var lab = window.SL_LEVEL_LABELS || {};
+    $("ss-qlv-now").textContent = cur && lab[cur] ? "Current choice: " + lab[cur] : "Not chosen yet - pick one below";
+  }
+  function pickLevel(v, focus) {
+    if (!window.SL_LEVEL_SET || !window.SL_LEVEL_SET(v)) return;
+    paintLevel();
+    var signed = false; try { signed = !!(window.SL_EVENTS && window.SL_EVENTS.user && window.SL_EVENTS.user()); } catch (e) {}
+    $("ss-qlv-s").textContent = "Saved: " + (window.SL_LEVEL_LABELS || {})[v] + (signed ? ". Saved on this device and in your account." : ". Saved on this device.");
+    if (focus) { var b = $("ss-qlv").querySelector('[data-v="' + v + '"]'); if (b) b.focus(); }
+    changed("quiz-level");
+  }
+  $("ss-qlv").addEventListener("click", function (e) { var b = e.target.closest("[role=radio]"); if (b) pickLevel(b.dataset.v); });
+  $("ss-qlv").addEventListener("keydown", function (e) {
+    var bs = [].slice.call($("ss-qlv").querySelectorAll("[role=radio]")), i = bs.indexOf(document.activeElement); if (i < 0) return;
+    var n = e.key === "ArrowRight" || e.key === "ArrowDown" ? i + 1 : e.key === "ArrowLeft" || e.key === "ArrowUp" ? i - 1 : null;
+    if (e.key === " " || e.key === "Enter") { e.preventDefault(); pickLevel(bs[i].dataset.v, true); return; }
+    if (n == null) return; e.preventDefault(); pickLevel(bs[(n + bs.length) % bs.length].dataset.v, true);
+  });
+  document.addEventListener("sl-level-changed", paintLevel);
+  // ==== /D28-QUIZLEVEL
   $("ss-theme").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; if (window.SL_SET_THEME) window.SL_SET_THEME(b.dataset.v); paint(); changed("theme"); });
   $("ss-open").addEventListener("click", function (e) { var b = e.target.closest("button"); if (!b) return; var v = b.dataset.v; ls("sl-open-theme", v === "last" ? null : v);
     if (v === "light" || v === "dark") { if (window.SL_SET_THEME) window.SL_SET_THEME(v); }
