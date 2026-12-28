@@ -12,7 +12,7 @@ const PORT = process.env.PORT || 9431, URL0 = 'http://127.0.0.1:' + PORT + '/';
 const PART = (process.env.PART || 'A,B,C').split(',');
 let fails = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (!c) { fails++; process.exitCode = 1; } };
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const CARDS = (fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').match(/<div class="card[ "][^>]*data-id="/g) || []).length;
 
 async function partA(b) {
@@ -62,7 +62,7 @@ async function partB(b) {
   const ctx = await b.newContext({ viewport: { width: 390, height: 844 }, deviceScaleFactor: 2, isMobile: true, hasTouch: true });
   const p = await ctx.newPage();
   const errors = []; p.on('pageerror', (e) => errors.push(String(e).slice(0, 160)));
-  await p.addInitScript((skip) => { if (sessionStorage.getItem('__s')) return; sessionStorage.setItem('__s', '1'); skip.filter((k) => !/welcome/.test(k)).forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); }, SKIP);
+  await p.addInitScript((skip) => { if (sessionStorage.getItem('__s')) return; sessionStorage.setItem('__s', '1'); skip.filter((k) => !/welcome|sl-ann/.test(k)).forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential'); }, SKIP);
   await p.goto(URL0, { waitUntil: 'load', timeout: 180000 });
   await p.waitForFunction(() => window.__introDone && document.querySelector('#grid .card'), null, { timeout: 120000 });
   // 1. no :has() on the whole page with a negated attribute in it
@@ -74,13 +74,16 @@ async function partB(b) {
   });
   ok(bad.length === 0, 'B: no html/body/:root :has(...:not([attr])) rule (they restyle the whole page on every show/hide)' + (bad.length ? ': ' + bad.join(' | ') : ''));
   // 2. the Christmas welcome (live event: it opens once you are in the list) keeps html.xm-wl-up on until it has gone
+  // (28 Dec: the panel - now the "Christmas Isn't Over Yet!" announcement - waits until you have scrolled past the cover photo,
+  // which takes a real scroll, not a scrollTo)
+  await p.mouse.wheel(0, 900).catch(() => {}); await p.waitForFunction(() => window.__heroEntered, null, { timeout: 30000 }).catch(() => {});
   await p.evaluate(() => { const g = document.getElementById('grid'); window.scrollTo(0, g.getBoundingClientRect().top + scrollY - 200); });
-  const wl = await p.waitForFunction(() => document.getElementById('xm-welcome'), null, { timeout: 30000 }).then(() => true, () => false);
+  const wl = await p.waitForFunction(() => document.getElementById('sl-ann'), null, { timeout: 30000 }).then(() => true, () => false);
   if (wl) {
     ok(await p.evaluate(() => document.documentElement.classList.contains('xm-wl-up')), 'B: while the Christmas welcome is open, html.xm-wl-up is on (it hides the preview pill)');
-    await p.click('#xm-welcome .xm-wl-go');
-    const mid = await p.evaluate(() => ({ el: !!document.getElementById('xm-welcome'), up: document.documentElement.classList.contains('xm-wl-up') }));
-    await p.waitForFunction(() => !document.getElementById('xm-welcome'), null, { timeout: 5000 });
+    await p.click('#sl-ann .sl-ann-x');   // (its X: the main button now opens the Events window on top)
+    const mid = await p.evaluate(() => ({ el: !!document.getElementById('sl-ann'), up: document.documentElement.classList.contains('xm-wl-up') }));
+    await p.waitForFunction(() => !document.getElementById('sl-ann'), null, { timeout: 5000 });
     const up = await p.evaluate(() => document.documentElement.classList.contains('xm-wl-up'));
     ok((!mid.el || mid.up) && !up, `B: ...still on while it fades out (${mid.el}/${mid.up}), off once it has gone (${up})`);
   } else ok(false, 'B: the Christmas welcome opened in the list (live decorations)');

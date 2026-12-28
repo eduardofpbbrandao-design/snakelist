@@ -573,9 +573,15 @@
     if (T) { var tk = T.ready ? T.ready + (T.ready === 1 ? " present" : " presents") + " ready" : T.play ? T.play + (T.play === 1 ? " game" : " games") + " to play" : "All done";
       items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="tasks">' + ic("gift", 15) + "<span><i class=\"xn-l\">Christmas t</i><i class=\"xn-s\">T</i>asks <b>" + esc(tk).replace(" to play", "<i class=\"xn-l\"> to play</i>") + "</b></span></button>"); }
     if (cab) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny" data-xnav="cabin">' + ic("cabintree", 15) + "<span><i class=\"xn-l\">Christmas </i>Cabin</span></button>");
+    // (28 Dec 2026) the season announcement "Christmas Isn't Over Yet!" (christmas/xmas.js SL_ANN): shown by itself once per
+    // visitor; here it can be read again at any time until the end of 6 January
+    if (annOk()) items.push('<button type="button" class="sl-ev-xn sl-ev-xn-ny sl-ev-xn-ann" data-xnav="ann">' + ic("spark", 15) + annLabel("xn-l") + '<span class="xn-s">News</span></button>');
     var note = (cab || adv) ? '<span class="sl-ev-xn-note">' + esc(st.stage === "kings-day" ? "Christmas is open until tonight" : "Christmas stays open until 6 January") + "</span>" : "";
     return items.length ? items.join("") + note : "";
   }
+  function annOk() { try { return !!(window.SL_ANN && window.SL_ANN.openable()); } catch (e) { return false; } }
+  // its title in the visitor's language (hand-written translations are kept away from the page's Google translation)
+  function annLabel(cls) { var A = window.SL_ANN, own = A.own(); return '<span class="' + cls + (own ? " notranslate" : "") + '"' + (own ? ' translate="no"' : "") + ">" + esc(A.label()) + "</span>"; }
   function xnav(st) {
     if (st.kind === "season") {
       var sh = seasonNav(st), sk = "s|" + sh;
@@ -630,6 +636,7 @@
       else if (k === "tasks" && window.SL_XMAS_TASKS) window.SL_XMAS_TASKS.open();
       else if (k === "cabin" && window.XM && XM.cabin) XM.cabin.open(true);
       else if (k === "replay") EV.seasonFx("replay");
+      else if (k === "ann" && window.SL_ANN) window.SL_ANN.open();
       else if (k === "kings" && EV.fest && EV.fest.open) EV.fest.open("kings");
     });
     return XN;
@@ -705,6 +712,7 @@
     if (cab || adv) acts += '<div class="sl-ev-season-xm"><span>' + esc(st.stage === "kings-day" ? "Christmas is open until tonight" : "Christmas stays open until 6 January") + "</span>" +
       (cab ? '<button type="button" class="sl-ev-btn" data-go="cabin">' + ic("cabintree") + "Christmas Cabin</button>" : "") +
       (adv ? '<button type="button" class="sl-ev-btn" data-go="advent">' + ic("door") + "Advent Calendar</button>" : "") + "</div>";
+    if (annOk()) acts += '<div class="sl-ev-season-xm sl-ev-season-ann"><button type="button" class="sl-ev-btn" data-go="ann">' + ic("spark") + annLabel("sl-ev-ann-t") + "</button></div>";
     h = '<div class="sl-ev-hero sl-ev-hx sl-ev-season sl-ev-t-' + th + '">' + seasonSky(th) + '<div class="sl-ev-hx-in">' +
       (EV.seasonPreview ? '<p class="sl-ev-test">SEASON PREVIEW &middot; pretend time &middot; nothing is saved</p>' : "") +
       '<span class="sl-ev-hero-art">' + seasonMark(th) + '</span><p class="sl-ev-tag is-live">' + esc(tag) + "</p><h3>" + esc(title) + "</h3>" + body +
@@ -792,6 +800,7 @@
       var w = g.getAttribute("data-go");
       if (w === "advent") { var go = EV.xmasOpener() || (EV.advent && EV.advent.open); if (go) go(); }
       if (w === "replay") { P.close(); EV.seasonFx("replay"); }
+      if (w === "ann" && window.SL_ANN) { P.close(); setTimeout(function () { window.SL_ANN.open(); }, 220); }
       if (w === "kings" && EV.fest && EV.fest.open) { P.close(); EV.fest.open("kings"); }
       if (w === "cabin" && window.XM && XM.cabin) { P.close(); XM.cabin.open(true); }
       // v6.79: the presents in the Events window lead to a surprise present in the Cabin (an Easter egg; the Cabin shows it)
@@ -970,7 +979,8 @@
     if (performance.now() - sAsk < 5000) return; sAsk = performance.now();
     var soon = function (t) { return t - now > 0 && t - now < 3 * MIN; };
     var due = soon(x.ny) || soon(x.kings) || soon(x.xmas) || (x.stage === "ny-day" && !seasonSeen("newyear" + x.year)) ||
-      (x.stage === "xmas-day" && !seasonSeen("xmas" + (x.year || "")));   // (25 Dec: the once-per-visitor Christmas celebration)
+      (x.stage === "xmas-day" && !seasonSeen("xmas" + (x.year || ""))) ||   // (25 Dec: the once-per-visitor Christmas celebration)
+      (x.stage === "kings-day" && x.end - now > 90 * SEC && !seasonSeen("kings" + x.year));   // (6 Jan: the once-per-visitor Three Kings Day moment)
     if (due) EV.seasonFx("auto");
   }
   // the season preview: ?season-preview=<stage> (events/season.js lists the stages; nothing is saved or awarded)

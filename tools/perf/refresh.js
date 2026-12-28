@@ -38,7 +38,7 @@ function init() {
   } catch (e) {}
   if (!sessionStorage.getItem('__seeded')) {
     sessionStorage.setItem('__seeded', '1');
-    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1');
+    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027']) localStorage.setItem(k, '1');
     localStorage.setItem('sl-consent', 'essential');
   }
   // when the opening photo screen is first on screen / the opening starts

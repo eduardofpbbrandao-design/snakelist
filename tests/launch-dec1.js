@@ -72,7 +72,7 @@ async function open(b, o) {
   await p.addInitScript((seed) => {
     ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential');
     // (the Christmas welcome pop-up is the visual helper's; seen, so it doesn't sit over the tests)
-    localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
+    localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'), localStorage.setItem('sl-ann:xmas-extended-2027', '1');
     if (seed && !sessionStorage.getItem('seeded')) { Object.keys(seed).forEach((k) => localStorage.setItem(k, seed[k])); sessionStorage.setItem('seeded', '1'); }
   }, o.seed || null);
   if (o.time) await p.clock.install({ time: o.time });

@@ -9,7 +9,7 @@ const URL0 = process.argv[2] || 'http://127.0.0.1:9901/';
 const STAGE = process.argv[3] || '';
 const WHERE = process.argv[4] || 'top';
 const SECS = +(process.argv[5] || 8);
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026',
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027',
   'sl-season:seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027', 'sl-season:seen:kings2027'];
 (async () => {
   const browser = await chromium.launch({ proxy: /127\.0\.0\.1|localhost/.test(URL0) ? undefined : { server: process.env.HTTPS_PROXY } });

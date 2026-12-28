@@ -461,7 +461,7 @@
       '<svg viewBox="0 0 24 24" width="14" height="14" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>';
     D.body.appendChild(INV);
     INV.querySelector(".sn-inv-go").addEventListener("click", function () { var i = INV; INV = null; i.remove(); start(kind, mode); });
-    INV.querySelector(".sn-inv-x").addEventListener("click", function () { var i = INV; INV = null; i.remove(); if (kind === "newyear") mark(kind, "skipped"); });
+    INV.querySelector(".sn-inv-x").addEventListener("click", function () { var i = INV; INV = null; i.remove(); if (kind === "newyear" || mode === "visit") mark(kind, "skipped"); });
   }
   function seenKey(kind) { var x = stage() || {}; return "seen:" + kind + (x.year || ""); }
   function mark(kind, v) { store.set(seenKey(kind), v || "done"); }
@@ -472,7 +472,8 @@
     if (mode !== "replay" && mode !== "preview" && (otherShow() || (kind === "newyear" && EV.newYear))) { if (kind === "newyear" && mode !== "opening") mark(kind, "done"); return null; }
     var b = busy();
     if (b && mode !== "replay" && mode !== "preview") { invite(kind, mode); return null; }
-    var once = (kind === "newyear" && mode !== "opening") || mode === "visit";   // (the Christmas Day visit is once too)
+    // (the Christmas Day and Three Kings Day visits are once too; 28 Dec 2026: so is Three Kings Day at midnight - it counts as that visitor's)
+    var once = (kind === "newyear" && mode !== "opening") || mode === "visit" || (kind === "kings" && mode === "midnight");
     if (once) mark(kind, "started");
     return play(kind, mode, function (how) { if (once) mark(kind, how); if (done) done(how); });
   }
@@ -499,6 +500,12 @@
     if (x && x.stage === "xmas-day" && x.d26 - now() > 90 * 1000 && !CUR && !INV && !store.get(seenKey("xmas")) && !D.hidden) {   // (not in the last 90 s of the 25th: the New Year countdown takes over at midnight)
       if (busy()) visitWait = 0;
       else if (++visitWait >= 6) { visitWait = 0; start("xmas", "visit"); }
+    }
+    // 6 January (28 Dec 2026, owner: "on 6 Jan show the Three Kings Day celebration"): every visitor gets the Three Kings Day moment
+    // (the star, gold motes, "Happy Three Kings Day!") once, the same way - its own saved state sl-season:seen:kings<year>
+    if (x && x.stage === "kings-day" && x.end - now() > 90 * 1000 && !CUR && !INV && !store.get(seenKey("kings")) && !D.hidden) {
+      if (busy()) visitWait = 0;
+      else if (++visitWait >= 6) { visitWait = 0; start("kings", "visit"); }
     }
     if (x && x.stage === "ny-day" && !CUR && !INV && !store.get(seenKey("newyear")) && !D.hidden) {
       if (busy()) visitWait = 0;

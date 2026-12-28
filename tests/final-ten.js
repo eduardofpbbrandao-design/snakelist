@@ -27,7 +27,7 @@ async function open(b, tz, time, reduced) {
   });
   await p.addInitScript(() => {
     ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1'));
-    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
+    localStorage.setItem('sl-consent', 'essential'); localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'), localStorage.setItem('sl-ann:xmas-extended-2027', '1');
   });
   await p.clock.install({ time });
   await p.goto(HOST + 'index.html', { waitUntil: 'load', timeout: 120000 });

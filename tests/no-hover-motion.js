@@ -38,7 +38,7 @@ async function open(b) {
   await p.addInitScript(() => {
     ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential');
-    if (!sessionStorage.getItem('hov-welcome')) localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'); localStorage.setItem('sl-season:seen:xmas2027', '1'); localStorage.setItem('sl-season:seen:newyear2027', '1');
+    if (!sessionStorage.getItem('hov-welcome')) localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'), localStorage.setItem('sl-ann:xmas-extended-2027', '1'); localStorage.setItem('sl-season:seen:xmas2027', '1'); localStorage.setItem('sl-season:seen:newyear2027', '1');
   });
   await p.clock.install({ time: T });
   await p.goto(HOST + 'index.html', { waitUntil: 'load', timeout: 120000 });
@@ -134,7 +134,7 @@ async function probe(p, name, scope, max) {
     await p.keyboard.press('Escape'); await sleep(400);
     // the Christmas welcome panel
     await p.evaluate(() => { document.querySelectorAll('.sl-ev-dlg').forEach((d) => d.close && d.close()); XM.welcome(); }); await sleep(1000);
-    await probe(p, 'Christmas welcome panel', '#xm-welcome');
+    await probe(p, 'Christmas welcome panel', '#xm-welcome, #sl-ann');
     ok(!p.errs.length, 'no page errors' + (p.errs.length ? ': ' + p.errs.slice(0, 3).join(' | ') : ''));
     await ctx.close();
   } finally { await b.close(); }

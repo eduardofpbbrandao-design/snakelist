@@ -22,7 +22,7 @@ const PORT = process.env.PORT || 9303, BASE = 'http://127.0.0.1:' + PORT + '/', 
 const VIDEO = process.env.VIDEO, OUT = process.argv[2] || null, QUICK = !!process.env.QUICK;
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SEEN = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
+const SEEN = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const TESTQ = 'classvideo-test=1&cv-src=__cv/test.mp4';
 if (OUT) fs.mkdirSync(OUT, { recursive: true });
 const shot = async (p, name, o) => { if (OUT) await p.screenshot(Object.assign({ path: path.join(OUT, name), type: 'jpeg', quality: 80 }, o || {})); };
@@ -44,7 +44,7 @@ async function open(b, o) {
     window.__pops = []; const seen = new Set();
     setInterval(() => {
       const t = Math.round(performance.now() / 1000);
-      document.querySelectorAll('[role=dialog], [role=alertdialog], [role=status], [role=alert], [role=region], .sl-nudge, .keep-nudge, .sl-tour-tip, .sl-coach-tip, .sl-ev-toast, #xm-toast, .slp-toast, .xm-pt, #sl-level, #tour-layer, #wn-sheet, #xm-welcome, #sl-welcome, #sl-idea, #sl-fest-banner, #slp-card, #intro, #intro-skip').forEach((el) => {
+      document.querySelectorAll('[role=dialog], [role=alertdialog], [role=status], [role=alert], [role=region], .sl-nudge, .keep-nudge, .sl-tour-tip, .sl-coach-tip, .sl-ev-toast, #xm-toast, .slp-toast, .xm-pt, #sl-level, #tour-layer, #wn-sheet, #xm-welcome, #sl-ann, #sl-welcome, #sl-idea, #sl-fest-banner, #slp-card, #intro, #intro-skip').forEach((el) => {
         if (el.hidden || el.closest('[hidden]')) return; const cs = getComputedStyle(el);
         if (cs.display === 'none' || cs.visibility === 'hidden' || +cs.opacity < 0.05) return;
         const r = el.getBoundingClientRect(); if (r.width < 40 || r.height < 20 || r.bottom < 0 || r.top > innerHeight) return;

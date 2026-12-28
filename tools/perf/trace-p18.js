@@ -13,7 +13,7 @@ const URL0 = process.argv[2] || 'http://127.0.0.1:9431/', OUT = process.argv[3] 
   const host = new URL(URL0).host;
   await p.route(u => new URL(u.href || u).host !== host, r => r.abort());
   await p.addInitScript(() => {
-    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1');
+    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027']) localStorage.setItem(k, '1');
     localStorage.setItem('sl-consent', 'essential');
   });
   const cdp = await ctx.newCDPSession(p);

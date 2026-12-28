@@ -71,7 +71,7 @@ async function runTo(p, label, max, onStep) {
   await p.click('.sl-lv-opt[data-level="new"]'); await p.click('#sl-lv-go');
   await shown(p);
   const w = await p.evaluate(() => ({ step: window.SL_TOUR.current() && window.SL_TOUR.current().step, choices: [...document.querySelectorAll('.tour-choices button')].map((x) => x.dataset.go), skip: document.getElementById('tour-skip').textContent,
-    photo: !!document.querySelector('#tour-media .tour-photo img'), logo: !!document.querySelector('#tour-media .tour-logo'), others: [...document.querySelectorAll('#wn-sheet.open, .ck-bar:not([hidden]), #sl-welcome, #sl-idea, #xm-welcome, .keep-nudge, .sl-nudge')].filter((e) => e.offsetParent).length,
+    photo: !!document.querySelector('#tour-media .tour-photo img'), logo: !!document.querySelector('#tour-media .tour-logo'), others: [...document.querySelectorAll('#wn-sheet.open, .ck-bar:not([hidden]), #sl-welcome, #sl-idea, #xm-welcome, #sl-ann, .keep-nudge, .sl-nudge')].filter((e) => e.offsetParent).length,
     can: window.SL_canPrompt(), modal: document.getElementById('tour-callout').getAttribute('aria-modal'), focusIn: document.getElementById('tour-callout').contains(document.activeElement) }));
   ok(w.step === 'welcome' && w.choices.join() === 'quick,full' && /Skip for now/.test(w.skip), 'the welcome offers Start Quick Tour / Explore Full Tutorial / Skip for now');
   ok(w.photo && w.logo, 'the welcome has a snake photo and the SnakeList logo');

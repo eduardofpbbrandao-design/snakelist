@@ -662,14 +662,18 @@
     try { if (window.SL_TS) pref.ts = String(window.SL_TS.get()); } catch (e) {}
     // D23B-LANGKEEP (lang-p23): the language picked in SnakeList (window.SL_LANG_PREF) and when, as "lang" + "langAt" - inside p
     try { if (window.SL_LANG_PREF) { var lp = window.SL_LANG_PREF.get(); if (lp.at) { pref.lang = lp.lang; pref.langAt = lp.at; } } } catch (e) {}
+    // (28 Dec 2026) the season announcements already seen (christmas/xmas.js SL_ANN_PREF: "id,id"), as "ann" - inside p, so the
+    // Firestore rule (at most 4 keys in cursor) is unchanged; the account's ids are kept and this device's added
+    try { if (window.SL_ANN_PREF) { var an = window.SL_ANN_PREF.get(), have = String(pref.ann || "").split(",").filter(Boolean); an.split(",").filter(Boolean).forEach(function (id) { if (have.indexOf(id) < 0) have.push(id); }); if (have.length) pref.ann = have.sort().join(","); } } catch (e) {}
     var data = { cursor: { v: 2, p: JSON.stringify(pref), presets: JSON.stringify(presets), u: JSON.stringify(unlocks) }, updated: EV.serverTimestamp() };
     EV.db().then(function (db) { return db.collection("prefs").doc(u.uid).set(data); }).catch(function () {});
   }
   function save() { EV.ls.set(KEY, pref); apply(); saveAccount(); }
   EV.on("auth", function (u) {
     if (!u) return;
+    var annDone = function (s) { try { var AP = window.SL_ANN_PREF; if (AP) { if (typeof s === "string" ? AP.fromAccount(s, u.uid) : (AP.checked(u.uid), AP.get())) setTimeout(saveAccount, 0); } } catch (e) {} };
     EV.db().then(function (db) { return db.collection("prefs").doc(u.uid).get(); }).then(function (d) {
-      var c = d.exists && d.data().cursor; if (!c) return;
+      var c = d.exists && d.data().cursor; if (!c) { annDone(null); return; }
       try {
         if (c.v === 2) {
           pref = norm(JSON.parse(c.p || "{}"));
@@ -677,12 +681,13 @@
           if (typeof pref.ts === "string" && window.SL_TS && +pref.ts !== window.SL_TS.get()) window.SL_TS.set(+pref.ts, { fromAccount: true });
           // D23B-LANGKEEP: the most recent explicit language choice wins - the account's if it is newer, else this device's goes up
           try { var LP = window.SL_LANG_PREF; if (LP) { if (typeof pref.lang === "string" && LP.fromAccount(pref.lang, pref.langAt)) {} else if (LP.get().at > (+pref.langAt || 0)) setTimeout(saveAccount, 0); } } catch (e) {}
+          annDone(typeof pref.ann === "string" ? pref.ann : null);
           var ps = JSON.parse(c.presets || "[]"); if (Array.isArray(ps)) { var have = {}; presets.forEach(function (x) { have[x.name] = 1; }); ps.forEach(function (x) { if (x && x.name && !have[x.name]) presets.push(x); }); presets = presets.slice(0, MAXP); }
           var uu = JSON.parse(c.u || "{}"); Object.keys(uu || {}).forEach(function (k) { if (unlocks[k] == null) unlocks[k] = uu[k]; });
-        } else if (c.colour) pref = norm({ colour: c.colour, effect: c.effect || "none" });
-      } catch (e) { return; }
+        } else { annDone(null); if (c.colour) pref = norm({ colour: c.colour, effect: c.effect || "none" }); }
+      } catch (e) { annDone(null); return; }
       EV.ls.set(KEY, pref); EV.ls.set(PKEY, presets); EV.ls.set(UKEY, unlocks); apply(); repaintAll();
-    }).catch(function () {});
+    }).catch(function () { annDone(null); });
   });
   EV.on("sub", function () { apply(); repaintAll(); });
   if (MQ.addEventListener) MQ.addEventListener("change", function () { apply(); repaintAll(); });

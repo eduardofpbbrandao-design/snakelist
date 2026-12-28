@@ -2,7 +2,7 @@ const {chromium}=require('playwright');
 // D26-TABS-NOJUMP (Eduardo 26 Dec): tapping a tab keeps the tab row exactly where it was on screen (sampled after every paint).
 // PORT=9733 node tests/tabs-p26.js   or   BASE=https://snakelist.com/ node tests/tabs-p26.js
 const BASE=process.env.BASE||('http://127.0.0.1:'+(process.env.PORT||9733)+'/'+(process.env.PAGE==null?'index.html':process.env.PAGE));
-const SKIP=['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026','sl-season:seen:xmas2027','sl-season:seen:newyear2027'];
+const SKIP=['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027','sl-season:seen:xmas2027','sl-season:seen:newyear2027'];
 let fails=0,pass=0;
 (async()=>{const b=await chromium.launch();
 for (const [name,opt] of [['desktop',{viewport:{width:1366,height:900}}],['tablet',{viewport:{width:768,height:1024},hasTouch:true,isMobile:true}],['phone',{viewport:{width:390,height:844},hasTouch:true,isMobile:true}]]){

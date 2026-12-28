@@ -13,7 +13,7 @@ const OUT = process.env.FRAMES || '/tmp/claude-0/s/567477170536/scratchpad/video
 const VIEW = { width: 1440, height: 810 }, DSF = +(process.env.DSF || 4 / 3);  // v2: DSF=2 -> 2880x1620 frames, for scenes the edit pushes in on (sharp up to 1.5x)
 // never in the footage: ads, analytics, and the IP-based "See snakes from: <your country>" guess
 const BLOCK = /googlesyndication|doubleclick|google-analytics|googletagmanager|adtrafficquality|adservice|api\.country\.is|ipapi|www\.google\.com/;
-const SKIP_ONBOARDING = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const SKIP_ONBOARDING = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027'];
 
 // Demo profile - clearly local, made up for the video (no real account): a few snakes "seen" with notes.
 const DEMO_STATE = {
