@@ -54,6 +54,13 @@ States covered:
 | Homepage header | landscape phones; browser font 20 px | en | **Version chip** 18 px tall; cut by 4 px and truncated to "V7..." with a bigger browser font. |
 | Species page key facts, 3D viewer "Information" | 360-768 | en | **Family / venom links** ("Viperidae", "Non-poisonous") 19 px tall. |
 | Species gallery thumbnails | 600-1366 | en | The **"Photo unavailable" text** runs 7 px outside a thumbnail. Only happens when a photo fails to load. |
+| Map toolbar | 1280x900 | pt (any longer language) | The toolbar stayed on one line down to 1180 px (a width measured in English). In Portuguese **Full screen went off the right edge** with 97 px of sideways scroll. |
+| Sightings, Explore / My Sightings tabs | 320x640 | pt | **"Meus avistamentos" ran 8 px out of its tab** (nowrap). |
+| Homepage quiz panel | 320x640 | es | **"Prueba el cuestionario de la serpiente"** stayed on one line and pushed the page 22 px sideways. |
+| Checklist cards, hearts / extra tags layer | 320x640, 390x844 | es, pt | After translation, an **extra tag ("Devorador de serpientes") was left over the next card's bell**. Cause: the layer re-places itself on list or page resizes, but a card can grow inside itself while the list keeps its size. |
+| Checklist end, Back to top | 320x640 | fr | **"Back to top" was left over a card's "Voir plus d'infos"**. Cause: it picks a free spot on scroll, but the page re-flowed under it after translation, without any scroll. |
+| Top tabs | 360x780, browser text 24 px | en | **"Christmas" is 4 px wider than the Christmas Cabin tab** (the word runs out of the tab). |
+| Christmas snow (all pages with snow) | after resizing | en | **Page error** "Cannot read properties of undefined (reading 'h')" in christmas/xmas.js simStep. A snow slider pointed at a column that no longer existed after the resize. |
 | Settings tabs (after adding "Quiz & Learning") | 768-1280 | en | 7 tabs no longer fit one line (760 px needed, 666-726 px available). They became a sideways-scrolling row with no hint that more tabs exist. |
 
 Not real (fixed in the scanner, not in the app):
@@ -87,25 +94,43 @@ All app CSS/JS is in the marked block `<!-- ==== layout-p28 ... -->` at the end 
    - Header links get 4 px vertical padding (24 px targets).
    - The version chip has `min-height:24px` and the eyebrow may wrap instead of being cut ("V7..." -> "V7.19" on its own line with a big font).
    - Species `dd` links (`.sp-key/.sv-dl/.sp-tax/.sx-meta dd>a`) get `inline-block; padding:3px 0`.
-9. **Gallery thumbnails**: the "Photo unavailable" placeholder fills its thumbnail (`font-size:0` text replaced by the icon). It no longer spills out.
+9. **Gallery thumbnails**: in a small thumbnail the "Photo unavailable" placeholder is now a plain tinted tile that exactly fills it (`min-height:0`, its words kept for screen readers but drawn at size 0). Nothing spills out any more.
 10. **Settings tabs** (7 tabs now):
     - Slightly less padding, so the seven fit on one line in the desktop panel.
     - Where they still don't fit (tablet panel, longer language, bigger text), a script lays them out as a balanced grid: 4 + 3, every tab whole.
     - On phones they stay one sliding row with a soft fade on the side that has more, and the chosen tab scrolls into view.
     - No pill, underline, glow or size jump. Same colours.
 
+11. **Map toolbar on a computer**: the tool groups may go onto a second line whenever they don't fit, in any language (`.heat-panel > #mx-bar .mx-in {flex-wrap:wrap}`). In English at 1280+ they still fit on one line, so nothing changes there. Full screen and landscape phones keep their own rules.
+12. **Sightings tabs, quiz panel button**: a long name may take two lines inside its own control. Same size, colours and shape.
+13. **Hearts / extra tags layer**: each card's title and tag rows are watched with a ResizeObserver. On a change, the layer is asked to re-place itself, at most once per 150 ms and only while the list is on screen. It uses the "sl-favs" signal the layer already listens to.
+14. **Back to top** (float-p27's placement): it also re-checks its spot when the page re-flows (ResizeObserver on body), not only on scroll.
+15. **Top tabs**: a word longer than its tab breaks inside the tab. Phone grid: `overflow-wrap:anywhere`, which cannot change a tab's size in equal grid cells. Elsewhere: `break-word` + hyphens. No size jump.
+16. **Snow**: a slider whose next column is gone drops off as a crumb instead of throwing (christmas/xmas.js and its source tools/christmas/xmas.js).
+
 No `overflow:hidden` was used to hide an overlap. No feature was removed. No `title` tooltips were added. Filter buttons, tabs and the logo are untouched.
 
 ## Results after the fixes
 
+Local runs on `node tools/perf/ghserve.js` were made on a heavily loaded machine (load average 20-30 from parallel helpers). "Fail" lines that were timing only are explained below.
+
 | Run | Result |
 |---|---|
-| matrix, all 42 states x 16 sizes, en (3 shards) | 743 passed, 41 failed. The failures were then fixed one by one: footer wordmark (scanner), Map style menu (script reset bug), Cabin "Try 3D", species dd links, Sources clamp, language menu. Re-checked with `STATES=xmas-cabin,map-layers`: only the Cabin present-pile items listed below remain. |
-| sweep 320-1920 step 16 (touch <=1024) | see the checklist row D28-LAYOUT-03 for the final count |
-| rotate / zoom / font / lang | see the checklist rows D28-LAYOUT-04..06 |
+| matrix, all 42 states x 16 sizes, en, 3 shards | 743 passed, 41 failed. Each failure was then fixed, or was a scanner false positive that was corrected (footer wordmark, translated sentences). |
+| matrix re-runs of the fixed states (viewer-3d, language-menu, species, species-mid, map, map-layers, settings, settings-quiz, home-top, footer, xmas-cabin, settings-notify, advent) | 177/3, then 9/3 (Cabin present pile only), then 72/0 with the "state really opened" guard |
+| sweep 320 -> 1920 every 16 px (touch <= 1024), 24 states | **48 passed, 0 failed** |
+| rotate (portrait -> landscape -> portrait) + zoom 125/150/200 % + font (browser 20/24 px, SnakeList Extra Large) | 280 passed, 5 failed. 3 x the Christmas Cabin tab name at 24 px: fixed and re-checked (the text now sits inside the tab: 101-176 inside 99-178). 1 x a run the browser closed under load. 1 x the Bookmarks corner button (see Remaining). |
+| lang pt + de (real Google Translate), 20 states x 6 sizes | 285 passed, 3 failed (pt Sightings tab, fixed; 2 scanner false positives on translated credit lines, scanner fixed) |
+| lang fr + es (20 states x 6 sizes) + it, ar, ja (5 states x 2 sizes) | 341 passed, 7 failed (fr Back to top, es hearts/tags + quiz button: fixed; 5 scanner false positives on translated credit lines) |
+| lang re-check pt/fr/es on the states that had failed (footer, sightings-explore, species, map-layers, home-panels) | **120 passed, 0 failed** |
+| tests/quiz-level-p28.js | 29 passed, 0 failed |
+| Regressions | tabs-p26 42/0, buttons-p18 268/0, mobile-p18 221/0, no-3dmap-p27 125/0, map-landscape-p26 178/0, qa-p25 102/0, map-panel-p26 431/0 (stopped by the 50-min limit near its end), float-p27 309/10 and map-p24 127/4 (see below) |
+
+float-p27 (N "bar shown/hidden", T "tapping back to top goes to the top" within 1.6 s, A "First Map pop-up appeared" within 12 s) and map-p24 part A (bottom bar) are timing checks. They failed the same way on the build **before** this work (`f9102266e^`, run side by side on the same machine), so they are not regressions from these changes.
 
 ## Remaining (honest)
 
 - **Christmas Cabin present pile** (768x1024, 1024x1366): in the simple 2D room, presents "5" and "6" are completely covered by the presents in front of them. The pile is drawn that way (the overlap is between presents, not UI). Advent is over, so they are display-only now. Changing the pile is Cabin design work, which this brief excluded. Logged, not changed.
+- **Bookmarks corner button** (zoom 150 % at 1280x800): the fixed "Bookmarks" button in the top-right corner can pass over a card's bell while you scroll. It is fixed in place by design and the bell is reachable after a small scroll. Logged, not changed (moving or removing it would be a design change).
 - **Cabin "Day 24" label**: the label is wider than its present on purpose (a name tag above the gift). It is reported by TEXT, but it is not an overlap.
 - Real Google Translate runs depend on the network. Languages that could not load are listed as skipped in the lang run, never as passed.

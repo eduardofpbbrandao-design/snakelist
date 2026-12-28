@@ -372,6 +372,9 @@ async function scanAndReport(p, mode, tag, id, extra) {
   // (something found: look again 0.9 s later - the hearts / tags layer over the cards re-places itself after a resize or after
   // Google Translate re-flows the cards; only what is still wrong once the page has settled counts)
   if ([].concat(r.overlaps, r.blocked, r.offscreen, r.cut, r.small, r.text, r.hotspot || []).length || r.hscroll) { await p.waitForTimeout(900); r = await p.evaluate(SCAN, {}); }
+  // (no control at all: the state did not open - e.g. a panel that failed to appear on a slow machine - that is not a pass)
+  if (!r.n) { await p.waitForTimeout(1500); r = await p.evaluate(SCAN, {}); }
+  if (!r.n) { ok(false, `${mode} ${tag} ${id}: nothing to check - the state did not open`); return []; }
   const issues = record(mode, tag, id, r, extra);
   ok(issues.length === 0, `${mode} ${tag} ${id}: ${r.n} controls${issues.length ? ' - ' + issues.slice(0, 6).map(fmt).join(' | ') + (issues.length > 6 ? ' | +' + (issues.length - 6) + ' more' : '') : ' - no overlap, obstruction, overflow, cut-off or tiny control'}`);
   if (SHOTS && issues.length && !process.env.NOSHOTS) await p.screenshot({ path: path.join(SHOTS, (mode + '-' + tag + '-' + id).replace(/[^\w.-]+/g, '-') + '.jpg'), type: 'jpeg', quality: 70 }).catch(() => {});

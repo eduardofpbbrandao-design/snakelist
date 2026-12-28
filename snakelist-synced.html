@@ -49502,6 +49502,9 @@ button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
    the Christmas Cabin tab; long German / Finnish words) breaks with a hyphen inside the tab instead of running out of it.
    Only such a word is touched; the tabs keep their size, look and spacing */
 .sl-root .tabs .tab-btn { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
+/* (on a phone the tabs are a grid of equal cells and the name is a flex item under its icon: only "anywhere" lets that item
+   give way, and in equal cells it can not change any tab's size) */
+@media (max-width: 600px) { .sl-root .tabs .tab-btn { overflow-wrap: anywhere; } }
 /* (3) small tap targets in the header: "All about snakes" / "About creator" were 16 px lines - 24 px targets, the same look */
 .sl-root .sl-me a { display: inline-block; padding: 4px 0; }
 /* (4) the version chip in the top line: an inline chip with padding was taller than the line, so the line (one line, cut with
