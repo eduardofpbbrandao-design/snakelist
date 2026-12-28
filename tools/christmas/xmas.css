@@ -270,3 +270,65 @@ html.xm .xm-off, html.xm .xm-off * { animation-play-state: paused !important; }
 /* seasonal-mobile-p25 (25 Dec 2026): lighter effects on a weak device (html.sl-fx-lite, christmas/xmas.js SL_FX_LITE) - the
    lights stay lit, each at its own brightness, but stop twinkling */
 html.sl-fx-lite.xm .xm-bulb, html.sl-fx-lite.xm .xm-bulb * { animation-play-state: paused !important; }
+
+/* ============ "Christmas Isn't Over Yet!" - the season announcement (28 Dec 2026, xmas.js SL_ANN) ============
+   A light card in SnakeList's own surface colours (it follows light / dark mode through the page's variables), with one
+   picture band on top: SnakeList green turning into a soft midnight blue, warm lights, evergreen boughs, a few snowflakes and
+   three small gold / silver fireworks. Rounded corners, Fraunces title, Inter text. Motion: a short rise in, the lights'
+   slow twinkle and the fireworks' slow bloom (opacity / transform only, three elements) - none with reduced motion / Calm. */
+.sl-ann-wrap { position: fixed; inset: 0; z-index: 2200; display: flex; align-items: center; justify-content: center; padding: 16px; box-sizing: border-box; }
+.sl-ann-wrap.sl-ann-out { opacity: 0; transition: opacity .2s ease; }
+.sl-ann-bg { position: absolute; inset: 0; background: rgba(14,30,24,.42); animation: xm-fade .3s ease-out; }
+.sl-ann-card { position: relative; box-sizing: border-box; width: min(560px, 100%); max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow: auto; overscroll-behavior: contain;
+  background: var(--surface, #fbfdf8); color: var(--text, #24321f); border: 1px solid var(--border, #c8d6bc); border-radius: 20px;
+  box-shadow: 0 2px 8px rgba(20,35,30,.12), 0 28px 64px rgba(16,32,40,.32); font: 15px/1.55 Inter, system-ui, sans-serif;
+  animation: xm-panel-in .45s cubic-bezier(.16,1,.3,1) both; }
+.sl-ann-art { position: relative; height: 150px; overflow: hidden; border-radius: 19px 19px 0 0; background: #2d6f57; }
+.sl-ann-art::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: linear-gradient(90deg, transparent, rgba(216,183,106,.75) 20%, rgba(214,222,232,.85) 80%, transparent); }
+.sl-ann-svg { display: block; width: 100%; height: 100%; }
+.sl-ann-x { position: absolute; top: 10px; right: 10px; z-index: 2; width: 36px; height: 36px; border-radius: 50%; display: grid; place-items: center; padding: 0; cursor: pointer;
+  border: 1px solid rgba(255,255,255,.55); background: rgba(16,40,46,.38); color: #fff; -webkit-backdrop-filter: blur(4px); backdrop-filter: blur(4px); }
+.sl-ann-x:hover { background: rgba(16,40,46,.55); }
+.sl-ann-x:focus-visible, .sl-ann-go:focus-visible { outline: 2px solid var(--focus-ring, #58b351); outline-offset: 2px; }
+.sl-ann-body { padding: 18px 26px 24px; }
+.sl-ann-when { display: inline-flex; align-items: center; gap: 6px; margin: 0 0 8px; padding: 3px 10px; border-radius: 8px; font: 600 12px/1.4 Inter, system-ui, sans-serif; letter-spacing: .03em;
+  color: #6b5317; background: rgba(216,183,106,.18); border: 1px solid rgba(201,166,86,.45); }
+.sl-ann-body h2 { margin: 0 0 10px; font: 600 27px/1.2 Fraunces, Georgia, serif; letter-spacing: -.005em; color: var(--text, #1f3b2a); text-wrap: balance; overflow-wrap: anywhere; }
+.sl-ann-em { font-family: "Apple Color Emoji", "Segoe UI Emoji", "Noto Color Emoji", sans-serif; font-size: .82em; vertical-align: .04em; }
+#sl-ann-d p { margin: 0 0 10px; color: var(--text-muted, #4f5f4b); overflow-wrap: anywhere; }
+#sl-ann-d p.sl-ann-p1 { color: var(--text, #24321f); }
+.sl-ann-go { display: block; width: 100%; min-height: 48px; margin-top: 16px; padding: 10px 16px; border: 0; border-radius: 12px; cursor: pointer; font: 600 15.5px/1.25 Inter, system-ui, sans-serif;
+  color: var(--on-fill, #fff); background: var(--gold-fill, #58b351); box-shadow: inset 0 -2px 0 rgba(0,0,0,.12); }
+.sl-ann-go:hover { filter: brightness(1.05); }
+html[data-sl-theme="dark"] .sl-ann-when { color: #F1DDA4; background: rgba(216,183,106,.14); border-color: rgba(216,183,106,.4); }
+html[data-sl-theme="dark"] .sl-ann-bg { background: rgba(6,18,14,.5); }
+.sl-ann-body[dir="rtl"] { text-align: right; }
+/* the lights twinkle slowly, the three fireworks open and fade slowly (staggered) */
+.sl-ann-svg .sa-tw { animation: sa-tw 3.4s ease-in-out infinite; }
+.sl-ann-svg .sa-tw2 { animation-delay: -1.7s; }
+@keyframes sa-tw { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+.sl-ann-svg .sa-bu { transform-box: fill-box; transform-origin: center; animation: sa-bloom 6s ease-out infinite; }
+.sl-ann-svg .sa-b2 { animation-delay: -2s; }
+.sl-ann-svg .sa-b3 { animation-delay: -4s; }
+@keyframes sa-bloom { 0% { opacity: 0; transform: scale(.55); } 18% { opacity: .95; transform: scale(1); } 55% { opacity: .75; } 80%, 100% { opacity: 0; transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .sl-ann-svg .sa-tw, .sl-ann-svg .sa-bu, .sl-ann-card, .sl-ann-bg { animation: none !important; } .sl-ann-svg .sa-bu { opacity: .9; } }
+html.sl-calm .sl-ann-svg .sa-tw, html.sl-calm .sl-ann-svg .sa-bu, html.sl-calm .sl-ann-card { animation: none !important; }
+html.sl-calm .sl-ann-svg .sa-bu { opacity: .9; }
+html.sl-ann-on .tour-layer, html.sl-ann-on .ck-bar { visibility: hidden !important; }
+@media (max-width: 640px) {
+  .sl-ann-wrap { align-items: flex-end; padding: 0; }
+  .sl-ann-card { width: 100%; max-height: 92vh; max-height: 92dvh; border-radius: 20px 20px 0 0; border-bottom: 0; animation-name: xm-panel-up; }
+  .sl-ann-art { height: 118px; border-radius: 19px 19px 0 0; }
+  .sl-ann-body { padding: 14px 18px calc(18px + env(safe-area-inset-bottom)); }
+  .sl-ann-body h2 { font-size: 22px; }
+  #sl-ann-d p { font-size: 14.5px; }
+}
+@media (max-height: 480px) and (orientation: landscape) {
+  .sl-ann-wrap { align-items: center; padding: 8px; }
+  .sl-ann-card { width: min(620px, 100%); max-height: calc(100vh - 16px); max-height: calc(100dvh - 16px); border-radius: 18px; border-bottom: 1px solid var(--border, #c8d6bc); animation-name: xm-panel-in; }
+  .sl-ann-art { height: 88px; border-radius: 17px 17px 0 0; }
+  .sl-ann-body { padding: 10px 20px 14px; }
+  .sl-ann-body h2 { font-size: 20px; margin-bottom: 6px; }
+  #sl-ann-d p { font-size: 13.5px; margin-bottom: 6px; line-height: 1.45; }
+  .sl-ann-go { min-height: 42px; margin-top: 8px; }
+}

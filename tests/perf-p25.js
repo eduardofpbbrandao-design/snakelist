@@ -16,7 +16,7 @@ const PORT = +(process.env.PORT || 9904), PAGE = process.env.PAGE || 'index.html
 const BASE = process.env.BASE || 'http://127.0.0.1:' + PORT + '/';
 const PART = process.env.PART || 'ABCD';
 let fails = 0, passes = 0; const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 const CARDS = (fs.readFileSync(path.join(__dirname, '..', 'index.html'), 'utf8').match(/<div class="card[ "][^>]*data-id="/g) || []).length;
 
 (async () => {

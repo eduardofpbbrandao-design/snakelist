@@ -12,7 +12,7 @@ const { chromium } = require('/opt/node22/lib/node_modules/playwright');
 const URL0 = process.argv[2] || 'http://127.0.0.1:9901/';
 const OUT = process.argv[3] || null;
 const STAGE = process.argv[4] || '';
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026',
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027',
   'sl-season:seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027', 'sl-season:seen:kings2027'];
 
 (async () => {

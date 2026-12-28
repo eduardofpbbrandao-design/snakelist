@@ -1,5 +1,5 @@
 const {chromium}=require('playwright');
-const SKIP=['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026','sl-season:seen:xmas2027','sl-season:seen:newyear2027'];
+const SKIP=['sl-intro-seen','sl-tour-done','sl-tour-seen','sl-news-off','sl-level-seen','sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027','sl-season:seen:xmas2027','sl-season:seen:newyear2027'];
 // D26-HEART (Eduardo 26 Dec: "This glitches witb the heart"): the photo heart stays on its card's photo after the layout above the cards changes.
 const BASE=process.env.BASE||('http://127.0.0.1:'+(process.env.PORT||9733)+'/'+(process.env.PAGE==null?'index.html':process.env.PAGE));
 (async()=>{const b=await chromium.launch();let pass=0,fail=0;

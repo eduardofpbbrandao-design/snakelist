@@ -34,7 +34,7 @@ async function open(b, o) {
   await p.addInitScript((seed) => {
     if (sessionStorage.getItem('seeded')) return;
     ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen'].forEach((k) => localStorage.setItem(k, '1')); localStorage.setItem('sl-consent', 'essential');
-    localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1');
+    localStorage.setItem('sl-xmas-welcome-seen:xmas2026', '1'), localStorage.setItem('sl-ann:xmas-extended-2027', '1');
     if (seed) Object.keys(seed).forEach((k) => localStorage.setItem(k, seed[k]));
     sessionStorage.setItem('seeded', '1');
   }, o.seed || null);
@@ -202,7 +202,9 @@ function rules() {
       await ctx.close();
     });
     await run('6 Jan 23:59:57 -> 7 Jan 00:00: normal SnakeList; the Christmas event is an archive', async () => {
-      const { ctx, p } = await open(b, { time: '2027-01-06T23:59:57Z', seed: { 'sl-season:seen:newyear2027': 'done' } });
+      // (28 Dec, season-ann-p28: since 6 Jan has its own once-per-visitor Three Kings Day moment, the page - loaded 7 minutes before
+      // midnight - would play it; this visitor has already had it)
+      const { ctx, p } = await open(b, { time: '2027-01-06T23:59:57Z', seed: { 'sl-season:seen:newyear2027': 'done', 'sl-season:seen:kings2027': 'done' } });
       await p.clock.runFor(5000);
       const bx = await box(p); ok(/Christmas 2027/.test(bx.t) && bx.season === 'after' && !/sl-ev-t-kings/.test(bx.cls), 'the box counts to Christmas 2027 again (as since v7.03)');
       ok(!(await ov(p)) && !(await ten(p)), 'no celebration, nothing stacked');

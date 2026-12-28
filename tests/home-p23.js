@@ -18,7 +18,7 @@ const PAGE = process.env.PAGE || 'index.html';
 const PART = (process.env.PART || 'A,B,C,D,E').split(',');
 let fails = 0, passes = 0;
 const ok = (c, m) => { console.log((c ? 'PASS ' : 'FAIL ') + m); if (c) passes++; else { fails++; process.exitCode = 1; } };
-const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
+const SKIP = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027', 'sl-season:seen:xmas2027', 'sl-season:seen:newyear2027'];
 
 async function ctxOf(b, { w = 1366, h, dark = false } = {}) {
   const phone = w < 600;
@@ -85,7 +85,7 @@ const chip = (p, sel) => p.evaluate((sel) => { const c = document.querySelector(
         const p = await open(ctx, { skip: false, ls: { 'sl-ipc': JSON.stringify({ cc: 'BR', src: 'ip', t: Date.now() }) } });
         await p.waitForFunction(() => window.SL_INTRO_TL || document.getElementById('intro'), null, { timeout: 60000 });
         await p.evaluate(() => { window.__over = []; const iv = setInterval(() => { if (window.__introDone) { clearInterval(iv); return; }
-          document.querySelectorAll('.sl-nudge, .sl-ev-toast, #xm-welcome, .ck-bar, .keep-nudge').forEach((e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (r.width > 1 && r.height > 1 && c.display !== 'none' && c.visibility !== 'hidden' && (c.position === 'fixed' || c.position === 'sticky')) window.__over.push(e.id || e.className); }); }, 100); });
+          document.querySelectorAll('.sl-nudge, .sl-ev-toast, #xm-welcome, #sl-ann, .ck-bar, .keep-nudge').forEach((e) => { const r = e.getBoundingClientRect(), c = getComputedStyle(e); if (r.width > 1 && r.height > 1 && c.display !== 'none' && c.visibility !== 'hidden' && (c.position === 'fixed' || c.position === 'sticky')) window.__over.push(e.id || e.className); }); }, 100); });
         await p.waitForFunction(() => window.__introDone, null, { timeout: 120000 });
         await p.waitForTimeout(1500); // (the opening's photo still covers the list: nobody has seen it yet)
         const at = await p.evaluate(() => ({ hero: !window.__heroEntered, quiz: !!document.getElementById('sl-quizp'), ipc: !!(document.getElementById('sl-ipc') && document.getElementById('sl-ipc').closest('#guide-controls')), over: window.__over }));

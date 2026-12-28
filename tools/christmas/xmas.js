@@ -1731,10 +1731,12 @@
       var sec = D.createElement("section"); sec.className = "xm-set-audio";
       sec.innerHTML = "<h3>Christmas audio</h3>";
       AU.panel(sec);
-      // the welcome panel's news, still there after it was dismissed (it never pops up again by itself)
-      var nb = D.createElement("button"); nb.type = "button"; nb.className = "xm-set-news"; nb.textContent = "What's new for Christmas";
-      nb.addEventListener("click", function () { var x = D.querySelector("#sl-settings .sl-aclose"); if (x) x.click(); setTimeout(show, 150); });
-      sec.appendChild(nb);
+      // the season announcement ("Christmas Isn't Over Yet!"), still there after it was dismissed (it never pops up again by itself)
+      if (window.SL_ANN && window.SL_ANN.openable()) {
+        var nb = D.createElement("button"); nb.type = "button"; nb.className = "xm-set-news"; nb.textContent = window.SL_ANN.label();
+        nb.addEventListener("click", function () { var x = D.querySelector("#sl-settings .sl-aclose"); if (x) x.click(); setTimeout(window.SL_ANN.open, 150); });
+        sec.appendChild(nb);
+      }
       var audio = panel.querySelector('[data-section="audio"], [data-sl-settings-section="audio"], .sl-set-audio, #sl-settings-audio');
       (audio || panel).appendChild(sec);
     }
@@ -1744,112 +1746,299 @@
     var p0 = D.getElementById("sl-settings"); if (p0) add(p0);
   }
 
-  /* ================= "Merry Christmas from SnakeList!" - once per person =================
-     It waits its turn like the app's own pop-ups. Each new thing in the list can be tapped: the panel closes and
-     SnakeList shows it (goes there and points at it). */
-  // once per event announcement (a new event gets a new key); the preview's earlier key counts as this event's
-  var WEV = "xmas2026", WKEY = "sl-xmas-welcome-seen:" + WEV, wOpen = false;
-  function welcomeSeen() { return !!(lsGet(WKEY) || (WEV === "xmas2026" && lsGet("sl-xmas-welcome-seen"))); }
+  /* ================= "Christmas Isn't Over Yet!" - the season announcement, once per visitor =================
+     (Eduardo, 28 Dec 2026, docs/requests/2026-12-28/01-christmas-newyear-announcement.md) It replaces the Christmas Day
+     "Merry Christmas from SnakeList!" welcome: Christmas carries on, combined with New Year 2027, until Three Kings Day.
+       * ONCE PER VISITOR: a stable id (ANN_ID). Shown = remembered at once (localStorage "sl-ann:<id>" = "seen|<ms>", then
+         "dismissed|<ms>" or "explored|<ms>"), so a refresh, another tab, a language change, coming back to the homepage, a
+         closed and reopened browser or the next day never brings it back by itself. Signed in, the ids also go to the account
+         (prefs/{uid}.cursor.p "ann", events/cursor.js - the same place as the language), and an id the account has counts
+         as seen on any device of that account. Cleared storage on a signed-out device is a new visitor: nothing can tell.
+       * WHEN: from 26 December to 31 December (the New Year countdown, stage "ny-countdown" of events/countdown.js - midnight
+         in the visitor's own time zone, = Europe/Lisbon for a visitor in Portugal). On 1 January the New Year celebration has
+         the stage to itself (events/season.js, its own saved state sl-season:seen:newyear2027); from 2 January the words
+         ("the upcoming New Year celebration") would no longer be true, so it never comes up by itself - it can still be
+         opened from the Events window and the season row under the countdown until the end of 6 January.
+       * PROMPTLY, NEVER OVER SOMETHING: this file is loaded in the page's head (tools/xmas_loader.js), the panel is HTML + one
+         small inline SVG (no image request, no canvas). It shows as soon as the opening has finished and you are in the list
+         (SL_canPrompt: no other pop-up, not typing, not on the map / quiz / camera / sightings tab, no 3D viewer, no panel or
+         species page, no tutorial, no click or scroll in the last moment) and never while a New Year moment plays. If you
+         have already started using SnakeList (a click on the list, a tab, a card), it waits for the next visit (G33, 4 Dec).
+       * Words: English + hand-written translations (ANN_TR) for the languages below; any other language is left to the page's
+         Google translation. Reduced motion: no twinkle, no bloom - a still picture. */
+  var ANN_ID = "xmas-extended-2027", AKEY = "sl-ann:" + ANN_ID, annOpen = false;
+  var ANN_EN = { t: "Christmas Isn't Over Yet!", p1: "SnakeList has decided to keep the Christmas celebration going! From now until Three Kings Day on January 6, we're combining the magic of Christmas with the excitement of New Year 2027.",
+    p2: "Enjoy Christmas decorations, festive activities, and the upcoming New Year celebration, featuring a special fireworks animation and the transformation from 2026 to 2027!", b: "Explore the Celebrations", x: "Close" };
+  var ANN_TR = {
+    "pt-PT": { t: "O Natal ainda não acabou!", p1: "O SnakeList decidiu prolongar a celebração do Natal! Daqui até ao Dia de Reis, a 6 de janeiro, juntamos a magia do Natal à emoção do Ano Novo 2027.",
+      p2: "Aproveite as decorações de Natal, as atividades festivas e a próxima celebração de Ano Novo, com uma animação especial de fogo de artifício e a transformação de 2026 em 2027!", b: "Explorar as celebrações", x: "Fechar" },
+    pt: { t: "O Natal ainda não acabou!", p1: "O SnakeList decidiu manter a comemoração de Natal! De agora até o Dia de Reis, em 6 de janeiro, vamos unir a magia do Natal à empolgação do Ano Novo de 2027.",
+      p2: "Aproveite as decorações de Natal, as atividades festivas e a próxima comemoração de Ano Novo, com uma animação especial de fogos de artifício e a transformação de 2026 em 2027!", b: "Explorar as comemorações", x: "Fechar" },
+    es: { t: "¡La Navidad aún no ha terminado!", p1: "¡SnakeList ha decidido alargar la celebración de la Navidad! Desde hoy hasta el Día de Reyes, el 6 de enero, unimos la magia de la Navidad con la emoción del Año Nuevo 2027.",
+      p2: "Disfruta de los adornos navideños, las actividades festivas y la próxima celebración de Año Nuevo, con una animación especial de fuegos artificiales y la transformación de 2026 en 2027.", b: "Explorar las celebraciones", x: "Cerrar" },
+    ca: { t: "El Nadal encara no s'ha acabat!", p1: "SnakeList ha decidit allargar la celebració del Nadal! Des d'ara fins al dia de Reis, el 6 de gener, unim la màgia del Nadal amb la il·lusió de l'Any Nou 2027.",
+      p2: "Gaudeix dels guarniments de Nadal, de les activitats festives i de la propera celebració de Cap d'Any, amb una animació especial de focs artificials i la transformació del 2026 en el 2027!", b: "Descobreix les celebracions", x: "Tanca" },
+    gl: { t: "O Nadal aínda non rematou!", p1: "SnakeList decidiu prolongar a celebración do Nadal! Desde agora ata o Día de Reis, o 6 de xaneiro, xuntamos a maxia do Nadal coa ilusión do Aninovo 2027.",
+      p2: "Goza das decoracións de Nadal, das actividades festivas e da próxima celebración de Aninovo, cunha animación especial de fogos de artificio e a transformación de 2026 en 2027!", b: "Descubrir as celebracións", x: "Pechar" },
+    fr: { t: "Noël n'est pas encore fini\u00a0!", p1: "SnakeList a décidé de prolonger la fête de Noël\u00a0! D'ici l'Épiphanie, le 6 janvier, nous réunissons la magie de Noël et l'effervescence du Nouvel An 2027.",
+      p2: "Profitez des décorations de Noël, des activités festives et de la prochaine célébration du Nouvel An, avec une animation spéciale de feux d'artifice et la transformation de 2026 en 2027\u00a0!", b: "Découvrir les festivités", x: "Fermer" },
+    de: { t: "Weihnachten ist noch nicht vorbei!", p1: "SnakeList feiert Weihnachten einfach weiter! Von jetzt an bis zum Dreikönigstag am 6.\u00a0Januar verbinden wir den Zauber von Weihnachten mit der Vorfreude auf das neue Jahr 2027.",
+      p2: "Genieße die Weihnachtsdekoration, festliche Aktivitäten und die bevorstehende Neujahrsfeier mit einer besonderen Feuerwerksanimation und der Verwandlung von 2026 in 2027!", b: "Feierlichkeiten entdecken", x: "Schließen" },
+    it: { t: "Il Natale non è ancora finito!", p1: "SnakeList ha deciso di prolungare la festa di Natale! Da oggi fino all'Epifania, il 6 gennaio, uniamo la magia del Natale all'emozione del Capodanno 2027.",
+      p2: "Goditi le decorazioni natalizie, le attività di festa e l'imminente celebrazione di Capodanno, con una speciale animazione di fuochi d'artificio e la trasformazione dal 2026 al 2027!", b: "Scopri i festeggiamenti", x: "Chiudi" },
+    nl: { t: "Kerst is nog niet voorbij!", p1: "SnakeList viert Kerstmis gewoon nog even door! Van nu tot Driekoningen op 6 januari combineren we de magie van Kerstmis met de feestvreugde van Nieuwjaar 2027.",
+      p2: "Geniet van de kerstversiering, feestelijke activiteiten en het komende nieuwjaarsfeest, met een speciale vuurwerkanimatie en de overgang van 2026 naar 2027!", b: "Ontdek de feestelijkheden", x: "Sluiten" },
+    da: { t: "Julen er ikke slut endnu!", p1: "SnakeList har besluttet at holde julefejringen i gang! Fra nu og frem til helligtrekonger den 6. januar kombinerer vi julens magi med glæden ved nytåret 2027.",
+      p2: "Nyd julepynten, de festlige aktiviteter og den kommende nytårsfejring med en særlig fyrværkerianimation og forvandlingen fra 2026 til 2027!", b: "Udforsk festlighederne", x: "Luk" },
+    no: { t: "Julen er ikke over ennå!", p1: "SnakeList har bestemt seg for å fortsette julefeiringen! Fra nå og frem til trettendedag jul den 6. januar kombinerer vi julens magi med spenningen rundt nyttåret 2027.",
+      p2: "Kos deg med julepynten, de festlige aktivitetene og den kommende nyttårsfeiringen, med en egen fyrverkerianimasjon og forvandlingen fra 2026 til 2027!", b: "Utforsk feiringen", x: "Lukk" },
+    sv: { t: "Julen är inte över än!", p1: "SnakeList har bestämt sig för att fortsätta fira jul! Från nu fram till trettondedag jul den 6 januari förenar vi julens magi med förväntan inför nyåret 2027.",
+      p2: "Njut av juldekorationer, festliga aktiviteter och det kommande nyårsfirandet, med en särskild fyrverkerianimation och förvandlingen från 2026 till 2027!", b: "Utforska firandet", x: "Stäng" },
+    fi: { t: "Joulu ei ole vielä ohi!", p1: "SnakeList päätti jatkaa joulun juhlintaa! Nyt aina loppiaiseen 6. tammikuuta asti yhdistämme joulun taian ja uuden vuoden 2027 jännityksen.",
+      p2: "Nauti jouluisista koristeista, juhlavista aktiviteeteista ja tulevasta uudenvuoden juhlasta, jossa on erityinen ilotulitusanimaatio ja vuoden 2026 muuttuminen vuodeksi 2027!", b: "Tutustu juhlintaan", x: "Sulje" },
+    pl: { t: "Święta jeszcze się nie skończyły!", p1: "SnakeList postanowił przedłużyć świętowanie Bożego Narodzenia! Od teraz aż do Święta Trzech Króli, 6 stycznia, łączymy magię świąt z radością Nowego Roku 2027.",
+      p2: "Ciesz się świątecznymi dekoracjami, zabawami i nadchodzącym świętowaniem Nowego Roku – ze specjalną animacją fajerwerków i przemianą 2026 w 2027!", b: "Odkryj świętowanie", x: "Zamknij" },
+    cs: { t: "Vánoce ještě nekončí!", p1: "SnakeList se rozhodl vánoční oslavy prodloužit! Od teď až do Tří králů 6. ledna spojujeme kouzlo Vánoc s nadšením z nového roku 2027.",
+      p2: "Užijte si vánoční výzdobu, sváteční aktivity a blížící se novoroční oslavu se speciální animací ohňostroje a proměnou roku 2026 v rok 2027!", b: "Prozkoumat oslavy", x: "Zavřít" },
+    hu: { t: "Még nincs vége a karácsonynak!", p1: "A SnakeList úgy döntött, hogy folytatja a karácsonyi ünneplést! Mostantól egészen vízkeresztig, január 6-ig összekötjük a karácsony varázsát a 2027-es új év izgalmával.",
+      p2: "Élvezd a karácsonyi díszeket, az ünnepi programokat és a közelgő újévi ünnepséget, különleges tűzijáték-animációval és 2026 átváltozásával 2027-té!", b: "Fedezd fel az ünnepeket", x: "Bezárás" },
+    ro: { t: "Crăciunul nu s-a terminat încă!", p1: "SnakeList a decis să prelungească sărbătoarea Crăciunului! De acum până la Bobotează, pe 6 ianuarie, îmbinăm magia Crăciunului cu entuziasmul Anului Nou 2027.",
+      p2: "Bucură-te de decorațiunile de Crăciun, de activitățile festive și de apropiata sărbătoare de Anul Nou, cu o animație specială de artificii și transformarea lui 2026 în 2027!", b: "Descoperă sărbătorile", x: "Închide" },
+    el: { t: "Τα Χριστούγεννα δεν τελείωσαν ακόμα!", p1: "Το SnakeList αποφάσισε να συνεχίσει τη γιορτή των Χριστουγέννων! Από τώρα μέχρι τα Θεοφάνια, στις 6 Ιανουαρίου, ενώνουμε τη μαγεία των Χριστουγέννων με τον ενθουσιασμό της Πρωτοχρονιάς του 2027.",
+      p2: "Απολαύστε τον χριστουγεννιάτικο στολισμό, τις γιορτινές δραστηριότητες και την επερχόμενη γιορτή της Πρωτοχρονιάς, με ένα ειδικό κινούμενο σχέδιο πυροτεχνημάτων και τη μετάβαση από το 2026 στο 2027!", b: "Εξερευνήστε τις γιορτές", x: "Κλείσιμο" },
+    tr: { t: "Noel henüz bitmedi!", p1: "SnakeList, Noel kutlamasını uzatmaya karar verdi! Şu andan 6 Ocak'taki Üç Kral Günü'ne kadar Noel'in büyüsünü 2027 Yeni Yıl heyecanıyla birleştiriyoruz.",
+      p2: "Noel süslemelerinin, şenlikli etkinliklerin ve yaklaşan Yeni Yıl kutlamasının tadını çıkarın: özel bir havai fişek animasyonu ve 2026'dan 2027'ye dönüşüm sizi bekliyor!", b: "Kutlamaları keşfedin", x: "Kapat" },
+    ru: { t: "Рождество ещё не закончилось!", p1: "SnakeList решил продлить рождественский праздник! С этого дня и до Дня трёх королей 6 января мы объединяем волшебство Рождества и радостное ожидание Нового 2027 года.",
+      p2: "Наслаждайтесь рождественскими украшениями, праздничными занятиями и предстоящим празднованием Нового года — со специальной анимацией фейерверка и превращением 2026 в 2027!", b: "Открыть праздничные события", x: "Закрыть" },
+    uk: { t: "Різдво ще не закінчилося!", p1: "SnakeList вирішив продовжити різдвяне свято! Відтепер і до Дня трьох королів 6 січня ми поєднуємо чарівність Різдва з радісним очікуванням Нового 2027 року.",
+      p2: "Насолоджуйтеся різдвяними прикрасами, святковими заходами та майбутнім святкуванням Нового року — зі спеціальною анімацією феєрверку та перетворенням 2026 на 2027!", b: "Переглянути святкування", x: "Закрити" },
+    ar: { t: "عيد الميلاد لم ينتهِ بعد!", p1: "قرّر SnakeList تمديد احتفالات عيد الميلاد! من الآن وحتى عيد الملوك الثلاثة في 6 يناير، نجمع بين سحر عيد الميلاد وحماس العام الجديد 2027.",
+      p2: "استمتع بزينة عيد الميلاد والأنشطة الاحتفالية واحتفال رأس السنة القادم، مع رسوم متحركة خاصة للألعاب النارية والتحوّل من 2026 إلى 2027!", b: "استكشف الاحتفالات", x: "إغلاق" },
+    iw: { t: "חג המולד עוד לא נגמר!", p1: "SnakeList החליטה להמשיך את חגיגות חג המולד! מעכשיו ועד חג שלושת המלכים ב־6 בינואר, אנחנו משלבים את קסם חג המולד עם ההתרגשות של השנה החדשה 2027.",
+      p2: "תיהנו מקישוטי חג המולד, מפעילויות חגיגיות ומחגיגת השנה החדשה הקרבה, עם אנימציית זיקוקים מיוחדת והמעבר מ־2026 ל־2027!", b: "גלו את החגיגות", x: "סגירה" },
+    hi: { t: "क्रिसमस अभी ख़त्म नहीं हुआ है!", p1: "SnakeList ने क्रिसमस का जश्न जारी रखने का फ़ैसला किया है! अभी से 6 जनवरी को थ्री किंग्स डे तक, हम क्रिसमस के जादू को नए साल 2027 के उत्साह के साथ जोड़ रहे हैं।",
+      p2: "क्रिसमस की सजावट, त्योहार की गतिविधियों और आने वाले नए साल के जश्न का आनंद लें, जिसमें आतिशबाज़ी का ख़ास एनिमेशन और 2026 से 2027 में बदलाव शामिल है!", b: "जश्न देखें", x: "बंद करें" },
+    id: { t: "Natal belum berakhir!", p1: "SnakeList memutuskan untuk melanjutkan perayaan Natal! Mulai sekarang hingga Hari Tiga Raja pada 6 Januari, kami memadukan keajaiban Natal dengan semarak Tahun Baru 2027.",
+      p2: "Nikmati dekorasi Natal, aktivitas meriah, dan perayaan Tahun Baru yang akan datang, lengkap dengan animasi kembang api istimewa dan perubahan dari 2026 ke 2027!", b: "Jelajahi perayaannya", x: "Tutup" },
+    vi: { t: "Giáng sinh vẫn chưa kết thúc!", p1: "SnakeList quyết định kéo dài lễ Giáng sinh! Từ bây giờ đến Lễ Ba Vua ngày 6 tháng 1, chúng tôi kết hợp điều kỳ diệu của Giáng sinh với niềm háo hức chào đón Năm mới 2027.",
+      p2: "Hãy tận hưởng đồ trang trí Giáng sinh, các hoạt động lễ hội và lễ đón Năm mới sắp tới, với hoạt ảnh pháo hoa đặc biệt và khoảnh khắc 2026 chuyển sang 2027!", b: "Khám phá các lễ hội", x: "Đóng" },
+    ja: { t: "クリスマスはまだ終わりません！", p1: "SnakeListはクリスマスのお祝いを延長することにしました！今日から1月6日の公現祭（三王の日）まで、クリスマスの魔法と2027年の新年のわくわく感をひとつにしてお届けします。",
+      p2: "クリスマスの飾り付けや季節のアクティビティ、そして特別な花火アニメーションと2026年から2027年への変化が楽しめる新年のお祝いをお楽しみください！", b: "お祝いを見てみる", x: "閉じる" },
+    ko: { t: "크리스마스는 아직 끝나지 않았어요!", p1: "SnakeList가 크리스마스 축하를 이어 가기로 했어요! 지금부터 1월 6일 주현절(삼왕의 날)까지 크리스마스의 마법과 2027년 새해의 설렘을 함께 즐겨 보세요.",
+      p2: "크리스마스 장식과 축제 활동, 그리고 특별한 불꽃놀이 애니메이션과 2026년에서 2027년으로 바뀌는 순간을 담은 다가오는 새해 축하 행사를 즐겨 보세요!", b: "축하 행사 둘러보기", x: "닫기" },
+    "zh-CN": { t: "圣诞节还没结束！", p1: "SnakeList 决定延长圣诞庆祝活动！从现在到 1 月 6 日的三王节，我们将圣诞节的魔力与 2027 新年的喜悦融为一体。",
+      p2: "欢迎欣赏圣诞装饰、参与节日活动，并期待即将到来的新年庆典——特别的烟花动画，以及从 2026 到 2027 的跨年变换！", b: "探索庆祝活动", x: "关闭" },
+    "zh-TW": { t: "聖誕節還沒結束！", p1: "SnakeList 決定延長聖誕慶祝活動！從現在到 1 月 6 日的三王節，我們將聖誕節的魔力與 2027 新年的喜悅融為一體。",
+      p2: "歡迎欣賞聖誕裝飾、參與節慶活動，並期待即將到來的新年慶典——特別的煙火動畫，以及從 2026 到 2027 的跨年變換！", b: "探索慶祝活動", x: "關閉" }
+  };
+  function annLang() { try { return (window.SL_LANG && SL_LANG.code && SL_LANG.code()) || "en"; } catch (e) { return "en"; } }
+  // the words for the language on screen: { w: words, own: true when they are hand-written (then Google's translation leaves them alone) }
+  function annWords(l) { l = l || annLang(); if (/^en\b/i.test(l)) return { w: ANN_EN, own: true, l: "en" }; var w = ANN_TR[l] || ANN_TR[String(l).split("-")[0]]; return w ? { w: w, own: true, l: l } : { w: ANN_EN, own: false, l: "en" }; }
+  /* ---- what is remembered ---- */
+  function annGet() { var v = lsGet(AKEY); if (v) return v; try { return sessionStorage.getItem(AKEY); } catch (e) { return null; } }
+  function annSet(how) {
+    var v = how + "|" + Date.now(); lsSet(AKEY, v);
+    if (lsGet(AKEY) !== v) { try { sessionStorage.setItem(AKEY, v); } catch (e) {} }   // (no localStorage - an embedded preview: at least this visit)
+    try { var C = window.SL_EVENTS && window.SL_EVENTS.cursor; if (C && C.syncTap) C.syncTap(); } catch (e) {}   // signed in: to the account too
+  }
+  // the account side (events/cursor.js reads and writes these with the account's preferences; nothing here talks to Firebase)
+  var annAcct = { checked: null };
+  window.SL_ANN_PREF = {
+    // the announcement ids seen on this device, as "id,id" (for the account)
+    get: function () { var ids = []; try { for (var i = 0; i < localStorage.length; i++) { var k = localStorage.key(i); if (k && k.indexOf("sl-ann:") === 0) ids.push(k.slice(7)); } } catch (e) {} if (annGet() && ids.indexOf(ANN_ID) < 0) ids.push(ANN_ID); return ids.sort().join(","); },
+    // the account's ids: each one counts as seen here; true when this device knows one the account does not (then cursor.js saves)
+    fromAccount: function (s, uid) {
+      var acc = String(s || "").split(",").filter(Boolean), mine = this.get().split(",").filter(Boolean);
+      acc.forEach(function (id) { if (/^[a-z0-9-]{1,40}$/.test(id) && !lsGet("sl-ann:" + id)) lsSet("sl-ann:" + id, "account|" + Date.now()); });
+      annAcct.checked = uid || "?";
+      return mine.some(function (id) { return acc.indexOf(id) < 0; });
+    },
+    checked: function (uid) { annAcct.checked = uid || "?"; }
+  };
+  function annSeen() { return !!annGet(); }
+  function annEligible() {
+    var EV = window.SL_EVENTS; if (!EV || !EV.seasonStage || !EV.time) return null;   // (not known yet)
+    var x = EV.seasonStage(EV.time.display());
+    return !!x && x.stage === "ny-countdown" && x.year === 2027;
+  }
+  // may it still be opened by hand (Events)? while Christmas is on: 26 December to the end of 6 January
+  function annOpenable() { var EV = window.SL_EVENTS, x = EV && EV.seasonStage && EV.time ? EV.seasonStage(EV.time.display()) : null; return !!x && /^(ny|kings)-/.test(x.stage) && x.year === 2027; }
   function visible(el) { if (!el || el.hidden || el.closest("[hidden]")) return false; var cs = getComputedStyle(el); if (cs.display === "none" || cs.visibility === "hidden" || +cs.opacity < .05) return false; var r = el.getBoundingClientRect(); return r.width > 0 && r.height > 0; }
   function othersOpen() {
     if (visible(D.querySelector(".tour-callout")) || visible(D.querySelector("#sl-level.open")) || visible(D.querySelector("#wn-sheet.open"))) return true;
     var ds = D.querySelectorAll('[role="dialog"][aria-modal="true"]');
-    for (var i = 0; i < ds.length; i++) if (ds[i].id !== "xm-welcome" && visible(ds[i])) return true;
+    for (var i = 0; i < ds.length; i++) if (ds[i].id !== "sl-ann" && visible(ds[i])) return true;
     var c = D.documentElement.classList;
-    return c.contains("sl3d-lock") || c.contains("sl-achdlg-on") || c.contains("sl-level-lock") || (window.SL_LAYERS && window.SL_LAYERS().length > 0);
+    if (c.contains("sl3d-lock") || c.contains("sl-achdlg-on") || c.contains("sl-level-lock") || c.contains("sl-modal-on") || (window.SL_LAYERS && window.SL_LAYERS().length > 0)) return true;
+    // a New Year moment (events/season.js) playing or offered, the Cabin, the map / quiz, a species page
+    if (D.querySelector(".sn-ov, .sn-inv, .sn-ten:not(.sn-ten-small), .sl-ny-cel, .sl-nyl-layer, .sl3d-open, .sl3d-ov:not([hidden])")) return true;
+    if (D.body && (D.body.classList.contains("xm-cabin-on") || D.body.classList.contains("map-full"))) return true;
+    var at = D.querySelector(".tab-btn.active"); if (at && !/^tab-(guide|wish|follow)$/.test(at.id)) return true;
+    return !!D.querySelector("#sp-page:not([hidden]), .sp-page.open, .sp-sheet.open, #sp-info.open, .species-page.open");
   }
-  // G33 (4 Dec 2026, one entry flow): the welcome is part of ENTERING SnakeList, never something that turns up later over
-  // what you are doing. It waits for the app's own pop-up turn (SL_canPrompt: the opening, the photo, "How well do you know
-  // snakes?" and the first-visit tutorial come first), and it is put off to the next visit (not marked seen) when:
-  //  * this is someone's very first visit (they get the level choice and the short tutorial; Christmas waits until next time),
-  //  * the decorations only arrived late (events/core.js switched them on mid-visit, or a preview was turned on), or
-  //  * by the time it could show, you have already started doing something (pressed a button, opened a panel or a tab).
-  // Once it has been shown it is marked seen straight away, so a reload or an open panel never brings it back.
-  var firstVisit = !lsGet("sl-tour-seen"), lateLoad = !!(window.__introDone && window.__heroEntered), acted = false, actT = 0;
+  // G33 (4 Dec 2026, one entry flow): part of ENTERING SnakeList, never something that turns up later over what you are doing.
+  // Put off to the next visit (not remembered as seen) when the decorations only arrived mid-visit, or when by the time it could
+  // show you have already started doing something in SnakeList (the first-visit level choice, tutorial, cookie question and
+  // What's new are part of entering, so taps there do not count).
+  var ONBOARD = "#tour-layer, .tour-callout, #sl-level, #wn-sheet, #sl-welcome, .ck-bar, #intro, #sl-hero, .sl-nudge, .keep-nudge, #sl-ann";
+  var lateLoad = !!(window.__introDone && window.__heroEntered), acted = false;
   function inList() { var h = D.getElementById("sl-hero"); return !!window.__introDone && (!h || h.hidden || !!window.__heroEntered); }
-  D.addEventListener("pointerdown", function (e) { if (e.isTrusted && inList() && e.target && e.target.closest && e.target.closest("button, a[href], [role=button], [role=tab], summary, input, select, .card") && !e.target.closest("#xm-welcome")) { acted = true; actT = Date.now(); } }, true);
-  D.addEventListener("keydown", function (e) { if (e.isTrusted && inList() && (e.key === "Enter" || e.key === " ") && D.activeElement && D.activeElement !== D.body && !D.activeElement.closest("#xm-welcome")) { acted = true; actT = Date.now(); } }, true);
+  D.addEventListener("pointerdown", function (e) { if (e.isTrusted && !annOpen && inList() && e.target && e.target.closest && e.target.closest("button, a[href], [role=button], [role=tab], summary, input, select, .card") && !e.target.closest(ONBOARD)) acted = true; }, true);
+  D.addEventListener("keydown", function (e) { var a = D.activeElement; if (e.isTrusted && !annOpen && inList() && (e.key === "Enter" || e.key === " ") && a && a !== D.body && !a.closest(ONBOARD)) acted = true; }, true);
+  function introOver() {
+    var de = D.documentElement, intro = D.getElementById("intro");
+    if (!window.__introDone || de.classList.contains("sl-intro-lock")) return false;
+    if (intro && !intro.hidden && !intro.classList.contains("intro-gone")) return false;
+    if ((window.SL_INTRO_ON ? window.SL_INTRO_ON() : D.querySelector(".sl-root.intro-on"))) return false;
+    var h = D.getElementById("sl-hero");
+    return !h || h.hidden || !!window.__heroEntered;
+  }
+  var annT = 0;
   function welcome() {
-    if (XM.kind !== "xm-app" || welcomeSeen()) return;
-    if (firstVisit || lateLoad) return;
-    var html = D.documentElement; html.classList.add("xm-welcome-visit");
-    var wn = D.getElementById("wn-sheet");
-    if (wn) {
+    if (XM.kind !== "xm-app" || annSeen() || lateLoad) return;
+    var html = D.documentElement, tries = 0, t0 = Date.now(), wnHooked = false;
+    // the automatic "What's new" sheet stays away on the announcement's visit (one pop-up, not two in a row)
+    function quietNews() {
+      var wn = D.getElementById("wn-sheet"); if (!wn || wnHooked) return; wnHooked = true;
       var auto = function () { return wn.classList.contains("open") && !wn.classList.contains("wn-v") && (D.getElementById("wn-x") || {}).hidden && /What's new/.test((D.getElementById("wn-h") || {}).textContent || ""); };
       var userAsked = false;
       D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".sl-ver, #updates-btn, #wn-all")) userAsked = true; }, true);
-      new MutationObserver(function () { if (!userAsked && auto()) wn.classList.remove("open"); }).observe(wn, { attributes: true, attributeFilter: ["class"] });
+      new MutationObserver(function () { if (!userAsked && annEligible() && !annSeen() && auto()) wn.classList.remove("open"); }).observe(wn, { attributes: true, attributeFilter: ["class"] });
       if (auto()) wn.classList.remove("open");
     }
     var orig = window.SL_canPrompt;
-    if (orig && !orig.__xm) { window.SL_canPrompt = function (ex) { return !wOpen && orig.apply(this, arguments); }; window.SL_canPrompt.__xm = 1; }
-    // (3 Dec 2026, Eduardo: it should appear faster when you enter SnakeList) - as soon as the opening animation has
-    // finished, on the photo, instead of waiting until you have scrolled down into the list
-    var tries = 0;
-    function introOver() {
-      var de = D.documentElement, intro = D.getElementById("intro");
-      if (!window.__introDone || de.classList.contains("sl-intro-lock")) return false;
-      if (intro && !intro.hidden && !intro.classList.contains("intro-gone")) return false;
-      if ((window.SL_INTRO_ON ? window.SL_INTRO_ON() : D.querySelector(".sl-root.intro-on"))) return false;
-      // (3 Dec 2026, Eduardo: panels "only appear after the opening, right away after scrolling down") - never over
-      // the cover photo: it waits until you have scrolled down into SnakeList, then opens straight away
-      var h = D.getElementById("sl-hero");
-      return !h || h.hidden || !!window.__heroEntered;
-    }
+    if (orig && !orig.__ann) { window.SL_canPrompt = function () { return !annOpen && orig.apply(this, arguments); }; window.SL_canPrompt.__ann = 1; }
     (function wait() {
-      // a panel of SnakeList's own (Settings, Achievements, Share, the 3D viewer...) opened after the opening = you are already
-      // using SnakeList, however it was opened - the welcome must not pop up the moment you close it
+      annT = 0;
+      if (annSeen()) return;
+      var el = annEligible();
+      if (el === false) return;                                  // (not the announcement's days: nothing to wait for)
+      if (el === true) { html.classList.add("xm-welcome-visit"); quietNews(); }
       if (introOver() && /(^|\s)(sl-achdlg-on|sl3d-lock)(\s|$)/.test(html.className)) acted = true;
-      if (acted || welcomeSeen()) { html.classList.remove("xm-welcome-visit"); return; } // (you are already using SnakeList: next visit)
+      if (window.SL_CAME_BACK) acted = true;   // (back from a species / family / place page: the visitor is in the middle of their visit)
+      if (acted) { html.classList.remove("xm-welcome-visit"); return; }   // (you are already using SnakeList: next visit)
+      // signed in: the account's answer first (a few seconds at most), so another device's "seen" counts
+      var EV = window.SL_EVENTS, u = EV && EV.user && EV.user(), acctWait = u && annAcct.checked !== u.uid && Date.now() - t0 < 6000;
       var turn = !window.SL_canPrompt || window.SL_canPrompt(null, true);
-      if (introOver() && turn && !othersOpen()) { if (++tries >= 2) return show(); } else tries = 0;
-      setTimeout(wait, 250);
+      if (el === true && !acctWait && introOver() && turn && !othersOpen()) { if (++tries >= 2) return annShow(true); } else tries = 0;
+      annT = setTimeout(wait, 250);
     })();
   }
-  function firstCard() { var cs = D.querySelectorAll("#grid .card[data-id]"); for (var i = 0; i < cs.length; i++) if (cs[i].offsetParent) return cs[i]; return null; }
-  function goTab(id) { var t = D.getElementById(id); if (t && !t.classList.contains("active")) t.click(); if (XM.cabin && id !== "tab-cabin") XM.cabin.close(); }
-  var NEWS = [
-    ["cover", "A festive cover", "pine branches with hanging baubles, fairy lights, snow and a Santa hat on the photo's snake", function () {
-      scrollTo({ top: 0, behavior: RM.matches ? "auto" : "smooth" }); setTimeout(function () { XM.point(D.querySelector("#sl-hero .xm-phat svg") || D.querySelector("#sl-hero .xm-corner.l") || D.getElementById("sl-hero"), "The cover is dressed for Christmas - and the snake has its Santa hat on.", { ms: 9000 }); }, 700); }],
-    ["logo", "The Christmas logo", "a Santa hat on the snake S, snow on the letters and a stocking full of presents", function () {
-      var l = D.querySelector(".sl-header .sl-titletext") || D.querySelector(".sl-header .sl-title"); XM.point(l, "SnakeList's own logo, with a Santa hat, a little snow and a stocking full of presents.", { ms: 9000 }); }],
-    ["icons", "Little Santa snakes", "a tiny snake in each species' own colours, in a Santa hat, by every name", function () {
-      goTab("tab-guide"); setTimeout(function () { var c = firstCard(), i = c && c.querySelector(".xm-spi"); XM.point(i || (c && c.querySelector(".card-name")), "Every snake has a tiny Santa-hat snake in its own colours by its name.", { ms: 9000 }); }, 400); }],
-    ["music", "Christmas music", "real recordings of Christmas songs by the fire - the music button is up by the other buttons", function () {
-      var b = D.getElementById("xm-music-btn"); XM.point(b, "Tap here for Christmas music. It plays along with the cabin's fireplace - each has its own volume.", { ms: 9000 }); }],
-    ["cabin", "The Christmas Cabin", "a new tab: open the day's present under the tree and decorate your tree", function () {
-      if (XM.cabin) XM.cabin.open(true); setTimeout(function () { XM.point(D.querySelector("#xm-cabin .xc-stage"), "Your Christmas Cabin. Tap today's present under the tree to open it.", { ms: 9000 }); }, 500); }],
-    ["tasks", "Christmas tasks", "little games - each one gives a decoration for your tree", function () {
-      if (XM.cabin) { XM.cabin.open(true); setTimeout(function () { XM.cabin.showTasks(); }, 400); } }]
-  ];
-  function show() {
-    if (D.getElementById("xm-welcome")) return;
-    var w = D.createElement("div"); w.id = "xm-welcome"; w.className = "xm-panel-wrap xm-wl"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "xm-wl-h");
-    w.innerHTML = '<div class="xm-panel-bg"></div><div class="xm-panel xm-wl-card">' +
-      '<div class="xm-ph"><h2 id="xm-wl-h">Merry Christmas from SnakeList!</h2><button type="button" class="xm-px" aria-label="Close"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></div>' +
-      '<p class="xm-wl-msg">SnakeList is dressed for the holidays. Every snake, map and list is right where you left it &ndash; just a little more festive.</p>' +
-      '<p class="xm-wl-sub">New for Christmas &ndash; tap one to see it</p>' +
-      '<ul class="xm-wl-list">' + NEWS.map(function (n, i) { return '<li><button type="button" data-news="' + i + '"><b>' + n[1] + "</b><span>" + n[2] + '</span><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M9 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button></li>'; }).join("") + "</ul>" +
-      '<button type="button" class="xm-wl-go">Explore SnakeList</button></div>';
-    var prev = D.activeElement;
-    function close() {
-      lsSet(WKEY, "1"); wOpen = false; D.documentElement.classList.remove("xm-welcome-open");
-      w.classList.add("xm-out"); setTimeout(function () { w.remove(); D.documentElement.classList.remove("xm-wl-up"); }, 200);
-      D.removeEventListener("keydown", key, true);
-      try { if (prev && prev.focus && D.contains(prev)) prev.focus({ preventScroll: true }); } catch (e) {}
+  /* ---- the picture: SnakeList green into a soft midnight blue, warm lights along the top, evergreen boughs, a few snowflakes,
+     three small fireworks (gold and silver) and fine stars - one inline SVG, drawn once ---- */
+  function annBough(x, y, rot, s, flip) {
+    var n = "", k, len, a;
+    for (k = 0; k <= 16; k++) {
+      var t = k / 16, px = 8 + 150 * t, py = 6 * Math.sin(t * 3.1);
+      len = 22 - 12 * t;
+      for (var j = 0; j < 2; j++) { a = (j ? 1 : -1) * (0.95 + (k % 3) * 0.12) - 0.25; n += "M" + px.toFixed(1) + " " + py.toFixed(1) + "l" + (Math.cos(a) * len * 0.5 + 4).toFixed(1) + " " + (Math.sin(a) * len).toFixed(1); }
     }
-    function key(e) { if (e.key === "Escape") { e.preventDefault(); close(); } }
-    w.querySelector(".xm-wl-go").onclick = close;
-    w.querySelector(".xm-px").onclick = close;
-    w.querySelector(".xm-panel-bg").onclick = close;
-    w.addEventListener("click", function (e) { var b = e.target.closest("[data-news]"); if (!b) return; close(); var n = NEWS[+b.getAttribute("data-news")]; setTimeout(n[3], 260); });
-    D.addEventListener("keydown", key, true);
-    D.body.appendChild(w); wOpen = true; lsSet(WKEY, "1"); // (G33: seen once shown - never again by itself, even after a reload)
-    D.documentElement.classList.add("xm-welcome-open", "xm-wl-up"); // (P18 perf: xm-wl-up = the welcome is on the page, until it has faded out - xmas.css hides the pill with it)
-    if (window.SL_promptShown) window.SL_promptShown();
-    try { w.querySelector(".xm-wl-go").focus({ preventScroll: true }); } catch (e) {}
+    return '<g transform="translate(' + x + " " + y + ") rotate(" + rot + ") scale(" + (flip ? -s : s) + " " + s + ')">' +
+      '<path d="M0 0Q80 10 160 2" stroke="#5a3d27" stroke-width="2.6" fill="none" stroke-linecap="round"/>' +
+      '<path d="' + n + '" stroke="#1d5a3a" stroke-width="3.4" stroke-linecap="round" fill="none"/>' +
+      '<path d="' + n + '" stroke="#2f7d50" stroke-width="2" stroke-linecap="round" fill="none" transform="translate(1.5 -1)"/>' +
+      '<path d="' + n + '" stroke="#5aa874" stroke-width=".9" stroke-linecap="round" fill="none" opacity=".75" transform="translate(2.5 -2)"/></g>';
   }
-  XM.welcome = show;
+  function annFlake(x, y, r, o) {
+    var arm = "M0 0V-" + r + "M0 -" + (r * .62).toFixed(1) + "l-" + (r * .26).toFixed(1) + " -" + (r * .24).toFixed(1) + "M0 -" + (r * .62).toFixed(1) + "l" + (r * .26).toFixed(1) + " -" + (r * .24).toFixed(1), g = "";
+    for (var i = 0; i < 6; i++) g += '<path d="' + arm + '" transform="rotate(' + i * 60 + ')"/>';
+    return '<g class="sa-fl" transform="translate(' + x + " " + y + ')" stroke="#fff" stroke-width="1.3" stroke-linecap="round" fill="none" opacity="' + o + '">' + g + "</g>";
+  }
+  function annBurst(cls, x, y, r, c1, c2) {
+    var s = "", i, a, n = 14;
+    for (i = 0; i < n; i++) { a = i / n * 6.2832; var r0 = r * .28, r1 = r * (i % 2 ? .82 : 1);
+      s += '<path d="M' + (Math.cos(a) * r0).toFixed(1) + " " + (Math.sin(a) * r0).toFixed(1) + "L" + (Math.cos(a) * r1).toFixed(1) + " " + (Math.sin(a) * r1).toFixed(1) + '"/>' +
+        '<circle cx="' + (Math.cos(a) * (r1 + 3)).toFixed(1) + '" cy="' + (Math.sin(a) * (r1 + 3)).toFixed(1) + '" r="1.3" fill="' + c2 + '" stroke="none"/>'; }
+    return '<g transform="translate(' + x + " " + y + ')"><g class="sa-bu ' + cls + '" stroke="' + c1 + '" stroke-width="1.4" stroke-linecap="round" fill="none">' + s + '<circle r="2.2" fill="' + c2 + '" stroke="none"/></g></g>';
+  }
+  var annArt = null;
+  function annSvg() {
+    if (annArt) return annArt;
+    var lights = "", wire = "M-10 6", i, gap = 64, BC = ["#FFE3A6", "#F4C86A", "#FFF1D2", "#E9B95C"];
+    for (i = 0; i < 11; i++) wire += "Q" + (i * gap + gap / 2 - 10) + " 30 " + (i * gap + gap - 10) + " 6";
+    for (i = 0; i < 20; i++) { var bx = i * gap / 2 + gap / 4 - 10, t = ((bx + 10) % gap) / gap, by = 6 + 24 * 2 * t * (1 - t) * 1.98;
+      lights += '<g transform="translate(' + bx.toFixed(1) + " " + by.toFixed(1) + ')"><circle class="sa-gl' + (i % 3 === 1 ? " sa-tw" : i % 3 === 2 ? " sa-tw sa-tw2" : "") + '" cy="7" r="10" fill="url(#sa-glow)"/>' +
+        '<rect x="-1.8" y="-1" width="3.6" height="3.4" rx="1" fill="#3a3a2c"/><path d="M0 2.2c2.8 0 3.8 3.2 3.8 5.6S2 12.6 0 12.6-3.8 10.2-3.8 7.8-2.8 2.2 0 2.2z" fill="' + BC[i % 4] + '"/></g>'; }
+    var stars = "", r = 11;
+    function rnd() { r = (r * 9301 + 49297) % 233280; return r / 233280; }
+    for (i = 0; i < 26; i++) { var sx = 300 + rnd() * 300, sy = 34 + rnd() * 96; stars += '<circle cx="' + sx.toFixed(1) + '" cy="' + sy.toFixed(1) + '" r="' + (0.5 + rnd() * 0.9).toFixed(2) + '" fill="' + (rnd() < .3 ? "#F3E2B4" : "#E6EDF7") + '" opacity="' + (0.45 + rnd() * 0.5).toFixed(2) + '"/>'; }
+    annArt = '<svg class="sl-ann-svg" viewBox="0 0 600 150" preserveAspectRatio="xMidYMax slice" aria-hidden="true" focusable="false"><defs>' +
+      '<linearGradient id="sa-sky" x1="0" y1="0" x2="1" y2=".35"><stop offset="0" stop-color="#3b8a5a"/><stop offset=".38" stop-color="#2d6f57"/><stop offset=".7" stop-color="#284e74"/><stop offset="1" stop-color="#22406b"/></linearGradient>' +
+      '<radialGradient id="sa-warm" cx=".16" cy=".2" r=".55"><stop offset="0" stop-color="#FFD98A" stop-opacity=".35"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>' +
+      '<radialGradient id="sa-glow"><stop offset="0" stop-color="#FFD98A" stop-opacity=".7"/><stop offset=".5" stop-color="#FFD98A" stop-opacity=".18"/><stop offset="1" stop-color="#FFD98A" stop-opacity="0"/></radialGradient>' +
+      '<linearGradient id="sa-hill" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#F4F7FA" stop-opacity=".95"/><stop offset="1" stop-color="#DCE6EE" stop-opacity=".95"/></linearGradient></defs>' +
+      '<rect width="600" height="150" fill="url(#sa-sky)"/><rect width="600" height="150" fill="url(#sa-warm)"/>' + stars +
+      annBurst("sa-b1", 452, 64, 30, "#E9C77B", "#FFF1CF") + annBurst("sa-b2", 534, 44, 21, "#D9E2EE", "#FFFFFF") + annBurst("sa-b3", 382, 46, 16, "#E9C77B", "#F6E3B0") +
+      '<path d="M0 150V128Q120 112 250 124T470 118T600 112V150Z" fill="url(#sa-hill)"/>' +
+      '<path d="M0 128Q120 112 250 124T470 118T600 112" stroke="#C9D4DF" stroke-width="1" fill="none" opacity=".8"/>' +
+      annFlake(214, 70, 7, .85) + annFlake(286, 98, 5, .7) + annFlake(150, 104, 4.5, .6) + annFlake(330, 64, 4, .55) + annFlake(590, 92, 5.5, .6) + annFlake(250, 44, 3.6, .5) +
+      annBough(-18, 140, -14, 1.12, false) + annBough(-10, 150, -30, .8, false) + annBough(618, 142, 13, .92, true) +
+      '<path d="M69 119v6" stroke="#C9A656" stroke-width="1.2"/><circle cx="69" cy="131" r="6.5" fill="#B63848"/><circle cx="67" cy="129" r="1.8" fill="#fff" opacity=".55"/>' +
+      '<path d="M112 108v6" stroke="#C9A656" stroke-width="1.2"/><circle cx="112" cy="119" r="5.4" fill="#D8B24A"/><circle cx="110.4" cy="117.4" r="1.4" fill="#fff" opacity=".6"/>' +
+      '<circle cx="548" cy="124" r="5.6" fill="#C9D3DF"/><circle cx="546.4" cy="122.4" r="1.5" fill="#fff" opacity=".7"/>' +
+      '<path d="' + wire + '" stroke="#24302a" stroke-width="1.3" fill="none" opacity=".8"/>' + lights + "</svg>";
+    return annArt;
+  }
+  function annDates(l) {
+    try { var f = new Intl.DateTimeFormat(l === "iw" ? "he" : l, { day: "numeric", month: "short", timeZone: "UTC" }); return f.format(new Date(Date.UTC(2026, 11, 26))) + " \u2013 " + f.format(new Date(Date.UTC(2027, 0, 6))); }
+    catch (e) { return "26 Dec \u2013 6 Jan"; }
+  }
+  var annEl = null;
+  function annPaint(w) {
+    var W0 = annWords(), T = W0.w, rtl = /^(ar|iw|he|fa|ur)$/.test(W0.l);
+    w.querySelector(".sl-ann-card").setAttribute("translate", W0.own ? "no" : "yes");
+    w.querySelector(".sl-ann-card").classList.toggle("notranslate", W0.own);
+    w.querySelector(".sl-ann-body").setAttribute("dir", rtl ? "rtl" : "ltr");
+    w.querySelector(".sl-ann-body").setAttribute("lang", W0.l === "iw" ? "he" : W0.l);
+    w.querySelector(".sl-ann-when").textContent = annDates(W0.l);
+    w.querySelector(".sl-ann-tt").textContent = T.t;
+    w.querySelector(".sl-ann-p1").textContent = T.p1;
+    w.querySelector(".sl-ann-p2").textContent = T.p2;
+    w.querySelector(".sl-ann-go").textContent = T.b;
+    w.querySelector(".sl-ann-x").setAttribute("aria-label", T.x || "Close");
+  }
+  function annShow(auto) {
+    if (annEl) return annEl;
+    var w = D.createElement("div"); w.id = "sl-ann"; w.className = "sl-ann-wrap"; w.setAttribute("role", "dialog"); w.setAttribute("aria-modal", "true"); w.setAttribute("aria-labelledby", "sl-ann-h"); w.setAttribute("aria-describedby", "sl-ann-d");
+    w.setAttribute("data-ann", ANN_ID); w.setAttribute("data-auto", auto ? "1" : "0");
+    w.innerHTML = '<div class="sl-ann-bg"></div><div class="sl-ann-card">' +
+      '<div class="sl-ann-art">' + annSvg() + "</div>" +
+      '<button type="button" class="sl-ann-x"><svg viewBox="0 0 24 24" width="16" height="16" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>' +
+      '<div class="sl-ann-body"><p class="sl-ann-when"></p>' +
+      '<h2 id="sl-ann-h"><span class="sl-ann-em" aria-hidden="true">\uD83C\uDF84</span> <span class="sl-ann-tt"></span> <span class="sl-ann-em" aria-hidden="true">\u2728</span></h2>' +
+      '<div id="sl-ann-d"><p class="sl-ann-p1"></p><p class="sl-ann-p2"></p></div>' +
+      '<button type="button" class="sl-ann-go"></button></div></div>';
+    annPaint(w);
+    var prev = D.activeElement;
+    function close(how) {
+      if (!annEl) return; annEl = null; annOpen = false;
+      annSet(how); D.documentElement.classList.remove("xm-welcome-open", "sl-ann-on");
+      D.removeEventListener("keydown", key, true); D.removeEventListener("sl-lang-changed", relang);
+      w.classList.add("sl-ann-out"); setTimeout(function () { w.remove(); D.documentElement.classList.remove("xm-wl-up"); }, 220);
+      try { if (prev && prev.focus && D.contains(prev) && how !== "explored") prev.focus({ preventScroll: true }); } catch (e) {}
+    }
+    function key(e) {
+      if (e.key === "Escape") { e.preventDefault(); close("dismissed"); return; }
+      if (e.key === "Tab") { var f = [w.querySelector(".sl-ann-x"), w.querySelector(".sl-ann-go")], i = f.indexOf(D.activeElement); if (e.shiftKey ? i <= 0 : i === f.length - 1) { e.preventDefault(); f[e.shiftKey ? f.length - 1 : 0].focus(); } }
+    }
+    function relang() { if (annEl) annPaint(w); }
+    w.querySelector(".sl-ann-go").onclick = function () {
+      close("explored");
+      setTimeout(function () { var EV = window.SL_EVENTS; if (EV && EV.openCountdown) EV.openCountdown(); else { var b = D.getElementById("sl-ev-banner"); if (b) b.click(); } }, 240);
+    };
+    w.querySelector(".sl-ann-x").onclick = function () { close("dismissed"); };
+    w.querySelector(".sl-ann-bg").onclick = function () { close("dismissed"); };
+    D.addEventListener("keydown", key, true); D.addEventListener("sl-lang-changed", relang);
+    D.body.appendChild(w); annEl = w; annOpen = true; annSet("seen");   // (seen once shown - never again by itself, even after a reload)
+    D.documentElement.classList.add("xm-welcome-open", "xm-wl-up", "sl-ann-on");
+    if (auto && window.SL_promptShown) window.SL_promptShown();
+    try { w.querySelector(".sl-ann-go").focus({ preventScroll: true }); } catch (e) {}
+    return w;
+  }
+  // for the Events window and the season row (events/countdown.js) and the tests
+  window.SL_ANN = { id: ANN_ID, key: AKEY, open: function () { return annShow(false); }, seen: function () { return annGet(); }, eligible: function () { return annEligible(); },
+    openable: function () { return annOpenable(); }, label: function () { return annWords().w.t.replace(/[!！\u00a0]+$/, ""); }, own: function () { return annWords().own; }, isOpen: function () { return annOpen; } };
+  XM.welcome = window.SL_ANN.open;
 
   /* the cover and the logo are dressed the moment they arrive, while the (large) page is still loading */
   function dressCover() {

@@ -13,7 +13,7 @@ async function once(browser, URL0) {
   await cdp.send('Network.enable'); await cdp.send('Network.setCacheDisabled', { cacheDisabled: true });
   await cdp.send('Network.emulateNetworkConditions', { offline: false, latency: 150, downloadThroughput: 1.6e6 / 8, uploadThroughput: 750e3 / 8 });
   await cdp.send('Performance.enable', { timeDomain: 'threadTicks' });
-  await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); });
+  await p.addInitScript(() => { for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); });
   await p.goto(URL0, { waitUntil: 'commit', timeout: 300000 });
   await p.waitForFunction(() => document.readyState !== 'loading' && window.__introDone && document.querySelector('#grid .card'), null, { timeout: 300000, polling: 200 });
   const { metrics } = await cdp.send('Performance.getMetrics');

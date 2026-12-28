@@ -37,7 +37,7 @@ async function open(b, o) {
   });
   await p.addInitScript((a) => {
     if (sessionStorage.getItem('t-init')) return; sessionStorage.setItem('t-init', '1');
-    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'].forEach((k) => localStorage.setItem(k, '1'));
+    ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027'].forEach((k) => localStorage.setItem(k, '1'));
     localStorage.setItem('sl-consent', 'essential'); if (a.th) localStorage.setItem('sl-theme', a.th); if (a.seen) localStorage.setItem('sl-ny-fx-seen:2027', '1');
   }, { th: o.theme || null, seen: !!o.seen });
   if (o.time) await p.clock.install({ time: new Date(o.time) });

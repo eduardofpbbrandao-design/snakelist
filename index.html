@@ -127,7 +127,7 @@ if(!W.SL_PREVIEW_ON)W.SL_PREVIEW_ON=on;
 if(/[?&]countdown-finale-preview=1(&|$)|cd-finale-preview/.test(L.search+L.hash))window.__slCdFinPv=1;
 if(m){var v=decodeURIComponent(m[1]);if(v==="events")S.setItem(K,"1");else if(v==="events-off"||v==="off"||v==="none")S.setItem(K,"0");var u=new URL(L.href);u.searchParams.delete("preview");history.replaceState(history.state,"",u.pathname+u.search+u.hash)}
 on=window.SL_PREVIEW_ON?(window.SL_PREVIEW_ON("events")||window.SL_PREVIEW_ON("newyear")||window.SL_PREVIEW_ON("festivals")):(S.getItem(K)==="1"||S.getItem("sl-art-preview-newyear")==="1"||S.getItem("sl-art-preview-festivals")==="1");
-if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"27127ba373",p=d.head||h;
+if(window.SL_EV)return;var d=document,h=d.documentElement,root=new URL("./",L.href).href+"events/",q="?v="+"79784ef58c",p=d.head||h;
 function css(){var l=d.createElement("link");l.rel="stylesheet";l.href=root+"events.css"+q;p.appendChild(l)}
 function js(n,f){var s=d.createElement("script");s.src=root+n+".js"+q;s.async=false;if(f)s.onload=f;p.appendChild(s)}
 function full(){window.SL_EV={on:true,root:root};h.classList.add("sl-ev-on");css();
@@ -550,7 +550,7 @@ document.documentElement.setAttribute("data-sl-fstyle", "b");
   var FIX = { "sl-start-from": "photo", "sl-intro-seen": "1", "sl-tour-seen": "1", "sl-tour-done": "1", "sl-level-seen": "1",
     "sl-news-off": "1", "sl-news-shown": "1", "sl-xmas-welcome-seen": "1", "sl-idea-tip": "1", "sl-coach-tip": "1",
     "sl-bm-hint-done": "1", "sl-ev-pvtip": "1", "sl-install-nudge-shown": "1", "sl-ipc-shown": "1", "sl-cabin-hint3d": "1" };
-  var PRE = ["sl-xmas-welcome-seen:", "sl-tour-tip-", "sl-ev-legend-seen:"];
+  var PRE = ["sl-xmas-welcome-seen:", "sl-ann:", "sl-tour-tip-", "sl-ev-legend-seen:"];
   function fixed(k) {
     k = String(k);
     if (Object.prototype.hasOwnProperty.call(FIX, k)) return FIX[k];
@@ -8814,7 +8814,7 @@ html.sl-fs-mode .sl-root #sl-fsheet button.gx-pickbtn { min-height: 44px; }
    (The modal ones - level choice, tutorial, Christmas welcome, What's new - never open at all: their turn is closed.) */
 html.sl-present .sl-nudge, html.sl-present .keep-nudge, html.sl-present #sl-idea, html.sl-present .sl-tour-tip,
 html.sl-present .sl-coach-tip, html.sl-present .sl-ev-toast, html.sl-present #sl-welcome, html.sl-present .xm-pt,
-html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-fest-banner, html.sl-present #slp-card { display: none !important; }
+html.sl-present .xm-pt-ring, html.sl-present #xm-welcome, html.sl-present #sl-ann, html.sl-present #sl-fest-banner, html.sl-present #slp-card { display: none !important; }
 /* the small pill at the very top of the page (it scrolls away with it, so it never sits over the content): says the mode is on,
    Exit turns it off, x puts the pill away for this visit (Settings still has the switch) */
 .sl-pres-pill { position: absolute; left: 50%; top: 4px; transform: translateX(-50%); z-index: 2147482000; display: inline-flex; align-items: center; gap: 2px;
@@ -44184,7 +44184,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   var origCan = W.SL_canPrompt;
   if (origCan && !origCan.__tour) { W.SL_canPrompt = function (ex, corner) { return !autoPending && !cur && origCan.apply(this, arguments); }; /* (every argument passed on: v6.3x added a second one) */ W.SL_canPrompt.__tour = 1; }
   function othersOpen() {
-    return !!D.querySelector("#wn-sheet.open, #sl-level.open, .note-sheet.open, .map-sheet.open, .report-sheet.open, .ins-sheet.open, .photo-lightbox.open, #xm-welcome, .signin-page:not([hidden])")
+    return !!D.querySelector("#wn-sheet.open, #sl-level.open, .note-sheet.open, .map-sheet.open, .report-sheet.open, .ins-sheet.open, .photo-lightbox.open, #xm-welcome, #sl-ann, .signin-page:not([hidden])")
       || de.classList.contains("sl-achdlg-on") || de.classList.contains("sl-level-lock");
   }
 

@@ -11,7 +11,7 @@ const URL0 = process.argv[2] || 'http://127.0.0.1:9201/', phone = (process.argv[
   const ctx = await browser.newContext(phone ? { viewport: { width: 390, height: 844 }, deviceScaleFactor: 3, isMobile: true, hasTouch: true } : { viewport: { width: 1366, height: 860 } });
   const p = await ctx.newPage();
   await p.addInitScript(() => { if (sessionStorage.getItem('__seeded')) return; sessionStorage.setItem('__seeded', '1');
-    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); });
+    for (const k of ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027']) localStorage.setItem(k, '1'); localStorage.setItem('sl-consent', 'essential'); });
   const cdp = await ctx.newCDPSession(p);
   if (phone) await cdp.send('Emulation.setCPUThrottlingRate', { rate: 4 });
   await p.goto(URL0, { waitUntil: 'commit' });

@@ -12,7 +12,7 @@ const PORT = +(process.env.PORT || 9571), PAGE = process.env.PAGE || 'index.html
 const args = process.argv.slice(2), OUT = args.find((a) => !a.startsWith('--')) || 'docs/evidence/visual-baseline';
 const CMP = (args.find((a) => a.startsWith('--compare=')) || '').slice(10);
 fs.mkdirSync(OUT, { recursive: true });
-const seen = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026'];
+const seen = ['sl-intro-seen', 'sl-tour-done', 'sl-tour-seen', 'sl-news-off', 'sl-level-seen', 'sl-xmas-welcome-seen:xmas2026', 'sl-ann:xmas-extended-2027'];
 async function open(b, w, h, dark, mobile) {
   const ctx = await b.newContext({ viewport: { width: w, height: h }, isMobile: mobile, hasTouch: mobile, colorScheme: dark ? 'dark' : 'light', reducedMotion: 'reduce' });
   const p = await ctx.newPage(); await p.route(/^https?:\/\/(?!localhost|127\.0\.0\.1)/, (r) => r.abort());
