@@ -101,7 +101,9 @@ const SCAN = (opt) => {
     if (a.tagName === 'BUTTON' && /inline/.test(cs.display) && a.parentElement && a.parentElement.tagName === 'P' && [...a.parentElement.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 2)) return true; // a link-like button in a sentence
     if (a.tagName !== 'A') return false; if (cs.display !== 'inline') return false;
     let p = a.parentElement; if (!p) return false; if (/^(SUP|SUB)$/.test(p.tagName)) return true;
-    for (let k = 0; k < 2 && p; k++, p = p.parentElement) if ([...p.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim().length > 2)) return true; return false; };
+    // (Google Translate wraps the words of a sentence in <font> elements: those count as the sentence's text too)
+    const words = (n) => (n.nodeType === 3 || n.nodeType === 1 && n.tagName === 'FONT' && !n.querySelector('a, button')) && n.textContent.trim().length > 2;
+    for (let k = 0; k < 2 && p; k++, p = p.parentElement) if ([...p.childNodes].some(words)) return true; return false; };
   // things drawn as parts of a PICTURE (the Cabin's 24 presents piled under the tree): they layer like the picture on purpose;
   // what counts for them is that each keeps a part you can tap (HOTSPOT below), not that their boxes never cross
   const PIC = '.xc-prs > .xc-pr, [data-hotspot]';

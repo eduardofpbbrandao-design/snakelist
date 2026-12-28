@@ -10051,6 +10051,18 @@ button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
    The groups of tools may now go onto a second line whenever they do not fit, in any language (in English at 1280+ they
    still fit on one line, so nothing changes there). Full screen and landscape phones keep their own one-line rules. */
 .heat-panel > #mx-bar .mx-in { flex-wrap: wrap; row-gap: 8px; } /* (in full screen the bar moves into the map stage: not this rule) */
+/* (2c) Sightings' two tabs on a narrow phone: in Portuguese "Meus avistamentos" ran 8 px out of its half at 320 px (nowrap) -
+   a long name may now take two lines inside its own tab, centred; the tabs keep their size and colours */
+@media (max-width: 600px) {
+  #sj-host #sj-nav button { white-space: normal; min-width: 0; line-height: 1.2; text-align: center; justify-content: center; overflow-wrap: break-word; }
+}
+/* (2d) the homepage quiz panel's button kept its words on one line: in Spanish at 320 px "Prueba el cuestionario de la serpiente"
+   pushed the page 22 px sideways. A long name may now take two lines inside the button (same size, colours and shape) */
+#sl-quizp .sl-quizp-go { white-space: normal; max-width: 100%; min-width: 0; line-height: 1.2; text-align: center; padding-block: 4px; }
+/* (2e) a tab name with one word longer than its tab (the browser's text at 150 % on a 360 px phone: "Christmas" 4 px wider than
+   the Christmas Cabin tab; long German / Finnish words) breaks with a hyphen inside the tab instead of running out of it.
+   Only such a word is touched; the tabs keep their size, look and spacing */
+.sl-root .tabs .tab-btn { overflow-wrap: break-word; hyphens: auto; -webkit-hyphens: auto; }
 /* (3) small tap targets in the header: "All about snakes" / "About creator" were 16 px lines - 24 px targets, the same look */
 .sl-root .sl-me a { display: inline-block; padding: 4px 0; }
 /* (4) the version chip in the top line: an inline chip with padding was taller than the line, so the line (one line, cut with
@@ -49293,6 +49305,9 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     W.addEventListener("scroll", soon, { passive: true }); W.addEventListener("resize", soon); W.addEventListener("sl-refreshed", soon);
     new MutationObserver(soon).observe(B, { attributes: true, attributeFilter: ["class"] });
     new MutationObserver(soon).observe(R, { attributes: true, attributeFilter: ["class"] }); /* (the bottom bar comes or goes) */
+    /* (layout-p28: the page re-flowing under a button that stays put - Google Translate's longer words, a card growing -
+       is checked too: in French at 320 px "Back to top" was left over a card's "Voir plus d'infos") */
+    if (W.ResizeObserver) new ResizeObserver(soon).observe(B);
     top.hidden = true; soon();
   }
 
@@ -49455,6 +49470,16 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
       fade(t);
     }
   }
+  // (c) the hearts / extra tags drawn over the cards (#fav-layer) re-place themselves when the list changes or the page resizes.
+  // A card can also change inside itself while the list keeps its size - Google Translate's longer title or tags (es at 320 px:
+  // "Devorador de serpientes" was left over the next card's bell): its title and tag rows are watched too and the layer is asked
+  // to re-place itself (the same "sl-favs" signal it already listens to), at most once per 150 ms
+  (function () {
+    var grid = D.getElementById("grid"); if (!grid || !W.ResizeObserver) return;
+    var rt = 0, ro = new ResizeObserver(function () { clearTimeout(rt); rt = setTimeout(function () { if (grid.offsetParent) W.dispatchEvent(new Event("sl-favs")); }, 150); }); // (only while the list is on screen)
+    function watch() { [].forEach.call(grid.querySelectorAll(".card > .card-top, .card .card-tags"), function (e) { if (!e.__p28) { e.__p28 = 1; ro.observe(e); } }); }
+    new MutationObserver(watch).observe(grid, { childList: true }); watch();
+  })();
   var ft = 0; function soonTabs() { cancelAnimationFrame(ft); ft = requestAnimationFrame(fitTabs); }
   D.addEventListener("sl-settings-open", function () { soonTabs(); setTimeout(fitTabs, 300); });
   D.addEventListener("sl-lang-changed", function () { setTimeout(fitTabs, 1500); });
