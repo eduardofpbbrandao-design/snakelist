@@ -1409,6 +1409,7 @@
         }).then(function (info) { r.classList.remove("xc-3d-warm"); if (lb) lb.textContent = "Lighting the fire…"; window.__cabinPrep = info; if (info && info.lite) { C.lite = true; throw new Error("lite"); } return G3; });
       });
       G3P.catch(function () {});
+      (function (P) { P.then(function () { P.ok = true; }, function () { P.ok = true; }); })(G3P);
     }
     G3P.then(function () {
       r.classList.remove("xc-3d-wait");
@@ -1766,6 +1767,7 @@
   }
   var mountT = 0, giftT = 0, LOOKED = false;
   function openCabin(push) {
+    clearTimeout(freeT); freeT = 0;
     // SnakeList under the opening photo is drawn only a few seconds after the photo comes to rest (content-visibility:
     // hidden until then); a Cabin opened before that (?tab=cabin, the tutorial) could not be seen, focused or pressed
     var draw = function () { if (window.__introUnhide && (window.SL_INTRO_ON ? window.SL_INTRO_ON() : D.querySelector(".sl-root.intro-on")) && C.root && !C.root.hidden) try { window.__introUnhide(); } catch (e) {} };
@@ -1793,11 +1795,22 @@
     }
     var tabs2 = D.querySelector(".tabs"); if (tabs2 && push) tabs2.scrollIntoView({ block: "start", behavior: RM.matches ? "auto" : "smooth" });
   }
+  var freeT = 0;
+  function free3d() {
+    freeT = 0; if (C.root && !C.root.hidden) return;   // (opened again meanwhile)
+    if (G3P && !G3P.ok) { freeT = setTimeout(free3d, 5000); return; }   // (still being made: let it finish first)
+    if (G3) { try { G3.dispose(); } catch (e) {} G3 = null; }
+    G3P = null; if (C.root) { C.root.classList.remove("xc-3d", "xc-3d-wait", "xc-3d-warm"); var gl = C.root.querySelector(".xc-gl"); if (gl) gl.innerHTML = ""; }
+  }
   function closeCabin() {
     if (!C.root || C.root.hidden) return;
     clearInterval(dayT); clearInterval(giftT);
     C.root.hidden = true; D.body.classList.remove("xm-cabin-on"); hideDlgs();
     cancelTug(false); if (G3) G3.stop(); clearInterval(pauseT); window.__xcBusy = 0;
+    // (P0 memory, 27 Dec 2026: the 3D room used to stay in memory - its WebGL context, textures and scene, 100+ MB - for as
+    // long as the page was open. Now it is let go once the Cabin has been closed for a little while; popping out and back in
+    // quickly still finds it ready, and coming back later builds it again without the entrance)
+    clearTimeout(freeT); if (G3 || G3P) freeT = setTimeout(free3d, window.XM_CABIN_FREE_MS != null ? window.XM_CABIN_FREE_MS : 20000);
     if (C.root.classList.contains("xc-fs")) toggleFull();
     var b = D.getElementById("tab-cabin"); if (b) { b.classList.remove("xm-active"); b.removeAttribute("aria-current"); }
     if (XM.audio && FIRE_MINE) { FIRE_MINE = false; XM.audio.setFire(false); }

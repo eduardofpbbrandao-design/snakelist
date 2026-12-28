@@ -1,0 +1,7411 @@
+{
+ "base": "http://127.0.0.1:9872/index.html",
+ "date": "2026-12-28T05:07:21.495Z",
+ "quick": false,
+ "idleSeconds": 300,
+ "loops": 10,
+ "ext": true,
+ "chromium": "158.0.8127.88",
+ "scenarios": {
+  "phone:loop": {
+   "readings": [
+    {
+     "label": "loop 0",
+     "profile": "phone",
+     "t": 1798434494381,
+     "gc": true,
+     "heapUsedMB": 23.3,
+     "heapTotalMB": 25.9,
+     "jsHeapUsedMB": 23.3,
+     "jsHeapTotalMB": 25.9,
+     "nodes": 26638,
+     "listeners": 1226,
+     "documents": 26,
+     "frames": 25,
+     "layoutObjects": 7445,
+     "rendererPssMB": 293.8,
+     "allRenderersPssMB": 293.8,
+     "renderers": 1,
+     "gpuPssMB": 29.5,
+     "browserPssMB": 22.4,
+     "otherPssMB": 21.8,
+     "totalPssMB": 367.6,
+     "rendererRssMB": 413.4,
+     "gpuRssMB": 92.1,
+     "img": {
+      "loaded": 20,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 15,
+      "total": 37,
+      "decodedBytes": 19786792,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ],
+       [
+        330616,
+        "289x286",
+        "christmas/hats/ui-1310f8ba59b7c4.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 18.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 0,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 12,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 5,
+      "soon (index.html:43068:75)": 2,
+      "simFrame (christmas/xmas.js:711:23)": 5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28106,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 0.8,
+      "Image": 4.2,
+      "Font": 0.2,
+      "Document": 1.8,
+      "Fetch": 0.1,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 149,
+     "netTotalMB": 7.2,
+     "errors": 0,
+     "liveCanvases": [
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 240x240",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "hero-fillc 20x43",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "globe-stage mx-on 1x1"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 298.6,
+       "malloc/allocated_objects": 296.3,
+       "gpu": 5,
+       "gpu/shared_images": 3.8,
+       "malloc/partitions": 2.2,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5,
+       "gpu/transfer_memory": 1.1
+      },
+      "Renderer:24907": {
+       "malloc": 75.1,
+       "malloc/allocated_objects": 63.8,
+       "partition_alloc": 61.3,
+       "cc": 46.3,
+       "cc/image_memory": 41,
+       "blink_objects": 37,
+       "blink_gc": 30.1,
+       "blink_gc/main": 30.1,
+       "v8": 28.1,
+       "v8/main": 26.1,
+       "shared_memory": 12.8,
+       "discardable": 11.8,
+       "malloc/partitions": 11.3,
+       "web_cache": 9.4,
+       "canvas": 7.4,
+       "parkable_strings": 7.1,
+       "canvas/ResourceProvider": 6.4,
+       "cc/tile_memory": 5.3
+      }
+     }
+    },
+    {
+     "label": "loop 1",
+     "profile": "phone",
+     "t": 1798434636261,
+     "gc": true,
+     "heapUsedMB": 49.7,
+     "heapTotalMB": 51.4,
+     "jsHeapUsedMB": 49.7,
+     "jsHeapTotalMB": 51.4,
+     "nodes": 29401,
+     "listeners": 1255,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7492,
+     "rendererPssMB": 480.4,
+     "allRenderersPssMB": 480.4,
+     "renderers": 1,
+     "gpuPssMB": 67.2,
+     "browserPssMB": 33.7,
+     "otherPssMB": 82.4,
+     "totalPssMB": 663.8,
+     "rendererRssMB": 610.8,
+     "gpuRssMB": 142.7,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 3,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 6,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 4,
+      "soon (index.html:43068:75)": 2
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.5,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 259,
+     "netTotalMB": 17.1,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "globe-stage mx-on 1x1",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 240x240",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 468x208",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 256x256",
+      "DETACHED ? 1024x1024",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 512x512",
+      "hero-fillc 20x43"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 299.1,
+       "malloc/allocated_objects": 296.1,
+       "gpu": 3.2,
+       "gpu/shared_images": 3.2,
+       "malloc/partitions": 3,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "cc": 115,
+       "partition_alloc": 113.9,
+       "cc/image_memory": 109.6,
+       "malloc": 98.5,
+       "malloc/allocated_objects": 90.8,
+       "v8": 54.4,
+       "v8/main": 52.4,
+       "blink_gc": 40.8,
+       "blink_gc/main": 40.8,
+       "blink_objects": 40.4,
+       "canvas": 21,
+       "shared_memory": 18,
+       "web_cache": 18,
+       "canvas/ResourceProvider": 15.7,
+       "malloc/partitions": 7.7,
+       "parkable_strings": 7.1,
+       "cc/tile_memory": 5.4,
+       "skia": 3
+      }
+     }
+    },
+    {
+     "label": "loop 2",
+     "profile": "phone",
+     "t": 1798434741908,
+     "gc": true,
+     "heapUsedMB": 49.4,
+     "heapTotalMB": 51.9,
+     "jsHeapUsedMB": 49.4,
+     "jsHeapTotalMB": 51.9,
+     "nodes": 29458,
+     "listeners": 1268,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7494,
+     "rendererPssMB": 526,
+     "allRenderersPssMB": 526,
+     "renderers": 1,
+     "gpuPssMB": 78.2,
+     "browserPssMB": 36.8,
+     "otherPssMB": 79.1,
+     "totalPssMB": 720.2,
+     "rendererRssMB": 660.2,
+     "gpuRssMB": 157.5,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 4,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 6,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 4.5,
+      "soon (index.html:43068:75)": 1
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.5,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 327,
+     "netTotalMB": 17.1,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "hero-fillc 20x43",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 468x208",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 240x240",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "globe-stage mx-on 1x1",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 1024x1024",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 307.7,
+       "malloc/allocated_objects": 298.7,
+       "malloc/partitions": 9,
+       "gpu": 6.6,
+       "gpu/shared_images": 6.6,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "cc": 121.8,
+       "partition_alloc": 121.3,
+       "cc/image_memory": 116.2,
+       "malloc": 108.4,
+       "malloc/allocated_objects": 100.8,
+       "v8": 55.5,
+       "v8/main": 53.5,
+       "blink_gc": 44,
+       "blink_gc/main": 44,
+       "blink_objects": 40.3,
+       "canvas": 29,
+       "canvas/ResourceProvider": 23.1,
+       "shared_memory": 22.1,
+       "web_cache": 16.1,
+       "parkable_strings": 8.7,
+       "malloc/partitions": 7.6,
+       "cc/tile_memory": 5.6,
+       "skia": 3.1
+      }
+     }
+    },
+    {
+     "label": "loop 3",
+     "profile": "phone",
+     "t": 1798434839594,
+     "gc": true,
+     "heapUsedMB": 49.8,
+     "heapTotalMB": 52.2,
+     "jsHeapUsedMB": 49.9,
+     "jsHeapTotalMB": 52.2,
+     "nodes": 29511,
+     "listeners": 1281,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7492,
+     "rendererPssMB": 539.4,
+     "allRenderersPssMB": 539.4,
+     "renderers": 1,
+     "gpuPssMB": 85.6,
+     "browserPssMB": 40.9,
+     "otherPssMB": 76.5,
+     "totalPssMB": 742.5,
+     "rendererRssMB": 676.3,
+     "gpuRssMB": 167.6,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 5,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 7,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 5,
+      "soon (index.html:43068:75)": 2
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.5,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 347,
+     "netTotalMB": 17.2,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "DETACHED ? 240x240",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 468x208",
+      "DETACHED ? 256x256",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "hero-fillc 20x43",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 1024x1024",
+      "DETACHED ? 512x512",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 309.7,
+       "malloc/allocated_objects": 298.7,
+       "malloc/partitions": 11,
+       "gpu": 6.9,
+       "gpu/shared_images": 6.9,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "partition_alloc": 121.4,
+       "malloc": 119.5,
+       "malloc/allocated_objects": 111.2,
+       "cc": 86.5,
+       "cc/image_memory": 80.9,
+       "v8": 55.9,
+       "v8/main": 53.9,
+       "blink_gc": 47.2,
+       "blink_gc/main": 47.2,
+       "canvas": 41.6,
+       "blink_objects": 40.1,
+       "canvas/ResourceProvider": 30.4,
+       "shared_memory": 27.7,
+       "discardable": 23.5,
+       "web_cache": 14.1,
+       "parkable_strings": 10.5,
+       "malloc/partitions": 8.3,
+       "cc/tile_memory": 5.6
+      }
+     }
+    },
+    {
+     "label": "loop 4",
+     "profile": "phone",
+     "t": 1798434929410,
+     "gc": true,
+     "heapUsedMB": 50.2,
+     "heapTotalMB": 52.4,
+     "jsHeapUsedMB": 50.3,
+     "jsHeapTotalMB": 52.7,
+     "nodes": 29566,
+     "listeners": 1294,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7490,
+     "rendererPssMB": 509,
+     "allRenderersPssMB": 509,
+     "renderers": 1,
+     "gpuPssMB": 92.8,
+     "browserPssMB": 41.6,
+     "otherPssMB": 73.1,
+     "totalPssMB": 716.5,
+     "rendererRssMB": 649.3,
+     "gpuRssMB": 177,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 6,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 5,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 3.5,
+      "soon (index.html:43068:75)": 1.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 366,
+     "netTotalMB": 17.2,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 240x240",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "hero-fillc 20x43",
+      "DETACHED ? 256x256",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 468x208",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 512x512",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 1024x1024",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 311.6,
+       "malloc/allocated_objects": 299.6,
+       "malloc/partitions": 12,
+       "gpu": 10.3,
+       "gpu/shared_images": 10.3,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "malloc": 132.1,
+       "malloc/allocated_objects": 123.2,
+       "partition_alloc": 121.4,
+       "v8": 56,
+       "v8/main": 53.9,
+       "canvas": 49.2,
+       "blink_gc": 48.4,
+       "blink_gc/main": 48.4,
+       "cc": 44.4,
+       "blink_objects": 40.2,
+       "cc/image_memory": 38.7,
+       "canvas/ResourceProvider": 37.8,
+       "shared_memory": 31.4,
+       "discardable": 24.6,
+       "parkable_strings": 12.8,
+       "web_cache": 11.7,
+       "malloc/partitions": 8.9,
+       "cc/tile_memory": 5.7
+      }
+     }
+    },
+    {
+     "label": "loop 5",
+     "profile": "phone",
+     "t": 1798435032161,
+     "gc": true,
+     "heapUsedMB": 49.7,
+     "heapTotalMB": 52.2,
+     "jsHeapUsedMB": 49.8,
+     "jsHeapTotalMB": 52.2,
+     "nodes": 29623,
+     "listeners": 1307,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7494,
+     "rendererPssMB": 528,
+     "allRenderersPssMB": 528,
+     "renderers": 1,
+     "gpuPssMB": 95.9,
+     "browserPssMB": 46.3,
+     "otherPssMB": 70.9,
+     "totalPssMB": 741,
+     "rendererRssMB": 671.8,
+     "gpuRssMB": 184.3,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 7,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 10,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 7.5,
+      "soon (index.html:43068:75)": 2
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 383,
+     "netTotalMB": 17.2,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "hero-fillc 20x43",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "globe-stage mx-on 1x1",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 240x240",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 1024x1024",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 468x208",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 311.6,
+       "malloc/allocated_objects": 300.3,
+       "gpu": 12.1,
+       "gpu/shared_images": 12.1,
+       "malloc/partitions": 11.3,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "malloc": 142.6,
+       "malloc/allocated_objects": 133.9,
+       "partition_alloc": 121.5,
+       "canvas": 60.9,
+       "v8": 55.8,
+       "v8/main": 53.8,
+       "blink_gc": 49.3,
+       "blink_gc/main": 49.3,
+       "canvas/ResourceProvider": 45.1,
+       "blink_objects": 40.4,
+       "cc": 38.3,
+       "shared_memory": 37.4,
+       "cc/image_memory": 32.8,
+       "discardable": 27.1,
+       "parkable_strings": 12.8,
+       "web_cache": 11.7,
+       "malloc/partitions": 8.7,
+       "cc/tile_memory": 5.5
+      }
+     }
+    },
+    {
+     "label": "loop 6",
+     "profile": "phone",
+     "t": 1798435127674,
+     "gc": true,
+     "heapUsedMB": 49.8,
+     "heapTotalMB": 52.7,
+     "jsHeapUsedMB": 49.8,
+     "jsHeapTotalMB": 52.7,
+     "nodes": 29676,
+     "listeners": 1320,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7490,
+     "rendererPssMB": 541.8,
+     "allRenderersPssMB": 541.8,
+     "renderers": 1,
+     "gpuPssMB": 103.1,
+     "browserPssMB": 48,
+     "otherPssMB": 68.2,
+     "totalPssMB": 761,
+     "rendererRssMB": 687.8,
+     "gpuRssMB": 193.9,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 8,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 11,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 8,
+      "soon (index.html:43068:75)": 2.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 402,
+     "netTotalMB": 17.2,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 240x240",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "DETACHED ? 256x256",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 662x364",
+      "globe-stage mx-on 1x1",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "hero-fillc 20x43",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 1024x1024",
+      "DETACHED ? 512x512",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 311.5,
+       "malloc/allocated_objects": 301.6,
+       "gpu": 14,
+       "gpu/shared_images": 14,
+       "malloc/partitions": 9.9,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "malloc": 151.7,
+       "malloc/allocated_objects": 141.5,
+       "partition_alloc": 121.5,
+       "canvas": 69.4,
+       "v8": 56,
+       "v8/main": 54,
+       "canvas/ResourceProvider": 52.5,
+       "blink_gc": 49.5,
+       "blink_gc/main": 49.5,
+       "blink_objects": 40.5,
+       "shared_memory": 40.4,
+       "cc": 39,
+       "cc/image_memory": 33.5,
+       "discardable": 26.4,
+       "parkable_strings": 12.8,
+       "web_cache": 11.7,
+       "malloc/partitions": 10.2,
+       "cc/tile_memory": 5.5
+      }
+     }
+    },
+    {
+     "label": "loop 7",
+     "profile": "phone",
+     "t": 1798435218036,
+     "gc": true,
+     "heapUsedMB": 50,
+     "heapTotalMB": 52.7,
+     "jsHeapUsedMB": 50,
+     "jsHeapTotalMB": 52.7,
+     "nodes": 29731,
+     "listeners": 1333,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7492,
+     "rendererPssMB": 559.8,
+     "allRenderersPssMB": 559.8,
+     "renderers": 1,
+     "gpuPssMB": 107.5,
+     "browserPssMB": 48.8,
+     "otherPssMB": 67.5,
+     "totalPssMB": 783.6,
+     "rendererRssMB": 711,
+     "gpuRssMB": 203.8,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 9,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 11,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 8.5,
+      "soon (index.html:43068:75)": 2
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 421,
+     "netTotalMB": 17.2,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED ? 468x208",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 240x240",
+      "DETACHED ? 256x256",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED ? 662x364",
+      "globe-stage mx-on 1x1",
+      "hero-fillc 20x43",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 1024x1024",
+      "DETACHED ? 512x512",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 313.9,
+       "malloc/allocated_objects": 302,
+       "gpu": 14.2,
+       "gpu/shared_images": 14.2,
+       "malloc/partitions": 11.9,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "malloc": 159.6,
+       "malloc/allocated_objects": 149.7,
+       "partition_alloc": 121.6,
+       "canvas": 83.5,
+       "canvas/ResourceProvider": 59.9,
+       "v8": 56.2,
+       "v8/main": 54.2,
+       "blink_gc": 48.8,
+       "blink_gc/main": 48.8,
+       "shared_memory": 47.5,
+       "blink_objects": 40.4,
+       "cc": 39,
+       "cc/image_memory": 33.5,
+       "discardable": 26.4,
+       "parkable_strings": 12.8,
+       "web_cache": 11.7,
+       "malloc/partitions": 9.9,
+       "cc/tile_memory": 5.5
+      }
+     }
+    },
+    {
+     "label": "loop 8",
+     "profile": "phone",
+     "t": 1798435322390,
+     "gc": true,
+     "heapUsedMB": 50.1,
+     "heapTotalMB": 52.9,
+     "jsHeapUsedMB": 50.1,
+     "jsHeapTotalMB": 52.9,
+     "nodes": 29781,
+     "listeners": 1346,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7492,
+     "rendererPssMB": 571.1,
+     "allRenderersPssMB": 571.1,
+     "renderers": 1,
+     "gpuPssMB": 113.2,
+     "browserPssMB": 48.4,
+     "otherPssMB": 67.4,
+     "totalPssMB": 800.1,
+     "rendererRssMB": 723.3,
+     "gpuRssMB": 210.9,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 10,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 8,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 5.5,
+      "soon (index.html:43068:75)": 2.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 436,
+     "netTotalMB": 17.3,
+     "errors": 0,
+     "liveCanvases": [
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 240x240",
+      "DETACHED ? 256x256",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "hero-fillc 20x43",
+      "DETACHED ? 662x364",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 512x512",
+      "DETACHED ? 1024x1024",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 315.1,
+       "malloc/allocated_objects": 302.7,
+       "gpu": 16.7,
+       "gpu/shared_images": 16.7,
+       "malloc/partitions": 12.3,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "malloc": 167.8,
+       "malloc/allocated_objects": 158.2,
+       "partition_alloc": 121.6,
+       "canvas": 86.9,
+       "canvas/ResourceProvider": 63.5,
+       "v8": 56.4,
+       "v8/main": 54.4,
+       "blink_gc": 50,
+       "blink_gc/main": 50,
+       "shared_memory": 49.7,
+       "blink_objects": 40.6,
+       "cc": 39.1,
+       "cc/image_memory": 33.5,
+       "discardable": 26.4,
+       "parkable_strings": 12.8,
+       "web_cache": 11.7,
+       "malloc/partitions": 9.6,
+       "cc/tile_memory": 5.6
+      }
+     }
+    },
+    {
+     "label": "loop 9",
+     "profile": "phone",
+     "t": 1798435430945,
+     "gc": true,
+     "heapUsedMB": 50.9,
+     "heapTotalMB": 53.7,
+     "jsHeapUsedMB": 51,
+     "jsHeapTotalMB": 53.7,
+     "nodes": 29838,
+     "listeners": 1359,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7494,
+     "rendererPssMB": 584.7,
+     "allRenderersPssMB": 584.7,
+     "renderers": 1,
+     "gpuPssMB": 114.9,
+     "browserPssMB": 48.5,
+     "otherPssMB": 67.4,
+     "totalPssMB": 815.5,
+     "rendererRssMB": 741.6,
+     "gpuRssMB": 217.1,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 11,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 8,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 5,
+      "soon (index.html:43068:75)": 2.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 453,
+     "netTotalMB": 17.3,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 468x208",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 240x240",
+      "DETACHED ? 256x256",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 662x364",
+      "globe-stage mx-on 1x1",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 1024x1024",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "hero-fillc 20x43",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED ? 512x512",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 316.5,
+       "malloc/allocated_objects": 303.7,
+       "gpu": 18.5,
+       "gpu/shared_images": 18.5,
+       "malloc/partitions": 12.9,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "malloc": 174.6,
+       "malloc/allocated_objects": 163.9,
+       "partition_alloc": 121.6,
+       "canvas": 97.6,
+       "canvas/ResourceProvider": 70.9,
+       "v8": 57.1,
+       "v8/main": 55.1,
+       "shared_memory": 55,
+       "blink_gc": 50.9,
+       "blink_gc/main": 50.9,
+       "blink_objects": 40.6,
+       "cc": 37,
+       "cc/image_memory": 31.3,
+       "discardable": 28.6,
+       "parkable_strings": 12.8,
+       "web_cache": 11.7,
+       "malloc/partitions": 10.7,
+       "cc/tile_memory": 5.7
+      }
+     }
+    },
+    {
+     "label": "loop 10",
+     "profile": "phone",
+     "t": 1798435557684,
+     "gc": true,
+     "heapUsedMB": 51.2,
+     "heapTotalMB": 53.7,
+     "jsHeapUsedMB": 51.2,
+     "jsHeapTotalMB": 53.7,
+     "nodes": 29893,
+     "listeners": 1372,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 7492,
+     "rendererPssMB": 601.6,
+     "allRenderersPssMB": 601.6,
+     "renderers": 1,
+     "gpuPssMB": 122.6,
+     "browserPssMB": 48.3,
+     "otherPssMB": 67.5,
+     "totalPssMB": 840,
+     "rendererRssMB": 762.4,
+     "gpuRssMB": 228.6,
+     "img": {
+      "loaded": 21,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 14,
+      "total": 37,
+      "decodedBytes": 21885592,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "off",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 20.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 12,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 8,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 5.5,
+      "soon (index.html:43068:75)": 2
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28148,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.6,
+      "Image": 9.9,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.7,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 470,
+     "netTotalMB": 17.3,
+     "errors": 0,
+     "liveCanvases": [
+      "hero-fillc 20x43",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED ? 468x208",
+      "DETACHED ? 512x512",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 1024x1024",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 331x728",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 234x416",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "xm-snow 1x1",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED sp3d-canvas 378x586",
+      "DETACHED ? 240x240",
+      "DETACHED ? 662x364",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 256x256",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364"
+     ],
+     "memInfra": {
+      "GPU:24892": {
+       "malloc": 316.8,
+       "malloc/allocated_objects": 304.3,
+       "gpu": 20.4,
+       "gpu/shared_images": 20.4,
+       "malloc/partitions": 12.4,
+       "shared_memory": 2.3,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5
+      },
+      "Renderer:24907": {
+       "malloc": 183.8,
+       "malloc/allocated_objects": 173.7,
+       "partition_alloc": 121.7,
+       "canvas": 108.7,
+       "canvas/ResourceProvider": 78.2,
+       "shared_memory": 60.4,
+       "v8": 57.3,
+       "v8/main": 55.3,
+       "blink_gc": 51.3,
+       "blink_gc/main": 51.3,
+       "blink_objects": 40.6,
+       "cc": 37.6,
+       "cc/image_memory": 32.1,
+       "discardable": 27.9,
+       "parkable_strings": 12.8,
+       "web_cache": 11.7,
+       "malloc/partitions": 10,
+       "cc/tile_memory": 5.5
+      }
+     }
+    }
+   ],
+   "pageErrors": [],
+   "seconds": 1141
+  },
+  "phone:tabs": {
+   "readings": [
+    {
+     "label": "tabs: checklist",
+     "profile": "phone",
+     "t": 1798435647677,
+     "gc": true,
+     "heapUsedMB": 23,
+     "heapTotalMB": 24.2,
+     "jsHeapUsedMB": 23.2,
+     "jsHeapTotalMB": 24.4,
+     "nodes": 26455,
+     "listeners": 1229,
+     "documents": 26,
+     "frames": 25,
+     "layoutObjects": 7427,
+     "rendererPssMB": 283.6,
+     "allRenderersPssMB": 283.6,
+     "renderers": 1,
+     "gpuPssMB": 31.6,
+     "browserPssMB": 21.3,
+     "otherPssMB": 21.5,
+     "totalPssMB": 357.9,
+     "rendererRssMB": 405.4,
+     "gpuRssMB": 95.9,
+     "img": {
+      "loaded": 20,
+      "shown": 2,
+      "shownBytes": 5413296,
+      "svg": 6,
+      "pending": 15,
+      "total": 37,
+      "decodedBytes": 19786792,
+      "inView": 2,
+      "inViewBytes": 5413296,
+      "top": [
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "in",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "in",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ],
+       [
+        330616,
+        "289x286",
+        "christmas/hats/ui-1310f8ba59b7c4.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 18.9,
+      "shownMB": 5.2,
+      "inViewMB": 5.2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 3.8,
+     "canvTop": [
+      [
+       "390x844",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "1x1",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 0,
+      "live": 0,
+      "liveInDom": 0,
+      "who": []
+     },
+     "videos": [],
+     "rafPerSec": 15,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 6,
+      "soon (index.html:43068:75)": 2.5,
+      "simFrame (christmas/xmas.js:711:23)": 6
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28003,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 0.8,
+      "Image": 4.6,
+      "Font": 0.2,
+      "Document": 1.8,
+      "Fetch": 0.1,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 149,
+     "netTotalMB": 7.6,
+     "errors": 0,
+     "liveCanvases": [
+      "hero-fillc 20x43",
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 240x240",
+      "xm-snow 1x1",
+      "xm-snow 390x844",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "globe-stage mx-on 1x1"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 12.9,
+       "malloc/allocated_objects": 11.6,
+       "gpu": 3.5,
+       "gpu/shared_images": 3.5,
+       "cc": 1.5,
+       "cc/resource_memory": 1.5,
+       "malloc/partitions": 1.3
+      },
+      "Renderer:29164": {
+       "malloc": 68,
+       "partition_alloc": 61.9,
+       "malloc/allocated_objects": 60.2,
+       "cc": 46.5,
+       "cc/image_memory": 41,
+       "blink_objects": 37.1,
+       "blink_gc": 31.8,
+       "blink_gc/main": 31.8,
+       "v8": 28,
+       "v8/main": 25.9,
+       "shared_memory": 13.9,
+       "web_cache": 9.7,
+       "canvas": 8.7,
+       "malloc/partitions": 7.8,
+       "parkable_strings": 7.1,
+       "canvas/ResourceProvider": 6.4,
+       "cc/tile_memory": 5.4,
+       "discardable": 3.8
+      }
+     }
+    },
+    {
+     "label": "tabs: tab-cabin",
+     "profile": "phone",
+     "t": 1798435692529,
+     "gc": true,
+     "heapUsedMB": 31.3,
+     "heapTotalMB": 32.1,
+     "jsHeapUsedMB": 31.4,
+     "jsHeapTotalMB": 32.1,
+     "nodes": 25956,
+     "listeners": 1282,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 3474,
+     "rendererPssMB": 337.8,
+     "allRenderersPssMB": 337.8,
+     "renderers": 1,
+     "gpuPssMB": 71.2,
+     "browserPssMB": 35.6,
+     "otherPssMB": 77.6,
+     "totalPssMB": 522.2,
+     "rendererRssMB": 462.9,
+     "gpuRssMB": 141.2,
+     "img": {
+      "loaded": 21,
+      "shown": 1,
+      "shownBytes": 10000000,
+      "svg": 6,
+      "pending": 15,
+      "total": 38,
+      "decodedBytes": 29786792,
+      "inView": 0,
+      "inViewBytes": 0,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ],
+       [
+        739276,
+        "439x421",
+        "christmas/hats/ui-1c35c8d9842dba.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 28.4,
+      "shownMB": 9.5,
+      "inViewMB": 0
+     },
+     "bg": null,
+     "canvases": 6,
+     "canvas2dMB": 1.1,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 75,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 36,
+      "soon (index.html:43068:75)": 2.5,
+      "simFrame (christmas/xmas.js:711:23)": 18,
+      "simFrame (christmas/xmas.js:700:61)": 18
+     },
+     "intervals": 33,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1,
+      "openCabin (christmas/xmas.js:3657:60) @60000ms": 1,
+      "openCabin (christmas/xmas.js:3659:35) @1500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 1836,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.1,
+      "Image": 5,
+      "Font": 0.2,
+      "Document": 1.8,
+      "Fetch": 2.4,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 177,
+     "netTotalMB": 10.7,
+     "netBig": [
+      [
+       2.3,
+       "Fetch",
+       "data/geo.json?v=bd5fa7df34"
+      ],
+      [
+       1.8,
+       "Document",
+       "index.html"
+      ],
+      [
+       0.3,
+       "Image",
+       "species-photos/hero/naja-kaouthia-1920.webp"
+      ],
+      [
+       0.3,
+       "Image",
+       "christmas/xmas-cabin-gifts.webp"
+      ],
+      [
+       0.2,
+       "Script",
+       "pagead/managed/js/adsense/m202612100101/show_ads_impl.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "christmas/xmas-cabin.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/554964/medium.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "gtag/js?id=G-PY2LJV389K"
+      ],
+      [
+       0.2,
+       "Image",
+       "data/ui/88bbdbc6e94780.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "species/3d/three.module.min.js"
+      ],
+      [
+       0.1,
+       "Script",
+       "christmas/xmas.js"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/360476679/medium.jpeg"
+      ],
+      [
+       0.1,
+       "Image",
+       "species-photos/t/52-5.webp"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/268345982/medium.jpg"
+      ],
+      [
+       0.1,
+       "Script",
+       "christmas/cabin3d.js"
+      ]
+     ],
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 64x256",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 256x512",
+      "hero-fillc 20x43",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640",
+      "DETACHED ? 468x208"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 321.6,
+       "malloc/allocated_objects": 317.7,
+       "malloc/partitions": 3.9,
+       "shared_memory": 2.3,
+       "gpu": 2.1,
+       "gpu/shared_images": 2.1
+      },
+      "Renderer:29164": {
+       "malloc": 98,
+       "malloc/allocated_objects": 89.5,
+       "partition_alloc": 84.2,
+       "cc": 44.6,
+       "cc/image_memory": 41,
+       "v8": 35.7,
+       "v8/main": 33.7,
+       "blink_objects": 30.5,
+       "blink_gc": 29.5,
+       "blink_gc/main": 29.5,
+       "canvas": 27.9,
+       "canvas/ResourceProvider": 24.4,
+       "shared_memory": 12,
+       "malloc/partitions": 8.5,
+       "web_cache": 8.5,
+       "parkable_strings": 7.1,
+       "discardable": 3.8,
+       "webgl": 3.7
+      }
+     }
+    },
+    {
+     "label": "tabs: tab-sightings",
+     "profile": "phone",
+     "t": 1798435729869,
+     "gc": true,
+     "heapUsedMB": 34.7,
+     "heapTotalMB": 35.8,
+     "jsHeapUsedMB": 34.7,
+     "jsHeapTotalMB": 35.8,
+     "nodes": 26325,
+     "listeners": 1299,
+     "documents": 26,
+     "frames": 25,
+     "layoutObjects": 4949,
+     "rendererPssMB": 466.3,
+     "allRenderersPssMB": 466.3,
+     "renderers": 1,
+     "gpuPssMB": 72,
+     "browserPssMB": 36,
+     "otherPssMB": 74.6,
+     "totalPssMB": 648.9,
+     "rendererRssMB": 593,
+     "gpuRssMB": 143.4,
+     "img": {
+      "loaded": 26,
+      "shown": 5,
+      "shownBytes": 3664000,
+      "svg": 6,
+      "pending": 34,
+      "total": 62,
+      "decodedBytes": 33450792,
+      "inView": 0,
+      "inViewBytes": 0,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ],
+       [
+        750000,
+        "375x500",
+        "photos/778660292/medium.jpg",
+        "off",
+        "lazy"
+       ]
+      ],
+      "decodedMB": 31.9,
+      "shownMB": 3.5,
+      "inViewMB": 0
+     },
+     "bg": null,
+     "canvases": 6,
+     "canvas2dMB": 1.1,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 92,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 44.5,
+      "soon (index.html:43068:75)": 2.5,
+      "simFrame (christmas/xmas.js:711:23)": 22,
+      "simFrame (christmas/xmas.js:700:61)": 22.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 16846,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.1,
+      "Image": 5.8,
+      "Font": 0.2,
+      "Document": 1.8,
+      "Fetch": 2.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 226,
+     "netTotalMB": 11.7,
+     "netBig": [
+      [
+       2.3,
+       "Fetch",
+       "data/geo.json?v=bd5fa7df34"
+      ],
+      [
+       1.8,
+       "Document",
+       "index.html"
+      ],
+      [
+       0.3,
+       "Image",
+       "species-photos/hero/naja-kaouthia-1920.webp"
+      ],
+      [
+       0.3,
+       "Image",
+       "christmas/xmas-cabin-gifts.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778660292/medium.jpg"
+      ],
+      [
+       0.2,
+       "Fetch",
+       "species/3d/models.json"
+      ],
+      [
+       0.2,
+       "Script",
+       "pagead/managed/js/adsense/m202612100101/show_ads_impl.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "christmas/xmas-cabin.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/554964/medium.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "gtag/js?id=G-PY2LJV389K"
+      ],
+      [
+       0.2,
+       "Image",
+       "data/ui/88bbdbc6e94780.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "species/3d/three.module.min.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778647793/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778583891/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778629433/medium.jpg"
+      ]
+     ],
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 64x256",
+      "hero-fillc 20x43",
+      "DETACHED ? 468x208",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 256x512",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 321.4,
+       "malloc/allocated_objects": 317.5,
+       "malloc/partitions": 4,
+       "shared_memory": 2.3,
+       "gpu": 2.2,
+       "gpu/shared_images": 2.2,
+       "cc": 0.5,
+       "cc/resource_memory": 0.5
+      },
+      "Renderer:29164": {
+       "partition_alloc": 207.5,
+       "malloc": 104.2,
+       "malloc/allocated_objects": 96,
+       "cc": 44.5,
+       "cc/image_memory": 41,
+       "v8": 39.4,
+       "v8/main": 37.4,
+       "blink_objects": 32.2,
+       "blink_gc": 29.5,
+       "blink_gc/main": 29.5,
+       "canvas": 28.1,
+       "canvas/ResourceProvider": 24.4,
+       "shared_memory": 12.1,
+       "web_cache": 9.6,
+       "malloc/partitions": 8.2,
+       "parkable_strings": 7.1,
+       "discardable": 3.8,
+       "webgl": 3.7
+      }
+     }
+    },
+    {
+     "label": "tabs: tab-wish",
+     "profile": "phone",
+     "t": 1798435764139,
+     "gc": true,
+     "heapUsedMB": 34.7,
+     "heapTotalMB": 35.8,
+     "jsHeapUsedMB": 34.7,
+     "jsHeapTotalMB": 35.8,
+     "nodes": 26269,
+     "listeners": 1299,
+     "documents": 26,
+     "frames": 25,
+     "layoutObjects": 2936,
+     "rendererPssMB": 469.6,
+     "allRenderersPssMB": 469.6,
+     "renderers": 1,
+     "gpuPssMB": 72.9,
+     "browserPssMB": 39.5,
+     "otherPssMB": 71.8,
+     "totalPssMB": 653.8,
+     "rendererRssMB": 595.8,
+     "gpuRssMB": 145.2,
+     "img": {
+      "loaded": 26,
+      "shown": 0,
+      "shownBytes": 0,
+      "svg": 6,
+      "pending": 34,
+      "total": 62,
+      "decodedBytes": 33450792,
+      "inView": 0,
+      "inViewBytes": 0,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ],
+       [
+        750000,
+        "375x500",
+        "photos/778660292/medium.jpg",
+        "off",
+        "lazy"
+       ]
+      ],
+      "decodedMB": 31.9,
+      "shownMB": 0,
+      "inViewMB": 0
+     },
+     "bg": null,
+     "canvases": 6,
+     "canvas2dMB": 1.1,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 110,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 53.5,
+      "soon (index.html:43068:75)": 2.5,
+      "simFrame (christmas/xmas.js:711:23)": 26.5,
+      "simFrame (christmas/xmas.js:700:61)": 27
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 1836,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.1,
+      "Image": 5.8,
+      "Font": 0.2,
+      "Document": 1.8,
+      "Fetch": 2.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 226,
+     "netTotalMB": 11.7,
+     "netBig": [
+      [
+       2.3,
+       "Fetch",
+       "data/geo.json?v=bd5fa7df34"
+      ],
+      [
+       1.8,
+       "Document",
+       "index.html"
+      ],
+      [
+       0.3,
+       "Image",
+       "species-photos/hero/naja-kaouthia-1920.webp"
+      ],
+      [
+       0.3,
+       "Image",
+       "christmas/xmas-cabin-gifts.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778660292/medium.jpg"
+      ],
+      [
+       0.2,
+       "Fetch",
+       "species/3d/models.json"
+      ],
+      [
+       0.2,
+       "Script",
+       "pagead/managed/js/adsense/m202612100101/show_ads_impl.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "christmas/xmas-cabin.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/554964/medium.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "gtag/js?id=G-PY2LJV389K"
+      ],
+      [
+       0.2,
+       "Image",
+       "data/ui/88bbdbc6e94780.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "species/3d/three.module.min.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778647793/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778583891/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778629433/medium.jpg"
+      ]
+     ],
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 64x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x64",
+      "hero-fillc 20x43",
+      "DETACHED ? 256x512",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 468x208"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 320.7,
+       "malloc/allocated_objects": 317.5,
+       "malloc/partitions": 3.2,
+       "shared_memory": 2.3,
+       "gpu": 1.4,
+       "gpu/shared_images": 1.4,
+       "cc": 0.5,
+       "cc/resource_memory": 0.5
+      },
+      "Renderer:29164": {
+       "partition_alloc": 207.2,
+       "malloc": 107.9,
+       "malloc/allocated_objects": 100.5,
+       "cc": 44.2,
+       "cc/image_memory": 41,
+       "v8": 39.5,
+       "v8/main": 37.5,
+       "blink_objects": 30,
+       "blink_gc": 29.5,
+       "blink_gc/main": 29.5,
+       "canvas": 28.8,
+       "canvas/ResourceProvider": 24.4,
+       "shared_memory": 12,
+       "web_cache": 9.6,
+       "malloc/partitions": 7.4,
+       "parkable_strings": 7.1,
+       "discardable": 3.8,
+       "webgl": 3.7
+      }
+     }
+    },
+    {
+     "label": "tabs: tab-follow",
+     "profile": "phone",
+     "t": 1798435803140,
+     "gc": true,
+     "heapUsedMB": 34.9,
+     "heapTotalMB": 36,
+     "jsHeapUsedMB": 34.9,
+     "jsHeapTotalMB": 36,
+     "nodes": 26310,
+     "listeners": 1299,
+     "documents": 26,
+     "frames": 25,
+     "layoutObjects": 2842,
+     "rendererPssMB": 479.9,
+     "allRenderersPssMB": 479.9,
+     "renderers": 1,
+     "gpuPssMB": 73.3,
+     "browserPssMB": 41.9,
+     "otherPssMB": 69.4,
+     "totalPssMB": 664.5,
+     "rendererRssMB": 606.2,
+     "gpuRssMB": 145.6,
+     "img": {
+      "loaded": 26,
+      "shown": 0,
+      "shownBytes": 0,
+      "svg": 6,
+      "pending": 34,
+      "total": 62,
+      "decodedBytes": 33450792,
+      "inView": 0,
+      "inViewBytes": 0,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ],
+       [
+        750000,
+        "375x500",
+        "photos/778660292/medium.jpg",
+        "off",
+        "lazy"
+       ]
+      ],
+      "decodedMB": 31.9,
+      "shownMB": 0,
+      "inViewMB": 0
+     },
+     "bg": null,
+     "canvases": 6,
+     "canvas2dMB": 1.1,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 117,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 57,
+      "soon (index.html:43068:75)": 2.5,
+      "simFrame (christmas/xmas.js:711:23)": 28.5,
+      "simFrame (christmas/xmas.js:700:61)": 28.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 1836,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.1,
+      "Image": 5.8,
+      "Font": 0.2,
+      "Document": 1.8,
+      "Fetch": 2.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 242,
+     "netTotalMB": 11.7,
+     "netBig": [
+      [
+       2.3,
+       "Fetch",
+       "data/geo.json?v=bd5fa7df34"
+      ],
+      [
+       1.8,
+       "Document",
+       "index.html"
+      ],
+      [
+       0.3,
+       "Image",
+       "species-photos/hero/naja-kaouthia-1920.webp"
+      ],
+      [
+       0.3,
+       "Image",
+       "christmas/xmas-cabin-gifts.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778660292/medium.jpg"
+      ],
+      [
+       0.2,
+       "Fetch",
+       "species/3d/models.json"
+      ],
+      [
+       0.2,
+       "Script",
+       "pagead/managed/js/adsense/m202612100101/show_ads_impl.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "christmas/xmas-cabin.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/554964/medium.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "gtag/js?id=G-PY2LJV389K"
+      ],
+      [
+       0.2,
+       "Image",
+       "data/ui/88bbdbc6e94780.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "species/3d/three.module.min.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778647793/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778583891/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778629433/medium.jpg"
+      ]
+     ],
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 64x256",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 128x64",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x512",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "hero-fillc 20x43",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 468x208",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 320.9,
+       "malloc/allocated_objects": 317.6,
+       "malloc/partitions": 3.3,
+       "shared_memory": 2.3,
+       "gpu": 2,
+       "gpu/shared_images": 2,
+       "cc": 0.5,
+       "cc/resource_memory": 0.5
+      },
+      "Renderer:29164": {
+       "partition_alloc": 207.8,
+       "malloc": 118.2,
+       "malloc/allocated_objects": 110.1,
+       "cc": 44.3,
+       "cc/image_memory": 41,
+       "v8": 39.5,
+       "v8/main": 37.5,
+       "blink_objects": 29.9,
+       "blink_gc": 29.8,
+       "blink_gc/main": 29.8,
+       "canvas": 28.2,
+       "canvas/ResourceProvider": 24.4,
+       "shared_memory": 12.1,
+       "web_cache": 9.6,
+       "malloc/partitions": 8,
+       "parkable_strings": 7.1,
+       "discardable": 3.8,
+       "webgl": 3.7
+      }
+     }
+    },
+    {
+     "label": "tabs: tab-map",
+     "profile": "phone",
+     "t": 1798435839936,
+     "gc": true,
+     "heapUsedMB": 54.9,
+     "heapTotalMB": 56.3,
+     "jsHeapUsedMB": 54.9,
+     "jsHeapTotalMB": 56.3,
+     "nodes": 31416,
+     "listeners": 1302,
+     "documents": 26,
+     "frames": 25,
+     "layoutObjects": 3484,
+     "rendererPssMB": 525.8,
+     "allRenderersPssMB": 525.8,
+     "renderers": 1,
+     "gpuPssMB": 73.6,
+     "browserPssMB": 46.3,
+     "otherPssMB": 67.6,
+     "totalPssMB": 713.3,
+     "rendererRssMB": 653.5,
+     "gpuRssMB": 146.4,
+     "img": {
+      "loaded": 26,
+      "shown": 0,
+      "shownBytes": 0,
+      "svg": 6,
+      "pending": 34,
+      "total": 62,
+      "decodedBytes": 33450792,
+      "inView": 0,
+      "inViewBytes": 0,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ],
+       [
+        750000,
+        "375x500",
+        "photos/778660292/medium.jpg",
+        "off",
+        "lazy"
+       ]
+      ],
+      "decodedMB": 31.9,
+      "shownMB": 0,
+      "inViewMB": 0
+     },
+     "bg": null,
+     "canvases": 6,
+     "canvas2dMB": 3.5,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "712x890",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 88,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 42.5,
+      "soon (index.html:43068:75)": 2.5,
+      "simFrame (christmas/xmas.js:711:23)": 21,
+      "simFrame (christmas/xmas.js:700:61)": 21.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 2408,
+     "scrollY": 0,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.3,
+      "Image": 5.8,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 2.6,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 265,
+     "netTotalMB": 11.9,
+     "netBig": [
+      [
+       2.3,
+       "Fetch",
+       "data/geo.json?v=bd5fa7df34"
+      ],
+      [
+       1.8,
+       "Document",
+       "index.html"
+      ],
+      [
+       0.3,
+       "Image",
+       "species-photos/hero/naja-kaouthia-1920.webp"
+      ],
+      [
+       0.3,
+       "Image",
+       "christmas/xmas-cabin-gifts.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778660292/medium.jpg"
+      ],
+      [
+       0.2,
+       "Fetch",
+       "species/3d/models.json"
+      ],
+      [
+       0.2,
+       "Script",
+       "pagead/managed/js/adsense/m202612100101/show_ads_impl.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "christmas/xmas-cabin.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/554964/medium.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "gtag/js?id=G-PY2LJV389K"
+      ],
+      [
+       0.2,
+       "Image",
+       "data/ui/88bbdbc6e94780.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "species/3d/three.module.min.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778647793/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778583891/medium.jpg"
+      ],
+      [
+       0.1,
+       "Image",
+       "photos/778629433/medium.jpg"
+      ]
+     ],
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 64x256",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED ? 128x64",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640",
+      "DETACHED ? 256x256",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "hero-fillc 20x43",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 468x208",
+      "globe-stage mx-on 712x890",
+      "DETACHED ? 256x512"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 321,
+       "malloc/allocated_objects": 317.5,
+       "gpu": 3.9,
+       "gpu/shared_images": 3.9,
+       "malloc/partitions": 3.5,
+       "shared_memory": 2.3,
+       "cc": 0.5,
+       "cc/resource_memory": 0.5
+      },
+      "Renderer:29164": {
+       "partition_alloc": 226.8,
+       "malloc": 115.5,
+       "malloc/allocated_objects": 106.7,
+       "v8": 59.6,
+       "v8/main": 57.6,
+       "cc": 44.5,
+       "cc/image_memory": 41,
+       "blink_objects": 33.3,
+       "blink_gc": 32.8,
+       "blink_gc/main": 32.8,
+       "canvas": 32.4,
+       "canvas/ResourceProvider": 26.8,
+       "shared_memory": 15.9,
+       "web_cache": 10.4,
+       "malloc/partitions": 8.8,
+       "parkable_strings": 7.1,
+       "discardable": 3.8,
+       "webgl": 3.7
+      }
+     }
+    },
+    {
+     "label": "tabs: tab-quiz",
+     "profile": "phone",
+     "t": 1798435864992,
+     "gc": true,
+     "heapUsedMB": 53.6,
+     "heapTotalMB": 56.3,
+     "jsHeapUsedMB": 53.6,
+     "jsHeapTotalMB": 56.3,
+     "nodes": 31424,
+     "listeners": 1302,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 3361,
+     "rendererPssMB": 553.9,
+     "allRenderersPssMB": 553.9,
+     "renderers": 1,
+     "gpuPssMB": 74,
+     "browserPssMB": 48,
+     "otherPssMB": 70.6,
+     "totalPssMB": 746.5,
+     "rendererRssMB": 680.8,
+     "gpuRssMB": 146.4,
+     "img": {
+      "loaded": 26,
+      "shown": 0,
+      "shownBytes": 0,
+      "svg": 6,
+      "pending": 34,
+      "total": 62,
+      "decodedBytes": 33450792,
+      "inView": 0,
+      "inViewBytes": 0,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ],
+       [
+        750000,
+        "375x500",
+        "photos/778660292/medium.jpg",
+        "off",
+        "lazy"
+       ]
+      ],
+      "decodedMB": 31.9,
+      "shownMB": 0,
+      "inViewMB": 0
+     },
+     "bg": null,
+     "canvases": 6,
+     "canvas2dMB": 1.1,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 95,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 46,
+      "soon (index.html:43068:75)": 3,
+      "simFrame (christmas/xmas.js:711:23)": 23,
+      "simFrame (christmas/xmas.js:700:61)": 23
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 2311,
+     "scrollY": 28,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.3,
+      "Image": 10.4,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.1,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 281,
+     "netTotalMB": 17,
+     "netBig": [
+      [
+       2.3,
+       "Fetch",
+       "data/geo.json?v=bd5fa7df34"
+      ],
+      [
+       1.8,
+       "Document",
+       "index.html"
+      ],
+      [
+       1.6,
+       "Image",
+       "species-photos/p57.jpg"
+      ],
+      [
+       1.6,
+       "Image",
+       "species-photos/p108.jpg"
+      ],
+      [
+       1.4,
+       "Image",
+       "species-photos/p56.jpg"
+      ],
+      [
+       0.5,
+       "Fetch",
+       "data/world-map.svg?v=8b8d0919df"
+      ],
+      [
+       0.3,
+       "Image",
+       "species-photos/hero/naja-kaouthia-1920.webp"
+      ],
+      [
+       0.3,
+       "Image",
+       "christmas/xmas-cabin-gifts.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778660292/medium.jpg"
+      ],
+      [
+       0.2,
+       "Fetch",
+       "species/3d/models.json"
+      ],
+      [
+       0.2,
+       "Script",
+       "pagead/managed/js/adsense/m202612100101/show_ads_impl.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "christmas/xmas-cabin.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/554964/medium.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "gtag/js?id=G-PY2LJV389K"
+      ],
+      [
+       0.2,
+       "Image",
+       "data/ui/88bbdbc6e94780.jpg"
+      ]
+     ],
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 64x256",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED ? 128x64",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "hero-fillc 20x43",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 256x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 468x208",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 321,
+       "malloc/allocated_objects": 317.5,
+       "malloc/partitions": 3.5,
+       "shared_memory": 2.3,
+       "gpu": 1.4,
+       "gpu/shared_images": 1.4,
+       "cc": 0.5,
+       "cc/resource_memory": 0.5
+      },
+      "Renderer:29164": {
+       "partition_alloc": 235.9,
+       "malloc": 117.3,
+       "malloc/allocated_objects": 109.8,
+       "cc": 63.4,
+       "v8": 59.7,
+       "cc/image_memory": 59.6,
+       "v8/main": 57.7,
+       "blink_gc": 33.1,
+       "blink_gc/main": 33.1,
+       "blink_objects": 33.1,
+       "canvas": 28.8,
+       "canvas/ResourceProvider": 24.4,
+       "web_cache": 15,
+       "shared_memory": 12.6,
+       "malloc/partitions": 7.5,
+       "parkable_strings": 7.1,
+       "cc/tile_memory": 3.8,
+       "discardable": 3.7
+      }
+     }
+    },
+    {
+     "label": "tabs: tab-cam",
+     "profile": "phone",
+     "t": 1798435903031,
+     "gc": true,
+     "heapUsedMB": 53.8,
+     "heapTotalMB": 56.5,
+     "jsHeapUsedMB": 53.9,
+     "jsHeapTotalMB": 56.5,
+     "nodes": 31408,
+     "listeners": 1302,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 3362,
+     "rendererPssMB": 546.6,
+     "allRenderersPssMB": 546.6,
+     "renderers": 1,
+     "gpuPssMB": 73.2,
+     "browserPssMB": 50.7,
+     "otherPssMB": 68.7,
+     "totalPssMB": 739.3,
+     "rendererRssMB": 674.3,
+     "gpuRssMB": 145.8,
+     "img": {
+      "loaded": 27,
+      "shown": 1,
+      "shownBytes": 2098800,
+      "svg": 6,
+      "pending": 33,
+      "total": 62,
+      "decodedBytes": 35549592,
+      "inView": 1,
+      "inViewBytes": 2098800,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "in",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 33.9,
+      "shownMB": 2,
+      "inViewMB": 2
+     },
+     "bg": null,
+     "canvases": 6,
+     "canvas2dMB": 1.1,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 100,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 48.5,
+      "soon (index.html:43068:75)": 2.5,
+      "simFrame (christmas/xmas.js:711:23)": 24,
+      "simFrame (christmas/xmas.js:700:61)": 24.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 2165,
+     "scrollY": 241,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.3,
+      "Image": 10.4,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.1,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 301,
+     "netTotalMB": 17.1,
+     "netBig": [
+      [
+       2.3,
+       "Fetch",
+       "data/geo.json?v=bd5fa7df34"
+      ],
+      [
+       1.8,
+       "Document",
+       "index.html"
+      ],
+      [
+       1.6,
+       "Image",
+       "species-photos/p57.jpg"
+      ],
+      [
+       1.6,
+       "Image",
+       "species-photos/p108.jpg"
+      ],
+      [
+       1.4,
+       "Image",
+       "species-photos/p56.jpg"
+      ],
+      [
+       0.5,
+       "Fetch",
+       "data/world-map.svg?v=8b8d0919df"
+      ],
+      [
+       0.3,
+       "Image",
+       "species-photos/hero/naja-kaouthia-1920.webp"
+      ],
+      [
+       0.3,
+       "Image",
+       "christmas/xmas-cabin-gifts.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/778660292/medium.jpg"
+      ],
+      [
+       0.2,
+       "Fetch",
+       "species/3d/models.json"
+      ],
+      [
+       0.2,
+       "Script",
+       "pagead/managed/js/adsense/m202612100101/show_ads_impl.js"
+      ],
+      [
+       0.2,
+       "Image",
+       "christmas/xmas-cabin.webp"
+      ],
+      [
+       0.2,
+       "Image",
+       "photos/554964/medium.jpg"
+      ],
+      [
+       0.2,
+       "Script",
+       "gtag/js?id=G-PY2LJV389K"
+      ],
+      [
+       0.2,
+       "Image",
+       "data/ui/88bbdbc6e94780.jpg"
+      ]
+     ],
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 64x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 468x208",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "DETACHED ? 128x64",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640",
+      "hero-fillc 20x43",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 320.9,
+       "malloc/allocated_objects": 317.5,
+       "malloc/partitions": 3.4,
+       "shared_memory": 2.3,
+       "gpu": 1.4,
+       "gpu/shared_images": 1.4,
+       "cc": 0.5,
+       "cc/resource_memory": 0.5
+      },
+      "Renderer:29164": {
+       "partition_alloc": 236,
+       "malloc": 122.6,
+       "malloc/allocated_objects": 116,
+       "v8": 59.8,
+       "v8/main": 57.8,
+       "cc": 39.1,
+       "cc/image_memory": 35.3,
+       "blink_gc": 33.5,
+       "blink_gc/main": 33.5,
+       "blink_objects": 32.8,
+       "canvas": 28.8,
+       "canvas/ResourceProvider": 24.4,
+       "discardable": 15.1,
+       "shared_memory": 12.6,
+       "web_cache": 12.5,
+       "parkable_strings": 9.1,
+       "malloc/partitions": 6.6,
+       "cc/tile_memory": 3.8
+      }
+     }
+    },
+    {
+     "label": "tabs: back to checklist",
+     "profile": "phone",
+     "t": 1798435972410,
+     "gc": true,
+     "heapUsedMB": 53.9,
+     "heapTotalMB": 56.5,
+     "jsHeapUsedMB": 53.9,
+     "jsHeapTotalMB": 56.5,
+     "nodes": 33422,
+     "listeners": 1302,
+     "documents": 25,
+     "frames": 24,
+     "layoutObjects": 8610,
+     "rendererPssMB": 583.6,
+     "allRenderersPssMB": 583.6,
+     "renderers": 1,
+     "gpuPssMB": 73,
+     "browserPssMB": 51.1,
+     "otherPssMB": 68.7,
+     "totalPssMB": 776.5,
+     "rendererRssMB": 709.4,
+     "gpuRssMB": 145.1,
+     "img": {
+      "loaded": 27,
+      "shown": 3,
+      "shownBytes": 7512096,
+      "svg": 6,
+      "pending": 33,
+      "total": 62,
+      "decodedBytes": 35549592,
+      "inView": 1,
+      "inViewBytes": 2098800,
+      "top": [
+       [
+        10000000,
+        "2000x1250",
+        "christmas/xmas-cabin.webp",
+        "off",
+        "auto"
+       ],
+       [
+        4431504,
+        "1308x847",
+        "species-photos/hero/naja-kaouthia-1920.webp",
+        "off",
+        "auto"
+       ],
+       [
+        2098800,
+        "900x583",
+        "species-photos/hero/corallus-caninus-900.webp",
+        "in",
+        "lazy"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1310f8ba59b7c4.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/d72b01d04aafa7.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/1c35c8d9842dba.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/88bbdbc6e94780.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/3e153f245ad890.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/f8ed05f817f3fe.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/4a931cdd90e77d.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        1598400,
+        "600x666",
+        "data/ui/7d26a36a3fa206.jpg",
+        "off",
+        "auto"
+       ],
+       [
+        981792,
+        "504x487",
+        "christmas/hats/naja-kaouthia.webp",
+        "off",
+        "auto"
+       ]
+      ],
+      "decodedMB": 33.9,
+      "shownMB": 7.2,
+      "inViewMB": 2
+     },
+     "bg": null,
+     "canvases": 8,
+     "canvas2dMB": 2.9,
+     "canvTop": [
+      [
+       "1x1",
+       "xm-snow"
+      ],
+      [
+       "20x43",
+       "hero-fillc"
+      ],
+      [
+       "662x364",
+       "xm-sim-pile"
+      ],
+      [
+       "662x364",
+       "xm-sim-fl"
+      ],
+      [
+       "468x208",
+       "xm-sim-pile"
+      ],
+      [
+       "468x208",
+       "xm-sim-fl"
+      ],
+      [
+       "1x1",
+       "globe"
+      ],
+      [
+       "195x422",
+       "xm-snow"
+      ]
+     ],
+     "webgl": {
+      "created": 2,
+      "live": 1,
+      "liveInDom": 0,
+      "who": [
+       "webgl2 St (species/3d/three.module.min.js:6:431104)"
+      ]
+     },
+     "videos": [],
+     "rafPerSec": 12,
+     "raf": {
+      "frame (christmas/xmas.js:1114:45)": 5,
+      "soon (index.html:43068:75)": 1.5,
+      "simFrame (christmas/xmas.js:711:23)": 2.5,
+      "simFrame (christmas/xmas.js:700:61)": 2.5
+     },
+     "intervals": 31,
+     "intervalBy": {
+      "christmas/xmas.js:4210:3 @1200ms": 1,
+      "index.html:181:5 @1800000ms": 1,
+      "events/core.js:158:3 @600000ms": 1,
+      "events/core.js:240:3 @1500ms": 1,
+      "events/core.js:380:3 @1000ms": 1,
+      "events/countdown.js:989:3 @250ms": 1,
+      "events/advent.js:587:3 @1000ms": 1,
+      "events/achievements.js:206:3 @600ms": 1,
+      "events/achievements.js:207:3 @30000ms": 1,
+      "events/cursor.js:937:3 @1500ms": 1,
+      "events/cursor.js:943:3 @20000ms": 1,
+      "events/festival-logos.js:539:3 @60000ms": 1,
+      "index.html:20933:5 @2500ms": 1,
+      "index.html:35829:5 @800ms": 1,
+      "IntersectionObserver.<anonymous> (index.html:32678:51) @8000ms": 1,
+      "index.html:36652:5 @15000ms": 1,
+      "index.html:37679:3 @90000ms": 1,
+      "index.html:39785:3 @60000ms": 1,
+      "index.html:39813:15 @1000ms": 1,
+      "index.html:42140:3 @60000ms": 1,
+      "index.html:42408:3 @1500ms": 1,
+      "start (index.html:43064:100) @400ms": 1,
+      "index.html:43562:5 @1500ms": 1,
+      "index.html:44386:16 @1000ms": 1,
+      "index.html:46375:3 @1500ms": 1,
+      "index.html:46376:3 @5000ms": 1,
+      "kd (gtag/js:336:304) @86400000ms": 1,
+      "index.html:47821:3 @1500ms": 1,
+      "watchPanels (index.html:48151:5) @1500ms": 1,
+      "legWatch (index.html:49403:5) @500ms": 1,
+      "hooks (christmas/xmas.js:2184:5) @2500ms": 1
+     },
+     "url": "/index.html",
+     "docH": 28185,
+     "scrollY": 1085,
+     "netMB": {
+      "Stylesheet": 0.1,
+      "Script": 1.3,
+      "Image": 10.4,
+      "Font": 0.3,
+      "Document": 1.8,
+      "Fetch": 3.1,
+      "Manifest": 0,
+      "XHR": 0
+     },
+     "netReqs": 367,
+     "netTotalMB": 17.1,
+     "errors": 0,
+     "liveCanvases": [
+      "DETACHED ? 24x24",
+      "DETACHED ? 20x20",
+      "DETACHED ? 18x18",
+      "DETACHED ? 14x14",
+      "DETACHED ? 14x14",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 12x12",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 64x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 16x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 0x0",
+      "DETACHED ? 0x0",
+      "DETACHED ? 256x512",
+      "globe-stage mx-on 1x1",
+      "DETACHED ? 128x64",
+      "DETACHED ? 64x128",
+      "DETACHED xc-gl-c 534x909",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x512",
+      "hero-fillc 20x43",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x512",
+      "xm-snow 1x1",
+      "DETACHED ? 20x20",
+      "DETACHED ? 16x16",
+      "DETACHED ? 14x14",
+      "DETACHED ? 10x10",
+      "DETACHED ? 10x10",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 8x8",
+      "DETACHED ? 6x6",
+      "DETACHED ? 6x6",
+      "DETACHED ? 128x128",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 512x600",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x128",
+      "DETACHED ? 240x240",
+      "xm-snow 195x422",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x96",
+      "DETACHED ? 256x96",
+      "DETACHED ? 128x128",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 512x400",
+      "DETACHED ? 256x96",
+      "DETACHED ? 662x364",
+      "DETACHED xm-sim-pile 662x364",
+      "DETACHED xm-sim-fl 662x364",
+      "DETACHED ? 468x208",
+      "xm-sim-pile 468x208",
+      "xm-sim-fl 468x208",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 128x96",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 256x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 128x256",
+      "DETACHED ? 128x64",
+      "DETACHED ? 1024x640",
+      "DETACHED ? 662x364",
+      "xm-sim-pile 662x364",
+      "xm-sim-fl 662x364",
+      "DETACHED ? 468x208"
+     ],
+     "memInfra": {
+      "GPU:29161": {
+       "malloc": 320.6,
+       "malloc/allocated_objects": 317.5,
+       "gpu": 3.4,
+       "gpu/shared_images": 3.4,
+       "malloc/partitions": 3.1,
+       "shared_memory": 2.3
+      },
+      "Renderer:29164": {
+       "partition_alloc": 240,
+       "malloc": 135.1,
+       "malloc/allocated_objects": 128.5,
+       "v8": 59.9,
+       "v8/main": 57.9,
+       "blink_objects": 45.3,
+       "blink_gc": 39.6,
+       "blink_gc/main": 39.6,
+       "canvas": 33.2,
+       "canvas/ResourceProvider": 28.1,
+       "cc": 27.1,
+       "cc/image_memory": 22.6,
+       "shared_memory": 15.9,
+       "discardable": 14.8,
+       "web_cache": 14.8,
+       "parkable_strings": 9.7,
+       "malloc/partitions": 6.6,
+       "cc/tile_memory": 4.5
+      }
+     }
+    }
+   ],
+   "pageErrors": [],
+   "seconds": 415
+  }
+ }
+}

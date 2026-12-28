@@ -1353,6 +1353,16 @@ if (vDetW.y < uCau.x) { float dd = uCau.x - vDetW.y, ck = uCau.y * smoothstep(0.
     if (ctx.track) ctx.track(t); U.uDet.value = t; U.uDetK.value = 1; ph.dispose(); if (o.onLoad) o.onLoad();
   };
   const src = new URL('env/detail-' + kind + '.webp?r=576', import.meta.url).href;
-  if (detailImg[kind] && detailImg[kind].complete) done(detailImg[kind]);
-  else { const im = detailImg[kind] || (detailImg[kind] = new Image()); im.decoding = 'async'; im.addEventListener('load', () => done(im), { once: true }); im.addEventListener('error', () => { delete detailImg[kind]; }, { once: true }); if (!im.src) im.src = src; }
+  // (P0 memory, 27 Dec 2026: one shared promise per kind of ground. Before, the image kept an 'error' listener after it had
+  // loaded, and that listener's scope held this viewer's ctx -> renderer -> canvas: every closed 3D viewer stayed in memory,
+  // its whole toolbar too. A settled promise keeps no callbacks.)
+  loadDetail(kind, src).then(done, () => {});
+}
+function loadDetail(kind, src) {
+  return detailImg[kind] || (detailImg[kind] = new Promise((res, rej) => {
+    const im = new Image(); im.decoding = 'async';
+    im.onload = () => { im.onload = im.onerror = null; res(im); };
+    im.onerror = () => { im.onload = im.onerror = null; delete detailImg[kind]; rej(new Error('ground detail')); };
+    im.src = src;
+  }));
 }

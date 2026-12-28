@@ -1,0 +1,21 @@
+[phone] loop 0                             heap   23.3 MB | renderer  293.8 | gpu   29.5 | total  367.6 MB | nodes 26638 | lis 1226 | img 20/18.9MB | gl 0 | rAF/s 12 | intv 31
+[phone] loop 1                             heap   49.7 MB | renderer  480.4 | gpu   67.2 | total  663.8 MB | nodes 29401 | lis 1255 | img 21/20.9MB | gl 0 | rAF/s 6 | intv 31
+[phone] loop 2                             heap   49.4 MB | renderer    526 | gpu   78.2 | total  720.2 MB | nodes 29458 | lis 1268 | img 21/20.9MB | gl 0 | rAF/s 6 | intv 31
+[phone] loop 3                             heap   49.8 MB | renderer  539.4 | gpu   85.6 | total  742.5 MB | nodes 29511 | lis 1281 | img 21/20.9MB | gl 0 | rAF/s 7 | intv 31
+[phone] loop 4                             heap   50.2 MB | renderer    509 | gpu   92.8 | total  716.5 MB | nodes 29566 | lis 1294 | img 21/20.9MB | gl 0 | rAF/s 5 | intv 31
+[phone] loop 5                             heap   49.7 MB | renderer    528 | gpu   95.9 | total    741 MB | nodes 29623 | lis 1307 | img 21/20.9MB | gl 0 | rAF/s 10 | intv 31
+[phone] loop 6                             heap   49.8 MB | renderer  541.8 | gpu  103.1 | total    761 MB | nodes 29676 | lis 1320 | img 21/20.9MB | gl 0 | rAF/s 11 | intv 31
+[phone] loop 7                             heap     50 MB | renderer  559.8 | gpu  107.5 | total  783.6 MB | nodes 29731 | lis 1333 | img 21/20.9MB | gl 0 | rAF/s 11 | intv 31
+[phone] loop 8                             heap   50.1 MB | renderer  571.1 | gpu  113.2 | total  800.1 MB | nodes 29781 | lis 1346 | img 21/20.9MB | gl 0 | rAF/s 8 | intv 31
+[phone] loop 9                             heap   50.9 MB | renderer  584.7 | gpu  114.9 | total  815.5 MB | nodes 29838 | lis 1359 | img 21/20.9MB | gl 0 | rAF/s 8 | intv 31
+[phone] loop 10                            heap   51.2 MB | renderer  601.6 | gpu  122.6 | total    840 MB | nodes 29893 | lis 1372 | img 21/20.9MB | gl 0 | rAF/s 8 | intv 31
+[phone] tabs: checklist                    heap     23 MB | renderer  283.6 | gpu   31.6 | total  357.9 MB | nodes 26455 | lis 1229 | img 20/18.9MB | gl 0 | rAF/s 15 | intv 31
+[phone] tabs: tab-cabin                    heap   31.3 MB | renderer  337.8 | gpu   71.2 | total  522.2 MB | nodes 25956 | lis 1282 | img 21/28.4MB | gl 1 | rAF/s 75 | intv 33
+[phone] tabs: tab-sightings                heap   34.7 MB | renderer  466.3 | gpu     72 | total  648.9 MB | nodes 26325 | lis 1299 | img 26/31.9MB | gl 1 | rAF/s 92 | intv 31
+[phone] tabs: tab-wish                     heap   34.7 MB | renderer  469.6 | gpu   72.9 | total  653.8 MB | nodes 26269 | lis 1299 | img 26/31.9MB | gl 1 | rAF/s 110 | intv 31
+[phone] tabs: tab-follow                   heap   34.9 MB | renderer  479.9 | gpu   73.3 | total  664.5 MB | nodes 26310 | lis 1299 | img 26/31.9MB | gl 1 | rAF/s 117 | intv 31
+[phone] tabs: tab-map                      heap   54.9 MB | renderer  525.8 | gpu   73.6 | total  713.3 MB | nodes 31416 | lis 1302 | img 26/31.9MB | gl 1 | rAF/s 88 | intv 31
+[phone] tabs: tab-quiz                     heap   53.6 MB | renderer  553.9 | gpu     74 | total  746.5 MB | nodes 31424 | lis 1302 | img 26/31.9MB | gl 1 | rAF/s 95 | intv 31
+[phone] tabs: tab-cam                      heap   53.8 MB | renderer  546.6 | gpu   73.2 | total  739.3 MB | nodes 31408 | lis 1302 | img 27/33.9MB | gl 1 | rAF/s 100 | intv 31
+[phone] tabs: back to checklist            heap   53.9 MB | renderer  583.6 | gpu     73 | total  776.5 MB | nodes 33422 | lis 1302 | img 27/33.9MB | gl 1 | rAF/s 12 | intv 31
+wrote docs/perf/memory-p27/before-local-head.json
