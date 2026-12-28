@@ -124,7 +124,7 @@ Local runs on `node tools/perf/ghserve.js` were made on a heavily loaded machine
 | lang fr + es (20 states x 6 sizes) + it, ar, ja (5 states x 2 sizes) | 341 passed, 7 failed (fr Back to top, es hearts/tags + quiz button: fixed; 5 scanner false positives on translated credit lines) |
 | lang re-check pt/fr/es on the states that had failed (footer, sightings-explore, species, map-layers, home-panels) | **120 passed, 0 failed** |
 | tests/quiz-level-p28.js | 29 passed, 0 failed |
-| Regressions | tabs-p26 42/0, buttons-p18 268/0, mobile-p18 221/0, no-3dmap-p27 125/0, map-landscape-p26 178/0, qa-p25 102/0, map-panel-p26 431/0 (stopped by the 50-min limit near its end), float-p27 309/10 and map-p24 127/4 (see below) |
+| Regressions | tabs-p26 42/0, buttons-p18 268/0, mobile-p18 221/0, no-3dmap-p27 125/0, map-landscape-p26 178/0, qa-p25 102/0, sightings-p27 36/0, home-p23 94/0, no-overlap-p24 598/1 (the 1 = a browser closed under load; that state re-run: 2/0), map-panel-p26 431/0 (stopped by the 50-min limit near its end), float-p27 309/10 and map-p24 127/4 (see below; map-p24 part B re-run 11/0) |
 
 float-p27 (N "bar shown/hidden", T "tapping back to top goes to the top" within 1.6 s, A "First Map pop-up appeared" within 12 s) and map-p24 part A (bottom bar) are timing checks. They failed the same way on the build **before** this work (`f9102266e^`, run side by side on the same machine), so they are not regressions from these changes.
 
