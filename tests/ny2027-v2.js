@@ -193,6 +193,7 @@ async function playFast(p, mode, n) {
     await ready(p);
     await playFast(p, 'visit', 3);
     await p.waitForFunction(() => document.querySelector('.ny2-ov.ny2-logo-in'), null, { timeout: 60000 });
+    await p.evaluate(() => SL_NY2.speed(0.1));   // (slow the rest of the score so the finale is still on screen after the 3 s wait, on a fast machine too)
     await p.waitForTimeout(3000);   // (xmas.js re-dresses every svg.sl-tick it finds - the overlay's must stay a tick)
     const g = await p.evaluate(() => {
       const head = document.querySelector('.sl-header svg.sl-tick'), tick = document.querySelector('.ny2-ov .ny2-wm .ny2-tick');

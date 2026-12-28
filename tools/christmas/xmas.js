@@ -1932,7 +1932,7 @@
       if (annSeen()) return;
       var el = annEligible();
       if (el === false) return;                                  // (not the announcement's days: nothing to wait for)
-      if (el === true) { html.classList.add("xm-welcome-visit"); quietNews(); }
+      if (el === true) { if (!html.classList.contains("xm-welcome-visit")) html.classList.add("xm-welcome-visit"); quietNews(); }   // (only when missing: classList.add of a class already there still counts as a change, and woke the page's class watchers 4 times a second)
       if (introOver() && /(^|\s)(sl-achdlg-on|sl3d-lock)(\s|$)/.test(html.className)) acted = true;
       if (window.SL_CAME_BACK) acted = true;   // (back from a species / family / place page: the visitor is in the middle of their visit)
       if (acted) { html.classList.remove("xm-welcome-visit"); return; }   // (you are already using SnakeList: next visit)

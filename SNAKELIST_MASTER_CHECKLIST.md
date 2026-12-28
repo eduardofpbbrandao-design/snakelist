@@ -4,7 +4,7 @@
 
 The detailed history (every request since 30 Nov with its row id, e.g. D24-SEO, F12, R45) stays in `SNAKELIST_IMPROVEMENT_MASTER_CHECKLIST.md`; each item below links to those row ids. Requests: `docs/requests/`; quality write-ups: `docs/quality/`; evidence: `docs/evidence/`.
 
-Last updated: 2026-12-28 (UTC), + helper layout-p28: overlap audit + fixes (H14) and Snake Knowledge Level setting (O07), tested locally, not deployed; live site v7.19
+Last updated: 2026-12-28 (UTC): layout-p28 + quiz level deployed; O07 verified live, H14 live matrix 779/5 (Cabin pile open)
 
 ## How to use (every session)
 - Before: read this file, review the P0/P1 items and the Top 10, pick items, check dependencies.
@@ -21,13 +21,13 @@ Last updated: 2026-12-28 (UTC), + helper layout-p28: overlap audit + fixes (H14)
 | NOT STARTED | 28 |
 | IN PROGRESS | 94 |
 | BLOCKED | 6 |
-| IMPLEMENTED, NOT VERIFIED | 110 |
-| VERIFIED COMPLETE | 17 |
+| IMPLEMENTED, NOT VERIFIED | 109 |
+| VERIFIED COMPLETE | 18 |
 | **Total** | **255** |
 
 - Critical unresolved (P0, not VERIFIED COMPLETE): **18** - A09, E10, H14, I10, J05, J06, K01, M04, M05, P0-3DMAP-01, P0-3DMAP-02, P0-3DMAP-03, P0-3DMAP-04, P0-3DMAP-05, N01, N19, N20, U13
 - By priority: P0 26, P1 103, P2 106, P3 20
-- Per part (verified / total): A 3/10; B 0/6; C 0/10; D 1/12; E 3/19; F 3/24; G 3/8; H 1/14; I 0/12; J 0/11; K 0/9; L 0/5; M 0/17; N 1/20; O 0/7; P 0/9; Q 0/11; R 0/7; S 0/9; T 0/7; U 1/17; V 0/6; W 1/5
+- Per part (verified / total): A 3/10; B 0/6; C 0/10; D 1/12; E 3/19; F 3/24; G 3/8; H 1/14; I 0/12; J 0/11; K 0/9; L 0/5; M 0/17; N 1/20; O 1/7; P 0/9; Q 0/11; R 0/7; S 0/9; T 0/7; U 1/17; V 0/6; W 1/5
 - Legacy rows still open in the old tracker (appendix, not counted above): 453 (79 of them in helper sections whose work a later release shipped)
 
 ## TOP 10 UNRESOLVED SNAKELIST PROBLEMS (ranked by impact and urgency)
@@ -62,6 +62,7 @@ Last updated: 2026-12-28 (UTC), + helper layout-p28: overlap audit + fixes (H14)
 - **G07** Scientific names never translated - Live 24 Dec (Portuguese): h1 translated, ".sp-sci" stays "Pantherophis guttatus (Linnaeus, 1766)". _(live check 24-25 Dec (Playwright/curl against https://snakelist.com, v7.19))_
 - **H01** Install page: one consistent theme (no dark/light mix) - also Part S - Live 24 Dec, 390 px phone, device scheme set to the opposite: snakelist.theme=dark -> body + header rgb(16,42,32); =light -> rgb(245,245,238); screenshot shows a consistent dark page. _(live check 24-25 Dec (Playwright/curl against https://snakelist.com, v7.19))_
 - **N02** Real public iNaturalist snake observations with real names, dates, attribution and source links - Live 24 Dec, desktop 1366, /?tab=sightings&sj=community: 24 cards, API responses 200; e.g. 421674429 Terciopelo (Bothrops asper), jayjt, 19 Dec 2026, Quepos, Costa Rica, "Photo: jayjt · CC BY 4.0", link https://www.inaturalist.org/observations/421674429 - matches /v1/observations/421674429 (Bothrops asper, jayjt, 2026-12-19). Also 421665774 North American Racer (Research Grade), 421660899 genus-level "Identified only to genus level". _(live check 24-25 Dec (Playwright/curl against https://snakelist.com, v7.19))_
+- **O07** Settings -> Quiz & Learning -> Snake Knowledge Level (28 Dec brief 03, part 1) - Helper layout-p28 (worktree, not deployed): tests/quiz-level-p28.js 29 passed / 0 failed locally (account part with a stubbed account). Not checked on the live site yet. / 28 Dec LIVE: tests/quiz-level-p28.js against https://snakelist.com/ 29 passed, 0 failed (deployed c1b7b70ec). _(2026-12-28)_
 - **U10** Live site = repository release (no stale deployment) - Live https://snakelist.com/version.json {"v": "7.19"} = repo version.json (24 Dec). _(live check 24-25 Dec (Playwright/curl against https://snakelist.com, v7.19))_
 - **W03** Catalog consistency gate in the build - build-site.py line 620 runs tools/catalog_consistency.py; run 24 Dec: 0 problems, 5 notes. _(tool run 24 Dec)_
 
@@ -249,7 +250,7 @@ Last updated: 2026-12-28 (UTC), + helper layout-p28: overlap audit + fixes (H14)
 | H11 | Dark-mode species cards slightly brighter | P2 | IMPLEMENTED, NOT VERIFIED | Deploy, then check dark cards on the live site. | snakelist-synced.html | Approved by Eduardo 25 Dec; ported in ui-approved-p25 (TESTED - NOT DEPLOYED): card #2a7151, all text >= 4.5:1; docs/evidence/ui-approved-p25/cmp-cards-*.jpg. | D22-CARDS |
 | H12 | Page-to-page consistency, desktop/mobile/tablet verified | P2 | IN PROGRESS |  |  |  | D23B-QUALITY, G12, CQ8 |
 | H13 | Documented design system | P3 | IMPLEMENTED, NOT VERIFIED |  | docs/ | Merged with the proposal (D22-DESIGNSYS). | D22-DESIGNSYS |
-| H14 | Overlapping controls everywhere: broad layout audit + shared fixes (28 Dec brief 03, part 2) | P0 | IMPLEMENTED, NOT VERIFIED | No overlapping, offscreen, cut, tiny (<24 px) or overflowing controls on every page and state at 320-1920, landscape phones, continuous resize, rotation, zoom 125/150/200 %, larger fonts and en/pt/de/fr/es + other languages; fixed with Grid/Flexbox, never hidden with overflow:hidden, no features removed. | snakelist-synced.html (layout-p28 block), build_species.py, build_regions.py, christmas/xmas.js, tests/layout-p28.js, docs/quality/layout-p28.md | Helper layout-p28 (worktree, not deployed): tests/layout-p28.js found 12 real problems (species/install header Report button over About, Plus chip text, landscape + translated map toolbar, Map style menu off screen, language menu off a short screen, Cabin Try 3D over presents, folded Sources links, small targets, Settings tabs, snow page error); all fixed except the Cabin present pile. Not checked on the live site yet. | D28-LAYOUT-01, D28-LAYOUT-12, D24-NOOVERLAP |
+| H14 | Overlapping controls everywhere: broad layout audit + shared fixes (28 Dec brief 03, part 2) | P0 | IMPLEMENTED, NOT VERIFIED | No overlapping, offscreen, cut, tiny (<24 px) or overflowing controls on every page and state at 320-1920, landscape phones, continuous resize, rotation, zoom 125/150/200 %, larger fonts and en/pt/de/fr/es + other languages; fixed with Grid/Flexbox, never hidden with overflow:hidden, no features removed. | snakelist-synced.html (layout-p28 block), build_species.py, build_regions.py, christmas/xmas.js, tests/layout-p28.js, docs/quality/layout-p28.md | Helper layout-p28 (worktree, not deployed): tests/layout-p28.js found 12 real problems (species/install header Report button over About, Plus chip text, landscape + translated map toolbar, Map style menu off screen, language menu off a short screen, Cabin Try 3D over presents, folded Sources links, small targets, Settings tabs, snow page error); all fixed except the Cabin present pile. Not checked on the live site yet. / 28 Dec LIVE: tests/layout-p28.js MODE=matrix against https://snakelist.com/ 779 passed, 5 failed - all 5 the Christmas Cabin present pile (presents hidden behind others, 390-1366 wide). Bookmarks button at 150% zoom also still open. Rotate/zoom/font/language modes run locally only. | D28-LAYOUT-01, D28-LAYOUT-12, D24-NOOVERLAP |
 
 ## Part I - Homepage and opening
 
@@ -365,7 +366,7 @@ Last updated: 2026-12-28 (UTC), + helper layout-p28: overlap audit + fixes (H14)
 | O04 | Quiz appearance + performance | P3 | IN PROGRESS |  |  |  | T13, quiz-p17 |
 | O05 | Progress kept; achievements update correctly | P2 | IMPLEMENTED, NOT VERIFIED |  | achievements/ | tests/achievements-v680.js. earlier session reported VERIFIED LIVE; not re-checked in the 24-25 Dec audit | AC rows, T21 |
 | O06 | Achievements tied to discovery; Trophies place; Easter eggs | P2 | IN PROGRESS |  | achievements/ | Trophies hook missing (AB16); Easter eggs (R43) not started. | R43, R45, R47, AB16, H22 |
-| O07 | Settings -> Quiz & Learning -> Snake Knowledge Level (28 Dec brief 03, part 1) | P2 | IMPLEMENTED, NOT VERIFIED | Same options/labels as the onboarding question, shows the current choice, same storage (sl-level), account sync where preferences already sync, applies live to quiz + recommendations, never resets progress, no onboarding again, theme + language. | snakelist-synced.html, events/cursor.js, tests/quiz-level-p28.js | Helper layout-p28 (worktree, not deployed): tests/quiz-level-p28.js 29 passed / 0 failed locally (account part with a stubbed account). Not checked on the live site yet. | D28-QUIZLEVEL-01, D28-QUIZLEVEL-06 |
+| O07 | Settings -> Quiz & Learning -> Snake Knowledge Level (28 Dec brief 03, part 1) | P2 | VERIFIED COMPLETE | Same options/labels as the onboarding question, shows the current choice, same storage (sl-level), account sync where preferences already sync, applies live to quiz + recommendations, never resets progress, no onboarding again, theme + language. | snakelist-synced.html, events/cursor.js, tests/quiz-level-p28.js | Helper layout-p28 (worktree, not deployed): tests/quiz-level-p28.js 29 passed / 0 failed locally (account part with a stubbed account). Not checked on the live site yet. / 28 Dec LIVE: tests/quiz-level-p28.js against https://snakelist.com/ 29 passed, 0 failed (deployed c1b7b70ec). _(checked 2026-12-28)_ | D28-QUIZLEVEL-01, D28-QUIZLEVEL-06 |
 
 ## Part P - 3D
 

@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-28 (UTC), + helper layout-p28: overlap audit + fixes (H14) and Snake Knowledge Level setting (O07), tested locally, not deployed; live site v7.19",
+ "updated": "2026-12-28 (UTC): layout-p28 + quiz level deployed; O07 verified live, H14 live matrix 779/5 (Cabin pile open)",
  "statuses": [
   "NOT STARTED",
   "IN PROGRESS",
@@ -1433,7 +1433,7 @@
      "title": "Overlapping controls everywhere: broad layout audit + shared fixes (28 Dec brief 03, part 2)",
      "requirement": "No overlapping, offscreen, cut, tiny (<24 px) or overflowing controls on every page and state at 320-1920, landscape phones, continuous resize, rotation, zoom 125/150/200 %, larger fonts and en/pt/de/fr/es + other languages; fixed with Grid/Flexbox, never hidden with overflow:hidden, no features removed.",
      "files": "snakelist-synced.html (layout-p28 block), build_species.py, build_regions.py, christmas/xmas.js, tests/layout-p28.js, docs/quality/layout-p28.md",
-     "evidence": "Helper layout-p28 (worktree, not deployed): tests/layout-p28.js found 12 real problems (species/install header Report button over About, Plus chip text, landscape + translated map toolbar, Map style menu off screen, language menu off a short screen, Cabin Try 3D over presents, folded Sources links, small targets, Settings tabs, snow page error); all fixed except the Cabin present pile. Not checked on the live site yet.",
+     "evidence": "Helper layout-p28 (worktree, not deployed): tests/layout-p28.js found 12 real problems (species/install header Report button over About, Plus chip text, landscape + translated map toolbar, Map style menu off screen, language menu off a short screen, Cabin Try 3D over presents, folded Sources links, small targets, Settings tabs, snow page error); all fixed except the Cabin present pile. Not checked on the live site yet. | 28 Dec LIVE: tests/layout-p28.js MODE=matrix against https://snakelist.com/ 779 passed, 5 failed - all 5 the Christmas Cabin present pile (presents hidden behind others, 390-1366 wide). Bookmarks button at 150% zoom also still open. Rotate/zoom/font/language modes run locally only.",
      "rows": [
       "D28-LAYOUT-01",
       "D28-LAYOUT-12",
@@ -2575,16 +2575,16 @@
     {
      "id": "O07",
      "priority": "P2",
-     "status": "IMPLEMENTED, NOT VERIFIED",
+     "status": "VERIFIED COMPLETE",
      "title": "Settings -> Quiz & Learning -> Snake Knowledge Level (28 Dec brief 03, part 1)",
      "requirement": "Same options/labels as the onboarding question, shows the current choice, same storage (sl-level), account sync where preferences already sync, applies live to quiz + recommendations, never resets progress, no onboarding again, theme + language.",
      "files": "snakelist-synced.html, events/cursor.js, tests/quiz-level-p28.js",
-     "evidence": "Helper layout-p28 (worktree, not deployed): tests/quiz-level-p28.js 29 passed / 0 failed locally (account part with a stubbed account). Not checked on the live site yet.",
+     "evidence": "Helper layout-p28 (worktree, not deployed): tests/quiz-level-p28.js 29 passed / 0 failed locally (account part with a stubbed account). Not checked on the live site yet. | 28 Dec LIVE: tests/quiz-level-p28.js against https://snakelist.com/ 29 passed, 0 failed (deployed c1b7b70ec).",
      "rows": [
       "D28-QUIZLEVEL-01",
       "D28-QUIZLEVEL-06"
      ],
-     "checked": ""
+     "checked": "2026-12-28"
     }
    ]
   },
@@ -5199,7 +5199,8 @@
    "part": "J",
    "request": "Every door improved (size, numbers, hover, opening, rewards, locked/claimed, streaks, skips, Plus bonus, completion reward); no duplicate claims",
    "old_status": "IMPLEMENTED (XMAS): \"what to do now\" card, today/locked-date/claimed states, Plus labelled; double-click/two-t",
-   "section": "5 Dec (2) - Complete product transformation (H-rows)"
+   "section": "5 Dec (2) - Complete product transformation (H-rows)",
+   "evidence": " | 28 Dec LIVE: tests/layout-p28.js MODE=matrix against https://snakelist.com/ 779 passed, 5 failed - all 5 the Christmas Cabin present pile (presents hidden behind others, 390-1366 wide). Bookmarks button at 150% zoom also still open. Rotate/zoom/font/language modes run locally only."
   },
   {
    "hint": "",
