@@ -294,6 +294,35 @@ try { if (!(window.SL_DEEP_LINK || window.SL_CAME_BACK || window.SL_QUICK_REOPEN
 // anything else of the page has arrived; from here on html.sl-intro-lock (or the page itself, when there is no opening) decides
 try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNode.removeChild(ff0); } catch (e) {}
 </script>
+<!-- ==== ny2027-v2 loader ==== (28 Dec 2026) The redesigned New Year 2027 (opening, celebration, party hats, New Year box) is
+     a PREVIEW awaiting Eduardo's approval. This block does nothing unless the address has ?ny2027preview=1 (remembered for this
+     tab only, sessionStorage "sl-ny2-pv"; ?ny2027preview=0 ends it), so every ordinary visitor keeps today's celebration.
+     In the preview: this tab's opening photo is a snake whose head position is known (the page's own per-tab "sl-hero-now";
+     nothing in localStorage), the page's own opening hidden under a midnight cover, and events/ny2027v2.js + .css loaded. -->
+<script id="sl-ny2-loader">
+(function () {
+  try {
+    var q = /[?&]ny2027preview=([01])/.exec(location.search);
+    if (q) { if (q[1] === "1") sessionStorage.setItem("sl-ny2-pv", "1"); else sessionStorage.removeItem("sl-ny2-pv"); }
+    if (sessionStorage.getItem("sl-ny2-pv") !== "1") return;
+    var de = document.documentElement, hd = document.head || de, m = /[?&]ny2photo=([a-z-]+)/.exec(location.search);
+    // (the 12 cover photos of the rotation whose party hat fits the frame; corallus-hortulana and trimeresurus-insularis hold their heads at the very top)
+    var P = ["dendroaspis-angusticeps", "naja-kaouthia", "oxybelis-aeneus", "zamenis-scalaris", "farancia-erytrogramma", "agkistrodon-contortrix",
+      "corallus-caninus", "craspedocephalus-gramineus", "elaphe-quatuorlineata", "gonyosoma-oxycephalum", "pseudechis-porphyriacus", "vipera-berus"];
+    if (m || P.indexOf(sessionStorage.getItem("sl-hero-now")) < 0) sessionStorage.setItem("sl-hero-now", m ? m[1] : P[Math.floor(Math.random() * P.length)]);
+    var sc = /[?&]ny2scene=([a-z0-9]+)/.exec(location.search);
+    de.classList.add("ny2-pv"); if (!sc || sc[1] !== "none") de.classList.add("ny2-cover");
+    var st = document.createElement("style"); st.id = "sl-ny2-cover";
+    st.textContent = "html.ny2-cover #intro{visibility:hidden!important}html.ny2-cover body::before{content:'';position:fixed;inset:0;z-index:2147482999;background:#0B1A3E}";
+    hd.appendChild(st);
+    var off = function () { de.classList.remove("ny2-cover"); };
+    var l = document.createElement("link"); l.rel = "stylesheet"; l.href = "events/ny2027v2.css?v=ny2-1"; hd.appendChild(l);
+    var s = document.createElement("script"); s.src = "events/ny2027v2.js?v=ny2-1"; s.async = true; s.onerror = off; hd.appendChild(s);
+    setTimeout(function () { if (!window.SL_NY2) off(); }, 12000);
+  } catch (e) {}
+})();
+</script>
+<!-- ==== /ny2027-v2 loader ==== -->
 <script id="sl-hero-pick">
     // P18 perf (phone loading): moved here from the top of the body. The website puts ~0.8 MB of styles in the head; the photo's
     // preload used to start only after all of them had arrived and been read (~2.3 s on a slow phone), now it starts right away.
