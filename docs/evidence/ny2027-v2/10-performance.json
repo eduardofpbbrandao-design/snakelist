@@ -1,0 +1,183 @@
+{
+ "phone": {
+  "before": {
+   "heapMB": 21.8,
+   "canvases": {
+    "all": 8,
+    "ny2": 0
+   },
+   "rafPerSec": 12
+  },
+  "opening": {
+   "during": {
+    "heapMB": 21.2,
+    "canvases": {
+     "all": 9,
+     "ny2": 1
+    },
+    "canvasPx": "585x1266",
+    "rafPerSec": 11
+   },
+   "after": {
+    "heapMB": 20.5,
+    "canvases": {
+     "all": 8,
+     "ny2": 0
+    },
+    "rafPerSec": 17.5,
+    "overlay": false
+   },
+   "stats": {
+    "shows": 1,
+    "skipped": 0,
+    "peak": 303,
+    "frames": 86,
+    "running": false,
+    "last": "opening",
+    "hats": 10,
+    "workMedian": 0.4,
+    "workP95": 57.1,
+    "canvases": 0
+   }
+  },
+  "visit": {
+   "during": {
+    "heapMB": 21.9,
+    "canvases": {
+     "all": 9,
+     "ny2": 1
+    },
+    "canvasPx": "585x1266",
+    "rafPerSec": 23
+   },
+   "after": {
+    "heapMB": 20.8,
+    "canvases": {
+     "all": 8,
+     "ny2": 0
+    },
+    "rafPerSec": 21.5,
+    "overlay": false
+   },
+   "stats": {
+    "shows": 2,
+    "skipped": 0,
+    "peak": 303,
+    "frames": 285,
+    "running": false,
+    "last": "visit",
+    "hats": 11,
+    "workMedian": 0.4,
+    "workP95": 42.9,
+    "canvases": 0
+   }
+  },
+  "audioContexts": 0,
+  "plainPage": {
+   "heapMB": 22.7,
+   "canvases": 8,
+   "ny2": "undefined"
+  }
+ },
+ "desktop": {
+  "before": {
+   "heapMB": 20.3,
+   "canvases": {
+    "all": 8,
+    "ny2": 0
+   },
+   "rafPerSec": 10.5
+  },
+  "opening": {
+   "during": {
+    "heapMB": 21,
+    "canvases": {
+     "all": 9,
+     "ny2": 1
+    },
+    "canvasPx": "1366x900",
+    "rafPerSec": 10.5
+   },
+   "after": {
+    "heapMB": 20.9,
+    "canvases": {
+     "all": 8,
+     "ny2": 0
+    },
+    "rafPerSec": 8,
+    "overlay": false
+   },
+   "stats": {
+    "shows": 1,
+    "skipped": 0,
+    "peak": 643,
+    "frames": 85,
+    "running": false,
+    "last": "opening",
+    "hats": 10,
+    "workMedian": 0.5,
+    "workP95": 41.6,
+    "canvases": 0
+   }
+  },
+  "visit": {
+   "during": {
+    "heapMB": 21.9,
+    "canvases": {
+     "all": 9,
+     "ny2": 1
+    },
+    "canvasPx": "1366x900",
+    "rafPerSec": 13
+   },
+   "after": {
+    "heapMB": 20.7,
+    "canvases": {
+     "all": 8,
+     "ny2": 0
+    },
+    "rafPerSec": 10.5,
+    "overlay": false
+   },
+   "stats": {
+    "shows": 2,
+    "skipped": 0,
+    "peak": 646,
+    "frames": 281,
+    "running": false,
+    "last": "visit",
+    "hats": 11,
+    "workMedian": 0.4,
+    "workP95": 40.9,
+    "canvases": 0
+   }
+  },
+  "audioContexts": 0,
+  "plainPage": {
+   "heapMB": 20.1,
+   "canvases": 8,
+   "ny2": "undefined"
+  }
+ },
+ "_about": "Measured 28 Dec 2026 with Chromium headless (Playwright) on a shared 4-core test machine at load average ~22 (other jobs running), so frame rates and timings are much worse than a real device; heap via CDP Performance.getMetrics after HeapProfiler.collectGarbage (before/after) and without GC (during). canvases.all = every <canvas> on the page (the page's own 8 + the show's 1). rafPerSec counts all requestAnimationFrame calls on the page. stats.workMedian/workP95 = ms of script per show frame (canvas commands). skip_inPage = Skip clicked from inside the page, 3 runs on phone.",
+ "skip_inPage": [
+  {
+   "loopStoppedMs": 174.7,
+   "removedMs": 1358,
+   "framesAfter": 0,
+   "canvases": 0
+  },
+  {
+   "loopStoppedMs": 71.5,
+   "removedMs": 1607,
+   "framesAfter": 0,
+   "canvases": 0
+  },
+  {
+   "loopStoppedMs": 46.9,
+   "removedMs": 962,
+   "framesAfter": 0,
+   "canvases": 0
+  }
+ ]
+}

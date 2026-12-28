@@ -1,0 +1,210 @@
+/* ==== ny2027-v2 ==== New Year 2027 redesign - PREVIEW ONLY (Eduardo 28 Dec 2026, docs/requests/2026-12-28/02-newyear-preview-rework.md).
+   Loaded only with ?ny2027preview=1 (events/ny2027v2.js). Ordinary visitors never fetch this file.
+   Palette: midnight blue (not near-black), champagne gold, silver, a controlled SnakeList emerald. No neon. */
+.ny2-ov { position: fixed; inset: 0; z-index: 2147483000; overflow: hidden; color: #F6F1E4; background: #0B1A3E;
+  font-family: Inter, system-ui, sans-serif; opacity: 0; transition: opacity .8s ease; contain: layout paint style;
+  --gold: #E8C77E; --gold-hi: #FFF1CC; --silver: #DCE3EE; --emerald: #4FB384; --g: 0; }
+.ny2-ov.ny2-in { opacity: 1; }
+.ny2-ov.ny2-out { opacity: 0; transition: opacity .9s ease; pointer-events: none; }
+.ny2-ov.ny2-out.ny2-quick { transition-duration: .3s; }
+.ny2-cv { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+
+/* ---------- the photograph: the focus of every scene ---------- */
+.ny2-frame { position: absolute; margin: 0; border-radius: 26px; opacity: 0; transform: scale(1.06); will-change: transform, opacity;
+  transition: opacity 1.1s ease, transform 1.4s cubic-bezier(.2,.7,.2,1); }
+.ny2-focus .ny2-frame, .ny2-cel .ny2-frame { opacity: 1; transform: none; }
+.ny2-halo { position: absolute; inset: -18%; border-radius: 50%; pointer-events: none; opacity: calc(.28 + var(--g) * .72);
+  background: radial-gradient(closest-side, rgba(243,211,140,.30), rgba(243,211,140,.10) 55%, rgba(243,211,140,0) 100%); }
+.ny2-ph { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; background: #10224A;
+  box-shadow: 0 0 0 1px rgba(232,199,126,.75), 0 0 0 5px rgba(13,28,64,.55), 0 0 0 6px rgba(220,227,238,.28), 0 28px 70px rgba(2,8,26,.55); }
+.ny2-ph img.ny2-img { position: absolute; left: 0; top: 0; max-width: none; display: block; user-select: none; -webkit-user-drag: none; }
+.ny2-ph::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit;
+  background: radial-gradient(120% 90% at 50% 40%, rgba(11,26,62,0) 55%, rgba(11,26,62,.45) 100%),
+              linear-gradient(180deg, rgba(255,236,190,.06), rgba(255,236,190,0) 30%); }
+.ny2-cred { position: absolute; left: 12px; bottom: 10px; z-index: 2; max-width: calc(100% - 24px); padding: 4px 10px; border-radius: 999px;
+  font: 500 11px/1.35 Inter, system-ui, sans-serif; color: #EEF2F8; background: rgba(8,18,44,.55); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.ny2-cred i { font-style: italic; opacity: .85; }
+/* small hanging gold and silver stars on fine threads from the frame's top edge (New Year decorations, not Christmas baubles) */
+.ny2-orn { position: absolute; top: 0; z-index: 3; width: 22px; pointer-events: none; transform-origin: 50% 0; animation: ny2-sway 5.5s ease-in-out infinite alternate; }
+.ny2-orn::before { content: ""; position: absolute; left: 10.5px; top: 0; width: 1px; height: var(--len, 30px); background: linear-gradient(rgba(232,199,126,.0), rgba(232,199,126,.8)); }
+.ny2-orn svg { position: absolute; left: 0; top: var(--len, 30px); width: 22px; height: 22px; filter: drop-shadow(0 2px 4px rgba(0,0,0,.35)); }
+@keyframes ny2-sway { from { transform: rotate(-3deg); } to { transform: rotate(3deg); } }
+.ny2-glint { position: absolute; width: 18px; height: 18px; pointer-events: none; opacity: 0; animation: ny2-glint 3.6s ease-in-out infinite; }
+.ny2-glint svg { width: 100%; height: 100%; display: block; }
+@keyframes ny2-glint { 0%, 100% { opacity: 0; transform: scale(.5) rotate(0); } 45% { opacity: .95; transform: scale(1) rotate(20deg); } 70% { opacity: .2; } }
+
+/* ---------- the party hat (a removable overlay on the photo; the photo itself is never changed) ---------- */
+.ny2-hatl { position: absolute; left: 0; top: 0; pointer-events: none; }
+.ny2-hat { position: absolute; pointer-events: none; }
+.ny2-hat svg { display: block; width: 100%; height: 100%; overflow: visible; }
+
+/* ---------- the opening's photo wall (real SnakeList photographs, each snake in its party hat) ---------- */
+.ny2-wall { position: absolute; inset: 0; display: grid; gap: 6px; padding: 6px; grid-template-columns: repeat(4, 1fr); grid-template-rows: repeat(2, 1fr);
+  transition: opacity .9s ease, transform 1.3s cubic-bezier(.3,.6,.2,1); }
+.ny2-L-phone .ny2-wall { grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(4, 1fr); }
+.ny2-focus .ny2-wall { opacity: 0; transform: scale(.94); }
+.ny2-tile { position: relative; overflow: hidden; border-radius: 14px; background: #13265A; opacity: 0; transform: scale(1.05);
+  box-shadow: 0 0 0 1px rgba(232,199,126,.38); animation: ny2-tile .9s cubic-bezier(.2,.7,.2,1) var(--d, 0s) forwards; }
+.ny2-tile img.ny2-img { position: absolute; left: 0; top: 0; max-width: none; }
+.ny2-tile::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(11,26,62,.05), rgba(11,26,62,.35)); }
+@keyframes ny2-tile { to { opacity: 1; transform: none; } }
+
+/* ---------- the words ---------- */
+.ny2-opening:not(.ny2-focus) .ny2-txt, .ny2-opening:not(.ny2-focus) .ny2-orn { opacity: 0; }
+.ny2-txt { transition: opacity .8s ease; }
+.ny2-txt { position: absolute; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0; }
+.ny2-kick { margin: 0 0 10px; font: 600 12px/1 Inter, system-ui, sans-serif; letter-spacing: .32em; text-transform: uppercase; color: #C9D3E3;
+  opacity: 0; transition: opacity 1s ease .2s; }
+.ny2-kick b { color: var(--gold); font-weight: 600; }
+.ny2-in .ny2-kick { opacity: 1; }
+.ny2-greet { margin: 0; font-family: 'EB Garamond', 'Fraunces', Georgia, serif; font-weight: 500; letter-spacing: .14em; text-transform: uppercase;
+  font-size: clamp(22px, 3.1vw, 40px); line-height: 1.05; max-height: 0; opacity: 0; overflow: hidden; transform: translateY(8px);
+  transition: max-height 1s ease, opacity 1.2s ease .15s, transform 1.4s cubic-bezier(.2,.7,.2,1) .15s, margin .9s ease; }
+.ny2-greet-in .ny2-greet { max-height: 2.4em; opacity: 1; transform: none; margin-bottom: 6px; }
+.ny2-gold { background: linear-gradient(100deg, #D8B064 0%, #FFF2CE 22%, #E8C77E 40%, #B88B3E 62%, #F3DCA2 82%, #D8B064 100%); background-size: 250% 100%; background-position: 100% 0;
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: var(--gold); }
+.ny2-greet-in .ny2-gold.ny2-shim { animation: ny2-shim 2.8s ease-out .3s 1 both; }
+@keyframes ny2-shim { from { background-position: 100% 0; } to { background-position: 0 0; } }
+.ny2-year { position: relative; display: flex; justify-content: center; align-items: baseline; margin: 0; font-family: 'Fraunces', 'EB Garamond', Georgia, serif;
+  font-weight: 600; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(64px, 9.4vw, 148px); line-height: 1; letter-spacing: .01em;
+  filter: drop-shadow(0 8px 24px rgba(3,10,32,.55)); opacity: 0; transform: translateY(14px) scale(.98);
+  transition: opacity 1.4s ease, transform 1.8s cubic-bezier(.2,.7,.2,1); }
+.ny2-year-in .ny2-year { opacity: 1; transform: none; }
+.ny2-year > span { display: inline-block; position: relative; }
+/* each digit carries its own gold (a clipped gradient on the row would not paint digits that have their own layer) */
+.ny2-year > span:not(.ny2-last), .ny2-last i, .ny2-ten b { background-image: linear-gradient(180deg, #FFF4D6 0%, #F4D691 34%, #D4A453 66%, #B8873C 80%, #EDCF8E 100%);
+  -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; color: #E8C77E; }
+.ny2-last { min-width: .62em; }
+.ny2-last i { font-style: normal; display: inline-block; }
+.ny2-last .ny2-n { position: absolute; left: 0; top: 0; clip-path: polygon(0 0, 0 0, 0 0); }
+.ny2-last .ny2-o { transition: opacity .7s ease, transform 1s ease; }
+.ny2-last .ny2-o { transition: opacity 1.6s ease, transform 2s ease; }
+.ny2-morph .ny2-last .ny2-o { opacity: .2; transform: translateY(.04em) scale(.98); }
+.ny2-done .ny2-last .ny2-o { opacity: 0; transition-duration: .8s; }
+.ny2-done .ny2-last .ny2-n { clip-path: none !important; }
+.ny2-ex { max-width: 0; opacity: 0; overflow: hidden; transition: max-width 1s ease, opacity 1s ease; }
+.ny2-ex-in .ny2-ex { max-width: .5em; opacity: 1; }
+.ny2-ex { margin-left: -.06em; }
+.ny2-sub { margin: 10px 0 0; font: 500 14px/1.4 Inter, system-ui, sans-serif; letter-spacing: .06em; color: #D7DEEA; min-height: 1.4em; transition: opacity .6s ease; }
+.ny2-ten { display: none; font-family: 'Fraunces', Georgia, serif; font-weight: 600; font-variant-numeric: lining-nums tabular-nums; line-height: 1;
+  font-size: clamp(72px, 10vw, 150px); filter: drop-shadow(0 8px 24px rgba(3,10,32,.55)); }
+.ny2-ten-on .ny2-ten { display: block; }
+.ny2-ten-on .ny2-year { display: none; }
+.ny2-ten b { display: inline-block; font-weight: 600; }
+.ny2-ten b.ny2-tick { animation: ny2-tick .9s cubic-bezier(.2,.7,.2,1); }
+@keyframes ny2-tick { from { opacity: .2; transform: scale(1.12); } 40% { opacity: 1; } to { transform: none; } }
+.ny2-count { display: none; gap: 8px; margin-top: 14px; }
+.ny2-count-on .ny2-count { display: flex; }
+.ny2-count div { min-width: 58px; padding: 9px 6px 7px; border-radius: 12px; background: rgba(255,255,255,.08); box-shadow: inset 0 0 0 1px rgba(232,199,126,.35); }
+.ny2-count b { display: block; font: 600 24px/1 'Fraunces', Georgia, serif; font-variant-numeric: tabular-nums lining-nums; color: #FFF6DE; }
+.ny2-count small { display: block; margin-top: 4px; font: 600 9.5px/1 Inter, sans-serif; letter-spacing: .16em; text-transform: uppercase; color: #C9D3E3; }
+.ny2-logo { margin-top: 18px; opacity: 0; transform: translateY(10px); transition: opacity 1.3s ease, transform 1.5s cubic-bezier(.2,.7,.2,1); }
+.ny2-logo-in .ny2-logo { opacity: 1; transform: none; }
+/* the REAL SnakeList wordmark (the header's own S symbol, letters and tick - only the party hat added on the S) */
+.ny2-wm { display: inline-flex; align-items: baseline; white-space: nowrap; margin: 0; line-height: 1; font-size: clamp(34px, 4.4vw, 60px);
+  --mark-grad: radial-gradient(circle at 30% 40%, #9ce27e 0%, #74c75a 0%, #5bb048 32%, #3c862d 100%);
+  --mark-shadow: drop-shadow(0 1px 2px rgba(0,0,0,.6)) drop-shadow(0 4px 14px rgba(3,10,32,.5)); }
+.ny2-wm .sl-titletext { font-family: 'SL Mark', 'EB Garamond', serif; font-weight: 600; letter-spacing: .010em; }
+.ny2-wm .sl-titletext em { font-style: normal; font-weight: 500; background-image: radial-gradient(circle at 30% 40%, #7acb5f 0%, #68bd51 45%, #58ad46 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.ny2-wm .snake-s { height: .79em; overflow: visible; }
+.ny2-wm .ny2-tick { flex-shrink: 0; height: .63em; width: auto; margin-left: .135em; transform: translateY(.02em); overflow: visible; filter: drop-shadow(0 2px 6px rgba(0,0,0,.4)); }
+
+/* ---------- confetti: a few slim gold, silver and emerald foils (in front, transform-only) ---------- */
+.ny2-conf { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.ny2-conf i { position: absolute; top: -4%; left: var(--x); width: 4px; height: 11px; border-radius: 1px; background: var(--c); opacity: 0;
+  animation: ny2-fall var(--t) linear var(--d) 1 forwards; }
+@keyframes ny2-fall { 0% { opacity: 0; transform: translate3d(0, 0, 0) rotate(0) rotateY(0); } 8% { opacity: .9; }
+  85% { opacity: .85; } 100% { opacity: 0; transform: translate3d(var(--dx), 104vh, 0) rotate(var(--r)) rotateY(900deg); } }
+
+/* ---------- controls ---------- */
+.ny2-ctl { position: absolute; top: max(14px, env(safe-area-inset-top)); right: 14px; display: flex; gap: 8px; align-items: center; z-index: 5; }
+.ny2-ctl button { font: 600 13px/1 Inter, system-ui, sans-serif; padding: 10px 15px; border-radius: 999px; cursor: pointer; border: 1px solid rgba(220,227,238,.38);
+  background: rgba(14,30,70,.55); color: #F3F6FB; }
+.ny2-ctl button:focus-visible { outline: 2px solid var(--gold); outline-offset: 2px; }
+.ny2-ctl .ny2-skip { background: rgba(232,199,126,.92); color: #14224A; border-color: transparent; }
+.ny2-pvtag { font: 600 10.5px/1 Inter, sans-serif; letter-spacing: .1em; text-transform: uppercase; padding: 7px 10px; border-radius: 999px; background: rgba(79,179,132,.22); color: #D7F2E3; }
+.ny2-sr { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+
+/* ---------- layouts: desktop (photo left, words right), phone portrait (photo above words), phone landscape ---------- */
+.ny2-L-desk .ny2-frame { left: 5vw; top: 13vh; width: 47vw; height: 66vh; }
+.ny2-L-desk .ny2-txt { left: 55vw; right: 3vw; top: 16vh; bottom: 18vh; justify-content: center; }
+.ny2-L-phone .ny2-frame { left: 13vw; right: 13vw; width: auto; top: max(118px, 15vh); height: 35vh; border-radius: 20px; }
+.ny2-L-phone .ny2-txt { left: 4vw; right: 4vw; top: calc(max(118px, 15vh) + 35vh + 2.4vh); bottom: 2vh; justify-content: flex-start; }
+.ny2-L-phone .ny2-year, .ny2-L-phone .ny2-ten { font-size: min(24vw, 13vh); }
+.ny2-L-phone .ny2-greet { font-size: min(7.2vw, 4.4vh); letter-spacing: .12em; }
+.ny2-L-phone .ny2-wm { font-size: min(10.5vw, 6vh); }
+.ny2-L-phone .ny2-logo { margin-top: 2vh; }
+.ny2-L-phone .ny2-kick { font-size: 10.5px; letter-spacing: .26em; margin-bottom: 1.2vh; }
+.ny2-L-phone .ny2-count div { min-width: 0; flex: 1; padding: 8px 4px 6px; }
+.ny2-L-phone .ny2-count { width: 100%; max-width: 340px; }
+.ny2-L-phone .ny2-count b { font-size: 21px; }
+.ny2-L-phone .ny2-ctl button { padding: 9px 13px; font-size: 12.5px; }
+.ny2-L-land .ny2-frame { left: 3vw; top: 7vh; width: 47vw; height: 86vh; border-radius: 18px; }
+.ny2-L-land .ny2-txt { left: 52vw; right: 2vw; top: 14vh; bottom: 4vh; justify-content: center; }
+.ny2-L-land .ny2-year, .ny2-L-land .ny2-ten { font-size: min(13vw, 25vh); }
+.ny2-L-land .ny2-greet { font-size: min(4vw, 7vh); }
+.ny2-L-land .ny2-wm { font-size: min(5.6vw, 10vh); }
+.ny2-L-land .ny2-logo { margin-top: 2vh; }
+.ny2-L-land .ny2-kick { font-size: 10px; margin-bottom: 1vh; }
+.ny2-L-land .ny2-sub { margin-top: 1vh; font-size: 12.5px; }
+.ny2-L-land .ny2-ctl { top: 8px; }
+.ny2-L-land .ny2-ctl button { padding: 7px 11px; font-size: 12px; }
+.ny2-L-land .ny2-pvtag { display: none; }
+.ny2-L-land .ny2-count b { font-size: 19px; }
+
+/* reduced motion: a calm still - no fireworks loop, no confetti, no movement; words cross-fade */
+.ny2-still .ny2-conf, .ny2-still .ny2-glint { display: none; }
+.ny2-still .ny2-orn { animation: none; }
+.ny2-still *, .ny2-still { transition-duration: .5s !important; transform: none !important; animation: none !important; }
+.ny2-still .ny2-tile { opacity: 1; }
+
+/* ---------- preview-only dressing of the real page (html.ny2-pv) ---------- */
+html.ny2-pv #sl-hero .xm-phat { display: none !important; }        /* the Santa hat on the cover photo gives way to the party hat */
+html.ny2-pv #sl-hero .ny2-hatl { z-index: 2; }
+/* G: the New Year box - a refined dusk-blue night sky (not near-black), stars, fine gold edge, small line fireworks */
+html.ny2-pv #sl-ev-banner.sl-ev-t-newyear { background:
+    radial-gradient(1.4px 1.4px at 12% 22%, rgba(255,248,226,.9), transparent 60%), radial-gradient(1px 1px at 28% 70%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.2px 1.2px at 46% 18%, rgba(255,255,255,.8), transparent 60%), radial-gradient(1px 1px at 63% 78%, rgba(255,240,210,.7), transparent 60%),
+    radial-gradient(1.3px 1.3px at 82% 30%, rgba(255,255,255,.85), transparent 60%), radial-gradient(1px 1px at 92% 64%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(120% 90% at 85% 120%, rgba(232,199,126,.30), rgba(232,199,126,0) 60%),
+    linear-gradient(155deg, #2B4C8C 0%, #213F7A 45%, #1B3567 100%) !important;
+  box-shadow: 0 0 0 1px rgba(232,199,126,.55), 0 10px 26px rgba(20,40,90,.25) !important; border-color: transparent !important; }
+html.ny2-pv #sl-ev-banner.sl-ev-t-newyear .sl-ev-sky { opacity: 0 !important; }
+html.ny2-pv #sl-ev-banner.sl-ev-t-newyear::after { content: ""; position: absolute; right: 8px; top: 6px; width: 92px; height: 70px; pointer-events: none; opacity: .9;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 92 70'%3E%3Cg stroke-linecap='round' fill='none'%3E%3Cg stroke='%23F3D58A' stroke-width='1.1'%3E%3Cpath d='M62 26v-9M62 35v9M53 26h-9M71 26h9M56 20l-5-5M68 20l5-5M56 32l-5 5M68 32l5 5' opacity='.85'/%3E%3C/g%3E%3Cg stroke='%23DCE3EE' stroke-width='.9'%3E%3Cpath d='M24 46v-6M24 58v6M18 52h-6M30 52h6M20 48l-3-3M28 48l3-3M20 56l-3 3M28 56l3 3' opacity='.8'/%3E%3C/g%3E%3Cg stroke='%237FD3A6' stroke-width='.8'%3E%3Cpath d='M84 54v-4M84 62v4M80 58h-4M88 58h4' opacity='.7'/%3E%3C/g%3E%3C/g%3E%3Ccircle cx='62' cy='26' r='1.6' fill='%23FFF1CC'/%3E%3Ccircle cx='24' cy='52' r='1.2' fill='%23fff'/%3E%3C/svg%3E") no-repeat center / contain; }
+@media (max-width: 699px) { html.ny2-pv #sl-ev-banner.sl-ev-t-newyear::after { top: auto; bottom: 8px; right: 10px; } }   /* (phone: beside the countdown, off the words) */
+html.ny2-pv #sl-ev-banner.sl-ev-t-newyear .sl-ev-g { background: rgba(255,255,255,.10) !important; box-shadow: inset 0 0 0 1px rgba(232,199,126,.42) !important; border-color: transparent !important; }
+html.ny2-pv #sl-ev-banner.sl-ev-t-newyear .sl-ev-b-txt small { background: rgba(232,199,126,.16) !important; color: #F3DCA2 !important; border-color: rgba(232,199,126,.5) !important; }
+html.ny2-pv #sl-ev-banner.sl-ev-t-newyear .sl-ev-b-go { background: #E8C77E !important; color: #14224A !important; }
+
+/* ---------- the preview panel (only in preview mode) ---------- */
+.ny2-panel { position: fixed; left: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2147482000; font: 500 13px/1.3 Inter, system-ui, sans-serif; color: #1B2740; }
+html.sl-bnav-ready .ny2-panel { bottom: calc(78px + env(safe-area-inset-bottom)); }
+@media (min-width: 900px) { html.sl-bnav-ready .ny2-panel { bottom: 14px; } }
+html.sl-on-hero .ny2-panel { bottom: auto !important; top: calc(12px + env(safe-area-inset-top)); }   /* (off the cover photo's credit) */
+.ny2-panel-tog { display: inline-flex; align-items: center; gap: 8px; padding: 9px 14px; border-radius: 999px; border: 1px solid rgba(232,199,126,.7); cursor: pointer;
+  background: #18306A; color: #FFF6DE; font: 600 13px/1 Inter, sans-serif; box-shadow: 0 6px 18px rgba(10,20,50,.3); }
+.ny2-panel-tog::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #E8C77E; box-shadow: 0 0 0 3px rgba(232,199,126,.25); }
+.ny2-panel-body { display: none; margin-top: 8px; width: min(340px, calc(100vw - 24px)); max-height: min(70vh, 560px); overflow: auto; padding: 14px; border-radius: 16px;
+  background: #F7F4EC; box-shadow: 0 0 0 1px rgba(24,48,106,.18), 0 16px 40px rgba(10,20,50,.3); }
+.ny2-panel.open .ny2-panel-body { display: block; }
+.ny2-panel-h { margin: 0 0 10px; font-weight: 700; font-size: 14px; color: #18306A; }
+.ny2-panel-h small { display: block; margin-top: 3px; font-weight: 500; font-size: 12px; color: #4A5672; }
+.ny2-panel-g { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+.ny2-panel-g button { padding: 9px 8px; border-radius: 10px; border: 1px solid #C9D0DE; background: #fff; color: #18306A; font: 600 12.5px/1.2 Inter, sans-serif; cursor: pointer; text-align: center; }
+.ny2-panel-g button[aria-pressed="true"] { background: #18306A; color: #FFF6DE; border-color: #18306A; }
+.ny2-panel-g button.ny2-wide { grid-column: 1 / -1; }
+.ny2-panel-g button:focus-visible, .ny2-panel-tog:focus-visible { outline: 2px solid #B88B3E; outline-offset: 2px; }
+.ny2-panel-info { margin: 10px 0 0; font-size: 11.5px; color: #4A5672; }
+html.ny2-playing .ny2-panel { display: none; }
+
+/* the hat gallery (preview tool: every photo that gets a hat, to check each one) */
+.ny2-gal { position: fixed; inset: 0; z-index: 2147483001; overflow: auto; background: #12285A; padding: 56px 16px 24px; color: #F3F6FB; }
+.ny2-gal h2 { margin: 0 0 4px; font: 600 20px/1.2 'EB Garamond', Georgia, serif; letter-spacing: .04em; }
+.ny2-gal p { margin: 0 0 14px; font-size: 13px; color: #C9D3E3; }
+.ny2-gal-g { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 14px; }
+.ny2-gal figure { margin: 0; }
+.ny2-gal .ny2-gph { position: relative; aspect-ratio: var(--ar, 1.25); border-radius: 14px; overflow: hidden; background: #0E1F48; box-shadow: 0 0 0 1px rgba(232,199,126,.5); }
+.ny2-gal figcaption { margin-top: 6px; font-size: 12px; color: #DCE3EE; }
+.ny2-gal-x { position: fixed; top: 12px; right: 12px; z-index: 2; padding: 9px 15px; border-radius: 999px; border: 0; background: #E8C77E; color: #14224A; font: 600 13px/1 Inter, sans-serif; cursor: pointer; }
+/* ==== /ny2027-v2 ==== */
