@@ -133,7 +133,10 @@ PAGE_REPORT_CSS = (
     ".sl-report{display:inline-flex;align-items:center;justify-content:center;width:34px;height:34px;margin-left:6px;flex:none;align-self:center;"
     "border-radius:10px;border:1px solid var(--line,#d5e4cf);background:var(--card,#fbfdf9);color:var(--text,#1d6b33);cursor:pointer;padding:0}"
     ".sl-report svg{width:16px;height:16px}.sl-report:focus-visible{outline:2px solid #58b351;outline-offset:2px}\n"
-    "@media (max-width:640px){header.sl-top,header.site-top .site-wrap{position:relative}.sl-report{position:absolute;top:12px;right:12px;margin:0}}\n"
+    # layout-p28 (28 Dec 2026): the button is in the header's own flex row (after the nav), not position:absolute over it - at 600 px
+    # and on landscape phones the absolute button sat on top of the nav's last link ("About" / "Support")
+    "header.sl-top>nav,header.site-top .site-wrap>nav{margin-left:auto}.sl-report{order:3}\n"
+    "@media (max-width:640px){.sl-report{order:1;margin-left:auto}header.sl-top>nav,header.site-top .site-wrap>nav{order:2;flex:1 1 100%;margin-left:0}}\n"
     ".sl-rep-sheet{position:fixed;inset:0;z-index:9000;display:none;align-items:center;justify-content:center;padding:16px;background:rgba(8,20,12,.55)}"
     ".sl-rep-sheet.open{display:flex}.sl-rep-card{width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;box-sizing:border-box;border-radius:16px;padding:20px 20px 18px;"
     "background:var(--card,#fbfdf9);color:var(--text,#1d6b33);border:1px solid var(--line,#d5e4cf);box-shadow:0 18px 50px rgba(0,0,0,.35);font:400 14px/1.5 Inter,system-ui,sans-serif;text-align:left}"
@@ -223,7 +226,7 @@ var nav=document.querySelector('header.sl-top nav, header.site-top nav');if(!nav
 var INBOX='__INBOX__',kind='Bug';
 var b=document.createElement('button');b.type='button';b.className='sl-report';b.setAttribute('aria-label','Report a bug or suggest an idea');b.title='Report a bug or suggest an idea';
 b.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M12 7v4"/><path d="M12 14h.01"/></svg>';
-nav.appendChild(b);
+nav.parentNode.insertBefore(b,nav.nextSibling); // layout-p28: next to the nav in the header row (was inside the nav, then placed over it)
 var s=document.createElement('div');s.className='sl-rep-sheet';s.setAttribute('role','dialog');s.setAttribute('aria-modal','true');s.setAttribute('aria-label','Report a bug or suggest an idea');
 s.innerHTML='<div class="sl-rep-card"><h2>Help make SnakeList better</h2><p>Found a bug, have an idea, or anything else? It goes straight to the SnakeList creator.</p>'+
 '<div class="sl-rep-kinds"><button type="button" class="on" data-kind="Bug">&#128027; Something’s broken</button><button type="button" data-kind="Idea">&#128161; An idea to make it better</button><button type="button" data-kind="Other">&#128172; Other</button></div>'+
@@ -740,6 +743,12 @@ def build(app):
                ".sp-istat .sp-ib{font-size:12px;font-weight:600;line-height:1.5;padding:0 8px;border-radius:999px;border:1px solid var(--line);color:var(--muted)}"
                ".sp-istat .sp-ib.inv{border-color:var(--in);color:var(--in)}.sp-istat .sp-it{display:block;font-size:14px}\n")
     G24_CSS = "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "gallery_p24_page.css"), encoding="utf-8").read()  # gallery-p24
+    # ==== layout-p28 (28 Dec 2026, docs/quality/layout-p28.md): tap targets on the species pages - a fact that is a single link
+    # (family, "Recorded in 2 countries", "Non-poisonous") was a 19 px line; it is a 25 px target now (inline-block + padding,
+    # nothing moves sideways). A photo that could not load in the thumbnail strip keeps its "Photo unavailable" name for screen
+    # readers (role=img aria-label) instead of printing the words outside its 56 px square.
+    G24_CSS += ("\n/* ==== layout-p28 ==== */\n.sp-key dd>a:only-child,.sv-dl dd>a:only-child{display:inline-block;padding:3px 0}"
+                ".g24-th .sl-nophoto{display:block;width:100%;height:100%;font-size:0;line-height:0}\n")
     open(OUT + "/sp.css", "w").write(theme_css(FONT_CSS + fr_stack(CSS + build_regions.REAL_CSS + "\n" + LINK_HOVER + DS_OVR_SP + FX_CSS + CB_CSS + FG_CSS + TASKA_CSS + TS_CSS + MAPBAR_CSS + IST_CSS + SX_CSS) + G24_CSS + "\n" + open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "sightings", "recent.css"), encoding="utf-8").read()))  # sightings-p25; v7.06 pages2: + Fraunces; gallery-p24; logo-theme-p24
     # P17 (17 Dec 2026, rehearsal): in the app's Presentation mode (localStorage "sl-present", Settings > Presentation mode)
     # the cookie bar stays away on species pages too, so it never covers buttons in front of a class. No answer is stored:

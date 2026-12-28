@@ -10031,6 +10031,39 @@ button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
 /* the map's corner buttons while a bottom sheet covers them in full screen (sl-float-p27-js 4) */
 #globe-stage .p27-undersheet { visibility: hidden !important; pointer-events: none !important; }
 </style>
+<style id="sl-layout-p28">
+/* (1) the header's SnakeList Plus chip: between 481 and 600 px the phone header makes it a 44 px round button, but its words
+   ("Plus" + "Soon", meant for 481-640) were still shown and ran 23 px out of it, over the next button. Two breakpoints that
+   disagreed: on the phone header it is the crown only, like below 481 px (its full name stays in its aria-label). */
+@media (max-width: 600px) { .sl-root .eyebrow-row .hdr-actions > #slp-chip :is(.slp-s, .slp-l, .slp-cs) { display: none; } }
+/* (2) the map toolbar on a phone on its side (landscape, height <= 540): the four "colour the map" choices were given a basis of
+   the whole row (a phone-portrait rule, container <= 700 px) on a row that does not wrap, so the tools after them were squeezed
+   - the Map style (layers) button down to 17 px wide, "More" broken onto two lines. The tools keep their size; the four
+   choices take what is left (each word still fits: they need ~270 px, the row leaves 360+ even at 640 px). */
+@media (orientation: landscape) and (max-height: 540px) {
+  .mx-bar#mx-bar.sl-mx-has-fold .mx-seg, .mx-bar#mx-bar .mx-seg { flex: 1 1 auto; min-width: 0; }
+  .mx-bar#mx-bar .mx-in > :not(.mx-seg):not(.mx-g):not(.mx-row), .mx-bar#mx-bar .mx-b:not(.mx-segb), .mx-bar#mx-bar .layers-wrap { flex: 0 0 auto; }
+  .mx-bar#mx-bar .p26-more { white-space: nowrap; }
+}
+/* (3) small tap targets in the header: "All about snakes" / "About creator" were 16 px lines - 24 px targets, the same look */
+.sl-root .sl-me a { display: inline-block; padding: 4px 0; }
+/* (4) the version chip in the top line: an inline chip with padding was taller than the line, so the line (one line, cut with
+   "...") clipped it - with bigger browser fonts its top and bottom were cut off. It is a 24 px inline-block now, and the top line
+   may take a second line instead of cutting words or the chip (in English it still fits on one line at 320 px). */
+.sl-root .eyebrow-row .sl-ver { display: inline-flex; align-items: center; min-height: 24px; box-sizing: border-box; vertical-align: middle; }
+.sl-root .eyebrow-row .eyebrow { white-space: normal; text-overflow: clip; }
+/* (5) Settings tabs (7 since "Quiz & Learning"): a little less padding so the seven still fit on one line in the desktop panel;
+   where they do not (a tablet's narrower panel, a longer language, bigger text) the script below lays them out as a balanced
+   grid (4 + 3 ...), every tab whole and readable; on a phone they stay one sliding row, with a soft fade on the side that has
+   more (the row slides; every tab name is reachable and read out in full). No pill, no underline, same colours. */
+.sl-stabs { gap: 2px; }
+.sl-stabs [role="tab"] { padding: 7px 10px; }
+.sl-stabs.p28-grid { display: grid; overflow: visible; }
+.sl-stabs.p28-grid [role="tab"] { white-space: normal; min-width: 0; line-height: 1.2; }
+.sl-stabs.p28-fr { -webkit-mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, #000 calc(100% - 30px), transparent); }
+.sl-stabs.p28-fl { -webkit-mask-image: linear-gradient(270deg, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(270deg, #000 calc(100% - 30px), transparent); }
+.sl-stabs.p28-fl.p28-fr { -webkit-mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 30px), transparent); mask-image: linear-gradient(90deg, transparent, #000 30px, #000 calc(100% - 30px), transparent); }
+</style>
 </head>
 <body>
 <div class="sl-root intro-on">
@@ -42992,6 +43025,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     tour: '<circle cx="12" cy="12" r="10"></circle><path d="M9.1 9a3 3 0 0 1 5.82 1c0 2-3 2.5-3 4.5"></path><path d="M12 17.5h.01"></path>',
     bright: '<circle cx="12" cy="12" r="4.2"></circle><path d="M12 2.4v2.2M12 19.4v2.2M4.2 4.2l1.6 1.6M18.2 18.2l1.6 1.6M2.4 12h2.2M19.4 12h2.2M4.2 19.8l1.6-1.6M18.2 5.8l1.6-1.6"></path>',
     x: '<path d="M6 6l12 12M18 6 6 18"></path>',
+    learn: '<path d="M22 10 12 5 2 10l10 5 10-5Z"></path><path d="M6 12v5c3 2 9 2 12 0v-5"></path><path d="M22 10v6"></path>', // D28-QUIZLEVEL
     link: '<path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7l-1.7 1.7"></path><path d="M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7l1.7-1.7"></path>',
     restart: '<path d="M3 12a9 9 0 1 0 3-6.7"></path><path d="M3 3v6h6"></path>',
     heart: '<path d="M12 20.5s-7.5-4.6-7.5-10.2A4.3 4.3 0 0 1 12 7.6a4.3 4.3 0 0 1 7.5 2.7c0 5.6-7.5 10.2-7.5 10.2Z"></path>',
@@ -43114,7 +43148,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     // ==== D28-QUIZLEVEL: Quiz & Learning > Snake Knowledge Level - the four choices of the first-visit "How well do you know snakes?"
     tabp("quiz",
     '<section class="sl-sgrp sl-qlv" id="sl-qlv" data-section="quiz-level"><h3>Quiz & Learning</h3>' +
-      '<div class="sl-qlv-head"><span class="sl-sic">' + SVG(IC.tour) + '</span><span class="sl-stx"><b id="ss-qlv-h">Snake Knowledge Level</b>' +
+      '<div class="sl-qlv-head"><span class="sl-sic">' + SVG(IC.learn) + '</span><span class="sl-stx"><b id="ss-qlv-h">Snake Knowledge Level</b>' +
       '<small id="ss-qlv-now"></small></span></div>' +
       '<p class="sl-shint">SnakeList uses it to choose which snakes to show you first and which quiz level to recommend. Your quiz scores, completed quizzes and achievements stay as they are.</p>' +
       '<div class="sl-qlv-opts" id="ss-qlv" role="radiogroup" aria-labelledby="ss-qlv-h"></div>' +
@@ -49372,6 +49406,53 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
 })();
 </script>
 <!-- ==== float-p27 (end) ==== -->
+<!-- ==== layout-p28 (28 Dec 2026, docs/quality/layout-p28.md, tests/layout-p28.js): overlapping / squeezed / cut-off controls found
+     by the layout audit at every width, on rotation, zoom, bigger fonts and in other languages - fixed at their shared causes ==== -->
+
+<script id="sl-layout-p28-js">
+/* layout-p28: (a) the map's Map style menu (#layers-pop) opens under its button, right-aligned; when the toolbar wraps on a tablet
+   the button is at the LEFT edge, and the menu stuck out of the screen (11 px at 1024 px). Once open (and on every resize) it
+   is nudged back inside the window. A full-width sheet (position fixed) is left alone. */
+(function () {
+  var D = document, W = window;
+  function keepIn(pop) {
+    if (!pop) return;
+    pop.style.removeProperty("translate"); // (the CSS "translate" property: it adds to the opening animation's transform, never fights it)
+    if (pop.hidden || getComputedStyle(pop).position === "fixed") return; // (a full-width sheet on phones: nothing to nudge)
+    var r = pop.getBoundingClientRect(), vw = D.documentElement.clientWidth, dx = 0;
+    if (!r.width) return;
+    if (r.left < 8) dx = 8 - r.left; else if (r.right > vw - 8) dx = Math.max(8 - r.left, vw - 8 - r.right);
+    if (Math.abs(dx) >= 1) pop.style.setProperty("translate", Math.round(dx) + "px 0");
+  }
+  function fix() { keepIn(D.getElementById("layers-pop")); }
+  // (b) the Settings tabs: one line if it fits; otherwise a balanced grid (not on phones, where the row slides, with a fade)
+  function fade(t) { var x = t.scrollLeft, m = t.scrollWidth - t.clientWidth; t.classList.toggle("p28-fl", m > 1 && x > 2); t.classList.toggle("p28-fr", m > 1 && x < m - 2); }
+  function fitTabs() {
+    var t = D.querySelector("#sl-settings .sl-stabs"); if (!t || !t.offsetParent) return;
+    t.classList.remove("p28-grid", "p28-fl", "p28-fr"); t.style.removeProperty("grid-template-columns");
+    var tabs = [].slice.call(t.children);
+    if (t.scrollWidth > t.clientWidth + 1 && t.clientWidth >= 420 && !W.matchMedia("(max-width: 600px)").matches && !D.documentElement.classList.contains("sl-ts-up")) {
+      var maxW = 0; tabs.forEach(function (b) { maxW = Math.max(maxW, b.scrollWidth); });
+      var k = Math.max(2, Math.floor((t.clientWidth - 6 + 2) / (maxW + 2))), rows = Math.ceil(tabs.length / k); k = Math.ceil(tabs.length / rows);
+      t.classList.add("p28-grid"); t.style.setProperty("grid-template-columns", "repeat(" + k + ", minmax(0, 1fr))");
+    } else {
+      var sel = t.querySelector('[aria-selected="true"]'); // the chosen tab is in view in a sliding row (only the row moves, never the page)
+      if (sel && t.scrollWidth > t.clientWidth + 1) { var a = sel.offsetLeft - t.offsetLeft, z = a + sel.offsetWidth; if (a < t.scrollLeft) t.scrollLeft = a - 8; else if (z > t.scrollLeft + t.clientWidth) t.scrollLeft = z - t.clientWidth + 8; }
+      fade(t);
+    }
+  }
+  var ft = 0; function soonTabs() { cancelAnimationFrame(ft); ft = requestAnimationFrame(fitTabs); }
+  D.addEventListener("sl-settings-open", function () { soonTabs(); setTimeout(fitTabs, 300); });
+  D.addEventListener("sl-lang-changed", function () { setTimeout(fitTabs, 1500); });
+  D.addEventListener("sl-text-size", soonTabs);
+  D.addEventListener("scroll", function (e) { var t = e.target; if (t && t.classList && t.classList.contains("sl-stabs")) fade(t); }, true);
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#sl-settings .sl-stabs")) soonTabs(); }, true);
+  W.addEventListener("resize", soonTabs);
+  D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest("#layers-btn")) { requestAnimationFrame(fix); setTimeout(fix, 120); } }, true);
+  W.addEventListener("resize", function () { requestAnimationFrame(fix); });
+})();
+</script>
+<!-- ==== layout-p28 (end) ==== -->
 
 </body>
 </html>
