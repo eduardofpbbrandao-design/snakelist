@@ -196,3 +196,20 @@ amounts: a GPU keeps textures in video memory rather than the GPU process's RAM.
 `node tools/perf/memory-report.js docs/perf/memory-p27/before-live.json docs/perf/memory-p27/after-local.json` (phone) and the
 same with `before-live-desktop.json` / `after-local-desktop.json` (desktop); `before-local-head.json` holds the unchanged build's
 loop and tabs runs.
+
+## After, LIVE (28 Dec 2026, deployed; same bench, same settings: headless Chromium, software WebGL, outside hosts blocked)
+
+Files: `after-live.log/json` (phone 390x844), `after-live-desktop.log/json`. Totals after a forced garbage collection unless noted, MB.
+
+| Scenario | Before (live 7.19) | After (live) |
+|---|---|---|
+| Phone loop x10 | 863 -> 1116, growing | 968 -> 996, flat from loop 4 |
+| Phone, every tab once | 991 | 826 |
+| Phone, 5 min idle, no clean-up | 471 -> 902 | 437 -> 811 |
+| Phone 2D Cabin open | 1063-1106 | 712-934 |
+| Desktop loop x10 | 690 -> 1393 | 622 -> 1333, still growing |
+| Desktop, every tab once | 1290 | 979 |
+| Desktop 2D Cabin open | 1109-1180 | max 919 |
+
+Honest notes: the live results are better than before but worse than the local "after" run (phone loop 722 -> 728, desktop 814 -> 832).
+The desktop browsing loop still grows on the live site; the reason for the live/local difference has not been found yet.
