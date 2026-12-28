@@ -4,7 +4,7 @@
 
 The detailed history (every request since 30 Nov with its row id, e.g. D24-SEO, F12, R45) stays in `SNAKELIST_IMPROVEMENT_MASTER_CHECKLIST.md`; each item below links to those row ids. Requests: `docs/requests/`; quality write-ups: `docs/quality/`; evidence: `docs/evidence/`.
 
-Last updated: 2026-12-27 (UTC), + P0 3D map removal (helper no-3dmap-p27, tested, not deployed); live site v7.19
+Last updated: 2026-12-28 (UTC), + helper layout-p28: overlap audit + fixes (H14) and Snake Knowledge Level setting (O07), tested locally, not deployed; live site v7.19
 
 ## How to use (every session)
 - Before: read this file, review the P0/P1 items and the Top 10, pick items, check dependencies.
@@ -14,20 +14,20 @@ Last updated: 2026-12-27 (UTC), + P0 3D map removal (helper no-3dmap-p27, tested
 - Never claim "everything is fixed", "all snakes have 3D models", "all species have photographs", "Google indexing is complete", "every page works" or "every feature is finished" unless demonstrably true.
 - Statuses: NOT STARTED / IN PROGRESS / BLOCKED / IMPLEMENTED, NOT VERIFIED / VERIFIED COMPLETE. Priorities: P0 critical broken (routes, lost data, language resets, broken filters/search, false location claims, navigation failures); P1 important incomplete; P2 big UX; P3 refinement. Real deadlines (Christmas, New Year, Three Kings) raise an item; decoration never permanently displaces major bugs.
 
-## PROGRESS SUMMARY (computed from the 253 entries below)
+## PROGRESS SUMMARY (computed from the 255 entries below)
 
 | Status | Items |
 |---|---|
 | NOT STARTED | 28 |
 | IN PROGRESS | 94 |
 | BLOCKED | 6 |
-| IMPLEMENTED, NOT VERIFIED | 108 |
+| IMPLEMENTED, NOT VERIFIED | 110 |
 | VERIFIED COMPLETE | 17 |
-| **Total** | **253** |
+| **Total** | **255** |
 
-- Critical unresolved (P0, not VERIFIED COMPLETE): **17** - A09, E10, I10, J05, J06, K01, M04, M05, P0-3DMAP-01, P0-3DMAP-02, P0-3DMAP-03, P0-3DMAP-04, P0-3DMAP-05, N01, N19, N20, U13
-- By priority: P0 25, P1 103, P2 105, P3 20
-- Per part (verified / total): A 3/10; B 0/6; C 0/10; D 1/12; E 3/19; F 3/24; G 3/8; H 1/13; I 0/12; J 0/11; K 0/9; L 0/5; M 0/17; N 1/20; O 0/6; P 0/9; Q 0/11; R 0/7; S 0/9; T 0/7; U 1/17; V 0/6; W 1/5
+- Critical unresolved (P0, not VERIFIED COMPLETE): **18** - A09, E10, H14, I10, J05, J06, K01, M04, M05, P0-3DMAP-01, P0-3DMAP-02, P0-3DMAP-03, P0-3DMAP-04, P0-3DMAP-05, N01, N19, N20, U13
+- By priority: P0 26, P1 103, P2 106, P3 20
+- Per part (verified / total): A 3/10; B 0/6; C 0/10; D 1/12; E 3/19; F 3/24; G 3/8; H 1/14; I 0/12; J 0/11; K 0/9; L 0/5; M 0/17; N 1/20; O 0/7; P 0/9; Q 0/11; R 0/7; S 0/9; T 0/7; U 1/17; V 0/6; W 1/5
 - Legacy rows still open in the old tracker (appendix, not counted above): 453 (79 of them in helper sections whose work a later release shipped)
 
 ## TOP 10 UNRESOLVED SNAKELIST PROBLEMS (ranked by impact and urgency)
@@ -249,6 +249,7 @@ Last updated: 2026-12-27 (UTC), + P0 3D map removal (helper no-3dmap-p27, tested
 | H11 | Dark-mode species cards slightly brighter | P2 | IMPLEMENTED, NOT VERIFIED | Deploy, then check dark cards on the live site. | snakelist-synced.html | Approved by Eduardo 25 Dec; ported in ui-approved-p25 (TESTED - NOT DEPLOYED): card #2a7151, all text >= 4.5:1; docs/evidence/ui-approved-p25/cmp-cards-*.jpg. | D22-CARDS |
 | H12 | Page-to-page consistency, desktop/mobile/tablet verified | P2 | IN PROGRESS |  |  |  | D23B-QUALITY, G12, CQ8 |
 | H13 | Documented design system | P3 | IMPLEMENTED, NOT VERIFIED |  | docs/ | Merged with the proposal (D22-DESIGNSYS). | D22-DESIGNSYS |
+| H14 | Overlapping controls everywhere: broad layout audit + shared fixes (28 Dec brief 03, part 2) | P0 | IMPLEMENTED, NOT VERIFIED | No overlapping, offscreen, cut, tiny (<24 px) or overflowing controls on every page and state at 320-1920, landscape phones, continuous resize, rotation, zoom 125/150/200 %, larger fonts and en/pt/de/fr/es + other languages; fixed with Grid/Flexbox, never hidden with overflow:hidden, no features removed. | snakelist-synced.html (layout-p28 block), build_species.py, build_regions.py, christmas/xmas.js, tests/layout-p28.js, docs/quality/layout-p28.md | Helper layout-p28 (worktree, not deployed): tests/layout-p28.js found 12 real problems (species/install header Report button over About, Plus chip text, landscape + translated map toolbar, Map style menu off screen, language menu off a short screen, Cabin Try 3D over presents, folded Sources links, small targets, Settings tabs, snow page error); all fixed except the Cabin present pile. Not checked on the live site yet. | D28-LAYOUT-01, D28-LAYOUT-12, D24-NOOVERLAP |
 
 ## Part I - Homepage and opening
 
@@ -364,6 +365,7 @@ Last updated: 2026-12-27 (UTC), + P0 3D map removal (helper no-3dmap-p27, tested
 | O04 | Quiz appearance + performance | P3 | IN PROGRESS |  |  |  | T13, quiz-p17 |
 | O05 | Progress kept; achievements update correctly | P2 | IMPLEMENTED, NOT VERIFIED |  | achievements/ | tests/achievements-v680.js. earlier session reported VERIFIED LIVE; not re-checked in the 24-25 Dec audit | AC rows, T21 |
 | O06 | Achievements tied to discovery; Trophies place; Easter eggs | P2 | IN PROGRESS |  | achievements/ | Trophies hook missing (AB16); Easter eggs (R43) not started. | R43, R45, R47, AB16, H22 |
+| O07 | Settings -> Quiz & Learning -> Snake Knowledge Level (28 Dec brief 03, part 1) | P2 | IMPLEMENTED, NOT VERIFIED | Same options/labels as the onboarding question, shows the current choice, same storage (sl-level), account sync where preferences already sync, applies live to quiz + recommendations, never resets progress, no onboarding again, theme + language. | snakelist-synced.html, events/cursor.js, tests/quiz-level-p28.js | Helper layout-p28 (worktree, not deployed): tests/quiz-level-p28.js 29 passed / 0 failed locally (account part with a stubbed account). Not checked on the live site yet. | D28-QUIZLEVEL-01, D28-QUIZLEVEL-06 |
 
 ## Part P - 3D
 

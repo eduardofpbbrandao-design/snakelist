@@ -593,11 +593,11 @@
       var s = S.sliders[i]; s.x += s.dir * s.v * dt;
       while (s.c && Math.abs(s.x - s.c.x) >= 1) {
         var nj = s.dir < 0 ? s.c.L : s.c.R;
-        if (nj < 0) { S.crumbs.push({ x: s.c.x + s.dir * .8, y: s.c.bot - s.c.h - .6, vx: s.dir * s.v * 1.2, vy: 4, r: Math.min(1.6, .55 + s.m * .5), a: .95 }); s.c = null; break; }
+        if (nj < 0 || !C[nj]) { S.crumbs.push({ x: s.c.x + s.dir * .8, y: s.c.bot - s.c.h - .6, vx: s.dir * s.v * 1.2, vy: 4, r: Math.min(1.6, .55 + s.m * .5), a: .95 }); s.c = null; break; }
         var nc = C[nj]; if (nc.h < nc.cap - .05) { nc.h += s.m; S.dirty = true; s.c = null; break; }
         s.c = nc;
       }
-      if (s.c) { s.y = s.c.bot - s.c.h - .6; keepS.push(s); }
+      if (s.c) { s.y = s.c.bot - s.c.h - .6; keepS.push(s); } // (layout-p28: a resize rebuilds the snow columns; a slider whose next column is gone drops off as a crumb instead of throwing)
     }
     S.sliders = keepS.slice(-60);
     // crumbs: falling with gravity, fading as they go

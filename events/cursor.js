@@ -665,6 +665,8 @@
     // (28 Dec 2026) the season announcements already seen (christmas/xmas.js SL_ANN_PREF: "id,id"), as "ann" - inside p, so the
     // Firestore rule (at most 4 keys in cursor) is unchanged; the account's ids are kept and this device's added
     try { if (window.SL_ANN_PREF) { var an = window.SL_ANN_PREF.get(), have = String(pref.ann || "").split(",").filter(Boolean); an.split(",").filter(Boolean).forEach(function (id) { if (have.indexOf(id) < 0) have.push(id); }); if (have.length) pref.ann = have.sort().join(","); } } catch (e) {}
+    // D28-QUIZLEVEL: the Snake Knowledge Level (window.SL_LEVEL_PREF, Settings > Quiz & Learning) and when, as "lv" + "lvAt" - inside p
+    try { if (window.SL_LEVEL_PREF) { var lq = window.SL_LEVEL_PREF.get(); if (lq.lv && lq.at) { pref.lv = lq.lv; pref.lvAt = lq.at; } } } catch (e) {}
     var data = { cursor: { v: 2, p: JSON.stringify(pref), presets: JSON.stringify(presets), u: JSON.stringify(unlocks) }, updated: EV.serverTimestamp() };
     EV.db().then(function (db) { return db.collection("prefs").doc(u.uid).set(data); }).catch(function () {});
   }
@@ -682,6 +684,8 @@
           // D23B-LANGKEEP: the most recent explicit language choice wins - the account's if it is newer, else this device's goes up
           try { var LP = window.SL_LANG_PREF; if (LP) { if (typeof pref.lang === "string" && LP.fromAccount(pref.lang, pref.langAt)) {} else if (LP.get().at > (+pref.langAt || 0)) setTimeout(saveAccount, 0); } } catch (e) {}
           annDone(typeof pref.ann === "string" ? pref.ann : null);
+          // D28-QUIZLEVEL: the newest Snake Knowledge Level wins (the account's if newer, else this device's goes up)
+          try { var LQ = window.SL_LEVEL_PREF; if (LQ) { if (typeof pref.lv === "string" && LQ.fromAccount(pref.lv, pref.lvAt)) {} else if (LQ.get().at > (+pref.lvAt || 0)) setTimeout(saveAccount, 0); } } catch (e) {}
           var ps = JSON.parse(c.presets || "[]"); if (Array.isArray(ps)) { var have = {}; presets.forEach(function (x) { have[x.name] = 1; }); ps.forEach(function (x) { if (x && x.name && !have[x.name]) presets.push(x); }); presets = presets.slice(0, MAXP); }
           var uu = JSON.parse(c.u || "{}"); Object.keys(uu || {}).forEach(function (k) { if (unlocks[k] == null) unlocks[k] = uu[k]; });
         } else { annDone(null); if (c.colour) pref = norm({ colour: c.colour, effect: c.effect || "none" }); }

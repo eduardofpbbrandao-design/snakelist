@@ -78,7 +78,7 @@ var st=document.createElement('style');st.textContent='.sl-clamp:not(.sl-open){m
 document.head.appendChild(st);
 function lh(p){var c=getComputedStyle(p),v=parseFloat(c.lineHeight);return v||parseFloat(c.fontSize)*1.5||24}
 function clamp(p){
-if(p.dataset.slMore||p.classList.contains('src')||p.closest('details,nav,footer,figure,table,dialog,.sp-rl,.sl-noclamp'))return;
+if(p.dataset.slMore||p.classList.contains('src')||p.classList.contains('p18-src')/* (layout-p28: a row of source links, not prose - folding it hid links you could still tab to) */||p.closest('details,nav,footer,figure,table,dialog,.sp-rl,.sl-noclamp'))return;
 var h=lh(p);if(!p.offsetHeight||p.scrollHeight<=h*8.5)return;
 p.dataset.slMore='1';p.classList.add('sl-clamp');p.style.setProperty('--sl-clamp',Math.round(h*5)+'px');
 var b=document.createElement('button');b.type='button';b.className='sl-more-btn';b.textContent='See more';b.setAttribute('aria-expanded','false');
