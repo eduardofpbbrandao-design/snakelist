@@ -1821,3 +1821,14 @@ Eduardo (30 Dec): "In snakelist when you scroll down it should not show you with
 | D30-INF-04 | Verify on the live website | VERIFIED LIVE | 30 Dec: tests/infinite-p30.js against https://snakelist.com/ 16 passed, 0 failed (phone 390 + desktop 1366, headless Chromium); screenshots docs/evidence/infinite-p30/live/ |
 
 | D30-INF-05 | Back to top mid-list: it only appears where it covers nothing, and in a full list of cards there is no free spot until the end - asked Eduardo | OPEN QUESTION | test note F in infinite-p30 |
+
+## 30 Dec - search several species at once + better filter colours (brief docs/requests/2026-12-30/01-multi-search-filter-colours.md)
+
+(Filter colour rows from helper filter-colours-p30; the D30-MS-* and D30-FCOL-01 rows live in the main checkout's copy of this section.)
+
+| ID | Request | Status | Evidence / notes |
+|---|---|---|---|
+| D30-FCOL-02 | What is weak today (honest look, 1366 + 390, light + dark): all ten big buttons are the same sage green, only a shade off the page, so they blend in and nothing tells them apart; an open button or one with filters on only gets a slightly darker 1px edge + a tiny badge; picked options use random colours (Venomous red-brown, Poisonous plum) unrelated to their button; at night buttons are mid-green on green | PREVIEW READY - AWAITING EDUARDO'S CHOICE | docs/evidence/filter-colours-p30/current-*.png |
+| D30-FCOL-03 | 3 options behind a preview switch only: ?filtercolors=a (Nature colours: each button its own calm natural colour, picked options in that colour), b (Forest & gold: richer SnakeList green buttons, gold when open / picked), c (Clean & crisp: light buttons with coloured icon + coloured left edge, picked = soft tint + coloured edge); remembered per tab (sessionStorage), ?filtercolors=off ends it; nothing in localStorage | PREVIEW READY - AWAITING EDUARDO'S CHOICE | `<style id="sl-fcol-p30">` (all rules under html[data-sl-fcol]) + `<script id="sl-fcol-p30-early">`; contact sheet docs/evidence/filter-colours-p30/00-contact-sheet-now-A-B-C.png + {a,b,c,current}-{desk-light,desk-dark,phone-light}-{closed,open}.png |
+| D30-FCOL-04 | Visitors see no change: without the switch the computed colours of the ten buttons (closed / open / with picks), icons, badges and the options inside (rest + picked) equal the unchanged build | PREVIEW READY - AWAITING EDUARDO'S CHOICE | tests/filter-colours-p30.js part 1 vs tests/filter-colours-p30-baseline.json (recorded from the build before P30): 122 element looks, 0 differ |
+| D30-FCOL-05 | Rules: WCAG AA text, no neon, no almost-black, no checkmark, light + dark, phone sheet | PREVIEW READY - AWAITING EDUARDO'S CHOICE | tests/filter-colours-p30.js 116 passed, 0 failed (lowest text contrast: A 4.58, B 4.58, C 4.69 - all >= 4.5; neon limit = P23's: s>60% & l>55%, or hue 55-160 & s>45% & l 45-82%); neon-p23 63/0; other filter tests: see helper report |
