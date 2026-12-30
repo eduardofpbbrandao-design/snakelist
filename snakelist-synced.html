@@ -1147,6 +1147,8 @@ try { var ff0 = document.getElementById("sl-first-frame"); if (ff0) ff0.parentNo
   .more-btn { display: block; margin: 18px auto 0; font-family: 'Inter', sans-serif; font-size: 13px; font-weight: 500; padding: 10px 20px; border-radius: 999px; border: 1px solid var(--border); background: var(--surface); color: var(--text); cursor: pointer; }
   .more-btn:hover { border-color: var(--gold-soft); }
   .more-btn[hidden] { display: none; }
+  /* INFINITE-P30: the list grows by itself while scrolling - no "Show 60 more" button */
+  #more-btn.sl-auto-more { display: none !important; }
   /* "Show all" sits right beside "Show 60 more" (only while a search or filter narrows the list) */
   .more-row { display: flex; justify-content: center; flex-wrap: wrap; gap: 0 10px; }
   .more-row .more-btn { margin: 18px 0 0; }
@@ -16398,6 +16400,37 @@ html #guide-controls > .sl-ipc.p23-ipc .nd-x { position: static; flex: none; wid
     };
     idle(step);
   });
+  // INFINITE-P30 (Eduardo, 30 Dec 2026: "it should not show you a button see 60 more instead it should keep giving more automatically
+  // when scrolling down and smoothly as if there was nothing loading"). The next 60 cards are drawn while the end of the list is
+  // still about two screens below, in an idle moment, so they are already there when you reach them. #more-btn stays as the
+  // "is there more?" state (hidden = nothing left) but is never shown (CSS below); "Show all" stays.
+  (() => {
+    const row = document.getElementById("more-row"), btn = document.getElementById("more-btn");
+    if (!row || !btn || !window.IntersectionObserver) { if (btn) btn.classList.remove("sl-auto-more"); return; }
+    btn.classList.add("sl-auto-more");
+    const idle = window.requestIdleCallback ? (f) => requestIdleCallback(f, { timeout: 200 }) : (f) => setTimeout(f, 16);
+    const AHEAD = () => Math.max(1600, window.innerHeight * 2.5);
+    let near = false, busy = false;
+    const isNear = () => { if (!row.offsetParent && getComputedStyle(row).position !== "fixed") return false; return row.getBoundingClientRect().top < window.innerHeight + AHEAD(); };
+    const more = () => {
+      if (busy || !near || btn.hidden || showAllRun || document.hidden) return;
+      busy = true;
+      idle(() => {
+        busy = false;
+        if (!near || btn.hidden || showAllRun) return;
+        const y = window.scrollY;
+        renderLimit += PAGE; refresh(true);
+        if (Math.abs(window.scrollY - y) > 1) window.scrollTo(0, y);   // (new cards only ever appear below)
+        requestAnimationFrame(() => { near = isNear(); more(); });     // (still close to the end - a tall screen, or a fast scroll: the next 60)
+      });
+    };
+    let io = null;
+    const watch = () => { if (io) io.disconnect(); io = new IntersectionObserver((es) => { near = es[es.length - 1].isIntersecting; more(); }, { rootMargin: "0px 0px " + Math.round(AHEAD()) + "px 0px" }); io.observe(row); };
+    watch(); window.addEventListener("resize", () => { clearTimeout(watch.t); watch.t = setTimeout(watch, 300); });
+    // (a search, filter or tab change starts the list again at 60 - look again once the page has been redrawn)
+    window.addEventListener("sl-refreshed", () => { near = isNear(); more(); });
+    document.addEventListener("visibilitychange", () => { if (!document.hidden) { near = isNear(); more(); } });
+  })();
 
   // ---- city lookup: which of this species' major cities has the most/least real
   // observations on record, using iNaturalist's public citizen-science API live -----------
@@ -40204,6 +40237,9 @@ html.sl-calm *, html.sl-calm *::before, html.sl-calm *::after { animation-durati
       row("tour", "Tutorial", "Restart the guided tour from the beginning", '<button type="button" class="sl-sbtn" id="ss-tour">' + SVG(IC.restart) + "Restart</button>") +
       // (cookies preview) Cookie choices: Analytics and ad personalisation - only with the new cookie bar (Settings > Previews)
       (window.SLC && window.SL_PV_ON && window.SL_PV_ON("cookies") ? row("cookie", "Cookie choices", "Analytics and ads on snakelist.com", '<button type="button" class="sl-sbtn" id="ss-ck">Change</button>') : "") +
+      // INFINITE-P30: the list now grows by itself while scrolling, so the footer at the very bottom is far away - its Privacy, Terms
+      // and Cookie choices are here too (Cookie choices: sl-consent.js opens it from any [data-slc-open])
+      row("cookie", "Privacy, terms and cookies", "How SnakeList handles your data", '<a class="sl-sbtn" href="https://snakelist.com/privacy.html" target="_blank" rel="noopener">Privacy</a> <a class="sl-sbtn" href="https://snakelist.com/terms.html" target="_blank" rel="noopener">Terms</a> <a class="sl-sbtn" href="#cookie-choices" data-slc-open>Cookie choices</a>') +
       row("calm", "Report a problem or suggest an idea", "Send a message to SnakeList's developer", '<button type="button" class="sl-sbtn" id="ss-report">Report</button>') +
       // Support SnakeList (voluntary contributions - support/, its own page; payments "Coming soon" until support/config.js says otherwise)
       row("heart", "Support SnakeList", "Voluntary contributions towards its costs - coming soon. SnakeList stays free", '<a class="sl-sbtn" id="ss-support" href="support/">Open</a>') +
@@ -49340,7 +49376,11 @@ button.sl-top#sl-top.p27-at { margin-left: 0; right: auto; }
     for (var i = 0; i < NOTAB.length; i++) if (B.classList.contains(NOTAB[i])) return false;
     var se = D.scrollingElement || R, H = innerHeight, sh = se.scrollHeight, y = W.scrollY;
     if (sh < H * 4 || y < H * 2) return false;                 /* a long list, well down it */
-    return sh - (y + H) < H * 1.5;                              /* near its end */
+    if (sh - (y + H) < H * 1.5) return true;                    /* near its end */
+    /* INFINITE-P30: a list that grows by itself never stays "near its end" - there it is useful once you are well down it */
+    var mb = D.getElementById("more-btn");
+    var gd = D.getElementById("grid");
+    return !!(mb && mb.classList.contains("sl-auto-more") && !mb.hidden && gd && gd.getBoundingClientRect().top < -H * 5);   /* (5 screens into the list itself) */
   }
   function topSpot() {
     var s = 48, pad = 6, bt = bnavTop(), b = (bt < innerHeight ? bt - 14 : innerHeight - 20);

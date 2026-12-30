@@ -216,6 +216,10 @@ const report = (T, where, s) => ok(s.issues.length === 0, `${T} ${where}: no flo
         if (PART.includes('T')) ok(!t0.shown, `T ${T}: middle of the list -> no back to top (it only comes near the end)`);
         if (PART.includes('F')) report('F ' + T, 'Checklist middle', s);
         if (w === 390 && !dark) await shot(p, 'checklist-middle-390');
+        // (INFINITE-P30: the list now grows by itself while scrolling - "the end" is only the end once every card is there: finish it
+        // with "Show all" first, so the end-of-list checks below look at the real end and the footer)
+        await p.evaluate(() => { const a = document.getElementById('more-all-btn'), m = document.getElementById('more-btn'); if (!m.hidden && a && !a.hidden) a.click(); });
+        await p.waitForFunction(() => document.getElementById('more-btn').hidden, null, { timeout: 120000 }).catch(() => {});
         // near the end: walk up from the end; wherever it shows, nothing is under it
         let seen = 0, bad = [];
         for (const back of [1.4, 1.1, 0.8, 0.5, 0.25]) {
