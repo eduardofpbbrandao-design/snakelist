@@ -13,3 +13,7 @@ Limits to state honestly: a website cannot copy another device's real screen; it
 ## Added 30 Dec (verbatim)
 "Actually add it so you could be calling them and talking with them and texting on a chat panel so a part of the screen is the chat and you could close it and see the watching or see what they are watching from you."
 -> E. Text chat as part of the watch panel (closable to see only the watching), on both sides; F. voice calls (WebRTC audio, free STUN only - some strict networks can't connect without a paid relay, chat still works). Only between people connected through a confirmed share or the same account; Stop ends watching, chat and call; no chat kept after the share ends.
+
+## Added 30 Dec (verbatim)
+"And you should be able to save someone youre talking woth them to keep them"
+-> G. Save contact: mutual (the other person must Allow), signed-in accounts only, only people already connected by a confirmed share; Contacts list to start a new watch/chat/call later (they must accept); Remove (both sides) and Block.

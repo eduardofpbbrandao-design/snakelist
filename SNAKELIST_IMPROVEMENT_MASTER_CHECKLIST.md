@@ -1854,3 +1854,4 @@ Eduardo (30 Dec): "the panel when scrolling down snakelist at the top saying boo
 | D30-DEV-05 | Verify on the live website (live sync with two browsers signed in; watch panel after rules deploy) | NOT DONE | |
 | D30-DEV-06 | Chat panel inside the watch panel (part of the screen; close it to see only the watching; both sides) | IN PROGRESS | added 30 Dec |
 | D30-DEV-07 | Voice call with the person watching / being watched (Answer/Decline, mute, hang up) | IN PROGRESS | free STUN only - no paid relay; honest about strict networks |
+| D30-DEV-08 | Save someone you talk with as a contact (mutual: they must allow; remove, block; start chat/call later, they accept) | IN PROGRESS | added 30 Dec |
