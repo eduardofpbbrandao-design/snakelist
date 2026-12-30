@@ -9,3 +9,7 @@ B. "Watch a device": a button that links to a device near you (same account) so 
 C. Share without sharing your password: instead of telling someone your account, you can share a view-only link of what you are seeing - only after you confirm ("Yes, share what I'm seeing"). You can stop sharing any time.
 D. The watcher sees it in a panel inside SnakeList: full screen button, can be made small, moved around (drag), stays on screen while you keep using SnakeList; closing the full view keeps the small panel; it lives in its own place in SnakeList ("the tab of the thing to see") where you can open it full screen again.
 Limits to state honestly: a website cannot copy another device's real screen; it shows the same SnakeList view (tab, species page, search, scroll) live. Nearby = scan a QR code / type a short code (browsers can't discover nearby devices by themselves). New Firestore rules must be deployed by Eduardo's dad before B/C work on the live site.
+
+## Added 30 Dec (verbatim)
+"Actually add it so you could be calling them and talking with them and texting on a chat panel so a part of the screen is the chat and you could close it and see the watching or see what they are watching from you."
+-> E. Text chat as part of the watch panel (closable to see only the watching), on both sides; F. voice calls (WebRTC audio, free STUN only - some strict networks can't connect without a paid relay, chat still works). Only between people connected through a confirmed share or the same account; Stop ends watching, chat and call; no chat kept after the share ends.

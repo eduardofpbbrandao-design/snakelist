@@ -1852,3 +1852,5 @@ Eduardo (30 Dec): "the panel when scrolling down snakelist at the top saying boo
 | D30-DEV-03 | Share a view-only link of what you're seeing instead of your account - only after confirming; stop any time | IN PROGRESS | |
 | D30-DEV-04 | Watch panel inside SnakeList: full screen, small, movable, stays while using SnakeList, keeps its own place to reopen full screen | IN PROGRESS | |
 | D30-DEV-05 | Verify on the live website (live sync with two browsers signed in; watch panel after rules deploy) | NOT DONE | |
+| D30-DEV-06 | Chat panel inside the watch panel (part of the screen; close it to see only the watching; both sides) | IN PROGRESS | added 30 Dec |
+| D30-DEV-07 | Voice call with the person watching / being watched (Answer/Decline, mute, hang up) | IN PROGRESS | free STUN only - no paid relay; honest about strict networks |
