@@ -8501,6 +8501,37 @@ html body .sl-root .fsec:has(.fsec-n:not([hidden])) { border-color: var(--sl-eme
 @media (max-width: 520px) { #sl-qsug .qs-s { display: none; } }
 #sl-qsug .qs-sep { height: 1px; margin: 6px 8px; background: var(--border); }
 </style>
+<style id="sl-ms-css">
+/* One small row inside the search row (.controls), under the box: the button, then the kept searches, then Clear. In SnakeList's own
+   look - the surface + hairline border of the Filters button, the green tint of a picked thing for the chips. */
+.sl-root .controls.has-ms, html.sl-fs-mode .sl-root .controls.has-ms { flex-wrap: wrap; }
+html.sl-fs-mode .sl-root .controls.has-ms .search-box { flex: 1 1 0; }
+.sl-ms { flex: 0 0 100%; min-width: 0; display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-top: -2px; }
+.sl-ms[hidden] { display: none; }
+.sl-ms-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; padding: 0 12px; box-sizing: border-box; border: 1px solid var(--border);
+  border-radius: 10px; background: var(--surface); color: var(--text); font: 600 13px/1 var(--sl-font-ui, 'Inter', sans-serif); cursor: pointer;
+  -webkit-tap-highlight-color: transparent; white-space: nowrap; }
+.sl-ms-btn:hover { background: var(--surface-hover); border-color: var(--sl-primary, #3f7d43); }
+.sl-ms-btn svg { width: 15px; height: 15px; flex: none; }
+.sl-ms-btn[aria-pressed="true"] { background: var(--surface); border: 2px solid var(--sl-primary, #3f7d43); padding: 0 11px; color: var(--sl-primary-ink, #2f6b33); }
+.sl-ms-chips { display: contents; list-style: none; margin: 0; padding: 0; }
+.sl-ms-chips li { display: inline-flex; min-width: 0; max-width: 100%; }
+.sl-ms-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 34px; max-width: 100%; padding: 0 8px 0 11px; box-sizing: border-box;
+  border: 1px solid var(--sl-primary, #3f7d43); border-radius: 10px; background: var(--sl-primary-tint, rgba(63,125,67,.10)); color: var(--text);
+  font: 600 13px/1.2 var(--sl-font-ui, 'Inter', sans-serif); cursor: pointer; -webkit-tap-highlight-color: transparent; }
+.sl-ms-chip:hover { background: var(--sl-primary-tint-hover, rgba(63,125,67,.17)); }
+.sl-ms-chip .sl-ms-t { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; min-width: 0; }
+.sl-ms-chip .sl-ms-x { flex: none; display: grid; place-items: center; width: 18px; height: 18px; border-radius: 6px; color: var(--text-muted); }
+.sl-ms-chip:hover .sl-ms-x { color: var(--text); }
+.sl-ms-chip .sl-ms-x svg { width: 12px; height: 12px; }
+.sl-ms-clear { min-height: 34px; padding: 0 6px; border: 0; background: none; color: var(--slb-link, var(--gold)); font: 600 13px/1 var(--sl-font-ui, 'Inter', sans-serif); cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.sl-ms-clear[hidden] { display: none; }
+.sl-ms-hint { flex: 1 1 100%; margin: 0; font: 13px/1.4 var(--sl-font-ui, 'Inter', sans-serif); color: var(--text-muted); }
+.sl-ms-hint:empty { display: none; }
+.sl-ms-hint button { font: 600 13px/1.3 var(--sl-font-ui, 'Inter', sans-serif); color: var(--slb-link, var(--gold)); background: none; border: 0; padding: 0; margin: 0; cursor: pointer; text-decoration: underline; text-underline-offset: 2px; }
+.sl-ms-hint b { color: var(--text); font-weight: 600; }
+#sl-qsug .qs-all .qs-t { font-weight: 600; }
+</style>
 <style id="sl-tagph-css">
 /* "when cards say a filter button that has the photo as the background, the background photo should be for the button in
    the card too": a card's type tag (Pit Viper, Boa...) and continent tag (North America...) wear the very photo of that
@@ -18705,6 +18736,9 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
 
   let tab = "guide";
   let query = "";
+  // MS-P30 (Eduardo, 30 Dec 2026: "search more than one species at a time"): the kept searches of "Search several" - each
+  // { t: the words as typed, q: what the list searches for } - shown together with what is typed in the box (any of them)
+  let MQ = [], MQ_ST = null;
   let typeFilter = "All";
   let continentFilters = [];
   let countryFilters = [];
@@ -18874,6 +18908,13 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
     if (!C) return n(shown) + " species" + tail;
     if (shown === C.all) return n(shown) + " species in SnakeList (" + n(C.living) + " living, " + n(C.gone) + " extinct)" + tail;
     return n(shown) + " species match" + (shown === 1 ? "es" : "") + " · " + n(C.all) + " in SnakeList" + tail;
+  };
+  // MS-P30: with kept searches the line says what the list is made of
+  const msCountLine = (shown, drawn) => {
+    const C = window.SL_COUNTS, n = (x) => x.toLocaleString("en-US"), k = MQ.length;
+    const tail = shown === 0 ? "" : drawn < shown ? " · showing the first " + n(drawn) : shown > PAGE ? " · all shown" : "";
+    return n(shown) + " species match" + (shown === 1 ? "es" : "") + " any of your " + k + " search" + (k === 1 ? "" : "es") + (query ? " or what you are typing" : "") +
+      (window.SL_ANY_FILTER && window.SL_ANY_FILTER() ? " and the filters" : "") + (C ? " · " + n(C.all) + " in SnakeList" : "") + tail;
   };
   // ==== P17-COUNT - end ====
   let lastSig = null;
@@ -21135,10 +21176,15 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
       const done = card.classList.contains("done");
       if (!((st.mFollow && card.classList.contains("follow")) || (st.mWish && card.classList.contains("wish") && !done) || (st.mSeen && done))) return false;
     }
+    // MS-P30: kept searches - a snake that matches any of them, or what is typed in the box now
+    if (st.mq && st.mq.length) { for (let i = 0; i < st.mq.length; i++) if (qHit(card, st.mq[i].q, st.mq[i].pq)) return true; return !!st.q && qHit(card, st.q, st.pq); }
     if (!st.q) return true;
-    if (st.pq) return pqMatch(card, st.pq); // HS7: a place's name - exactly what that place's filter shows
-    if (card._q.includes(st.q)) return true;
-    const qq = st.q.replace(/-/g, "");
+    return qHit(card, st.q, st.pq);
+  }
+  function qHit(card, q, pq) {
+    if (pq) return pqMatch(card, pq); // HS7: a place's name - exactly what that place's filter shows
+    if (card._q.includes(q)) return true;
+    const qq = q.replace(/-/g, "");
     if (card._qf === undefined) card._qf = card._q.replace(/-/g, "");
     return card._qf.includes(qq) || (qq.includes(" ") && qq.split(/\s+/).every((w) => !w || card._qf.includes(w)));
   }
@@ -21227,6 +21273,7 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
     lenOn: lenMin != null || lenMax != null, lenMin: lenMin, lenMax: lenMax, lenUnk: lenUnknown,
     pq: placeOfQuery(query),
     gx: window.SL_GEOX_FILT ? window.SL_GEOX_FILT.key : "",
+    mq: MQ.length ? (MQ_ST || (MQ_ST = MQ.map((m) => ({ q: m.q, pq: placeOfQuery(m.q) })))) : null,
   });
 
   // ---- HS7 (8 Dec 2026, Eduardo: "if you put a filter of snakes only in arizona and then you go to search bar and write arizona
@@ -21327,7 +21374,7 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
 
   function matches(card) { return passes(card, filterState()); }
   // is any filter (not the search) switched on?
-  const anyFilterOn = () => { const st = filterState(); return Object.keys(st).some((k) => k !== "tab" && k !== "q" && k !== "lenUnk" &&
+  const anyFilterOn = () => { const st = filterState(); return Object.keys(st).some((k) => k !== "tab" && k !== "q" && k !== "mq" && k !== "lenUnk" &&
     (Array.isArray(st[k]) ? st[k].length > 0 : typeof st[k] === "boolean" ? st[k] : k === "type" ? st[k] !== "All" : k === "origin" || k === "gx" ? !!st[k] : false)); };
   window.SL_ANY_FILTER = anyFilterOn;
   (() => {
@@ -21507,7 +21554,8 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
   window.SL_CK_SNAP = () => ({ query, typeFilter, continentFilters, countryFilters, familyFilters, placeFilters, cityFilters, habitatFilters,
     popularOnly, uncommonOnly, exoticOnly, venomousOnly, nonVenomousOnly, constrictorOnly, nonConstrictorOnly, invasiveOnly, commonOnly, rareOnly,
     snakeEaterOnly, noPhotoOnly, extinctOnly, dangerFilters: dangerFilters.slice(), mineFollow, mineWish, mineSeen, traitFilters,
-    newSpOnly, hasPhotoOnly, mineNotSeen, consFilters, originFilter, lenMin, lenMax, lenUnknown, sciFilters: sciFilters.slice(), sort: SORT });
+    newSpOnly, hasPhotoOnly, mineNotSeen, consFilters, originFilter, lenMin, lenMax, lenUnknown, sciFilters: sciFilters.slice(), sort: SORT,
+    multiQ: MQ.map((m) => m.t) }); // (MS-P30: the kept searches of "Search several")
   window.SL_CK_APPLY = (f) => {
     if (!f || typeof f !== "object") return false;
     const A = (v) => Array.isArray(v) ? v.slice() : [], B = (v) => v === true, N = (v) => typeof v === "number" && isFinite(v) && v >= 0 ? v : null;
@@ -21529,6 +21577,7 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
     const ss = document.getElementById("sl-sort");
     if (ss && ss.tagName === "SELECT") { ss.value = srt; const sb = ss.parentNode && ss.parentNode.querySelector("button.sl-sort"), op = ss.options[ss.selectedIndex]; if (sb && op) sb.textContent = op.textContent; }
     if (window.SL_SET_TRAITS) window.SL_SET_TRAITS(A(f.traitFilters)); else traitFilters = A(f.traitFilters);
+    if (window.SL_MS_SET) window.SL_MS_SET(Array.isArray(f.multiQ) ? f.multiQ : [], true); // MS-P30 (an older bookmark has none: the kept searches go)
     if (window.SL_SET_SORT) window.SL_SET_SORT(srt); // (both refresh the list)
     refresh();
     return true;
@@ -21550,7 +21599,8 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
     // tab switch or filter click was DOM churn happening *inside* the synced subtree,
     // which got diffed, persisted and pushed to every other device on each change.
     const sig = [tab, query, typeFilter, continentFilters.join("|"), countryFilters.join("|"), familyFilters.join("|"), placeFilters.join("|"), cityFilters.map((c) => c.key).join("|"), popularOnly, uncommonOnly, exoticOnly, venomousOnly, nonVenomousOnly, constrictorOnly, nonConstrictorOnly, invasiveOnly, commonOnly, rareOnly, snakeEaterOnly, noPhotoOnly, extinctOnly, dangerFilters.join("|"), habitatFilters.join("|"), traitFilters.join("|"), mineFollow, mineWish, mineSeen, followCount(), wishCount(), cards.filter((c) => c.classList.contains("done")).length,
-      newSpOnly, hasPhotoOnly, mineNotSeen, consFilters.join("|"), CONS_STATE, originFilter, lenMin, lenMax, lenUnknown, sciFilters.join("|"), SORT].join("~");
+      newSpOnly, hasPhotoOnly, mineNotSeen, consFilters.join("|"), CONS_STATE, originFilter, lenMin, lenMax, lenUnknown, sciFilters.join("|"), SORT, MQ.map((m) => m.q).join("|")].join("~");
+    MQ_ST = null; // (MS-P30: each kept search's place worked out again - once a refresh, not once a card)
     // switching tab and coming back keeps how far down the list you were (and how many
     // "Show more" pages were open), as long as nothing about that list's filters changed
     let restoreY = null;
@@ -21650,7 +21700,7 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
     // next pass; a new line is a new text node, which Google translates within a second or two)
     const rcEl = document.getElementById("result-count"), rcT =
       tab === "map" || tab === "ach" || tab === "quiz" || tab === "cam" ? ""
-        : tab === "guide" ? p17CountLine(shown, drawn) /* v7.06 ux-fixes #5; P17-COUNT */
+        : tab === "guide" ? (MQ.length ? msCountLine(shown, drawn) : p17CountLine(shown, drawn)) /* v7.06 ux-fixes #5; P17-COUNT; MS-P30 */
         : tab === "wish" ? shown + " snake" + (shown === 1 ? "" : "s") + " you want to see"
         : tab === "follow" ? "Your following list · " + shown + " snake" + (shown === 1 ? "" : "s")
         : shown + " species seen" + (encN ? " · " + encN.toLocaleString() + " encounter" + (encN === 1 ? "" : "s") + " logged" : "");
@@ -22150,6 +22200,83 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
     refresh();
   });
 
+  // ==== MS-P30: "Search several" (Eduardo, 30 Dec 2026: "search more than one species at a time ... when you click enter it
+  // remembers all the snakes but if you search a thing that's not a exact species it shows you options") ====
+  // The kept searches live in MQ (above); the list shows the snakes of ANY of them, or of what is typed now, and the filters
+  // still narrow that. Kept in localStorage "sl-multi-q" ({ on, q: [{ t, q }] }) until removed; the button and the chips are
+  // drawn by the "MS-P30 ui" block further down, which asks these questions.
+  const MS_KEY = "sl-multi-q";
+  let msOn = false, MS_IDX = null;
+  const msFold = (t) => String(t || "").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[’']/g, "'").replace(/[-_.]+/g, " ").replace(/\s+/g, " ").trim();
+  // a typed search read the way the search box reads it (a city = its country, a place = that place: HS7)
+  const msResolve = (t) => { const raw = String(t || "").trim().toLowerCase(); if (!raw) return ""; const wc = CITY_COUNTRY_INDEX[foldCityName(raw)];
+    return placeOfQuery(raw) ? raw : wc ? wc.country.toLowerCase() : raw; };
+  const msSave = () => { try { if (msOn || MQ.length) localStorage.setItem(MS_KEY, JSON.stringify({ on: msOn, q: MQ.map((m) => ({ t: m.t, q: m.q })) })); else localStorage.removeItem(MS_KEY); } catch (e) {} };
+  const msItem = (x) => { const t = String(x && typeof x === "object" ? x.t : x || "").trim().slice(0, 80); if (!t) return null;
+    const q = x && typeof x === "object" && typeof x.q === "string" && x.q.trim() ? x.q.trim().toLowerCase().slice(0, 80) : msResolve(t); return q ? { t: t, q: q } : null; };
+  const msPut = (list, keep) => { const out = keep ? MQ.slice() : [], seen = new Set(out.map((m) => m.q)), added = [];
+    (list || []).forEach((x) => { const m = msItem(x); if (!m || seen.has(m.q) || out.length >= 40) return; seen.add(m.q); out.push(m); added.push(m.t); });
+    MQ = out; MQ_ST = null; return added; };
+  const msChanged = () => { msSave(); refresh(); try { document.dispatchEvent(new Event("sl-ms-changed")); } catch (e) {} };
+  // every snake's names, the families, genera and types, once (only when "Search several" is first used)
+  const msIdx = () => {
+    if (MS_IDX) return MS_IDX;
+    const names = new Map(), words = [], fams = new Set(), gens = new Set(), types = new Set();
+    cards.forEach((c) => {
+      const cn = String(c.dataset.name || ""), sn = String(nameText(c, 1) || "").trim(), fc = msFold(cn), fs = msFold(sn);
+      if (fc) { if (!names.has(fc)) names.set(fc, cn); words.push(fc); }
+      if (fs && !/no common name/.test(fs)) { if (!names.has(fs)) names.set(fs, sn); words.push(fs); gens.add(fs.split(" ")[0]); }
+      if (c.dataset.family) fams.add(msFold(c.dataset.family));
+      if (c.dataset.type) types.add(msFold(c.dataset.type));
+    });
+    return (MS_IDX = { names: names, all: " " + words.join(" | ") + " ", fams: fams, gens: gens, types: types });
+  };
+  // how many snakes in the whole checklist a search finds (no filters, any tab)
+  const msCount = (q) => { if (!q) return 0; const pq = placeOfQuery(q); let n = 0; for (const c of cards) if (qHit(c, q, pq)) n++; return n; };
+  // is a typed word one exact snake, a clear group of snakes (a word or words of their names - "rattlesnake", "water snake" -
+  // a genus, family, type or place), only part of names ("rattle": options to pick from), or nothing at all?
+  const msGroupWord = (f, I) => { const sq = f.replace(/ /g, "");
+    return I.fams.has(f) || I.gens.has(f) || I.types.has(f) || I.types.has(sq) || I.all.includes(" " + f + " ") || (sq !== f && I.all.includes(" " + sq + " ")); };
+  const msClassify = (t, quick) => {
+    t = String(t || "").trim(); const f = msFold(t); if (f.length < 2) return { kind: "none", t: t };
+    const I = msIdx(), nm = I.names.get(f);
+    if (nm) { const q = nm.toLowerCase(); return { kind: "exact", t: nm, q: q, n: msCount(q) }; }
+    const q = msResolve(t);
+    if (placeOfQuery(q) || CITY_COUNTRY_INDEX[foldCityName(q)]) { const n = msCount(q); if (n) return { kind: "group", t: t, q: q, n: n }; }
+    // "watersnake" as one word: the snakes named "... Water Snake" too, not only those called "Watersnake" (the search for "water snake"
+    // finds both)
+    const sm = /^([a-z]{3,})snakes?$/.exec(f);
+    if (sm && I.all.includes(" " + sm[1] + " snake")) { const q2 = sm[1] + " snake", n = msCount(q2); if (n) return { kind: "group", t: t, q: q2, n: n }; }
+    if (msGroupWord(f, I)) { const n = msCount(q); if (n) return { kind: "group", t: t, q: q, n: n }; }
+    if (/s$/.test(f) && f.length > 3 && msGroupWord(f.slice(0, -1), I)) { const q1 = msResolve(t.replace(/s$/i, "")), n = msCount(q1); if (n) return { kind: "group", t: t, q: q1, n: n }; } // ("rattlesnakes")
+    const n = msCount(q);
+    if (n) return { kind: "partial", t: t, q: q, n: n };
+    let fz = null; if (!quick) try { fz = window.SL_FUZZY ? window.SL_FUZZY(t) : null; } catch (e) {} // (quick: the suggestions panel, each letter typed - no closest-name hunt)
+    return { kind: "none", t: t, fz: fz && msFold(fz) !== f ? fz : null };
+  };
+  // "rattlesnake, watersnake or cottonmouth" -> three searches (a name that has "and" in it, like Trinidad and Tobago, stays whole)
+  const msSplit = (text) => {
+    const out = [];
+    String(text || "").split(/[,;\n]+/).forEach((piece) => {
+      piece = piece.trim().replace(/^(and|or)\s+/i, "").trim(); if (!piece) return;
+      const whole = msIdx().names.has(msFold(piece)) || !!placeOfQuery(piece.toLowerCase());
+      (whole ? [piece] : piece.split(/\s+(?:and|or|&|\+)\s+|\s*[&+\/]\s*/i)).forEach((x) => { x = x.trim(); if (x) out.push(x); });
+    });
+    return out.slice(0, 40);
+  };
+  window.SL_MS = {
+    on: () => msOn,
+    items: () => MQ.map((m) => ({ t: m.t, q: m.q })),
+    setOn: (v) => { msOn = !!v; if (!msOn) { MQ = []; MQ_ST = null; } msChanged(); },
+    add: (list) => { const a = msPut(list, true); if (a.length) msOn = true; msChanged(); return a; },
+    remove: (q) => { MQ = MQ.filter((m) => m.q !== q); MQ_ST = null; msChanged(); },
+    clear: () => { MQ = []; MQ_ST = null; msChanged(); },
+    classify: msClassify, split: msSplit, count: msCount,
+    warm: () => { const go = () => { try { msIdx(); } catch (e) {} }; if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 3000 }); else setTimeout(go, 400); }, // (the names read ahead, in an idle moment)
+  };
+  // a checklist bookmark (Bookmarks > Checklist) puts its kept searches back (the bookmark's own refresh redraws the list)
+  window.SL_MS_SET = (list) => { msPut(list, false); if (MQ.length) msOn = true; msSave(); try { document.dispatchEvent(new Event("sl-ms-changed")); } catch (e) {} };
+  // ==== MS-P30 core - end ====
   document.getElementById("tab-guide").addEventListener("click", () => { tab = "guide"; refresh(); });
   document.getElementById("tab-sightings").addEventListener("click", () => { tab = "sightings"; refresh(); });
   document.getElementById("tab-wish").addEventListener("click", () => { tab = "wish"; refresh(); });
@@ -23793,6 +23920,8 @@ html[data-sl-fcol="c"][data-sl-fstyle="b"].sl-fs-mode .sl-root #sl-fsheet #fsecs
     }
   });
 
+  // MS-P30: the kept searches of "Search several", put back before the list is first drawn (one small read)
+  try { const o = JSON.parse(localStorage.getItem(MS_KEY) || "null"); if (o && o.on === true) { msOn = true; msPut(Array.isArray(o.q) ? o.q : [], false); } } catch (e) {}
   refresh();
   // F5 (1 Dec 2026): SnakeList's list is drawn (its cards, filters and first page are all set) - the photo can glide down into it now,
   // without waiting for the rest of the page (the map, sign-in, the tutorial...) to be read in
@@ -37134,7 +37263,7 @@ window.SL_LIC = (function () {
   // quiz score, badges and photos. The account in use lives in localStorage as always; the
   // others are put away in IndexedDB and swapped back in (then a reload) when you switch.
   var ACCT_KEYS = ["sl-photo-chosen", "sl-photo-sent", "sl-sx-name", /* (v6.63: the chosen card photos, photos sent, the posting nickname) */ "sl-web-state", "sl-favs", "sl-follow-meta", "sl-pinned", "sl-quiz-correct", "sl-quiz-wrong", "sl-badges", "sl-interests", "sl-ach-dates", "sl-ach-seen", "sl-ach-acts", "sl-ach-show", "sl-eggs",
-    "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */, "sl-map-bookmarks" /* G22: map bookmarks */, "sl-ck-bookmarks" /* v6.68: checklist bookmarks */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-", "sl-sj-" /* v6.79: the sightings journal, its photos and favourite sightings */];
+    "sl-google", "sl-gtoken", "sl-sync-base", "sl-sync-photos", "sl-last-sync", "sl-nearme" /* See near me: kept per account, never synced */, "sl-map-bookmarks" /* G22: map bookmarks */, "sl-ck-bookmarks" /* v6.68: checklist bookmarks */, "sl-multi-q" /* MS-P30: kept searches */], ACCT_PRE = ["sl-sighting-photos:", "sl-sighting-photo:", "sl-quiz-", "sl-sj-" /* v6.79: the sightings journal, its photos and favourite sightings */];
   function isAcctKey(k) { return ACCT_KEYS.indexOf(k) >= 0 || ACCT_PRE.some(function (p) { return k.indexOf(p) === 0; }); }
   function idbStore(mode, fn) {
     return new Promise(function (res, rej) {
@@ -37368,6 +37497,7 @@ window.SL_LIC = (function () {
   KV.push("sl-xmas-cabin-state");
   KV.push("sl-map-bookmarks"); // G22: the map bookmarks follow the account (the whole list, like the pins)
   KV.push("sl-ck-bookmarks"); // v6.68: the checklist bookmarks (Bookmarks > Checklist) too
+  KV.push("sl-multi-q"); // MS-P30: the kept searches of "Search several" (the checklist search) follow the account like the bookmarks
   // v6.79: the sightings journal (without its photos - those stay on the device), favourite sightings: both sides joined
   KV.push("sl-sj-records", "sl-sj-favs", "sl-sj-fav-meta"); SETKV["sl-sj-favs"] = 1; var SJKV = { "sl-sj-records": 1 };
   // v7.02: outings, trips and each observation's extras (how many, estimates, individual snakes) - joined like the journal
@@ -39461,6 +39591,7 @@ window.SL_welcome = function (u, back) {
     ["mineSeen", "My sightings"], ["mineNotSeen", "Not seen yet"], ["mineWish", "Want to see"], ["mineFollow", "Following"]];
   function ckParts(f) {
     var out = [], ck = window.SL_CK;
+    (Array.isArray(f.multiQ) ? f.multiQ : []).forEach(function (x) { var t = x && typeof x === "object" ? x.t : x; if (t) out.push("“" + t + "”"); }); // MS-P30: kept searches
     if (f.query) out.push("“" + f.query + "”");
     if (f.typeFilter && f.typeFilter !== "All") String(f.typeFilter).split("|").forEach(function (x) { out.push(x); }); // FC18: several Types
     (f.familyFilters || []).forEach(function (x) { out.push(x); });
@@ -46847,7 +46978,14 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     var q = fold(inp.value.trim()), h = "", R = recent(), list = [];
     var rr = q ? R.filter(function (x) { var f = fold(x); return f !== q && f.indexOf(q) >= 0; }).slice(0, 3) : R.slice(0, 6);
     items = [];
+    // MS-P30: "Search several" is on and what is typed is only part of names ("rattle"): first, keeping all of them is one choice
+    var MS = window.SL_MS, msc = MS && MS.on() && q.length >= 2 ? MS.classify(inp.value, true) : null;
+    if (msc && msc.kind === "partial") {
+      items.push({ v: inp.value.trim(), all: 1 });
+      h += '<div class="qs-h"><span>Pick the snake you mean</span></div><div class="qs-i qs-all" role="option" data-i="0">' + IC_FIND + '<span class="qs-t">Keep all ' + msc.n.toLocaleString("en-US") + ' snakes with “<span class="notranslate" translate="no">' + esc(inp.value.trim()) + '</span>”</span></div>';
+    }
     if (rr.length) {
+      if (h) h += '<div class="qs-sep"></div>';
       h += '<div class="qs-h"><span>Recent</span><button type="button" class="qs-clear" data-qs-clear>Clear</button></div>';
       rr.forEach(function (x) { items.push({ v: x, r: 1 }); h += '<div class="qs-i" role="option" data-i="' + (items.length - 1) + '">' + IC_CLOCK + '<span class="qs-t">' + hl(x, q) + '</span><span class="qs-x" role="button" aria-label="Remove ' + esc(x) + ' from recent searches" data-qs-rm="' + esc(x) + '">' + IC_X + "</span></div>"; });
     }
@@ -46877,8 +47015,10 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     pan.hidden = !show; inp.setAttribute("aria-expanded", show ? "true" : "false");
   }
   function close() { pan.hidden = true; inp.setAttribute("aria-expanded", "false"); sel = -1; }
-  window.SL_QSUG_ITEMS = function () { return items.slice(); };
-  function pick(v) {
+  window.SL_QSUG_ITEMS = function () { return items.filter(function (x) { return !x.all; }); };
+  window.SL_QSUG_OPEN = function () { if (D.activeElement !== inp) inp.focus({ preventScroll: true }); draw(); }; // (MS-P30: the options for a word that is not one exact snake)
+  function pick(v, all) {
+    if (window.SL_MS_PICK && window.SL_MS_PICK(v, !!all)) { close(); return; } // MS-P30: "Search several" keeps it as a chip instead
     inp.value = v; remember(v); close();
     inp.dispatchEvent(new Event("input"));  // untrusted: the checklist searches straight away
     inp.blur();
@@ -46887,7 +47027,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   inp.addEventListener("focus", draw);
   inp.addEventListener("input", function (e) { if (e.isTrusted) draw(); });
   inp.addEventListener("keydown", function (e) {
-    if (e.key === "Enter" && !e.isComposing) { if (!pan.hidden && sel >= 0 && items[sel]) { e.preventDefault(); e.stopImmediatePropagation(); pick(items[sel].v); return; } remember(inp.value); close(); return; }
+    if (e.key === "Enter" && !e.isComposing) { if (!pan.hidden && sel >= 0 && items[sel]) { e.preventDefault(); e.stopImmediatePropagation(); pick(items[sel].v, items[sel].all); return; } remember(inp.value); close(); return; }
     if (pan.hidden) return;
     if (e.key === "ArrowDown") { e.preventDefault(); sel = Math.min(items.length - 1, sel + 1); mark(); }
     else if (e.key === "ArrowUp") { e.preventDefault(); sel = Math.max(-1, sel - 1); mark(); }
@@ -46898,7 +47038,7 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
     if (e.target.closest("[data-qs-clear]")) { saveRecent([]); draw(); return; }
     var rm = e.target.closest("[data-qs-rm]");
     if (rm) { var v = rm.getAttribute("data-qs-rm"); saveRecent(recent().filter(function (x) { return x !== v; })); draw(); return; }
-    var it = e.target.closest(".qs-i"); if (it && items[+it.dataset.i]) pick(items[+it.dataset.i].v);
+    var it = e.target.closest(".qs-i"); if (it && items[+it.dataset.i]) pick(items[+it.dataset.i].v, items[+it.dataset.i].all);
   });
   inp.addEventListener("blur", function () { if (inp.value.trim().length >= 2) remember(inp.value); setTimeout(close, 0); });
   D.addEventListener("click", function (e) { if (e.target.closest && e.target.closest(".tabs .tab-btn")) close(); });
@@ -46912,6 +47052,116 @@ if(window.MutationObserver)new MutationObserver(function(ms){for(var j=0;j<ms.le
   }, true);
 })();
 </script>
+<!-- ==== MS-P30 ui: "Search several" - a button under the checklist search, the kept searches as chips (Eduardo, 30 Dec 2026) ==== -->
+
+<script id="sl-ms-js">
+(function () {
+  var D = document, inp = D.getElementById("search"), M = window.SL_MS; if (!inp || !M) return;
+  var box = inp.closest(".search-box"), ctr = box && box.closest(".controls"); if (!ctr) return;
+  var IC_PLUS = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>';
+  var IC_ON = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h10M4 12h10M4 17h7"/><path d="M18 9v8M14 13h8"/></svg>';
+  var IC_X = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg>';
+  function esc(t) { return String(t).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+  var row = D.createElement("div"); row.className = "sl-ms"; row.id = "sl-ms";
+  row.innerHTML = '<button type="button" class="sl-ms-btn" id="sl-ms-btn" aria-pressed="false"></button>' +
+    '<ul class="sl-ms-chips" id="sl-ms-chips" aria-label="Snakes you are searching for"></ul>' +
+    '<button type="button" class="sl-ms-clear" id="sl-ms-clear" hidden>Clear</button>' +
+    '<p class="sl-ms-hint" id="sl-ms-hint" aria-live="polite"></p>';
+  ctr.appendChild(row); ctr.classList.add("has-ms");
+  var btn = row.querySelector("#sl-ms-btn"), list = row.querySelector("#sl-ms-chips"), clr = row.querySelector("#sl-ms-clear"), hint = row.querySelector("#sl-ms-hint");
+  var queue = [], lastMsg = "";
+  function say(h) { lastMsg = h; hint.innerHTML = h; }
+  function idleHint() {
+    var n = M.items().length;
+    return !M.on() ? "" : n ? "Showing snakes that match any of these. Type another and press Enter to add it." : "Type a snake and press Enter to keep it, then the next - as many as you like. (Turning this off clears them.)";
+  }
+  function paint() {
+    var on = M.on(), it = M.items();
+    btn.setAttribute("aria-pressed", on ? "true" : "false");
+    var bh = (on ? IC_ON : IC_PLUS) + '<span class="sl-ms-l">' + (on ? "Searching several" : "Search several") + "</span>";
+    if (btn._h !== bh) { btn._h = bh; btn.innerHTML = bh; }
+    btn.setAttribute("aria-label", on ? "Search several snakes at once: on. Press to turn it off and clear the kept searches" : "Search several snakes at once");
+    var h = it.map(function (m) {
+      return '<li><button type="button" class="sl-ms-chip" data-q="' + esc(m.q) + '" aria-label="Remove ' + esc(m.t) + '"><span class="sl-ms-t notranslate" translate="no">' + esc(m.t) + '</span><span class="sl-ms-x">' + IC_X + "</span></button></li>";
+    }).join("");
+    if (list._h !== h) { list._h = h; list.innerHTML = h; }
+    clr.hidden = it.length < 2;
+    if (!lastMsg) hint.innerHTML = idleHint();
+  }
+  function emptyBox() { inp.value = ""; inp.dispatchEvent(new Event("input")); } // (untrusted: the list follows at once)
+  function setBox(v) { inp.value = v; inp.dispatchEvent(new Event("input")); }
+  function names(a) { return a.map(function (t) { return "<b class=\"notranslate\" translate=\"no\">" + esc(t) + "</b>"; }).join(", "); }
+  function options(t, extra) {
+    setBox(t);
+    say((extra || "") + "“<span class=\"notranslate\" translate=\"no\">" + esc(t) + "</span>” is not one exact snake - pick the one you mean below, or keep all of them." + (queue.length ? " Next: " + names(queue) + "." : ""));
+    setTimeout(function () { if (window.SL_QSUG_OPEN) window.SL_QSUG_OPEN(); }, 0);
+  }
+  function next(prefix) { // the next word that needs options, if any
+    if (queue.length) { options(queue.shift(), prefix); return true; }
+    return false;
+  }
+  // Enter (or a picked Recent search): every search in it - kept as a chip when it is a snake or a clear group, options when not
+  function enter(text) {
+    var terms = M.split(text);
+    if (!terms.length) { say("Type a snake's name first, then press Enter."); return; }
+    var good = [], part = [], none = [];
+    terms.forEach(function (t) { var c = M.classify(t); if (c.kind === "exact" || c.kind === "group") good.push(c); else if (c.kind === "partial") part.push(t); else none.push(c); });
+    var added = good.length ? M.add(good.map(function (c) { return { t: c.t, q: c.q }; })) : [];
+    var pre = added.length ? "Added " + names(added) + ". " : good.length ? "Already kept. " : "";
+    queue = part.slice(1);
+    if (part.length) { options(part[0], pre); return; }
+    if (none.length) {
+      var c = none[0];
+      setBox(c.t);
+      say(pre + "No snake matches “<span class=\"notranslate\" translate=\"no\">" + esc(c.t) + "</span>”" + (c.fz ? ". Did you mean <button type=\"button\" data-ms-dym=\"" + esc(c.fz) + "\" class=\"notranslate\" translate=\"no\">" + esc(c.fz) + "</button>?" : " - check the spelling, or try part of its name."));
+      return;
+    }
+    emptyBox();
+    say(pre ? pre + (M.items().length > 1 ? "Showing " + M.items().length + " searches together." : "Type another and press Enter to add it.") : "");
+  }
+  window.SL_MS_PICK = function (v, all) {
+    if (!M.on()) return false;
+    if (all) { var a = M.add([{ t: v }]); if (!next(a.length ? "Added " + names(a) + ". " : "")) { emptyBox(); say(a.length ? "Added " + names(a) + "." : "Already kept."); } }
+    else {
+      var c = M.classify(v);
+      if (c.kind === "exact" || c.kind === "group") { var b = M.add([{ t: c.t, q: c.q }]); if (!next(b.length ? "Added " + names(b) + ". " : "")) { emptyBox(); say(b.length ? "Added " + names(b) + ". Type another and press Enter to add it." : "Already kept."); } }
+      else { var keep = queue; queue = []; enter(v); queue = queue.concat(keep); }
+    }
+    return true;
+  };
+  btn.addEventListener("click", function () {
+    var on = !M.on(); queue = []; lastMsg = "";
+    var hadText = inp.value.trim();
+    M.setOn(on);
+    if (on && hadText) say("Press Enter to keep “<span class=\"notranslate\" translate=\"no\">" + esc(hadText) + "</span>”, then type the next snake.");
+    else if (!on) say("Back to the normal search - the kept searches were cleared.");
+    paint();
+    if (on) inp.focus({ preventScroll: true });
+  });
+  clr.addEventListener("click", function () { queue = []; M.clear(); say("All kept searches cleared."); inp.focus({ preventScroll: true }); });
+  list.addEventListener("click", function (e) {
+    var b = e.target.closest(".sl-ms-chip"); if (!b) return;
+    var lis = [].slice.call(list.children), i = lis.indexOf(b.parentNode), t = b.querySelector(".sl-ms-t").textContent;
+    M.remove(b.getAttribute("data-q"));
+    say("Removed <b class=\"notranslate\" translate=\"no\">" + esc(t) + "</b>." + (M.items().length ? "" : " Type a snake and press Enter to keep it."));
+    var nb = list.querySelectorAll(".sl-ms-chip"); if (e.detail === 0) { if (nb.length) nb[Math.min(i, nb.length - 1)].focus(); else inp.focus({ preventScroll: true }); } // (keyboard: the focus stays in the row)
+  });
+  hint.addEventListener("click", function (e) { var b = e.target.closest("[data-ms-dym]"); if (!b) return; var v = b.getAttribute("data-ms-dym"); setBox(v); window.SL_MS_PICK(v, false); inp.focus({ preventScroll: true }); });
+  // keys in the box while it is on: Enter keeps, Backspace in an empty box takes the last one off, Escape closes the message
+  inp.addEventListener("keydown", function (e) {
+    if (!M.on() || e.isComposing) return;
+    if (e.key === "Enter") { e.preventDefault(); e.stopImmediatePropagation(); enter(inp.value); return; }
+    if (e.key === "Backspace" && !inp.value && !e.repeat) { var it = M.items(); if (it.length) { e.preventDefault(); var last = it[it.length - 1]; M.remove(last.q); say("Removed <b class=\"notranslate\" translate=\"no\">" + esc(last.t) + "</b>."); } return; }
+    if (e.key === "Escape" && lastMsg) { queue = []; lastMsg = ""; paint(); }
+  }, true);
+  inp.addEventListener("input", function (e) { if (e.isTrusted && lastMsg && !inp.value) { lastMsg = ""; paint(); } });
+  // ("Reset all filters" / "Clear all filters" leave the kept searches alone: they have their own x and Clear)
+  D.addEventListener("sl-ms-changed", paint);
+  paint();
+  if (M.on()) M.warm(); else btn.addEventListener("click", function () { if (M.on()) M.warm(); });
+})();
+</script>
+<!-- ==== MS-P30 ui (end) ==== -->
 <!-- ==== v6.68: the filter buttons' photos on the same tags in the cards (Eduardo, 6 Dec 2026) ==== -->
 
 <script>
