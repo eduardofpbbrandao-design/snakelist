@@ -1821,3 +1821,11 @@ Eduardo (30 Dec): "In snakelist when you scroll down it should not show you with
 | D30-INF-04 | Verify on the live website | VERIFIED LIVE | 30 Dec: tests/infinite-p30.js against https://snakelist.com/ 16 passed, 0 failed (phone 390 + desktop 1366, headless Chromium); screenshots docs/evidence/infinite-p30/live/ |
 
 | D30-INF-05 | Back to top mid-list: it only appears where it covers nothing, and in a full list of cards there is no free spot until the end - asked Eduardo | OPEN QUESTION | test note F in infinite-p30 |
+
+## 30 Dec - Bookmarks at the top while scrolling: a button, not a panel
+
+Eduardo (30 Dec): "the panel when scrolling down snakelist at the top saying bookmarks should just be a button there not a panel"
+
+| ID | Request | Status | Evidence / notes |
+|---|---|---|---|
+| D30-BM-01 | Remove the strip ("panel") behind the corner Bookmarks button; only the button | WAITING FOR EDUARDO'S CHOICE | BM-NOPANEL-P30 in snakelist-synced.html (committed to the claude branch only, NOT live). Without the strip the button sits on the top-right card's "See more info" / "3D" buttons at 1366 and 768 wide (the overlap the strip was added for on 24 Dec, D24-NOOVERLAP). Asked: A) button only, may cover a card's buttons for a moment, B) button only where there is free room beside the list (big screens), C) keep the strip. |
