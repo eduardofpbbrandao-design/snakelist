@@ -1842,3 +1842,13 @@ Eduardo (30 Dec): "the panel when scrolling down snakelist at the top saying boo
 | D30-MS-06 | Not an exact species -> show options to choose from | IN PROGRESS | |
 | D30-MS-07 | Verify on the live website | NOT DONE | |
 | D30-FCOL-01 | Filter buttons: better colours - options shown to Eduardo first (no neon, no almost-black, no checkmarks) | IN PROGRESS | helper filter-colours-p30 (preview only) |
+
+## 30 Dec - same account on several devices + watch another device (brief docs/requests/2026-12-30/02-devices-live-view.md)
+
+| ID | Request | Status | Evidence / notes |
+|---|---|---|---|
+| D30-DEV-01 | Same account on 2+ open devices: Seen / Want to see / any list change appears on the others within seconds (live, no refresh) | IN PROGRESS | helper devices-p30; uses the existing lists/{uid} document (no new rules needed) |
+| D30-DEV-02 | Button to link a device near you (same account) and see what is happening on it (QR code / short code) | IN PROGRESS | needs new Firestore rules -> Eduardo's dad deploys |
+| D30-DEV-03 | Share a view-only link of what you're seeing instead of your account - only after confirming; stop any time | IN PROGRESS | |
+| D30-DEV-04 | Watch panel inside SnakeList: full screen, small, movable, stays while using SnakeList, keeps its own place to reopen full screen | IN PROGRESS | |
+| D30-DEV-05 | Verify on the live website (live sync with two browsers signed in; watch panel after rules deploy) | NOT DONE | |
