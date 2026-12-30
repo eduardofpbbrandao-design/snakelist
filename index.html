@@ -39667,9 +39667,7 @@ window.SL_welcome = function (u, back) {
     // D24-NOOVERLAP (no-overlap-p24): a strip in the page's colour behind the pill while it is over the list, so the cards' buttons
     // pass under the strip, never under the pill (the pill itself is not changed)
     var band = $("bm-band"); if (!band) { band = D.createElement("div"); band.id = "bm-band"; band.setAttribute("aria-hidden", "true"); D.body.insertBefore(band, c); }
-    // BM-NOPANEL-P30 (Eduardo, 30 Dec 2026: "the panel when scrolling down snakelist at the top saying bookmarks should just be a button
-    // there not a panel"): the strip behind the pill is no longer shown - only the Bookmarks button itself
-    var over = false;
+    var over = want && !!gr && (window.innerWidth - c.offsetWidth - 24 < gr.right);
     if (D.documentElement.classList.contains("bm-band-on") !== over) D.documentElement.classList.toggle("bm-band-on", over);
   }
   var sRaf = 0; function soon() { if (sRaf) return; sRaf = requestAnimationFrame(function () { sRaf = 0; syncButtons(); }); }
