@@ -515,6 +515,39 @@ start()}catch(e){}})();</script>
   })();
 </script>
 <title>SnakeList - the snake life list, map and quiz</title>
+<script id="sl-devices-p30-early">
+// ==== DEVICES-P30 (30 Dec 2026, Eduardo: watch another device / share what I'm seeing / chat / call / save contacts) ====
+// PREVIEW: nothing here runs for ordinary visitors. It wakes only with ?devicespreview=1 (remembered for this tab, sessionStorage
+// "sl-dev-pv"; ?devicespreview=0 ends it), a watch link (?watch=...), or inside the watch panel's own mirror (?sl-mirror=1).
+// The mirror (a framed copy of SnakeList in the watch panel) never writes this device's storage: its localStorage writes go to a
+// copy in memory, it opens in Presentation mode (no opening, no pop-ups) and it never syncs (window.SL_MIRROR).
+(function () {
+  try {
+    var q = location.search, pv = /[?&]devicespreview=([01])/.exec(q);
+    if (pv) { if (pv[1] === "1") sessionStorage.setItem("sl-dev-pv", "1"); else sessionStorage.removeItem("sl-dev-pv"); }
+    var mirror = /[?&]sl-mirror=1/.test(q) && window.parent !== window;
+    if (/[?&]watch=[A-Za-z0-9]{20,}/.test(q)) sessionStorage.setItem("sl-dev-pv", "1");
+    if (mirror) {
+      window.SL_MIRROR = true; document.documentElement.classList.add("sl-mirror");
+      // (both localStorage and sessionStorage - the iframe shares this tab's sessionStorage too)
+      var SP = Storage.prototype, g = SP.getItem, st = SP.setItem, rm = SP.removeItem, cl = SP.clear, M = [], LS = null, SS = null;
+      try { LS = window.localStorage; } catch (e) {} try { SS = window.sessionStorage; } catch (e) {}
+      function box(o) { for (var i = 0; i < M.length; i++) if (M[i].o === o) return M[i]; return null; }
+      if (LS) M.push({ o: LS, mem: {}, gone: {} }); if (SS) M.push({ o: SS, mem: {}, gone: {} });
+      var B0 = box(LS); if (B0) ["sl-present", "sl-intro-seen", "sl-tour-seen", "sl-tour-done", "sl-level-seen", "sl-news-off", "sl-consent"].forEach(function (k) { B0.mem[k] = k === "sl-consent" ? "essential" : "1"; });
+      SP.getItem = function (k) { var b = box(this); if (b) { k = String(k); if (k in b.mem) return b.mem[k]; if (b.gone[k]) return null; } return g.apply(this, arguments); };
+      SP.setItem = function (k, v) { var b = box(this); if (b) { k = String(k); b.mem[k] = String(v); delete b.gone[k]; return; } return st.apply(this, arguments); };
+      SP.removeItem = function (k) { var b = box(this); if (b) { k = String(k); delete b.mem[k]; b.gone[k] = 1; return; } return rm.apply(this, arguments); };
+      SP.clear = function () { if (box(this)) return; return cl.apply(this, arguments); };
+    }
+    if (mirror || sessionStorage.getItem("sl-dev-pv") === "1") {
+      window.SL_DEV_PV = true;
+      var s = document.createElement("script"); s.src = "devices/live.js?v=p30-1"; s.defer = true;
+      (document.head || document.documentElement).appendChild(s);
+    }
+  } catch (e) {}
+})();
+</script>
 <script id="sl-fstyle-early">
 // v7.05: Eduardo chose filter design B "Modern Wildlife" (13 Dec 2026) - the look for everyone (the rules in sl-fstyle-css)
 document.documentElement.setAttribute("data-sl-fstyle", "b");
@@ -808,7 +841,7 @@ window.SL_CAME_BACK = (function () {
 // and never puts you back at the top: you go straight where the link points (it used to play the whole opening first for
 // #plus / #map / ?tab= links and then scroll to the top). Every place that decides about the opening reads this.
 window.SL_DEEP_LINK = (function () {
-  try { return /[?&](sp|map|f|hab|type|fam|q|tab)=/.test(location.search) || /^#[A-Za-z][\w-]{1,60}$/.test(location.hash || ""); } catch (e) { return false; }
+  try { return /[?&](sp|map|f|hab|type|fam|q|tab|sl-mirror)=/.test(location.search) || /^#[A-Za-z][\w-]{1,60}$/.test(location.hash || ""); } catch (e) { return false; }
 })();
 // the opening will play: its dark green is the page's background from the very first frame (the browser can paint the page's
 // light background before the opening itself has arrived - a pale flash at the start); the opening's own script keeps it
@@ -37502,20 +37535,24 @@ window.SL_LIC = (function () {
   KV.push("sl-sj-records", "sl-sj-favs", "sl-sj-fav-meta"); SETKV["sl-sj-favs"] = 1; var SJKV = { "sl-sj-records": 1 };
   // v7.02: outings, trips and each observation's extras (how many, estimates, individual snakes) - joined like the journal
   KV.push("sl-sj-sessions"); SJKV["sl-sj-sessions"] = 1;
+  // DEVICES-P30: the same result whichever device merges (on a conflict the copy in the account - r - is kept, and the species
+  // keep its order): before, each device kept its OWN time for a finished task, so two open devices wrote the cabin back and
+  // forth for ever once the list was synced live. Nothing is lost: every task, door, unlock and species of both sides is kept.
   function mergeCabin(l, r) {
     var a = null, b = null; try { a = JSON.parse(l || "null"); } catch (e) {} try { b = JSON.parse(r || "null"); } catch (e) {}
     if (!a || typeof a !== "object") return b ? JSON.stringify(b) : null;
     if (!b || typeof b !== "object") return JSON.stringify(a);
-    ["done", "opened", "unlocked"].forEach(function (k) { var x = a[k] = a[k] && typeof a[k] === "object" ? a[k] : {}, y = b[k] || {}; Object.keys(y).forEach(function (id) { if (y[id] && !x[id]) x[id] = y[id]; }); });
-    a.species = Array.isArray(a.species) ? a.species : []; (Array.isArray(b.species) ? b.species : []).forEach(function (v) { if (a.species.indexOf(v) < 0) a.species.push(v); });
-    ["cmp", "v3d"].forEach(function (k) { if (b[k] && !a[k]) a[k] = b[k]; });
-    if ((+b.want || 0) > (+a.want || 0)) a.want = +b.want;
-    // the Advent doors' daily tasks (each door's start counts: the first device's are kept), the Cabin's counters (the
-    // higher count wins) and the Plus decoration given once
-    if (b.daily && typeof b.daily === "object") { a.daily = a.daily && typeof a.daily === "object" ? a.daily : {}; Object.keys(b.daily).forEach(function (d) { if (!a.daily[d]) a.daily[d] = b.daily[d]; }); }
-    if (b.cnt && typeof b.cnt === "object") { a.cnt = a.cnt && typeof a.cnt === "object" ? a.cnt : {}; Object.keys(b.cnt).forEach(function (k) { if ((+b.cnt[k] || 0) > (+a.cnt[k] || 0)) a.cnt[k] = +b.cnt[k]; }); }
-    if (b.plusGot && !a.plusGot) a.plusGot = b.plusGot;
-    return JSON.stringify(a);
+    var o = {}; Object.keys(b).forEach(function (k) { o[k] = b[k]; }); Object.keys(a).forEach(function (k) { if (!(k in o)) o[k] = a[k]; });
+    ["done", "opened", "unlocked"].forEach(function (k) { var y = b[k] && typeof b[k] === "object" ? b[k] : {}, x = a[k] && typeof a[k] === "object" ? a[k] : {}, m = {}; Object.keys(y).forEach(function (id) { m[id] = y[id]; }); Object.keys(x).forEach(function (id) { if (x[id] && !m[id]) m[id] = x[id]; }); o[k] = m; });
+    o.species = Array.isArray(b.species) ? b.species.slice() : []; (Array.isArray(a.species) ? a.species : []).forEach(function (v) { if (o.species.indexOf(v) < 0) o.species.push(v); });
+    ["cmp", "v3d"].forEach(function (k) { o[k] = b[k] || a[k]; if (!o[k]) delete o[k]; });
+    var wa = +a.want || 0, wb = +b.want || 0; if (wa || wb) o.want = Math.max(wa, wb);
+    // the Advent doors' daily tasks (each door's start: the account's copy), the Cabin's counters (the higher count wins) and the
+    // Plus decoration given once
+    if (a.daily || b.daily) { var da = a.daily && typeof a.daily === "object" ? a.daily : {}, db0 = b.daily && typeof b.daily === "object" ? b.daily : {}, dm = {}; Object.keys(db0).forEach(function (d) { dm[d] = db0[d]; }); Object.keys(da).forEach(function (d) { if (!dm[d]) dm[d] = da[d]; }); o.daily = dm; }
+    if (a.cnt || b.cnt) { var ca = a.cnt && typeof a.cnt === "object" ? a.cnt : {}, cb = b.cnt && typeof b.cnt === "object" ? b.cnt : {}, cm = {}; Object.keys(Object.assign({}, ca, cb)).forEach(function (k) { cm[k] = Math.max(+ca[k] || 0, +cb[k] || 0); }); o.cnt = cm; }
+    if (b.plusGot || a.plusGot) o.plusGot = b.plusGot || a.plusGot;
+    return JSON.stringify(o);
   }
   function mergeStamps(l, r) {
     var a = {}, b = {}, o = {}, old = Date.now() - 90 * 864e5;
@@ -37671,15 +37708,29 @@ window.SL_LIC = (function () {
       function (e) { applying = false; put(PIDX, idx); throw e; });
   }
   var again = false, first = true;
-  function syncFire() {
+  // ==== DEVICES-P30 (30 Dec 2026, Eduardo: "anything that happens like marking seen on one device should appear on the other") ====
+  // listCanon: the list in one fixed order (sets sorted, keys sorted, no "at") - two lists are "the same" when these match. The old
+  // check compared {..., at} with {at, ...} (different key order), so every Firebase sync wrote the list again even when nothing had
+  // changed; with the live listener below that would bounce between two devices for ever.
+  function listCanon(L) {
+    if (!L || typeof L !== "object") return "";
+    var srt = function (o) { if (Array.isArray(o)) return o.map(srt); if (!o || typeof o !== "object") return o; var r = {}; Object.keys(o).sort().forEach(function (k) { r[k] = srt(o[k]); }); return r; };
+    var c = {}; Object.keys(L).forEach(function (k) { if (k !== "at") c[k] = L[k]; });
+    ["done", "wish", "follow"].forEach(function (k) { if (Array.isArray(c[k])) c[k] = c[k].slice().sort(); });
+    return JSON.stringify(srt(c));
+  }
+  // (DEVICES-P30) syncFire(snapRemote): with snapRemote (the live listener's copy of lists/{uid}) nothing is read again
+  function syncFire(snapRemote) {
     if (syncing) { again = true; return Promise.resolve(); }
     syncing = true; if (first) say("Syncing your list…");
     var ref = db.collection("lists").doc(fbUser.uid), reload = false;
-    return ref.get().then(function (snap) {
-      var remote = null; try { remote = snap.exists ? JSON.parse(snap.data().list || "null") : null; } catch (e) {}
+    return (snapRemote !== undefined ? Promise.resolve({ live: snapRemote }) : ref.get()).then(function (snap) {
+      var remote = null;
+      if (snap && "live" in snap) remote = snap.live; else try { remote = snap.exists ? JSON.parse(snap.data().list || "null") : null; } catch (e) {}
       var M = merge(readList(), remote, get(BASE));
       reload = applyList(M);
-      var same = remote && JSON.stringify(Object.assign({}, remote, { at: 0 })) === JSON.stringify(Object.assign({ at: 0 }, M));
+      var same = remote && listCanon(remote) === listCanon(M);
+      if (window.SL_LIVE_SYNC_DEBUG) window.SL_LIVE_SYNC_DEBUG.push(same ? "same" : "write"); if (window.SL_LIVE_SYNC_DIFF && !same) window.SL_LIVE_SYNC_DIFF.push([JSON.stringify(remote), JSON.stringify(M)]);
       return (same ? Promise.resolve() : ref.set({ list: JSON.stringify(M), at: new Date().toISOString() })).then(function () { put(BASE, M); });
     }).then(function () {
       if (first) shout("Synced with your SnakeList account."); else say(""); put("sl-last-sync", Date.now()); paintUser(); if (window.SL_paintData) window.SL_paintData();
@@ -37688,10 +37739,11 @@ window.SL_LIC = (function () {
       first = false;
     }, function (e) {
       if (first) shout(e && e.code === "permission-denied" ? "Your list couldn't be saved to your account yet - it's safe on this device." : "Couldn't reach your account just now - your list is safe here and will sync later.");
-    }).then(function () { syncing = false; if (again) { again = false; schedule(); } });
+    }).then(function () { syncing = false; if (again) { again = false; clearTimeout(pushT); pushT = setTimeout(syncNow, 150); } }); // (DEVICES-P30: what came in meanwhile goes straight on)
   }
   function syncNow() {
     if (window.SL_SWITCHING) return Promise.resolve(); // switching account: this list has just been put away
+    if (window.SL_MIRROR) return Promise.resolve(); // (DEVICES-P30) the watch panel's mirror never syncs anything
     if (fbUser && db && user && user.kind === "email") return syncFire();
     if (!token) return Promise.resolve();
     if (syncing) { again = true; return Promise.resolve(); }
@@ -37849,7 +37901,8 @@ window.SL_LIC = (function () {
   paintData();
   // every change is synced a few seconds later; other devices' changes arrive while you use it
   var pushT = null;
-  function schedule() { if (!token && !fbUser) return; clearTimeout(pushT); pushT = setTimeout(syncNow, 3000); }
+  // (DEVICES-P30) a change is sent 0.8 s after the last tap of a burst (was 3 s) - still one write per burst
+  function schedule() { if (window.SL_MIRROR) return; if (!token && !fbUser) return; clearTimeout(pushT); pushT = setTimeout(syncNow, 800); }
   new MutationObserver(function () { if (!applying) schedule(); })
     .observe(grid, { subtree: true, attributes: true, attributeFilter: ["class", "data-iso", "data-when", "data-where", "data-more", "data-cond"] });
   (function () { // the favourites, pins, quiz score and photos live in this browser's storage
@@ -37862,6 +37915,33 @@ window.SL_LIC = (function () {
   setInterval(function () { if (token && tokExp && tokExp < Date.now()) { token = null; paintUser(); } if ((token || fbUser) && !document.hidden) syncNow(); }, 90000);
   if (token) setTimeout(syncNow, 600); // signed in already: bring this device up to date straight away
   document.addEventListener("visibilitychange", function () { if (!document.hidden && (token || fbUser)) syncNow(); });
+  // ==== DEVICES-P30 live sync: while an email-and-password SnakeList account (the only kind whose list is in Firestore - a Google
+  // account's list is in Google Drive, which has no live updates: it still syncs every 90 s and when the tab comes back) is signed
+  // in and this tab is visible, lists/{uid} is listened to; a change from another device is merged in place within a second or two.
+  // Our own write (hasPendingWrites, or a list equal to the one last synced) is ignored; a merge equal to the remote list writes nothing.
+  var liveOff = null, liveUid = null;
+  function liveWant() { return !window.SL_MIRROR && !window.SL_SWITCHING && !document.hidden && fbUser && db && user && user.kind === "email" ? fbUser.uid : null; }
+  function liveCheck() {
+    var want = liveWant();
+    if (want === liveUid) return;
+    if (liveOff) { try { liveOff(); } catch (e) {} liveOff = null; }
+    liveUid = want; if (!want) return;
+    liveOff = db.collection("lists").doc(want).onSnapshot(function (snap) {
+      if (liveUid !== want || !fbUser || fbUser.uid !== want) return;
+      if (snap.metadata && snap.metadata.hasPendingWrites) return; // this device's own write, on its way
+      var remote = null; try { remote = snap.exists ? JSON.parse(snap.data().list || "null") : null; } catch (e) { return; }
+      if (!remote) return;
+      if (listCanon(remote) === listCanon(get(BASE))) return; // nothing new (our own write coming back, or already merged)
+      if (window.SL_LIVE_SYNC_DEBUG) window.SL_LIVE_SYNC_DEBUG.push("remote");
+      if (syncing) { again = true; return; }
+      syncFire(remote);
+    }, function () { liveOff = null; liveUid = null; }); // refused / offline: the 90 s sync and visibilitychange still work
+  }
+  window.SL_LIVE_SYNC_STATE = function () { return { on: !!liveOff, uid: liveUid ? "yes" : "" }; };
+  document.addEventListener("visibilitychange", liveCheck);
+  document.addEventListener("sl-account-changed", liveCheck);
+  setInterval(liveCheck, 2000); // signing in / out / switching account is noticed within 2 s
+  // ==== /DEVICES-P30 live sync ====
   // ---- Google Identity Services ----
   var gisP = null;
   function loadGIS() {

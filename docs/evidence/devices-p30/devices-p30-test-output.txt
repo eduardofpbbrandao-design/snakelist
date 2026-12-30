@@ -1,0 +1,91 @@
+PASS A: both devices signed in to the same email account
+PASS A: live listener on in both (visible tabs)
+PASS A: Seen tapped on the computer
+  (first write left the computer after 1096 ms)
+PASS A: Seen on the computer shows on the phone in 1686 ms (<= 3000, no reload)
+PASS A: one tap -> 3 writes in all (the tap, and what it earns on each device - an achievement date, the cabin task) (computer ["write","remote","write"], phone ["remote","same","write","remote","same"])
+PASS A: then quiet - no write loop between the two devices (6 s: 0 + 0 writes)
+PASS A: un-marking on the phone shows on the computer in 2758 ms
+PASS A: back the other way: at most 4 writes in all (computer 0, phone 1)
+PASS A: three quick taps -> 2 write(s) (one per burst, plus at most one for what the taps earned)
+PASS A: the burst arrived on the phone
+PASS A: hiding the phone tab turns the live listener off
+PASS A: (hidden tab is not updated live)
+PASS A: shown again -> up to date and listening again
+PASS A: live again after showing the tab (1126 ms)
+PASS A: no page reload on either device
+PASS A: the opening did not play again
+PASS A: (no preview code on a normal page)
+devices-p30 part A done
+PASS N: a normal visitor gets no Watch & chat code, button or panel {"live":false,"sec":false,"pill":false} requests 0
+PASS B: preview switch loads Watch & chat
+PASS B: the account box has "Watch & chat (preview)"
+PASS B: Settings > Account has "Watch & chat" with Share what I'm seeing
+PASS B: a clear confirm dialog comes first
+PASS B: nothing written before Share is pressed
+PASS B: Cancel writes nothing
+PASS B: Share -> a long random share id and a 6-character code UF45V4
+PASS B: liveShares + liveCodes documents exist
+PASS B: QR code shown (vendored MIT qrcode-generator)
+PASS B: a visible "Sharing - Stop" pill
+PASS B: the share holds only view keys (no e-mail, account name, notes or list) tab,sp,q,sf,top,theme,w,h,seq
+PASS D: watch link opens the watch panel (signed out) - "Watching Ed"
+PASS D: the mirror is ready
+PASS D: mirror follows the tab (Want to see)
+PASS D: and back to the Checklist
+PASS D: mirror opens the species the sharer opened
+PASS D: and closes it
+PASS D: mirror scrolls to the same card (ovophis-convictus, top at 80px)
+PASS D: starts as a small panel inside the screen {"l":974,"t":598,"r":1356,"b":890,"w":382,"h":292}
+PASS D: Full screen fills the screen 1356
+PASS D: drag moves it (974,598 -> 674,348)
+PASS D: position remembered for this tab
+PASS D: can't be dragged off the screen
+PASS D: closing keeps watching in the small "Watching Ed" bar
+PASS D: the bar opens it full screen again
+PASS C: signed in -> joins the share (watchers/{uid})
+PASS C: the sharer sees "Bob" watching
+PASS C: pill says 1 watching
+PASS C: Chat opens the chat beside the live view
+PASS C: the sharer receives the message (shown as text, not HTML)
+PASS C: unread badge on the sharer's Chat button
+PASS C: and the watcher gets the reply
+PASS C: closing the chat keeps watching
+PASS C: the sharer sees "Incoming call - Answer / Decline" (nothing starts by itself)
+PASS C: no microphone on the sharer before Answer
+PASS C: the call connects between the two pages (fake microphones, this machine)
+PASS C: call timer + Mute + Hang up
+PASS C: Mute works
+PASS C: Hang up ends the call on both
+PASS C: every microphone track is stopped (readyState ended) [["ended"],["ended"]]
+PASS C: Decline -> the caller's call ends, no microphone on the sharer
+PASS K: "Bob wants to save you as a contact - Allow / No"
+PASS K: Allow -> both appear in each other's Contacts
+PASS K: contacts show the chosen names only (Bob / Ed)
+PASS K: Contacts list shows Bob (no e-mail)
+PASS K: Remove removes it on both sides
+PASS K: No -> nothing saved
+PASS K: saved again (for the next steps)
+PASS S-top: Stop deletes the share and its code
+PASS Stop: chat, watchers and call documents are gone
+PASS Stop: watching ends on the watcher's side
+PASS K: Share & chat asks the same "Share?" first
+PASS K: the contact gets "Ed wants to share - Accept / Decline"
+PASS K: nothing opens before Accept
+PASS K: Accept -> watching the new share
+PASS K: Block & end -> Bob blocked, sharing ended
+PASS K: blocking removes the contact on both sides
+PASS K: a blocked person cannot ask again (permission-denied)
+PASS S: "Watch another device" lists the computer (same account, open now): Computer - ChromeWatch
+PASS S: the computer asks "Your Computer - Chrome wants to watch this screen. Allow?"
+PASS S: no silent watching - nothing shared before Allow
+PASS S: after Allow the phone watches the computer
+PASS S: 390 - small panel never over the bottom bar (bar shown: true) 
+PASS S: 390 - the Watching bar sits above the bottom bar 
+PASS S: chat works between two devices of the same account
+PASS S: call between the two devices of one account
+PASS 1366 - sharer panel and pill inside the screen, not over the bottom bar 
+PASS Stop: ends watching, chat and the call for everyone
+PASS Stop: the phone's microphone is off ["ended"]
+PASS no page errors
+devices-p30: 88 passed, 0 failed

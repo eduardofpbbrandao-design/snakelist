@@ -74,6 +74,33 @@ turned Extra-safe off); date = a month at most; hidden species can't be public; 
 the function. Tests: `node ../tests/firestore-community-rules.test.js` in the emulator (see 4) - 56 checks passed on
 2026-12-08 - and `cd functions && node --test test/community.test.js` (8 tests, no emulator needed).
 
+## 3e. Watch a device, chat, call and contacts (30 Dec 2026) - deploy the rules again
+
+Eduardo asked for: the same account on several devices showing each other's changes live, "watch another device",
+sharing a view-only link of what you see (only after confirming), a chat and a voice call inside that panel, and
+saving the person you talk with as a contact (only if both agree).
+
+- **Live sync between your own devices** needs nothing here: it uses the existing `lists/{uid}` rule.
+- **Watch / share / chat / call / contacts** are a PREVIEW (only with `?devicespreview=1`) until these rules are
+  deployed and Eduardo says OK. Deploy (same command as in 2; every older rule is unchanged):
+  `cd firebase && firebase deploy --only firestore:rules`
+- New collections: `liveShares/{id}` (+ `watchers`, `chat`, `call/{c}/ice` inside it), `liveCodes/{code}`,
+  `devices/{uid}/open/{device}` (+ `requests`), `contactRequests/{id}`, `contacts/{uid}/people/{other}`,
+  `blocks/{uid}/people/{other}`, `liveInvites/{id}`. No indexes, no functions, no keys, no paid services.
+- What the server enforces: a share lives at most 3 hours and only its owner writes or deletes it; anyone with its long
+  random id can GET it but nobody can LIST shares (no directory, no search for people); the share holds only the view
+  (tab, species, search text, scroll, theme, screen size - fixed field list, never e-mails, names of the account, places,
+  notes or the list); chat (max 500 characters) and call signalling only for the owner and signed-in people who joined
+  that share; a contact can only be saved from a request the other person accepted; a blocked person can't join that
+  owner's shares or ask again; invites only between two people who saved each other.
+- Not stored after a share ends: Stop deletes the chat, the call documents, the watchers, the code and the share.
+  (If a browser is closed without Stop, the share simply expires after 2 hours and its chat can no longer be read;
+  the leftover documents are small - a scheduled clean-up function could delete expired ones later.)
+- Voice calls use WebRTC with Google's free public STUN server only (no TURN relay, no costs). On strict networks (some
+  schools, some mobile networks) a call can't connect; SnakeList then says so after 15 s and the chat keeps working.
+- Tests: `node ../tests/firestore-devices-rules.test.js` in the emulator (see 4) - 73 checks passed on 2026-12-30;
+  `tests/devices-p30.js` (the app with the Firestore + Auth emulators, two to three browsers).
+
 ## 4. Optional: run the rules tests first (needs Java 11+)
 
 ```bash
@@ -81,6 +108,7 @@ mkdir -p /tmp/fbtest && cd /tmp/fbtest && npm i firebase-tools @firebase/rules-u
 cd <repo>/firebase
 NODE_PATH=/tmp/fbtest/node_modules npx firebase emulators:exec --only firestore --project demo-snakelist "node ../tests/firestore-rules.test.js"
 NODE_PATH=/tmp/fbtest/node_modules npx firebase emulators:exec --only firestore --project demo-snakelist "node ../tests/firestore-community-rules.test.js"
+NODE_PATH=/tmp/fbtest/node_modules npx firebase emulators:exec --only firestore --project demo-snakelist "node ../tests/firestore-devices-rules.test.js"
 ```
 79 checks; all passed on 2026-11-30 (Firestore emulator, firebase-tools 13).
 

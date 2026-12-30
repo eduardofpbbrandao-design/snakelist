@@ -22,6 +22,13 @@ rules_version = '2';
 //   stripeEvents/{id}          webhook events already handled (server only, nobody can read or write it)
 //   supportPayments/{id}       Support SnakeList (voluntary contributions): status only, server only (firebase/SUPPORT-PAYMENTS.md)
 //   supportLimits/{key}        Support SnakeList checkout rate limit (server only)
+//   liveShares/{id}            DEVICES-P30 "Share what I'm seeing": a view-only share (2 h), its watchers, chat and call signalling
+//   liveCodes/{code}           the 6-character code of a live share (for a device near you)
+//   devices/{uid}/open/{dev}   DEVICES-P30 this account's open devices + "Your Laptop wants to watch this screen" requests (owner only)
+//   contactRequests/{id}       DEVICES-P30 "Save contact": asked by one person, accepted by the other (only people already in a share)
+//   contacts/{uid}/people/{o}  the account's saved contacts (each side writes its own, only from an accepted request)
+//   blocks/{uid}/people/{o}    people this account blocked (they can never ask again)
+//   liveInvites/{id}           start a new share with a saved contact (they accept or decline)
 //
 // The Advent dates below must match events/config.js (xmas2026: door N opens 2026-12-01 00:00 local time + N-1 days
 // (checked here as 00:00Z +- the time-zone margins, zoneEarly/zoneLate),
@@ -400,5 +407,151 @@ service cloud.firestore {
     // Support SnakeList (voluntary contributions, never Plus): written only by the functions, read by nobody in the app
     match /supportPayments/{id} { allow read, write: if false; }
     match /supportLimits/{id} { allow read, write: if false; }
+
+    // ---------------------------------------------------------------- DEVICES-P30: watch a device, chat, call, contacts
+    // (30 Dec 2026, Eduardo: share what I'm seeing / link a device near you / chat and call / save the person). A share lives at most
+    // 3 hours; only its owner writes it; anyone with its long random id can read it with a get (never a list - there is no directory).
+    // Chat, call and saving a contact need a signed-in person who has joined that share (watchers/{their uid}); a blocked person can't.
+    function liveTTL() { return duration.value(3, 'h'); }
+    function livePath(id) { return /databases/$(database)/documents/liveShares/$(id); }
+    function liveDoc(id) { return get(livePath(id)).data; }
+    function liveOpen(id) { return exists(livePath(id)) && liveDoc(id).expiresAt > request.time; }
+    function liveOwner(id) { return signedIn() && liveOpen(id) && liveDoc(id).uid == request.auth.uid; }
+    function liveIn(id) { return signedIn() && liveOpen(id) && (liveDoc(id).uid == request.auth.uid || exists(/databases/$(database)/documents/liveShares/$(id)/watchers/$(request.auth.uid))); }
+    function blocked(a, b) { return exists(/databases/$(database)/documents/blocks/$(a)/people/$(b)); }
+    function shortName(n) { return n is string && n.size() >= 1 && n.size() <= 30; }
+    function optStr(m, k, n) { return !(k in m) || (m[k] is string && m[k].size() <= n); }
+    function optNum(m, k) { return !(k in m) || m[k] is number; }
+    // the view state only: tab, species, search, scroll, theme, screen size - never names, e-mails, places, notes or the list
+    function liveState(st) {
+      return st is map && st.keys().hasOnly(['tab', 'sp', 'q', 'chips', 'sf', 'top', 'theme', 'w', 'h', 'seq'])
+        && optStr(st, 'tab', 24) && optStr(st, 'sp', 80) && optStr(st, 'q', 200) && optStr(st, 'chips', 400) && optStr(st, 'top', 80)
+        && optStr(st, 'theme', 8) && optNum(st, 'sf') && optNum(st, 'w') && optNum(st, 'h') && optNum(st, 'seq');
+    }
+    match /liveShares/{id} {
+      // (a share that has just been stopped reads as "not there" - so the watchers see it end - never as an error)
+      allow get: if resource == null || resource.data.expiresAt > request.time;
+      allow list: if false;
+      allow create: if signedIn() && request.resource.data.uid == request.auth.uid && id.size() >= 20 && id.size() <= 40
+        && request.resource.data.keys().hasOnly(['uid', 'name', 'code', 'kind', 'device', 'createdAt', 'expiresAt', 'state', 'stateAt'])
+        && request.resource.data.keys().hasAll(['uid', 'name', 'kind', 'createdAt', 'expiresAt'])
+        && shortName(request.resource.data.name) && request.resource.data.kind in ['link', 'device', 'contact']
+        && optStr(request.resource.data, 'code', 6) && optStr(request.resource.data, 'device', 40)
+        && request.resource.data.createdAt == request.time
+        && request.resource.data.expiresAt is timestamp && request.resource.data.expiresAt > request.time && request.resource.data.expiresAt <= request.time + liveTTL()
+        && (!('state' in request.resource.data) || liveState(request.resource.data.state));
+      allow update: if isUser(resource.data.uid) && resource.data.expiresAt > request.time
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state', 'stateAt'])
+        && liveState(request.resource.data.state);
+      allow delete: if isUser(resource.data.uid);
+      // who is watching (a signed-in watcher joins to chat / call / save; the owner sees the list and can remove anyone)
+      match /watchers/{w} {
+        allow read: if isUser(w) || liveOwner(id);
+        allow create: if isUser(w) && liveOpen(id) && !blocked(liveDoc(id).uid, w)
+          && request.resource.data.keys().hasOnly(['name', 'at']) && shortName(request.resource.data.name) && request.resource.data.at == request.time;
+        allow update: if false;
+        allow delete: if isUser(w) || (signedIn() && exists(livePath(id)) && liveDoc(id).uid == request.auth.uid);
+      }
+      match /chat/{m} {
+        allow read: if liveIn(id);
+        allow create: if liveIn(id) && request.resource.data.keys().hasOnly(['from', 'dev', 'name', 'text', 'at'])
+          && request.resource.data.from == request.auth.uid && shortName(request.resource.data.name) && optStr(request.resource.data, 'dev', 40)
+          && request.resource.data.text is string && request.resource.data.text.size() >= 1 && request.resource.data.text.size() <= 500
+          && request.resource.data.at == request.time;
+        allow update: if false;
+        allow delete: if signedIn() && exists(livePath(id)) && liveDoc(id).uid == request.auth.uid;
+      }
+      // voice call signalling (WebRTC offer / answer / network candidates) - audio flows directly between the two devices
+      match /call/{c} {
+        allow read: if liveIn(id);
+        allow create: if liveIn(id) && request.resource.data.keys().hasOnly(['from', 'dev', 'name', 'offer', 'state', 'at'])
+          && request.resource.data.from == request.auth.uid && shortName(request.resource.data.name)
+          && request.resource.data.offer is string && request.resource.data.offer.size() <= 20000
+          && request.resource.data.state == 'ringing' && request.resource.data.at == request.time;
+        allow update: if liveIn(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['answer', 'state', 'by'])
+          && request.resource.data.state in ['answered', 'declined', 'ended'] && optStr(request.resource.data, 'answer', 20000) && optStr(request.resource.data, 'by', 40);
+        allow delete: if liveIn(id) || (signedIn() && exists(livePath(id)) && liveDoc(id).uid == request.auth.uid);
+        match /ice/{i} {
+          allow read: if liveIn(id);
+          allow create: if liveIn(id) && request.resource.data.keys().hasOnly(['from', 'dev', 'c'])
+            && request.resource.data.from == request.auth.uid && request.resource.data.c is string && request.resource.data.c.size() <= 2000;
+          allow update: if false;
+          allow delete: if liveIn(id) || (signedIn() && exists(livePath(id)) && liveDoc(id).uid == request.auth.uid);
+        }
+      }
+    }
+    match /liveCodes/{code} {
+      allow get: if resource == null || resource.data.expiresAt > request.time;
+      allow list, update: if false;
+      allow create: if signedIn() && code.matches('^[A-HJ-NP-Z2-9]{6}$')
+        && request.resource.data.keys().hasOnly(['uid', 'shareId', 'expiresAt']) && request.resource.data.uid == request.auth.uid
+        && request.resource.data.shareId is string && request.resource.data.shareId.size() >= 20 && request.resource.data.shareId.size() <= 40
+        && exists(livePath(request.resource.data.shareId)) && liveDoc(request.resource.data.shareId).uid == request.auth.uid
+        && request.resource.data.expiresAt is timestamp && request.resource.data.expiresAt <= request.time + liveTTL();
+      allow delete: if isUser(resource.data.uid) || (signedIn() && resource.data.expiresAt < request.time);
+    }
+    // this account's open devices (a friendly name like "Phone - Chrome" and when it was last seen) and watch requests between them
+    match /devices/{uid}/open/{dev} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid) && request.resource.data.keys().hasOnly(['name', 'at'])
+        && request.resource.data.name is string && request.resource.data.name.size() <= 40;
+      match /requests/{r} {
+        allow read, delete: if isUser(uid);
+        allow create, update: if isUser(uid) && request.resource.data.keys().hasOnly(['from', 'fromName', 'state', 'shareId', 'at'])
+          && request.resource.data.state in ['ask', 'yes', 'no'] && optStr(request.resource.data, 'fromName', 40)
+          && optStr(request.resource.data, 'shareId', 40) && optStr(request.resource.data, 'from', 40);
+      }
+    }
+    // Save contact: mutual. A asks (only someone A is in a share with right now); B allows -> each writes their own contact doc
+    function shareLinks(s, a, b) {
+      return liveOpen(s) && ((liveDoc(s).uid == a && exists(/databases/$(database)/documents/liveShares/$(s)/watchers/$(b)))
+        || (liveDoc(s).uid == b && exists(/databases/$(database)/documents/liveShares/$(s)/watchers/$(a))));
+    }
+    match /contactRequests/{r} {
+      allow read: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid
+        && request.resource.data.keys().hasOnly(['from', 'fromName', 'to', 'shareId', 'state', 'at'])
+        && request.resource.data.to is string && request.resource.data.to != request.auth.uid
+        && shortName(request.resource.data.fromName) && request.resource.data.state == 'ask' && request.resource.data.at == request.time
+        && request.resource.data.shareId is string && request.resource.data.shareId.size() >= 20 && request.resource.data.shareId.size() <= 40
+        && !blocked(request.resource.data.to, request.auth.uid) && !blocked(request.auth.uid, request.resource.data.to)
+        && shareLinks(request.resource.data.shareId, request.auth.uid, request.resource.data.to);
+      allow update: if signedIn() && resource.data.to == request.auth.uid && resource.data.state == 'ask'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']) && request.resource.data.state in ['yes', 'no'];
+      allow delete: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+    }
+    match /contacts/{uid}/people/{other} {
+      allow read: if isUser(uid);
+      allow create: if isUser(uid) && other != uid && request.resource.data.keys().hasOnly(['name', 'req', 'at'])
+        && shortName(request.resource.data.name) && request.resource.data.at == request.time && request.resource.data.req is string
+        && !blocked(uid, other) && !blocked(other, uid)
+        && getAfter(/databases/$(database)/documents/contactRequests/$(request.resource.data.req)).data.state == 'yes'
+        && ((getAfter(/databases/$(database)/documents/contactRequests/$(request.resource.data.req)).data.from == uid
+             && getAfter(/databases/$(database)/documents/contactRequests/$(request.resource.data.req)).data.to == other)
+         || (getAfter(/databases/$(database)/documents/contactRequests/$(request.resource.data.req)).data.to == uid
+             && getAfter(/databases/$(database)/documents/contactRequests/$(request.resource.data.req)).data.from == other));
+      allow update: if false;
+      // "Remove contact" removes it on both sides
+      allow delete: if isUser(uid) || isUser(other);
+    }
+    match /blocks/{uid}/people/{other} {
+      allow read, delete: if isUser(uid);
+      allow create, update: if isUser(uid) && request.resource.data.keys().hasOnly(['at']);
+    }
+    // start a new share with a saved contact: only between two people who saved each other, never blocked; they accept or decline
+    match /liveInvites/{i} {
+      allow read: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+      allow create: if signedIn() && request.resource.data.from == request.auth.uid
+        && request.resource.data.keys().hasOnly(['from', 'fromName', 'to', 'shareId', 'state', 'at'])
+        && request.resource.data.to is string && shortName(request.resource.data.fromName)
+        && request.resource.data.state == 'ask' && request.resource.data.at == request.time
+        && exists(/databases/$(database)/documents/contacts/$(request.auth.uid)/people/$(request.resource.data.to))
+        && exists(/databases/$(database)/documents/contacts/$(request.resource.data.to)/people/$(request.auth.uid))
+        && !blocked(request.resource.data.to, request.auth.uid) && !blocked(request.auth.uid, request.resource.data.to)
+        && request.resource.data.shareId is string && liveOwner(request.resource.data.shareId);
+      allow update: if signedIn() && resource.data.to == request.auth.uid && resource.data.state == 'ask'
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['state']) && request.resource.data.state in ['yes', 'no'];
+      allow delete: if signedIn() && (resource.data.from == request.auth.uid || resource.data.to == request.auth.uid);
+    }
   }
 }
