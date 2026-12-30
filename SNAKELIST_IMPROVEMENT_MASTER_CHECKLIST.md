@@ -1829,3 +1829,16 @@ Eduardo (30 Dec): "the panel when scrolling down snakelist at the top saying boo
 | ID | Request | Status | Evidence / notes |
 |---|---|---|---|
 | D30-BM-01 | Remove the strip ("panel") behind the corner Bookmarks button; only the button | WAITING FOR EDUARDO'S CHOICE | BM-NOPANEL-P30 in snakelist-synced.html (committed to the claude branch only, NOT live). Without the strip the button sits on the top-right card's "See more info" / "3D" buttons at 1366 and 768 wide (the overlap the strip was added for on 24 Dec, D24-NOOVERLAP). Asked: A) button only, may cover a card's buttons for a moment, B) button only where there is free room beside the list (big screens), C) keep the strip. |
+
+## 30 Dec - search several species at once + better filter colours (brief docs/requests/2026-12-30/01-multi-search-filter-colours.md)
+
+| ID | Request | Status | Evidence / notes |
+|---|---|---|---|
+| D30-MS-01 | A button by the search that lets you search as many snakes as you want at once | IN PROGRESS | helper multi-search-p30 |
+| D30-MS-02 | Type one + Enter -> kept (remembered), box ready for the next | IN PROGRESS | |
+| D30-MS-03 | Several in one go ("rattlesnake, watersnake or cottonmouth") + Enter -> all kept | IN PROGRESS | |
+| D30-MS-04 | List shows the snakes of all kept searches together | IN PROGRESS | |
+| D30-MS-05 | Remembered after refresh / coming back, until removed | IN PROGRESS | |
+| D30-MS-06 | Not an exact species -> show options to choose from | IN PROGRESS | |
+| D30-MS-07 | Verify on the live website | NOT DONE | |
+| D30-FCOL-01 | Filter buttons: better colours - options shown to Eduardo first (no neon, no almost-black, no checkmarks) | IN PROGRESS | helper filter-colours-p30 (preview only) |
